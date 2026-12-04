@@ -1,0 +1,196 @@
+import 'json_object.dart';
+
+/// One address players connect to. Mirrors `GameServerEndpoint` in
+/// `operator/api/v1alpha1/gameserver_types.go` (`status.endpoints[]`).
+class GameServerEndpoint {
+  const GameServerEndpoint({
+    required this.name,
+    required this.host,
+    required this.port,
+    this.protocol,
+    this.private = false,
+  });
+
+  factory GameServerEndpoint.fromJson(JsonObject json) => GameServerEndpoint(
+    name: json.string('name'),
+    host: json.string('host'),
+    port: json.integer('port'),
+    protocol: json.optString('protocol'),
+    private: json.boolean('private'),
+  );
+
+  final String name;
+  final String host;
+  final int port;
+  final String? protocol;
+
+  /// True for a tailnet-private address that is not reachable from the
+  /// internet.
+  final bool private;
+
+  /// `host:port`, the text a player types into the game.
+  String get address => '$host:$port';
+}
+
+/// One entry of `status.conditions` (a Kubernetes condition). Only the parts
+/// the app shows are kept.
+class GameServerCondition {
+  const GameServerCondition({
+    required this.type,
+    required this.status,
+    this.reason,
+    this.message,
+  });
+
+  factory GameServerCondition.fromJson(JsonObject json) => GameServerCondition(
+    type: json.string('type'),
+    status: json.string('status'),
+    reason: json.optString('reason'),
+    message: json.optString('message'),
+  );
+
+  final String type;
+
+  /// `True`, `False` or `Unknown`.
+  final String status;
+  final String? reason;
+  final String? message;
+}
+
+/// Heartbeat values the agent reports in `status.agent`. Mirrors
+/// `AgentStatus` in `operator/api/v1alpha1/gameserver_types.go`; the API
+/// blanks the numbers and sets [stale] when the heartbeat is older than 60
+/// seconds (`gateStaleAgent` in `api/internal/handlers/resources.go`). A null
+/// number means unknown: show a dash, not zero.
+class GameServerAgent {
+  const GameServerAgent({
+    this.playersOnline,
+    this.playersMax,
+    this.gameVersion,
+    this.cpuMillicores,
+    this.cpuLimitMillicores,
+    this.memoryBytes,
+    this.memoryLimitBytes,
+    this.diskUsedBytes,
+    this.diskTotalBytes,
+    this.stale = false,
+  });
+
+  factory GameServerAgent.fromJson(JsonObject json) => GameServerAgent(
+    playersOnline: json.optInteger('playersOnline'),
+    playersMax: json.optInteger('playersMax'),
+    gameVersion: json.optString('gameVersion'),
+    cpuMillicores: json.optInteger('cpuMillicores'),
+    cpuLimitMillicores: json.optInteger('cpuLimitMillicores'),
+    memoryBytes: json.optInteger('memoryBytes'),
+    memoryLimitBytes: json.optInteger('memoryLimitBytes'),
+    diskUsedBytes: json.optInteger('diskUsedBytes'),
+    diskTotalBytes: json.optInteger('diskTotalBytes'),
+    stale: json.boolean('stale'),
+  );
+
+  final int? playersOnline;
+  final int? playersMax;
+  final String? gameVersion;
+  final int? cpuMillicores;
+  final int? cpuLimitMillicores;
+  final int? memoryBytes;
+  final int? memoryLimitBytes;
+  final int? diskUsedBytes;
+  final int? diskTotalBytes;
+
+  /// True when the heartbeat is too old for the numbers to be current.
+  final bool stale;
+}
+
+/// A game server as the panel returns it (`GET /servers/{name}` and the
+/// `resource` of a fleet item). The wire shape is the Kubernetes
+/// `GameServer` object (`GameServer` in
+/// `operator/api/v1alpha1/gameserver_types.go`, typed on the web as
+/// `GameServer` in `web/src/types.ts`); only what the app shows is kept:
+/// name, phase, players, resource use, join address and failure reason.
+class GameServer {
+  const GameServer({
+    required this.name,
+    required this.namespace,
+    required this.uid,
+    required this.templateName,
+    required this.phase,
+    required this.suspended,
+    required this.asleep,
+    required this.endpoints,
+    required this.conditions,
+    this.createdAt,
+    this.agent,
+  });
+
+  /// [json] is the Kubernetes object: `metadata`, `spec` and `status`.
+  /// `metadata.name` is required; `status` may be absent on a server the
+  /// operator has not reconciled yet (phase `Pending`).
+  factory GameServer.fromJson(JsonObject json) {
+    final meta = json.object('metadata');
+    final spec = json.optObject('spec');
+    final status = json.optObject('status');
+    return GameServer(
+      name: meta.string('name'),
+      namespace: meta.optString('namespace') ?? '',
+      uid: meta.optString('uid') ?? '',
+      createdAt: meta.optDateTime('creationTimestamp'),
+      templateName: spec?.optObject('templateRef')?.optString('name') ?? '',
+      suspended: spec?.boolean('suspend') ?? false,
+      phase: status?.optString('phase') ?? 'Pending',
+      asleep: status?.optObject('idle')?.boolean('asleep') ?? false,
+      agent: status?.optObject('agent') == null
+          ? null
+          : GameServerAgent.fromJson(status!.object('agent')),
+      endpoints:
+          status?.list('endpoints', GameServerEndpoint.fromJson) ?? const [],
+      conditions:
+          status?.list('conditions', GameServerCondition.fromJson) ?? const [],
+    );
+  }
+
+  final String name;
+  final String namespace;
+  final String uid;
+  final DateTime? createdAt;
+
+  /// `spec.templateRef.name`: the game template the server runs.
+  final String templateName;
+
+  /// `spec.suspend`: the user's power switch (true when stopped on purpose).
+  final bool suspended;
+
+  /// `status.phase`: `Pending`, `Starting`, `Running`, `Stopping`,
+  /// `Stopped`, `Suspended` or `Failed`. Kept as text so a phase added by a
+  /// newer panel does not break parsing.
+  final String phase;
+
+  /// `status.idle.asleep`: the operator put the server to sleep because no
+  /// player was on it.
+  final bool asleep;
+  final GameServerAgent? agent;
+  final List<GameServerEndpoint> endpoints;
+  final List<GameServerCondition> conditions;
+
+  /// First address players connect to, or null when none is published yet.
+  GameServerEndpoint? get joinEndpoint =>
+      endpoints.isEmpty ? null : endpoints.first;
+
+  /// Why the server failed: the message (or reason) of the `Ready` condition
+  /// when it is `False`. Null unless [phase] is `Failed` or the volume failed
+  /// to provision; a sleeping or still starting server has no failure.
+  String? get failureReason {
+    if (phase != 'Failed') {
+      final ready = conditions.where((c) => c.type == 'Ready').firstOrNull;
+      if (ready?.reason != 'PVCProvisioningFailed') return null;
+    }
+    for (final c in conditions) {
+      if (c.type != 'Ready' || c.status != 'False') continue;
+      final m = c.message;
+      final text = (m != null && m.isNotEmpty) ? m : c.reason;
+      if (text != null && text.isNotEmpty) return text;
+    }
+    return null;
+  }
+}

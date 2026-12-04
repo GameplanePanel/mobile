@@ -30,6 +30,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+  path: ^1.9.1
+  path_provider: ^2.1.6
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -55,6 +59,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: false
+
+  # Language packs (pack format of Gameplane's i18n/). Assets are not picked up
+  # recursively: add one line per language folder.
+  assets:
+    - l10n/en/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
