@@ -21,3 +21,12 @@ flutter build ios --release --no-codesign   # iOS, on macOS
 ## Licence
 
 GNU Affero General Public License v3.0, the same as Gameplane. See [`LICENSE`](LICENSE).
+
+## Edge builds
+
+Every merge to `master` publishes an Android package to the GitHub pre-release
+[`edge`](https://github.com/GameplanePanel/mobile/releases/tag/edge)
+(`.github/workflows/edge.yaml`). It is not a stable release. It is signed with
+the project key once the `GAMEPLANE_ANDROID_*` secrets are set; until then it
+uses a throwaway debug key, so uninstall the previous edge build before
+installing a new one.
