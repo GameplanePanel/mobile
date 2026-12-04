@@ -50,8 +50,9 @@ class PanelNotAnswering extends PanelException {
   String toString() => 'PanelNotAnswering($status)';
 }
 
-/// A `401` on a request that carried the device token. The caller signs the
-/// panel out locally (wipes its token) and shows the sign-in screen.
+/// A `401` on a request that carried the session (it ended, after 12 hours
+/// or a sign-out elsewhere). The caller signs the panel out locally (wipes
+/// its session) and shows the sign-in screen.
 class SignedOut extends PanelException {
   const SignedOut();
 
