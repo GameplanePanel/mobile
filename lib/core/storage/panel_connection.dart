@@ -7,6 +7,8 @@ class CachedServer {
     required this.uid,
     required this.state,
     this.players,
+    this.playersMax,
+    this.game,
   });
 
   factory CachedServer.fromJson(Map<String, Object?> json) => CachedServer(
@@ -16,6 +18,8 @@ class CachedServer {
     uid: json['uid']! as String,
     state: json['state']! as String,
     players: json['players'] as int?,
+    playersMax: json['playersMax'] as int?,
+    game: json['game'] as String?,
   );
 
   final String cluster;
@@ -25,6 +29,12 @@ class CachedServer {
   final String state;
   final int? players;
 
+  /// Most players the server takes, when known.
+  final int? playersMax;
+
+  /// Game template name (`spec.templateRef.name`), when known.
+  final String? game;
+
   Map<String, Object?> toJson() => <String, Object?>{
     'cluster': cluster,
     'namespace': namespace,
@@ -32,6 +42,8 @@ class CachedServer {
     'uid': uid,
     'state': state,
     'players': players,
+    'playersMax': playersMax,
+    'game': game,
   };
 }
 
@@ -43,6 +55,7 @@ class PanelConnection {
     required this.address,
     required this.accountName,
     required this.instanceName,
+    this.username = '',
     this.servers = const <CachedServer>[],
     this.serversFetchedAt,
     this.language,
@@ -58,6 +71,7 @@ class PanelConnection {
       address: json['address']! as String,
       accountName: json['accountName']! as String,
       instanceName: json['instanceName']! as String,
+      username: json['username'] as String? ?? '',
       servers: <CachedServer>[
         for (final s in servers)
           CachedServer.fromJson((s! as Map<Object?, Object?>).cast()),
@@ -74,6 +88,10 @@ class PanelConnection {
   final String address;
   final String accountName;
   final String instanceName;
+
+  /// The username typed at sign-in (empty for data stored before it was
+  /// kept); [accountName] is the display name.
+  final String username;
 
   /// Last known server list and when it was fetched.
   final List<CachedServer> servers;
@@ -93,6 +111,7 @@ class PanelConnection {
   PanelConnection copyWith({
     String? accountName,
     String? instanceName,
+    String? username,
     List<CachedServer>? servers,
     Object? serversFetchedAt = _keep,
     Object? language = _keep,
@@ -102,6 +121,7 @@ class PanelConnection {
     address: address,
     accountName: accountName ?? this.accountName,
     instanceName: instanceName ?? this.instanceName,
+    username: username ?? this.username,
     servers: servers ?? this.servers,
     serversFetchedAt: identical(serversFetchedAt, _keep)
         ? this.serversFetchedAt
@@ -115,6 +135,7 @@ class PanelConnection {
     'address': address,
     'accountName': accountName,
     'instanceName': instanceName,
+    'username': username,
     'servers': <Object?>[for (final s in servers) s.toJson()],
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
     'language': language,

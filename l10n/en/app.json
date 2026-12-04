@@ -42,5 +42,421 @@
   "mobile.signin.session_expired": {
     "defaultMessage": "Your session ended. Sign in again.",
     "description": "Mobile app: shown on the sign-in screen when the panel answered 401 because the 12 hour password session ended"
+  },
+  "mobile.common.back": {
+    "defaultMessage": "Back",
+    "description": "Mobile app: button label read by screen readers: go back to the previous screen"
+  },
+  "mobile.common.close": {
+    "defaultMessage": "Close",
+    "description": "Mobile app: button label read by screen readers: close the Panels screen"
+  },
+  "mobile.common.cancel": {
+    "defaultMessage": "Cancel",
+    "description": "Mobile app: button in a confirm sheet that closes it without doing anything"
+  },
+  "mobile.common.dismiss": {
+    "defaultMessage": "Dismiss",
+    "description": "Mobile app: screen reader label of the dimmed area behind a bottom sheet; tapping it closes the sheet"
+  },
+  "mobile.edit.cut": {
+    "defaultMessage": "Cut",
+    "description": "Mobile app: text field menu: cut the selected text"
+  },
+  "mobile.edit.copy": {
+    "defaultMessage": "Copy",
+    "description": "Mobile app: text field menu: copy the selected text"
+  },
+  "mobile.edit.paste": {
+    "defaultMessage": "Paste",
+    "description": "Mobile app: text field menu: paste from the clipboard"
+  },
+  "mobile.edit.select_all": {
+    "defaultMessage": "Select all",
+    "description": "Mobile app: text field menu: select all text in the field"
+  },
+  "mobile.add_panel.title": {
+    "defaultMessage": "Add a panel",
+    "description": "Mobile app: title of the Add panel screen"
+  },
+  "mobile.add_panel.intro": {
+    "defaultMessage": "Enter the address you use to open Gameplane in a browser.",
+    "description": "Mobile app: Add panel screen: text above the address field"
+  },
+  "mobile.add_panel.address_label": {
+    "defaultMessage": "Panel address",
+    "description": "Mobile app: Add panel screen: label of the address field"
+  },
+  "mobile.add_panel.address_placeholder": {
+    "defaultMessage": "https://panel.example.com",
+    "description": "Mobile app: Add panel screen: example address shown in the empty field; keep it an https address"
+  },
+  "mobile.add_panel.address_helper": {
+    "defaultMessage": "The address you open the panel at. Starts with https://",
+    "description": "Mobile app: Add panel screen: help line under the address field"
+  },
+  "mobile.add_panel.address_not_https": {
+    "defaultMessage": "Use an address that starts with https://",
+    "description": "Mobile app: Add panel screen: field error when the typed address uses another scheme than https"
+  },
+  "mobile.add_panel.continue": {
+    "defaultMessage": "Continue",
+    "description": "Mobile app: Add panel screen: button that checks the address and goes to sign in"
+  },
+  "mobile.banner.not_gameplane.title": {
+    "defaultMessage": "Not a Gameplane panel",
+    "description": "Mobile app: error banner title: the address answered, but not as a Gameplane panel"
+  },
+  "mobile.banner.not_gameplane.body": {
+    "defaultMessage": "Something answered at this address, but it is not a Gameplane panel. Check the address.",
+    "description": "Mobile app: error banner body: the address answered, but not as a Gameplane panel"
+  },
+  "mobile.banner.cannot_reach.title": {
+    "defaultMessage": "Cannot reach the panel",
+    "description": "Mobile app: error banner title: no network, DNS failure, refused connection or timeout"
+  },
+  "mobile.banner.cannot_reach.body": {
+    "defaultMessage": "Check the address and your connection, then try again.",
+    "description": "Mobile app: error banner body: the panel could not be contacted"
+  },
+  "mobile.banner.certificate.title": {
+    "defaultMessage": "The panel's certificate is not trusted",
+    "description": "Mobile app: error banner title: the TLS certificate is not trusted by the phone; there is no way to trust it anyway"
+  },
+  "mobile.banner.certificate.body": {
+    "defaultMessage": "The app only connects to panels with a trusted certificate. Ask the panel admin to fix it.",
+    "description": "Mobile app: error banner body: the TLS certificate is not trusted"
+  },
+  "mobile.banner.not_answering.title": {
+    "defaultMessage": "The panel is not answering",
+    "description": "Mobile app: error banner title: the panel replied with a server error that is not a Gameplane error, such as a proxy error page"
+  },
+  "mobile.banner.not_answering.body": {
+    "defaultMessage": "Try again in a moment.",
+    "description": "Mobile app: error banner body: the panel is not answering"
+  },
+  "mobile.banner.generic.title": {
+    "defaultMessage": "Something went wrong",
+    "description": "Mobile app: error banner title for a panel error that has no screen of its own; the body is the panel's own message"
+  },
+  "mobile.banner.generic.body": {
+    "defaultMessage": "Try again in a moment.",
+    "description": "Mobile app: error banner body when nothing more is known about the failure"
+  },
+  "mobile.sign_in.title": {
+    "defaultMessage": "Sign in",
+    "description": "Mobile app: title of the Sign in screen"
+  },
+  "mobile.sign_in.address_label": {
+    "defaultMessage": "Panel {address}",
+    "description": "Mobile app: Sign in screen: screen reader label of the panel address line; {address} is the host name"
+  },
+  "mobile.sign_in.username": {
+    "defaultMessage": "Username",
+    "description": "Mobile app: Sign in screen: label and placeholder of the username field"
+  },
+  "mobile.sign_in.password": {
+    "defaultMessage": "Password",
+    "description": "Mobile app: Sign in screen: label and placeholder of the password field"
+  },
+  "mobile.sign_in.submit": {
+    "defaultMessage": "Sign in",
+    "description": "Mobile app: Sign in screen: button that signs in"
+  },
+  "mobile.sign_in.invalid.title": {
+    "defaultMessage": "Invalid credentials",
+    "description": "Mobile app: Sign in screen: error banner title when sign-in fails; deliberately generic, it never says whether the account exists"
+  },
+  "mobile.sign_in.invalid.body": {
+    "defaultMessage": "Check your username and password, then try again.",
+    "description": "Mobile app: Sign in screen: error banner body when sign-in fails; no field is marked"
+  },
+  "mobile.sign_in.local_disabled": {
+    "defaultMessage": "Password sign-in is turned off on this panel.",
+    "description": "Mobile app: Sign in screen: error banner when the panel refuses password sign-in (local sign-in disabled)"
+  },
+  "mobile.sign_in.session_ended.body": {
+    "defaultMessage": "Sessions last 12 hours.",
+    "description": "Mobile app: Sign in screen: info banner body when the session ended"
+  },
+  "mobile.servers.title": {
+    "defaultMessage": "Servers",
+    "description": "Mobile app: title of the Servers screen"
+  },
+  "mobile.servers.subtitle": {
+    "defaultMessage": "{address} · {account}",
+    "description": "Mobile app: Servers screen: line under the title; {address} is the panel host, {account} the signed-in username"
+  },
+  "mobile.servers.panels_button": {
+    "defaultMessage": "Panels",
+    "description": "Mobile app: button label read by screen readers: opens the Panels screen"
+  },
+  "mobile.servers.search_placeholder": {
+    "defaultMessage": "Search servers",
+    "description": "Mobile app: Servers screen: placeholder of the search field (filters on name and game)"
+  },
+  "mobile.servers.pull_hint": {
+    "defaultMessage": "Pull down to refresh",
+    "description": "Mobile app: Servers screen: hint above the list before the first answer"
+  },
+  "mobile.servers.pull_hint_updated": {
+    "defaultMessage": "Pull down to refresh · {updated}",
+    "description": "Mobile app: Servers screen: hint above the list; {updated} is a text such as \"Updated just now\""
+  },
+  "mobile.servers.refresh": {
+    "defaultMessage": "Refresh",
+    "description": "Mobile app: Servers screen: button that loads the list again"
+  },
+  "mobile.servers.refresh_label": {
+    "defaultMessage": "Refresh. {status}",
+    "description": "Mobile app: Servers screen: screen reader label of the refresh hint; {status} is the hint text, such as \"Updated 5 min ago\""
+  },
+  "mobile.servers.refreshing": {
+    "defaultMessage": "Refreshing",
+    "description": "Mobile app: Servers screen: screen reader text while the list loads"
+  },
+  "mobile.servers.row_label": {
+    "defaultMessage": "{name}, {game}, {state}, players {players}, cluster {cluster}",
+    "description": "Mobile app: Servers screen: screen reader label of one server row"
+  },
+  "mobile.servers.cluster_unreachable.title": {
+    "defaultMessage": "Cannot reach cluster {cluster}",
+    "description": "Mobile app: Servers screen: warning banner title when one cluster did not answer"
+  },
+  "mobile.servers.cluster_unreachable.body": {
+    "defaultMessage": "Servers on {cluster} show their last known state.",
+    "description": "Mobile app: Servers screen: warning banner body when one cluster did not answer; its servers show Unknown"
+  },
+  "mobile.servers.partial.title": {
+    "defaultMessage": "Partial list",
+    "description": "Mobile app: Servers screen: warning banner title when the panel could not list every server and names no cluster"
+  },
+  "mobile.servers.partial.body": {
+    "defaultMessage": "Some servers may be missing from this list.",
+    "description": "Mobile app: Servers screen: warning banner body when the panel could not list every server and names no cluster"
+  },
+  "mobile.servers.offline.title": {
+    "defaultMessage": "You are offline",
+    "description": "Mobile app: Servers screen: info banner title when the panel cannot be reached"
+  },
+  "mobile.servers.offline.body": {
+    "defaultMessage": "Showing the last known list. Start, stop and restart come back when you reconnect.",
+    "description": "Mobile app: Servers screen: info banner body when offline"
+  },
+  "mobile.servers.empty.title": {
+    "defaultMessage": "No servers yet",
+    "description": "Mobile app: Servers screen: empty state title"
+  },
+  "mobile.servers.empty.body": {
+    "defaultMessage": "Servers you can see on this panel show up here. Create servers in the panel on the web.",
+    "description": "Mobile app: Servers screen: empty state body"
+  },
+  "mobile.servers.no_match": {
+    "defaultMessage": "No servers match “{query}”",
+    "description": "Mobile app: Servers screen: shown when the search text matches no server"
+  },
+  "mobile.time.updated_just_now": {
+    "defaultMessage": "Updated just now",
+    "description": "Mobile app: age of shown data, under one minute"
+  },
+  "mobile.time.updated_minutes": {
+    "defaultMessage": "{n, plural, one {Updated # min ago} other {Updated # min ago}}",
+    "description": "Mobile app: age of shown data in minutes"
+  },
+  "mobile.time.updated_hours": {
+    "defaultMessage": "{n, plural, one {Updated # hour ago} other {Updated # hours ago}}",
+    "description": "Mobile app: age of shown data in hours"
+  },
+  "mobile.time.updated_days": {
+    "defaultMessage": "{n, plural, one {Updated # day ago} other {Updated # days ago}}",
+    "description": "Mobile app: age of shown data in days"
+  },
+  "mobile.state.running": {
+    "defaultMessage": "Running",
+    "description": "Mobile app: server state chip"
+  },
+  "mobile.state.starting": {
+    "defaultMessage": "Starting",
+    "description": "Mobile app: server state chip"
+  },
+  "mobile.state.stopping": {
+    "defaultMessage": "Stopping",
+    "description": "Mobile app: server state chip"
+  },
+  "mobile.state.stopped": {
+    "defaultMessage": "Stopped",
+    "description": "Mobile app: server state chip"
+  },
+  "mobile.state.sleeping": {
+    "defaultMessage": "Sleeping",
+    "description": "Mobile app: server state chip: put to sleep because no player was on it"
+  },
+  "mobile.state.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: server state chip"
+  },
+  "mobile.state.unknown": {
+    "defaultMessage": "Unknown",
+    "description": "Mobile app: server state chip: the state is not known, for example its cluster did not answer"
+  },
+  "mobile.server.subtitle": {
+    "defaultMessage": "{game} · {cluster}",
+    "description": "Mobile app: Server screen: line next to the state chip"
+  },
+  "mobile.server.failed_title": {
+    "defaultMessage": "Why it failed",
+    "description": "Mobile app: Server screen: title of the failure reason card"
+  },
+  "mobile.server.join_address": {
+    "defaultMessage": "Join address",
+    "description": "Mobile app: Server screen: label of the address players connect to"
+  },
+  "mobile.server.join_address_none": {
+    "defaultMessage": "Not published yet",
+    "description": "Mobile app: Server screen: shown when the server has no join address yet"
+  },
+  "mobile.server.copy": {
+    "defaultMessage": "Copy join address",
+    "description": "Mobile app: Server screen: screen reader label of the copy button"
+  },
+  "mobile.server.copied": {
+    "defaultMessage": "Join address copied",
+    "description": "Mobile app: Server screen: screen reader label of the copy button right after copying"
+  },
+  "mobile.server.players": {
+    "defaultMessage": "Players",
+    "description": "Mobile app: Server screen: stat tile label"
+  },
+  "mobile.server.players_online": {
+    "defaultMessage": "online",
+    "description": "Mobile app: Server screen: line under the players count"
+  },
+  "mobile.server.cpu": {
+    "defaultMessage": "CPU",
+    "description": "Mobile app: Server screen: stat tile label"
+  },
+  "mobile.server.cpu_sub": {
+    "defaultMessage": "{used} of {total} cores",
+    "description": "Mobile app: Server screen: CPU use in cores, for example \"1.2 of 4 cores\""
+  },
+  "mobile.server.memory": {
+    "defaultMessage": "Memory",
+    "description": "Mobile app: Server screen: stat tile label"
+  },
+  "mobile.server.memory_sub": {
+    "defaultMessage": "{used} of {total} GB",
+    "description": "Mobile app: Server screen: memory use in gigabytes, for example \"2.8 of 8 GB\""
+  },
+  "mobile.server.stat_label": {
+    "defaultMessage": "{label}: {value}, {sub}",
+    "description": "Mobile app: Server screen: screen reader label of a stat tile"
+  },
+  "mobile.server.read_only": {
+    "defaultMessage": "You can view this server but not control it",
+    "description": "Mobile app: Server screen: note shown instead of the buttons when start, stop and restart are not allowed"
+  },
+  "mobile.server.offline.title": {
+    "defaultMessage": "You are offline",
+    "description": "Mobile app: Server screen: info banner title when the panel cannot be reached"
+  },
+  "mobile.server.offline.body": {
+    "defaultMessage": "{updated}. Start, stop and restart come back when you reconnect.",
+    "description": "Mobile app: Server screen: info banner body when offline; {updated} is a text such as \"Updated 5 min ago\""
+  },
+  "mobile.server.offline.body_no_time": {
+    "defaultMessage": "Start, stop and restart come back when you reconnect.",
+    "description": "Mobile app: Server screen: info banner body when offline and the time of the shown data is not known"
+  },
+  "mobile.server.start": {
+    "defaultMessage": "Start",
+    "description": "Mobile app: Server screen: button that starts the server"
+  },
+  "mobile.server.stop": {
+    "defaultMessage": "Stop",
+    "description": "Mobile app: Server screen: button that stops the server (asks first)"
+  },
+  "mobile.server.restart": {
+    "defaultMessage": "Restart",
+    "description": "Mobile app: Server screen: button that restarts the server (asks first)"
+  },
+  "mobile.server.confirm_stop.title": {
+    "defaultMessage": "Stop {name}?",
+    "description": "Mobile app: confirm sheet title before stopping a server"
+  },
+  "mobile.server.confirm_stop.body": {
+    "defaultMessage": "{n, plural, =0 {No players are online. The server stays off until someone starts it.} one {The # player online is disconnected. The server stays off until someone starts it.} other {The # players online are disconnected. The server stays off until someone starts it.}}",
+    "description": "Mobile app: confirm sheet body before stopping a server; {n} is the number of players online"
+  },
+  "mobile.server.confirm_stop.body_unknown": {
+    "defaultMessage": "Players online are disconnected. The server stays off until someone starts it.",
+    "description": "Mobile app: confirm sheet body before stopping a server whose player count is not known"
+  },
+  "mobile.server.confirm_stop.action": {
+    "defaultMessage": "Stop server",
+    "description": "Mobile app: confirm sheet button that stops the server"
+  },
+  "mobile.server.confirm_restart.title": {
+    "defaultMessage": "Restart {name}?",
+    "description": "Mobile app: confirm sheet title before restarting a server"
+  },
+  "mobile.server.confirm_restart.body": {
+    "defaultMessage": "{n, plural, =0 {The server stops and starts again. No players are online.} one {The server stops and starts again. The # player online is disconnected.} other {The server stops and starts again. The # players online are disconnected.}}",
+    "description": "Mobile app: confirm sheet body before restarting a server; {n} is the number of players online"
+  },
+  "mobile.server.confirm_restart.body_unknown": {
+    "defaultMessage": "The server stops and starts again. Players online are disconnected.",
+    "description": "Mobile app: confirm sheet body before restarting a server whose player count is not known"
+  },
+  "mobile.server.confirm_restart.action": {
+    "defaultMessage": "Restart server",
+    "description": "Mobile app: confirm sheet button that restarts the server"
+  },
+  "mobile.panels.title": {
+    "defaultMessage": "Panels",
+    "description": "Mobile app: title of the Panels screen"
+  },
+  "mobile.panels.subtitle": {
+    "defaultMessage": "Panels on this phone",
+    "description": "Mobile app: Panels screen: line under the title"
+  },
+  "mobile.panels.signed_in_as": {
+    "defaultMessage": "Signed in as {account}",
+    "description": "Mobile app: Panels screen: account line of a panel"
+  },
+  "mobile.panels.signed_out": {
+    "defaultMessage": "Signed out",
+    "description": "Mobile app: Panels screen: account line of a panel with no session on this phone"
+  },
+  "mobile.panels.row_label": {
+    "defaultMessage": "{address}, {account}. Switch to this panel",
+    "description": "Mobile app: Panels screen: screen reader label of a panel row"
+  },
+  "mobile.panels.row_label_current": {
+    "defaultMessage": "{address}, {account}, current panel",
+    "description": "Mobile app: Panels screen: screen reader label of the panel shown now"
+  },
+  "mobile.panels.remove": {
+    "defaultMessage": "Remove {address}",
+    "description": "Mobile app: Panels screen: screen reader label of the remove button of a panel"
+  },
+  "mobile.panels.note": {
+    "defaultMessage": "Removing a panel signs you out of it on this phone. The panel itself does not change.",
+    "description": "Mobile app: Panels screen: note under the list"
+  },
+  "mobile.panels.add": {
+    "defaultMessage": "Add panel",
+    "description": "Mobile app: Panels screen: button that opens Add panel"
+  },
+  "mobile.panels.confirm_remove.title": {
+    "defaultMessage": "Remove {address}?",
+    "description": "Mobile app: confirm sheet title before removing a panel from the phone"
+  },
+  "mobile.panels.confirm_remove.body": {
+    "defaultMessage": "You are signed out of this panel on this phone. Your servers and account on the panel do not change.",
+    "description": "Mobile app: confirm sheet body before removing a panel"
+  },
+  "mobile.panels.confirm_remove.action": {
+    "defaultMessage": "Remove panel",
+    "description": "Mobile app: confirm sheet button that removes the panel from the phone"
   }
 }

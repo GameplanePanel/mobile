@@ -1,0 +1,259 @@
+import 'package:flutter/widgets.dart';
+
+import '../i18n_scope.dart';
+import '../theme/theme.dart';
+import 'button.dart';
+import 'icons.dart';
+import 'pressable.dart';
+import 'state_chip.dart';
+
+/// Rounded tile with the initials of a game ("Game tile").
+class GpGameTile extends StatelessWidget {
+  const GpGameTile({
+    required this.initials,
+    this.size = 44,
+    this.radius = 12,
+    this.textStyle,
+    super.key,
+  });
+
+  final String initials;
+  final double size;
+  final double radius;
+  final TextStyle? textStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: c.defaultSoft,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        child: Text(
+          initials,
+          style: (textStyle ?? GpText.bannerTitle).copyWith(
+            color: c.defaultSoftForeground,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Server row" component: game tile, name, game, players and cluster, and
+/// the state chip. The whole row is one button.
+class GpServerRow extends StatelessWidget {
+  const GpServerRow({
+    required this.name,
+    required this.game,
+    required this.initials,
+    required this.players,
+    required this.cluster,
+    required this.state,
+    required this.onPressed,
+    super.key,
+  });
+
+  final String name;
+
+  /// Game line; hidden when empty.
+  final String game;
+  final String initials;
+
+  /// "14/20", or a dash when unknown.
+  final String players;
+  final String cluster;
+  final ServerState state;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final meta = GpText.chip.copyWith(color: c.muted);
+    return GpPressable(
+      label: context.t('mobile.servers.row_label', {
+        'name': name,
+        'game': game,
+        'state': context.t(state.messageId),
+        'players': players,
+        'cluster': cluster,
+      }),
+      onPressed: onPressed,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+          border: Border.all(color: c.border),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            GpGameTile(initials: initials),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GpText.rowTitle.copyWith(color: c.foreground),
+                  ),
+                  if (game.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      game,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GpText.caption.copyWith(color: c.muted),
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      GpIcon(GpIcons.users, color: c.muted, size: 14),
+                      Text(players, style: meta),
+                      Text('·', style: GpText.small.copyWith(color: c.muted)),
+                      GpIcon(GpIcons.server, color: c.muted, size: 14),
+                      Text(
+                        cluster,
+                        style: GpText.small.copyWith(color: c.muted),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            GpStateChip(state: state),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Panel row" component: panel tile, address (with a check when
+/// [current]), account line and a remove button. The current panel has a
+/// 2 px accent border.
+class GpPanelRow extends StatelessWidget {
+  const GpPanelRow({
+    required this.address,
+    required this.account,
+    required this.current,
+    required this.onPressed,
+    required this.onRemove,
+    super.key,
+  });
+
+  final String address;
+  final String account;
+  final bool current;
+  final VoidCallback? onPressed;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+        border: Border.all(
+          color: current ? c.accent : c.border,
+          width: current ? 2 : 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: GpPressable(
+              label: context.t(
+                current
+                    ? 'mobile.panels.row_label_current'
+                    : 'mobile.panels.row_label',
+                {'address': address, 'account': account},
+              ),
+              onPressed: onPressed,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 0, 12),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.defaultSoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: GpIcon(
+                        GpIcons.shield,
+                        color: c.defaultSoftForeground,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  address,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GpText.rowTitle.copyWith(
+                                    color: c.foreground,
+                                  ),
+                                ),
+                              ),
+                              if (current) ...[
+                                const SizedBox(width: 6),
+                                GpIcon(
+                                  GpIcons.check,
+                                  color: c.accent,
+                                  size: 18,
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            account,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GpText.caption.copyWith(color: c.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          GpIconButton(
+            icon: GpIcons.trash,
+            color: c.dangerSoftForeground,
+            label: context.t('mobile.panels.remove', {'address': address}),
+            onPressed: onRemove,
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+    );
+  }
+}
