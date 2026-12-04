@@ -1,0 +1,42 @@
+{
+  "mobile.error.cannot_reach_panel": {
+    "defaultMessage": "Cannot reach the panel. Check the address and your connection.",
+    "description": "Mobile app: shown when the panel cannot be contacted (no network, DNS failure, refused connection or timeout)"
+  },
+  "mobile.error.certificate_not_trusted": {
+    "defaultMessage": "The panel's certificate is not trusted by this phone.",
+    "description": "Mobile app: shown when the TLS handshake fails; there is no way to trust it anyway"
+  },
+  "mobile.error.invalid_credentials": {
+    "defaultMessage": "Invalid credentials.",
+    "description": "Mobile app: sign-in failed; deliberately generic, it never says whether the account exists"
+  },
+  "mobile.error.not_a_gameplane_panel": {
+    "defaultMessage": "This address is not a Gameplane panel.",
+    "description": "Mobile app: the address answered, but /auth/providers did not have the Gameplane shape"
+  },
+  "mobile.error.panel_not_answering": {
+    "defaultMessage": "The panel is not answering. Try again in a moment.",
+    "description": "Mobile app: the panel replied with a server error that is not a Gameplane error, such as a proxy error page"
+  },
+  "mobile.error.server_not_found": {
+    "defaultMessage": "This server does not exist or you no longer have access to it.",
+    "description": "Mobile app: a per-server route answered 404, which the panel uses for a missing server and a hidden one alike"
+  },
+  "mobile.error.action_forbidden": {
+    "defaultMessage": "You are not allowed to do this on this server.",
+    "description": "Mobile app: a per-server route answered 403, the server is visible but this action is not allowed"
+  },
+  "mobile.stream.access_changed": {
+    "defaultMessage": "Your access to this server changed. The live view was closed.",
+    "description": "Mobile app: the panel closed a live stream because the user's access to the server was revoked or changed"
+  },
+  "mobile.error.update_app": {
+    "defaultMessage": "This panel needs a newer version of the app. Update the app to continue.",
+    "description": "Mobile app: the panel's minimum app level is higher than this app supports"
+  },
+  "mobile.error.update_panel": {
+    "defaultMessage": "This panel is too old for this version of the app. Update the panel to continue.",
+    "description": "Mobile app: the panel's API level is lower than this app needs"
+  }
+}
