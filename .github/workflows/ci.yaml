@@ -1,0 +1,99 @@
+name: ci
+
+# Analysis, formatting, tests and release builds for both platforms, on every
+# pull request and on pushes to master. Flutter is downloaded from Google's
+# release bucket at a pinned version and checked against its published
+# SHA-256, so no third-party setup action is needed.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.1
+  FLUTTER_LINUX_SHA256: 4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
+  FLUTTER_MACOS_ARM64_SHA256: 872883d49965e0cc1d8e477d2d87f2f45930d13f94b34889e53783586f04c715
+
+jobs:
+  check:
+    name: analyze, format, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install Flutter
+        run: |
+          archive="flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive"
+          echo "${FLUTTER_LINUX_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --disable-analytics
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --coverage
+      - name: no web view and no closed-source Google services
+        run: |
+          set -euo pipefail
+          deps="$(flutter pub deps --style=compact)"
+          if grep -Eiq 'webview|inappwebview|firebase|google_mobile_ads|play_services' <<<"$deps"; then
+            echo "forbidden dependency:"; grep -Ei 'webview|inappwebview|firebase|google_mobile_ads|play_services' <<<"$deps"; exit 1
+          fi
+          if grep -RInE '\bWebView\b|WKWebView|com\.google\.android\.gms|com\.google\.firebase' android ios lib; then
+            echo "web view or Google services reference found"; exit 1
+          fi
+
+  android:
+    name: build Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install Flutter
+        run: |
+          archive="flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive"
+          echo "${FLUTTER_LINUX_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --disable-analytics
+      - run: flutter build apk --release
+      - name: no Google services in the resolved Android dependencies
+        working-directory: android
+        run: |
+          set -euo pipefail
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.txt"
+          if grep -E 'com\.google\.android\.gms|com\.google\.firebase' "$RUNNER_TEMP/deps.txt"; then
+            echo "Google Play Services or Firebase found (not allowed: F-Droid)"; exit 1
+          fi
+
+  ios:
+    name: build iOS (no signing)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install Flutter
+        run: |
+          archive="flutter_macos_arm64_${FLUTTER_VERSION}-stable.zip"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/$archive"
+          echo "${FLUTTER_MACOS_ARM64_SHA256}  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --disable-analytics
+      - run: flutter build ios --release --no-codesign
