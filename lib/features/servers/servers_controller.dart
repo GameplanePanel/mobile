@@ -83,18 +83,24 @@ class ServersController extends ChangeNotifier {
       final fleet = await _client.fleetServers();
       final now = DateTime.now();
       // Issues with a cluster name keep that cluster's (or namespace's)
-      // servers; only `unavailable` ones are shown as unreachable clusters.
+      // servers, except `forbidden` ones: servers the user may no longer see
+      // are dropped. Only `unavailable` ones are shown as unreachable clusters.
       final unreachable = <String>{
         for (final i in fleet.issues)
           if (i.code == 'unavailable' && i.cluster.isNotEmpty) i.cluster,
       };
       final keptClusters = <String>{
         for (final i in fleet.issues)
-          if (i.cluster.isNotEmpty && (i.namespace ?? '').isEmpty) i.cluster,
+          if (i.code != 'forbidden' &&
+              i.cluster.isNotEmpty &&
+              (i.namespace ?? '').isEmpty)
+            i.cluster,
       };
       final keptNamespaces = <(String, String)>{
         for (final i in fleet.issues)
-          if (i.cluster.isNotEmpty && (i.namespace ?? '').isNotEmpty)
+          if (i.code != 'forbidden' &&
+              i.cluster.isNotEmpty &&
+              (i.namespace ?? '').isNotEmpty)
             (i.cluster, i.namespace!),
       };
       final partial = fleet.issues.any(
