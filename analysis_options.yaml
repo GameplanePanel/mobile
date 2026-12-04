@@ -1,0 +1,30 @@
+# Static analysis for the Gameplane app. CI runs `flutter analyze`; nothing
+# here is ever loosened to make a finding go away (fix the code instead), and
+# no `// ignore:` comments are used.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    missing_required_param: error
+    missing_return: error
+    unawaited_futures: error
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - avoid_print
+    - cancel_subscriptions
+    - close_sinks
+    - discarded_futures
+    - prefer_final_locals
+    - require_trailing_commas
+    - unawaited_futures
