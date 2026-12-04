@@ -29,11 +29,24 @@ android {
         versionName = flutter.versionName
     }
 
+    // Release signing: CI writes the project key to a file and passes its
+    // path and passwords in GAMEPLANE_ANDROID_* variables. Without them
+    // (local builds, or before the key secrets exist) the debug key is used.
+    val releaseKeystore = System.getenv("GAMEPLANE_ANDROID_KEYSTORE")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("GAMEPLANE_ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("GAMEPLANE_ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("GAMEPLANE_ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
 }
