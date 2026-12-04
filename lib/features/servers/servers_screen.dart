@@ -123,8 +123,9 @@ class _ServersScreenState extends State<ServersScreen> {
     final t = I18nScope.of(context);
     final ctl = _controller;
     final visible = ctl.visible;
-    final empty = !ctl.loading && ctl.items.isEmpty && !ctl.offline;
     final error = ctl.error;
+    final empty =
+        !ctl.loading && ctl.items.isEmpty && !ctl.offline && error == null;
     final children = <Widget>[
       GpSearchField(
         controller: _search,
@@ -141,9 +142,16 @@ class _ServersScreenState extends State<ServersScreen> {
             'cluster': cluster,
           }),
         ),
+      if (ctl.partial)
+        GpBanner(
+          kind: GpBannerKind.warning,
+          title: context.t('mobile.servers.partial.title'),
+          body: context.t('mobile.servers.partial.body'),
+        ),
       if (ctl.offline)
         GpBanner(
           kind: GpBannerKind.info,
+          icon: GpIcons.offline,
           title: context.t('mobile.servers.offline.title'),
           body: context.t('mobile.servers.offline.body'),
         ),

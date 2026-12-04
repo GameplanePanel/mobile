@@ -171,6 +171,10 @@
     "defaultMessage": "Check your username and password, then try again.",
     "description": "Mobile app: Sign in screen: error banner body when sign-in fails; no field is marked"
   },
+  "mobile.sign_in.local_disabled": {
+    "defaultMessage": "Password sign-in is turned off on this panel.",
+    "description": "Mobile app: Sign in screen: error banner when the panel refuses password sign-in (local sign-in disabled)"
+  },
   "mobile.sign_in.session_ended.body": {
     "defaultMessage": "Sessions last 12 hours.",
     "description": "Mobile app: Sign in screen: info banner body when the session ended"
@@ -222,6 +226,14 @@
   "mobile.servers.cluster_unreachable.body": {
     "defaultMessage": "Servers on {cluster} show their last known state.",
     "description": "Mobile app: Servers screen: warning banner body when one cluster did not answer; its servers show Unknown"
+  },
+  "mobile.servers.partial.title": {
+    "defaultMessage": "Partial list",
+    "description": "Mobile app: Servers screen: warning banner title when the panel could not list every server and names no cluster"
+  },
+  "mobile.servers.partial.body": {
+    "defaultMessage": "Some servers may be missing from this list.",
+    "description": "Mobile app: Servers screen: warning banner body when the panel could not list every server and names no cluster"
   },
   "mobile.servers.offline.title": {
     "defaultMessage": "You are offline",

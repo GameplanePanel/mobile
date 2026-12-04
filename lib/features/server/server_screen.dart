@@ -236,7 +236,9 @@ class _ServerScreenState extends State<ServerScreen> {
   ) {
     final ctl = _controller;
     final disabled =
-        ctl.offline || (ctl.running != null && ctl.running != action);
+        ctl.offline ||
+        ctl.refreshFailed ||
+        (ctl.running != null && ctl.running != action);
     return GpButton(
       label: context.t('mobile.server.${action.name}'),
       kind: kind,

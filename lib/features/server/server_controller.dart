@@ -41,6 +41,8 @@ class ServerController extends ChangeNotifier {
   DateTime? _fetchedAt;
   Object? _error;
   bool _gone = false;
+  bool _refreshFailed = false;
+  bool _refreshAgain = false;
   PowerAction? _running;
   Timer? _timer;
   bool _fetching = false;
@@ -57,6 +59,10 @@ class ServerController extends ChangeNotifier {
   /// True once the access answer (or its absence) is known.
   bool get accessLoaded => _accessLoaded;
   bool get offline => _offline;
+
+  /// The last refresh failed: what the user may do is unknown, so the
+  /// power buttons stay disabled until a refresh succeeds.
+  bool get refreshFailed => _refreshFailed;
   DateTime? get fetchedAt => _fetchedAt;
 
   /// The last failure that is not offline (an action refused, a panel
@@ -73,6 +79,7 @@ class ServerController extends ChangeNotifier {
 
   /// Starts polling (and fetches now).
   void resume() {
+    if (_gone || _disposed) return;
     _timer?.cancel();
     _timer = Timer.periodic(pollInterval, (_) => unawaited(refresh()));
     unawaited(refresh());
@@ -85,8 +92,15 @@ class ServerController extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (_fetching || _disposed) return;
+    if (_disposed) return;
+    if (_fetching) {
+      // Honoured in the finally of the poll in flight, so a refresh asked
+      // for after an action is not lost.
+      _refreshAgain = true;
+      return;
+    }
     _fetching = true;
+    _refreshAgain = false;
     try {
       final server = await _client.server(target);
       _server = server;
@@ -97,14 +111,18 @@ class ServerController extends ChangeNotifier {
       if (previous is! ApiError || !previous.isForbidden) _error = null;
       // Access can change while the screen is open; it is read again on
       // every poll.
+      _access = null;
       _access = await _client.serverAccessOrNull(target);
       _accessLoaded = true;
+      _refreshFailed = false;
     } on SignedOut {
       pause();
       await _panels.markSignedOut(panelId);
     } on CannotReachPanel {
       _offline = true;
+      _refreshFailed = true;
     } on ApiError catch (e) {
+      _refreshFailed = true;
       if (e.isNotFoundOrHidden) {
         _gone = true;
         pause();
@@ -112,10 +130,15 @@ class ServerController extends ChangeNotifier {
         _error = e;
       }
     } on PanelException catch (e) {
+      _refreshFailed = true;
       _error = e;
     } finally {
       _fetching = false;
       _notify();
+      if (_refreshAgain && !_gone && !_disposed) {
+        _refreshAgain = false;
+        unawaited(refresh());
+      }
     }
   }
 

@@ -43,7 +43,7 @@ class _SignInScreenState extends State<SignInScreen> {
     existing: widget.existing,
   );
   late final TextEditingController _username = TextEditingController(
-    text: widget.existing?.accountName ?? '',
+    text: widget.existing?.username ?? '',
   );
   final TextEditingController _password = TextEditingController();
   final FocusNode _usernameFocus = FocusNode();
@@ -101,7 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
       listenable: _controller,
       builder: (context, _) {
         final error = _controller.error;
-        final BannerText? errorText = error == null
+        final BannerText? errorText = error == null || _controller.localDisabled
             ? null
             : panelErrorText(t, error);
         return GpScreen(
@@ -139,6 +139,12 @@ class _SignInScreenState extends State<SignInScreen> {
                     kind: GpBannerKind.error,
                     title: context.t('mobile.sign_in.invalid.title'),
                     body: context.t('mobile.sign_in.invalid.body'),
+                  ),
+                  const SizedBox(height: 20),
+                ] else if (_controller.localDisabled) ...[
+                  GpBanner(
+                    kind: GpBannerKind.error,
+                    title: context.t('mobile.sign_in.local_disabled'),
                   ),
                   const SizedBox(height: 20),
                 ] else if (errorText != null) ...[

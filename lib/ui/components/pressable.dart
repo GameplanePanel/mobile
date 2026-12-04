@@ -28,6 +28,12 @@ class GpPressable extends StatefulWidget {
 class _GpPressableState extends State<GpPressable> {
   bool _down = false;
 
+  @override
+  void didUpdateWidget(GpPressable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onPressed == null) _down = false;
+  }
+
   late final Map<Type, Action<Intent>> _actions = <Type, Action<Intent>>{
     ActivateIntent: CallbackAction<ActivateIntent>(
       onInvoke: (_) {

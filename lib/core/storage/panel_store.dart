@@ -115,11 +115,12 @@ class PanelStore {
   }) async {
     final existing = await get(connection.panelId);
     if (existing == null) throw PanelStoreException('unknown panel');
+    // A panel removed meanwhile must not get its folder back.
     if (existing.address != connection.address && session == null) {
       throw PanelStoreException('address changed: sign in again');
     }
     if (session != null) await _tokens.write(connection.panelId, session);
-    await _write(connection);
+    await _write(connection, create: false);
   }
 
   /// Deletes only the session of [panelId] (a `401`): the panel entry stays so
@@ -149,9 +150,9 @@ class PanelStore {
     if (failure != null) Error.throwWithStackTrace(failure, trace!);
   }
 
-  Future<void> _write(PanelConnection connection) async {
+  Future<void> _write(PanelConnection connection, {bool create = true}) async {
     final dir = await _panelDir(connection.panelId);
-    await dir.create(recursive: true);
+    if (create) await dir.create(recursive: true);
     final target = File(p.join(dir.path, _connectionFile));
     final tmp = File('${target.path}.tmp');
     await tmp.writeAsString(jsonEncode(connection.toJson()), flush: true);

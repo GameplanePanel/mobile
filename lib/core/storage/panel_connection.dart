@@ -55,6 +55,7 @@ class PanelConnection {
     required this.address,
     required this.accountName,
     required this.instanceName,
+    this.username = '',
     this.servers = const <CachedServer>[],
     this.serversFetchedAt,
     this.language,
@@ -70,6 +71,7 @@ class PanelConnection {
       address: json['address']! as String,
       accountName: json['accountName']! as String,
       instanceName: json['instanceName']! as String,
+      username: json['username'] as String? ?? '',
       servers: <CachedServer>[
         for (final s in servers)
           CachedServer.fromJson((s! as Map<Object?, Object?>).cast()),
@@ -86,6 +88,10 @@ class PanelConnection {
   final String address;
   final String accountName;
   final String instanceName;
+
+  /// The username typed at sign-in (empty for data stored before it was
+  /// kept); [accountName] is the display name.
+  final String username;
 
   /// Last known server list and when it was fetched.
   final List<CachedServer> servers;
@@ -105,6 +111,7 @@ class PanelConnection {
   PanelConnection copyWith({
     String? accountName,
     String? instanceName,
+    String? username,
     List<CachedServer>? servers,
     Object? serversFetchedAt = _keep,
     Object? language = _keep,
@@ -114,6 +121,7 @@ class PanelConnection {
     address: address,
     accountName: accountName ?? this.accountName,
     instanceName: instanceName ?? this.instanceName,
+    username: username ?? this.username,
     servers: servers ?? this.servers,
     serversFetchedAt: identical(serversFetchedAt, _keep)
         ? this.serversFetchedAt
@@ -127,6 +135,7 @@ class PanelConnection {
     'address': address,
     'accountName': accountName,
     'instanceName': instanceName,
+    'username': username,
     'servers': <Object?>[for (final s in servers) s.toJson()],
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
     'language': language,

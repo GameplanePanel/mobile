@@ -34,6 +34,7 @@ class ServersController extends ChangeNotifier {
   bool _offline = false;
   Object? _error;
   List<String> _unreachableClusters = const [];
+  bool _partial = false;
   String _query = '';
   bool _disposed = false;
 
@@ -48,6 +49,10 @@ class ServersController extends ChangeNotifier {
   Object? get error => _error;
   DateTime? get fetchedAt => _fetchedAt;
   List<String> get unreachableClusters => _unreachableClusters;
+
+  /// The list is incomplete for a reason that names no cluster (a limit or
+  /// a failed discovery).
+  bool get partial => _partial;
   List<ServerItem> get items => _items;
   String get query => _query;
 
@@ -77,14 +82,33 @@ class ServersController extends ChangeNotifier {
     try {
       final fleet = await _client.fleetServers();
       final now = DateTime.now();
-      final unreachable = <String>{for (final i in fleet.issues) i.cluster};
+      // Issues with a cluster name keep that cluster's (or namespace's)
+      // servers; only `unavailable` ones are shown as unreachable clusters.
+      final unreachable = <String>{
+        for (final i in fleet.issues)
+          if (i.code == 'unavailable' && i.cluster.isNotEmpty) i.cluster,
+      };
+      final keptClusters = <String>{
+        for (final i in fleet.issues)
+          if (i.cluster.isNotEmpty && (i.namespace ?? '').isEmpty) i.cluster,
+      };
+      final keptNamespaces = <(String, String)>{
+        for (final i in fleet.issues)
+          if (i.cluster.isNotEmpty && (i.namespace ?? '').isNotEmpty)
+            (i.cluster, i.namespace!),
+      };
+      final partial = fleet.issues.any(
+        (i) => i.code == 'limit' || i.cluster.isEmpty,
+      );
       final fresh = [for (final s in fleet.items) ServerItem.fromFleet(s)];
       final seen = {for (final s in fresh) s.target};
       // Servers of a cluster that did not answer keep their place, as
       // Unknown, from the last known list.
       final kept = [
         for (final s in _items)
-          if (unreachable.contains(s.cluster) && !seen.contains(s.target))
+          if ((keptClusters.contains(s.cluster) ||
+                  keptNamespaces.contains((s.cluster, s.target.namespace))) &&
+              !seen.contains(s.target))
             ServerItem(
               target: s.target,
               game: s.game,
@@ -96,6 +120,7 @@ class ServersController extends ChangeNotifier {
       _items = [...fresh, ...kept]
         ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       _unreachableClusters = unreachable.toList()..sort();
+      _partial = partial;
       _fetchedAt = now;
       _offline = false;
       _error = null;

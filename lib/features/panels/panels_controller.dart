@@ -111,6 +111,7 @@ class PanelsController extends ChangeNotifier {
     required String accountName,
     required String instanceName,
     required PanelSession session,
+    String username = '',
     PanelConnection? existing,
   }) async {
     final PanelConnection conn;
@@ -118,6 +119,7 @@ class PanelsController extends ChangeNotifier {
       conn = existing.copyWith(
         accountName: accountName,
         instanceName: instanceName,
+        username: username,
       );
       await _store.update(conn, session: session);
     } else {
@@ -126,6 +128,7 @@ class PanelsController extends ChangeNotifier {
         address: address,
         accountName: accountName,
         instanceName: instanceName,
+        username: username,
       );
       await _store.add(conn, session: session);
     }
@@ -158,9 +161,11 @@ class PanelsController extends ChangeNotifier {
     );
     try {
       await _store.update(conn);
-    } on PanelStoreException {
-      return; // removed meanwhile
+    } on Object {
+      return; // removed meanwhile, or the disk refused: best effort
     }
+    // The panel may have been removed while the write ran.
+    if (!_panels.any((p) => p.id == panelId)) return;
     _panels = [
       for (final p in _panels)
         p.id == panelId
