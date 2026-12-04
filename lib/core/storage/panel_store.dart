@@ -18,11 +18,11 @@ class PanelStoreException implements Exception {
 
 /// Panels known to this device. Each panel owns one folder in app-private
 /// storage (`panels/<panelId>/`) holding `connection.json`, `cache/` and
-/// `widgets/` (widget snapshots); its token is in the secure store.
+/// `widgets/` (widget snapshots); its session is in the secure store.
 ///
-/// Before [remove], a caller should run `PanelClient.deviceSignOut()` as a
-/// best-effort step (ignoring a `PanelException`), so the panel does not keep
-/// an active device that counts toward its device limit. [remove] wipes only
+/// Before [remove], a caller should run `PanelClient.signOut()` as a
+/// best-effort step (ignoring a `PanelException`), so the panel ends the
+/// session at once instead of at its 12 hour expiry. [remove] wipes only
 /// what this store owns: widget snapshots written by the home-widget plugin
 /// to its own preferences are not under `panels/<id>/` and must be cleared by
 /// the code that writes them.
@@ -39,7 +39,7 @@ class PanelStore {
     final base = _root ?? await getApplicationSupportDirectory();
     final dir = Directory(p.join(base.path, 'panels'));
     if (!await dir.exists()) {
-      // First start: tokens left in the keychain by an earlier install (iOS
+      // First start: sessions left in the keychain by an earlier install (iOS
       // keeps them across uninstall) belong to no panel.
       await _tokens.clearAll();
     }
@@ -87,14 +87,17 @@ class PanelStore {
     return PanelConnection.fromJson((decoded as Map<Object?, Object?>).cast());
   }
 
-  /// The device token of [panelId], or null when none is stored.
-  Future<String?> token(String panelId) => _tokens.read(panelId);
+  /// The session of [panelId], or null when none is stored.
+  Future<PanelSession?> session(String panelId) => _tokens.read(panelId);
 
-  Future<void> add(PanelConnection connection, {required String token}) async {
+  Future<void> add(
+    PanelConnection connection, {
+    required PanelSession session,
+  }) async {
     if (await get(connection.panelId) != null) {
       throw PanelStoreException('panel already exists');
     }
-    await _tokens.write(connection.panelId, token);
+    await _tokens.write(connection.panelId, session);
     try {
       await _write(connection);
     } on Object {
@@ -103,27 +106,30 @@ class PanelStore {
     }
   }
 
-  /// Replaces the stored connection; also replaces the token when given. The
-  /// address cannot change while keeping the old token: a changed address
-  /// needs a new [token] (sign in again), or a new panel entry.
-  Future<void> update(PanelConnection connection, {String? token}) async {
+  /// Replaces the stored connection; also replaces the session when given.
+  /// The address cannot change while keeping the old session: a changed
+  /// address needs a new [session] (sign in again), or a new panel entry.
+  Future<void> update(
+    PanelConnection connection, {
+    PanelSession? session,
+  }) async {
     final existing = await get(connection.panelId);
     if (existing == null) throw PanelStoreException('unknown panel');
-    if (existing.address != connection.address && token == null) {
+    if (existing.address != connection.address && session == null) {
       throw PanelStoreException('address changed: sign in again');
     }
-    if (token != null) await _tokens.write(connection.panelId, token);
+    if (session != null) await _tokens.write(connection.panelId, session);
     await _write(connection);
   }
 
-  /// Deletes only the token of [panelId] (a `401`): the panel entry stays so
+  /// Deletes only the session of [panelId] (a `401`): the panel entry stays so
   /// the app can show its sign-in screen.
   Future<void> signOut(String panelId) async {
     await _panelDir(panelId);
     await _tokens.delete(panelId);
   }
 
-  /// Wipes token, connection file, cached data and widget snapshots.
+  /// Wipes session, connection file, cached data and widget snapshots.
   Future<void> remove(String panelId) async {
     final dir = await _panelDir(panelId);
     Object? failure;

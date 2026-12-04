@@ -6,13 +6,34 @@ import 'package:http/http.dart' as http;
 
 import '../storage/panel_connection.dart';
 import '../storage/panel_store.dart';
+import '../storage/token_store.dart';
 import 'errors.dart';
 import 'models/models.dart';
 
 export 'models/models.dart';
 
-/// Reads the device token of one panel, or null when none is stored.
-typedef TokenReader = Future<String?> Function();
+/// Reads the stored session of one panel, or null when none is stored.
+typedef SessionReader = Future<PanelSession?> Function();
+
+/// Answer of [PanelClient.signIn].
+class SignInResult {
+  const SignInResult({required this.session, required this.user});
+
+  final PanelSession session;
+  final PanelUser user;
+}
+
+final RegExp _sessionCookiePattern = RegExp(
+  r'(?:^|[\s,;])gameplane_session=([^;,\s]+)',
+);
+
+/// The `gameplane_session` value in a (possibly comma-joined) `Set-Cookie`
+/// header, or null.
+String? _sessionCookie(String? header) {
+  if (header == null) return null;
+  final value = _sessionCookiePattern.firstMatch(header)?.group(1);
+  return value == null || value.isEmpty ? null : value;
+}
 
 /// Time limit of every request, body included.
 const Duration panelRequestTimeout = Duration(seconds: 20);
@@ -43,7 +64,7 @@ class PanelProbe {
 
 /// Turns a user-typed address into a base URI: `https://` is assumed when no
 /// scheme is given, and a trailing slash is dropped. Throws
-/// [FormatException] for an address that is not an https URL: the token never
+/// [FormatException] for an address that is not an https URL: the session never
 /// travels in cleartext.
 Uri parsePanelAddress(String address) {
   var text = address.trim();
@@ -64,7 +85,7 @@ Uri parsePanelAddress(String address) {
   );
 }
 
-/// Calls `GET /auth/providers` without a token and tells a Gameplane panel
+/// Calls `GET /auth/providers` without a session and tells a Gameplane panel
 /// from anything else by the response shape: a `200` JSON object with a
 /// `providers` list of `{name, kind, label}` objects. Any other answer
 /// gives `isGameplane == false`. Transport failures throw
@@ -142,20 +163,21 @@ class ActionRequest {
   };
 }
 
-/// HTTP client of one panel. Requests carry `Authorization: Bearer <token>`
-/// and never a cookie; TLS uses the platform trust store only (no
+/// HTTP client of one panel. Authenticated requests carry
+/// `Cookie: gameplane_session=<token>`, plus `X-Gameplane-CSRF` on every
+/// mutation; TLS uses the platform trust store only (no
 /// certificate callback is installed); bodies are JSON; every request ends
 /// within [timeout]. Failures are thrown as [PanelException]s.
 class PanelClient {
   PanelClient({
     required this.baseUrl,
-    this.readToken,
+    this.readSession,
     http.Client? httpClient,
     this.timeout = panelRequestTimeout,
     this.onSignedOut,
   }) : _http = httpClient ?? http.Client();
 
-  /// Client for a stored panel; the token is read from the secure store on
+  /// Client for a stored panel; the session is read from the secure store on
   /// each request, so a sign-out elsewhere takes effect at once.
   factory PanelClient.forPanel(
     PanelStore store,
@@ -164,72 +186,73 @@ class PanelClient {
     Duration timeout = panelRequestTimeout,
   }) => PanelClient(
     baseUrl: parsePanelAddress(connection.address),
-    readToken: () => store.token(connection.panelId),
+    readSession: () => store.session(connection.panelId),
     onSignedOut: () => store.signOut(connection.panelId),
     httpClient: httpClient,
     timeout: timeout,
   );
 
   final Uri baseUrl;
-  final TokenReader? readToken;
+  final SessionReader? readSession;
 
   /// Called once when the panel answers `401` to a request that carried the
-  /// token, before [SignedOut] is thrown; it wipes the token of this panel.
+  /// session, before [SignedOut] is thrown; it wipes the session of this
+  /// panel. [signOut] calls it too.
   final Future<void> Function()? onSignedOut;
   final Duration timeout;
   final http.Client _http;
 
   void close() => _http.close();
 
-  // Device sign-in (contracts/rest-api.md).
+  // Sign-in with the panel's password session.
 
-  /// `POST /auth/device/login`. A refusal arrives as [ApiError] (a `401` is
-  /// not [SignedOut] here: no token was sent).
-  Future<DeviceSignIn> deviceLogin({
+  /// `POST /auth/login` (no cookie sent). A refusal arrives as [ApiError] (a
+  /// `401` is not [SignedOut] here: no session was sent); show only the
+  /// generic "invalid credentials" text for it. A `403` means the panel's
+  /// local sign-in is disabled.
+  Future<SignInResult> signIn({
     required String username,
     required String password,
-    required String deviceName,
-    required String platform,
   }) async {
-    final body = await _json(
+    final response = await _send(
       'POST',
-      '/auth/device/login',
-      body: <String, Object?>{
-        'username': username,
-        'password': password,
-        'deviceName': deviceName,
-        'platform': platform,
-      },
-      authenticated: false,
+      '/auth/login',
+      body: <String, Object?>{'username': username, 'password': password},
     );
-    return _parse(body, DeviceSignIn.fromJson);
+    _throwForStatus(response);
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(utf8.decode(response.bodyBytes));
+    } on FormatException {
+      throw PanelNotAnswering(status: response.statusCode);
+    }
+    final token = _sessionCookie(response.headers['set-cookie']);
+    if (token == null) throw PanelNotAnswering(status: response.statusCode);
+    return _parse(decoded, (json) {
+      final csrf = json.string('csrf');
+      return SignInResult(
+        session: PanelSession(
+          sessionToken: token,
+          csrf: csrf,
+          signedInAt: DateTime.now().toUtc(),
+        ),
+        user: PanelUser.fromJson(json.object('user')),
+      );
+    });
   }
 
-  /// `POST /auth/device/exchange`: trades the single-use single-sign-on code
-  /// and its PKCE verifier for a device token.
-  Future<DeviceSignIn> deviceExchange({
-    required String code,
-    required String verifier,
-  }) async {
-    final body = await _json(
-      'POST',
-      '/auth/device/exchange',
-      body: <String, Object?>{'code': code, 'verifier': verifier},
-      authenticated: false,
-    );
-    return _parse(body, DeviceSignIn.fromJson);
+  /// `POST /auth/logout`, best effort (any failure is ignored), then
+  /// [onSignedOut] wipes the stored session of this panel.
+  Future<void> signOut() async {
+    try {
+      await _send('POST', '/auth/logout', authenticated: true);
+    } on PanelException {
+      // Best effort: the session is wiped locally either way.
+    }
+    await onSignedOut?.call();
   }
 
-  /// `DELETE /auth/device`: revokes the calling device on the panel.
-  Future<void> deviceSignOut() async {
-    await delete('/auth/device');
-  }
-
-  /// `GET /mobile/v1/meta`.
-  Future<PanelMeta> meta() async =>
-      _parse(await getJson('/mobile/v1/meta'), PanelMeta.fromJson);
-
-  // Reads on the device allow-list.
+  // Reads.
 
   /// `GET /fleet/servers`: every server the user may read, across clusters.
   Future<FleetServers> fleetServers({
@@ -270,6 +293,19 @@ class PanelClient {
     ),
     ServerAccess.fromJson,
   );
+
+  /// Like [serverAccess], but null on `404`: a panel older than spec 039
+  /// (before v0.7.0-beta.1) has no access route. The caller then shows the
+  /// server read-only, with no action allowed. (A `404` also answers a hidden
+  /// server; the caller reads the server itself first.)
+  Future<ServerAccess?> serverAccessOrNull(ServerTarget target) async {
+    try {
+      return await serverAccess(target);
+    } on ApiError catch (e) {
+      if (e.status == 404) return null;
+      rethrow;
+    }
+  }
 
   /// `POST /servers/{name}/access/preview`: exact checks of [requests] (by
   /// key) in batches of at most 256. A key is true only when the panel
@@ -351,11 +387,7 @@ class PanelClient {
     AccentPreferences.fromJson,
   );
 
-  /// `GET /users/me/devices`.
-  Future<List<DeviceInfo>> devices() async =>
-      _parseList(await getJson('/users/me/devices'), DeviceInfo.listFromJson);
-
-  // Actions on the device allow-list.
+  // Actions.
 
   /// `POST /servers/{name}:start`.
   Future<void> startServer(ServerTarget target) async {
@@ -541,10 +573,12 @@ class PanelClient {
     Map<String, String>? extraHeaders,
     bool authenticated = false,
   }) async {
-    String? token;
+    PanelSession? session;
     if (authenticated) {
-      token = await readToken?.call();
-      if (token == null || token.isEmpty) throw const SignedOut();
+      session = await readSession?.call();
+      if (session == null || session.sessionToken.isEmpty) {
+        throw const SignedOut();
+      }
     }
     final request =
         http.AbortableRequest(
@@ -552,10 +586,15 @@ class PanelClient {
             _uri(path, query),
             abortTrigger: Future<void>.delayed(timeout),
           )
-          // A redirect would resend the token to another place; none is followed.
+          // A redirect would resend the cookie to another place; none is followed.
           ..followRedirects = false
           ..headers['Accept'] = 'application/problem+json, application/json';
-    if (token != null) request.headers['Authorization'] = 'Bearer $token';
+    if (session != null) {
+      request.headers['Cookie'] = 'gameplane_session=${session.sessionToken}';
+      if (method != 'GET' && method != 'HEAD') {
+        request.headers['X-Gameplane-CSRF'] = session.csrf;
+      }
+    }
     if (body != null) {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
@@ -563,7 +602,10 @@ class PanelClient {
     if (extraHeaders != null) {
       for (final k in extraHeaders.keys) {
         final l = k.toLowerCase();
-        if (l == 'cookie' || l == 'authorization' || l == 'host') {
+        if (l == 'cookie' ||
+            l == 'authorization' ||
+            l == 'host' ||
+            l == 'x-gameplane-csrf') {
           throw ArgumentError.value(k, 'extraHeaders', 'not allowed');
         }
       }

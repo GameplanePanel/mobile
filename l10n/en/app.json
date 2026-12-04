@@ -38,5 +38,9 @@
   "mobile.error.update_panel": {
     "defaultMessage": "This panel is too old for this version of the app. Update the panel to continue.",
     "description": "Mobile app: the panel's API level is lower than this app needs"
+  },
+  "mobile.signin.session_expired": {
+    "defaultMessage": "Your session ended. Sign in again.",
+    "description": "Mobile app: shown on the sign-in screen when the panel answered 401 because the 12 hour password session ended"
   }
 }

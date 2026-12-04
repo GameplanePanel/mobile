@@ -35,7 +35,7 @@ class CachedServer {
   };
 }
 
-/// What the app keeps on the device about one panel. The device token is not
+/// What the app keeps on the device about one panel. The session is not
 /// part of this model: it lives only in the platform secure store.
 class PanelConnection {
   const PanelConnection({
@@ -43,7 +43,6 @@ class PanelConnection {
     required this.address,
     required this.accountName,
     required this.instanceName,
-    required this.deviceId,
     this.servers = const <CachedServer>[],
     this.serversFetchedAt,
     this.language,
@@ -59,7 +58,6 @@ class PanelConnection {
       address: json['address']! as String,
       accountName: json['accountName']! as String,
       instanceName: json['instanceName']! as String,
-      deviceId: json['deviceId']! as int,
       servers: <CachedServer>[
         for (final s in servers)
           CachedServer.fromJson((s! as Map<Object?, Object?>).cast()),
@@ -76,9 +74,6 @@ class PanelConnection {
   final String address;
   final String accountName;
   final String instanceName;
-
-  /// The panel's id of this device (`DeviceInfo.id`).
-  final int deviceId;
 
   /// Last known server list and when it was fetched.
   final List<CachedServer> servers;
@@ -98,7 +93,6 @@ class PanelConnection {
   PanelConnection copyWith({
     String? accountName,
     String? instanceName,
-    int? deviceId,
     List<CachedServer>? servers,
     Object? serversFetchedAt = _keep,
     Object? language = _keep,
@@ -108,7 +102,6 @@ class PanelConnection {
     address: address,
     accountName: accountName ?? this.accountName,
     instanceName: instanceName ?? this.instanceName,
-    deviceId: deviceId ?? this.deviceId,
     servers: servers ?? this.servers,
     serversFetchedAt: identical(serversFetchedAt, _keep)
         ? this.serversFetchedAt
@@ -122,7 +115,6 @@ class PanelConnection {
     'address': address,
     'accountName': accountName,
     'instanceName': instanceName,
-    'deviceId': deviceId,
     'servers': <Object?>[for (final s in servers) s.toJson()],
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
     'language': language,
