@@ -1,0 +1,164 @@
+{
+  "file": "1511791134-790",
+  "name": "Screen / Add panel — Certificate not trusted / Light",
+  "type": "FRAME",
+  "x": 5170,
+  "y": 1619,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Large",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 146,
+      "component": "Kind=Large",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Add a panel"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 154,
+      "width": 342,
+      "height": 264,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 20,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 42,
+          "fills": [{"type": "SOLID", "color": "#6E5262"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Enter the address you use to open Gameplane in a browser.",
+          "font": ["Geist", 400, 16],
+          "variables": {"fills/0/color": "muted"}
+        },
+        {
+          "name": "Kind=Error",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 62,
+          "width": 342,
+          "height": 104,
+          "component": "Kind=Error",
+          "fills": [{"type": "SOLID", "color": "#FEE2E2"}],
+          "strokes": [{"type": "SOLID", "color": "#DC2828"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [14, 16, 14, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "danger-soft", "strokes/0/color": "danger"},
+          "texts": [
+            "The panel's certificate is not trusted",
+            "The app only connects to panels with a trusted certificate. Ask the panel admin to fix it."
+          ]
+        },
+        {
+          "name": "State=Filled",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 186,
+          "width": 342,
+          "height": 78,
+          "component": "State=Filled",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Panel address", "https://homelab.example.net"]
+        }
+      ]
+    },
+    {
+      "name": "Actions",
+      "type": "FRAME",
+      "x": 0,
+      "y": 734,
+      "width": 390,
+      "height": 76,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 12,
+        "padding": [12, 24, 12, 24],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "children": [
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 24,
+          "y": 12,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DB2777"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutGrow": 1,
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Continue"]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

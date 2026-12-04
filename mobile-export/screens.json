@@ -1,0 +1,354 @@
+[
+  {
+    "file": "1511791134-287",
+    "figId": "1511791134:287",
+    "name": "Screen / Add panel / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "af39f339a049c977aac5172f1ef1bd3aea67a1b22e82f54c2d694573996e2abf"
+  },
+  {
+    "file": "1511791134-329",
+    "figId": "1511791134:329",
+    "name": "Screen / Add panel / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "000ef4dada3bd61f957d23eaebd056c7c9b50965d74fea05982a002f621dede5"
+  },
+  {
+    "file": "1511791134-371",
+    "figId": "1511791134:371",
+    "name": "Screen / Add panel — Typing / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "bc5658113b3e3266deabfc302a608d660b61776635446992b080999d4739d3f2"
+  },
+  {
+    "file": "1511791134-413",
+    "figId": "1511791134:413",
+    "name": "Screen / Add panel — Typing / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "b22d5fb2c65492d3ee34111dd8fee478752f3fcd477db3da3b19f8f6bdcc6e91"
+  },
+  {
+    "file": "1511791134-455",
+    "figId": "1511791134:455",
+    "name": "Screen / Add panel — Not https / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "e5848ff0058aa69e0697da1a0bc7d27764533b6f9074baaf71f3e948b6db7ca5"
+  },
+  {
+    "file": "1511791134-500",
+    "figId": "1511791134:500",
+    "name": "Screen / Add panel — Not https / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "20243b98eb4ac40c774aac6a5a0f3365d5ff98cdf45f3f90ed46cefdfc4d75a4"
+  },
+  {
+    "file": "1511791134-545",
+    "figId": "1511791134:545",
+    "name": "Screen / Add panel — Not a Gameplane panel / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "a1a578333c3c659ffa0da6e15ada406c68d1367d8425a472753efaa297437e71"
+  },
+  {
+    "file": "1511791134-594",
+    "figId": "1511791134:594",
+    "name": "Screen / Add panel — Not a Gameplane panel / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "6a7afb26cdb83544e4e99e7ea1947607b3aa417f07ce7a9dc5978317d3f39821"
+  },
+  {
+    "file": "1511791134-643",
+    "figId": "1511791134:643",
+    "name": "Screen / Add panel — Cannot reach / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "fb2daad211aef0e6d7fb3aa1825c24c255e5e7cd31e4b40a61e074aa1e32135b"
+  },
+  {
+    "file": "1511791134-692",
+    "figId": "1511791134:692",
+    "name": "Screen / Add panel — Cannot reach / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "10439cdaf8621e20384ebe0ac40c26d1dc2698a8d15edb35d0f0500c39f2e6bd"
+  },
+  {
+    "file": "1511791134-741",
+    "figId": "1511791134:741",
+    "name": "Screen / Add panel — Certificate not trusted / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "199536b0d5697e831a9bef669429e21020d53977999c06a85a8eeb276a333f2d"
+  },
+  {
+    "file": "1511791134-790",
+    "figId": "1511791134:790",
+    "name": "Screen / Add panel — Certificate not trusted / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "35652e39e40299677552ce5d9d054d71fef1457812b3f3bb048e070319f949d2"
+  },
+  {
+    "file": "1511791134-840",
+    "figId": "1511791134:840",
+    "name": "Screen / Sign in / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "d3c803bf58b011cc102eff51f0619142d077e7c276466be0a34846cd4491a0ba"
+  },
+  {
+    "file": "1511791134-892",
+    "figId": "1511791134:892",
+    "name": "Screen / Sign in / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "a83532b37553369d783ac038a82f958bb9a4f082601de7881840432bf9eea1d1"
+  },
+  {
+    "file": "1511791134-944",
+    "figId": "1511791134:944",
+    "name": "Screen / Sign in — Invalid credentials / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "f4ff6926a9021b4c010bd3729b3a9f2bd0aa64fe221c39210c0505259188fcb9"
+  },
+  {
+    "file": "1511791134-1003",
+    "figId": "1511791134:1003",
+    "name": "Screen / Sign in — Invalid credentials / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "793810904df000a603b280b3e090acb86a037c3454f211e7ef4e06121f73a864"
+  },
+  {
+    "file": "1511791134-1062",
+    "figId": "1511791134:1062",
+    "name": "Screen / Sign in — Session ended / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "4afa6f39da6c987979da0ce2f973317342715d953aac243f6f6014a13945bec4"
+  },
+  {
+    "file": "1511791134-1121",
+    "figId": "1511791134:1121",
+    "name": "Screen / Sign in — Session ended / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "c3d1afdd711e1035fef6a364f59f10a859664960e2c2f00ed82034d5c4909d4e"
+  },
+  {
+    "file": "1511791134-1181",
+    "figId": "1511791134:1181",
+    "name": "Screen / Servers / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "32183b50b75382c943d7a35abc49c804e5a3a15c7c29bf4a1bfd6e6ad46f23fa"
+  },
+  {
+    "file": "1511791134-1355",
+    "figId": "1511791134:1355",
+    "name": "Screen / Servers / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "ca46dabc0e9c197747448288d7f7a40b45da22cd6da993ed514959dac1eda459"
+  },
+  {
+    "file": "1511791134-1529",
+    "figId": "1511791134:1529",
+    "name": "Screen / Servers — Refreshing / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "0c587643c92b7ef49c71fed30cef7a746040097a9f98a69e4a4e66f9f61b5612"
+  },
+  {
+    "file": "1511791134-1706",
+    "figId": "1511791134:1706",
+    "name": "Screen / Servers — Refreshing / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "86604fbfea04d691ae5f17b11e44700eff09f98a8273f96f82997bf46b64fc57"
+  },
+  {
+    "file": "1511791134-1883",
+    "figId": "1511791134:1883",
+    "name": "Screen / Servers — Unreachable cluster / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "54fc04a60cc9f83a63d793f7a03e01116a5625d27bbc48c6dd012f9c8714524f"
+  },
+  {
+    "file": "1511791134-2064",
+    "figId": "1511791134:2064",
+    "name": "Screen / Servers — Unreachable cluster / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "60b3a40caf5bddc918d4b5fe9356072dbf44942bc2c4864d4c98eca0375fb20f"
+  },
+  {
+    "file": "1511791134-2245",
+    "figId": "1511791134:2245",
+    "name": "Screen / Servers — Offline / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "452ead677b158ae9e327b0ca67b7d595ec3075206a0b3daf28bea8d9f1b7c293"
+  },
+  {
+    "file": "1511791134-2426",
+    "figId": "1511791134:2426",
+    "name": "Screen / Servers — Offline / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "6402d22985d131f2d3b543a815c9863a26573a99eebfcef0651b54f3c62dd65c"
+  },
+  {
+    "file": "1511791134-2607",
+    "figId": "1511791134:2607",
+    "name": "Screen / Servers — Empty / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "c8fc0b1ed986268c4e42c24ebb0f009546bce1d828ba12c62cc632c89269476f"
+  },
+  {
+    "file": "1511791134-2654",
+    "figId": "1511791134:2654",
+    "name": "Screen / Servers — Empty / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "fe589264312f3a136a1c7c87760fb1d1edb2c55fd0577ca8baabefea08812ff0"
+  },
+  {
+    "file": "1511791134-2702",
+    "figId": "1511791134:2702",
+    "name": "Screen / Server / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "3a29c41dfec42e53bf84d34b8d8be0687833718723ee283198ae93885da4273d"
+  },
+  {
+    "file": "1511791134-2788",
+    "figId": "1511791134:2788",
+    "name": "Screen / Server / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "07a8fe25ac1e297ef57e6ee0bb4a49f9c04550680831879712762cc11e412773"
+  },
+  {
+    "file": "1511791134-2874",
+    "figId": "1511791134:2874",
+    "name": "Screen / Server — Failed / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "879bf5526fba4049cf8572e6075df191b6667f701cbc47fbf8460ca175a9d69b"
+  },
+  {
+    "file": "1511791134-2970",
+    "figId": "1511791134:2970",
+    "name": "Screen / Server — Failed / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "1df3417d6fb115a0bbac643e8a2aeb79d471169fac6162612827a7eb2700c2ab"
+  },
+  {
+    "file": "1511791134-3066",
+    "figId": "1511791134:3066",
+    "name": "Screen / Server — Read-only / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "300934a91d62f94a727b87933711e3feb651f2f190a2aad6789ca7641aad065e"
+  },
+  {
+    "file": "1511791134-3153",
+    "figId": "1511791134:3153",
+    "name": "Screen / Server — Read-only / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "818db2994c87143c0b13b31c50ef153820e2e30781ae810ce54bafca89dfa71f"
+  },
+  {
+    "file": "1511791134-3240",
+    "figId": "1511791134:3240",
+    "name": "Screen / Server — Offline / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "951468e06637ec499d44147e88c2f01013cd01c5dd483fbf1241b257075d8d30"
+  },
+  {
+    "file": "1511791134-3333",
+    "figId": "1511791134:3333",
+    "name": "Screen / Server — Offline / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "604395ba0c4bb2c5b191917d37671b3736176e9ca7ca5567f6a222044454b88a"
+  },
+  {
+    "file": "1511791134-3426",
+    "figId": "1511791134:3426",
+    "name": "Screen / Server — Confirm stop / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "40db27e1c2ec5540f3895fb3369eb3243e367cb7ab44ff41507e6f562260623b"
+  },
+  {
+    "file": "1511791134-3524",
+    "figId": "1511791134:3524",
+    "name": "Screen / Server — Confirm stop / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "63c208752a29a0751165fe3f6ac62310ae52bd6e88af97c3a5d77c2c3952c8cd"
+  },
+  {
+    "file": "1511791134-3622",
+    "figId": "1511791134:3622",
+    "name": "Screen / Server — Confirm restart / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "98b12176735d5d4fb88d62fc040790ba1a8d743749e5b2d8c1d9b26ae800214a"
+  },
+  {
+    "file": "1511791134-3720",
+    "figId": "1511791134:3720",
+    "name": "Screen / Server — Confirm restart / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "eb96224070cfb0ac1c14a6c4e90bab62908628da1df95e3628732b218b98bab0"
+  },
+  {
+    "file": "1511791134-3819",
+    "figId": "1511791134:3819",
+    "name": "Screen / Panels / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "df0eeb239dd29810c3e3bd978b883262a7a8536e05fb454c4ea96e6e55199905"
+  },
+  {
+    "file": "1511791134-3892",
+    "figId": "1511791134:3892",
+    "name": "Screen / Panels / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "17e24773b0caa0475fa38df130cd4dc06db1d878685e06cc5d8aecfdf81023dd"
+  },
+  {
+    "file": "1511791134-3965",
+    "figId": "1511791134:3965",
+    "name": "Screen / Panels — Confirm remove / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "4ccc9f91d363faa791b6a7342156b34a5a3a75066bdc90afbe8dc9164c1115ea"
+  },
+  {
+    "file": "1511791134-4050",
+    "figId": "1511791134:4050",
+    "name": "Screen / Panels — Confirm remove / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "d3dc0bc76e7e7e5fba99d08c470ea07494bc7378d4af08e4649eda4fdb3442a9"
+  }
+]
