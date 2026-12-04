@@ -1,0 +1,224 @@
+{
+  "file": "1511791134-2654",
+  "name": "Screen / Servers — Empty / Light",
+  "type": "FRAME",
+  "x": 4230,
+  "y": 3907,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Large",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 166,
+      "component": "Kind=Large",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Servers", "homelab.example.net · admin"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 174,
+      "width": 342,
+      "height": 374,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Search field",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 48,
+          "component": "Search field",
+          "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 10,
+            "padding": [0, 14, 0, 14],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+          "texts": ["Search servers"]
+        },
+        {
+          "name": "Empty state",
+          "type": "FRAME",
+          "x": 0,
+          "y": 60,
+          "width": 342,
+          "height": 314,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [96, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon tile",
+              "type": "FRAME",
+              "x": 139,
+              "y": 96,
+              "width": 64,
+              "height": 64,
+              "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+              "cornerRadius": 20,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "variables": {"fills/0/color": "default-soft"},
+              "children": [
+                {
+                  "name": "Icon / server",
+                  "type": "FRAME",
+                  "x": 18,
+                  "y": 18,
+                  "width": 28,
+                  "height": 28,
+                  "clips": true,
+                  "children": [
+                    {
+                      "name": "Vector",
+                      "type": "VECTOR",
+                      "x": 2.33,
+                      "y": 2.33,
+                      "width": 23.33,
+                      "height": 9.33,
+                      "strokes": [{"type": "SOLID", "color": "#9D3A63"}],
+                      "strokeWeight": 2.33,
+                      "variables": {"strokes/0/color": "default-soft-foreground"}
+                    },
+                    {
+                      "name": "Vector",
+                      "type": "VECTOR",
+                      "x": 2.33,
+                      "y": 16.33,
+                      "width": 23.33,
+                      "height": 9.33,
+                      "strokes": [{"type": "SOLID", "color": "#9D3A63"}],
+                      "strokeWeight": 2.33,
+                      "variables": {"strokes/0/color": "default-soft-foreground"}
+                    },
+                    {
+                      "name": "Vector",
+                      "type": "VECTOR",
+                      "x": 7,
+                      "y": 7,
+                      "width": 0.01,
+                      "height": 14,
+                      "strokes": [{"type": "SOLID", "color": "#9D3A63"}],
+                      "strokeWeight": 2.33,
+                      "variables": {"strokes/0/color": "default-soft-foreground"}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 172,
+              "width": 310,
+              "height": 26,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "No servers yet",
+              "font": ["Geist", 600, 20],
+              "align": "CENTER",
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 210,
+              "width": 310,
+              "height": 40,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Servers you can see on this panel show up here. Create servers in the panel on the web.",
+              "font": ["Geist", 400, 15],
+              "align": "CENTER",
+              "variables": {"fills/0/color": "muted"}
+            },
+            {
+              "name": "Kind=Secondary, State=Default",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 262,
+              "width": 310,
+              "height": 52,
+              "component": "Kind=Secondary, State=Default",
+              "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "default", "strokes/0/color": "border"},
+              "texts": ["Refresh"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}
