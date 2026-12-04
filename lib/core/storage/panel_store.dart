@@ -27,9 +27,7 @@ class PanelStoreException implements Exception {
 /// to its own preferences are not under `panels/<id>/` and must be cleared by
 /// the code that writes them.
 class PanelStore {
-  PanelStore({TokenStore tokens = const SecureTokenStore(), Directory? root})
-    : _tokens = tokens,
-      _root = root;
+  PanelStore({this._tokens = const SecureTokenStore(), this._root});
 
   static final RegExp _idPattern = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
   static const String _connectionFile = 'connection.json';

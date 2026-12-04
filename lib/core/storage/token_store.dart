@@ -16,12 +16,12 @@ abstract class TokenStore {
 /// carried by a backup to another phone).
 class SecureTokenStore implements TokenStore {
   const SecureTokenStore({
-    FlutterSecureStorage storage = const FlutterSecureStorage(
+    this._storage = const FlutterSecureStorage(
       iOptions: IOSOptions(
         accessibility: KeychainAccessibility.first_unlock_this_device,
       ),
     ),
-  }) : _storage = storage;
+  });
 
   final FlutterSecureStorage _storage;
 

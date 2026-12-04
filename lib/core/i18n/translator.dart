@@ -11,10 +11,9 @@ class Translator {
   /// English pack.
   Translator({
     required this.language,
-    required Map<String, LanguagePack> packs,
-    required LanguagePack reference,
-  }) : _packs = packs,
-       _reference = reference;
+    required this._packs,
+    required this._reference,
+  });
 
   /// Loads the packs of [language] (and the English reference) from the
   /// `l10n/<tag>/app.json` assets. A language with no asset is skipped, so an
