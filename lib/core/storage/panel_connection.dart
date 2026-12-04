@@ -7,6 +7,8 @@ class CachedServer {
     required this.uid,
     required this.state,
     this.players,
+    this.playersMax,
+    this.game,
   });
 
   factory CachedServer.fromJson(Map<String, Object?> json) => CachedServer(
@@ -16,6 +18,8 @@ class CachedServer {
     uid: json['uid']! as String,
     state: json['state']! as String,
     players: json['players'] as int?,
+    playersMax: json['playersMax'] as int?,
+    game: json['game'] as String?,
   );
 
   final String cluster;
@@ -25,6 +29,12 @@ class CachedServer {
   final String state;
   final int? players;
 
+  /// Most players the server takes, when known.
+  final int? playersMax;
+
+  /// Game template name (`spec.templateRef.name`), when known.
+  final String? game;
+
   Map<String, Object?> toJson() => <String, Object?>{
     'cluster': cluster,
     'namespace': namespace,
@@ -32,6 +42,8 @@ class CachedServer {
     'uid': uid,
     'state': state,
     'players': players,
+    'playersMax': playersMax,
+    'game': game,
   };
 }
 

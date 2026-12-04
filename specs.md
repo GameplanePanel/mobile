@@ -4,11 +4,25 @@ Living description of what the app does. The design of the change that creates i
 
 ## State
 
-Core layer (2026-12): the Flutter project, its analysis rules and CI, plus `lib/core` (storage, panel client, error mapping, language packs). The app shows a placeholder until the screens of `mobile.fig` are designed and approved.
+Core layer (2026-12): the Flutter project, its analysis rules and CI, plus `lib/core` (storage, panel client, error mapping, language packs).
+
+First screens (2026-12, design `mobile.fig` approved 2026-12-04): Add panel, Sign in, Servers, Server and Panels, in `lib/features/`, built from the components in `lib/ui/components/` with the tokens of `lib/ui/theme/`.
+
+## Screens
+
+- **Toolkit:** `package:flutter/widgets.dart` only (no Material, no Cupertino). Icons are the Lucide paths of the design drawn with a `CustomPainter` (no icon font). Fonts: Geist (400, 500, 600, 700) and JetBrains Mono (400, the join address) are bundled in `assets/fonts/` with their SIL Open Font License texts; nothing is fetched at runtime. Colours are the "Gameplane colours" variables of `mobile.fig` (Dark and Light) and follow the system brightness. Every visible text is a message id of `l10n/en/app.json`, except the product name on the start screen.
+- **Root:** while the language pack and the stored panels load, the product name is shown. No stored panel shows Add panel; a current panel without a session shows Sign in; else Servers. Screens pushed above the root close when the root changes (signed in, signed out, panel switched or removed).
+- **Add panel:** an address with another scheme than `https` is a field error and Continue stays disabled; an address without a scheme gets `https://`. `probePanel` decides; the answers are the banners "Not a Gameplane panel", "Cannot reach the panel", "The panel's certificate is not trusted" (no trust-anyway) and "The panel is not answering". An address already on the phone switches to that panel.
+- **Sign in:** `PanelClient.signIn`; the session is stored with `PanelStore.add` (new panel) or `update` (signing in again). The account name is the user's display name, else the username; the instance name is the panel's host. A `401` (or an `invalid_credentials` id) shows only "Invalid credentials". After a `401` on a stored panel the screen shows `mobile.signin.session_expired` with "Sessions last 12 hours."
+- **Servers:** starts from the last known list, then `GET /fleet/servers`; pull down (or tap the hint) to refresh; search on name and game. Each cluster in `issues` gets a warning banner and its servers from the last known list stay as Unknown. Cannot reach the panel: info banner "You are offline" and the last known list with its age. The list is saved (`PanelConnection.servers`, with game and most players) after each answer.
+- **Server:** polled every 10 seconds while shown (paused when the app is hidden). Start, Restart and Stop appear only for the actions in `availableActions` (`power.start`, `power.restart`, `power.stop`); no access answer (`serverAccessOrNull` gives null: an older panel, or `404`) shows the note "You can view this server but not control it". Stop and Restart ask in a bottom sheet first. A restart carries an `Idempotency-Key`, reused for a retry within 50 seconds after the panel could not be reached. Offline disables the buttons. A `Failed` server shows "Why it failed" with `failureReason`.
+- **Panels:** list with the current panel marked; tap to switch; Add panel; remove asks first, then `PanelClient.signOut()` (best effort) and `PanelStore.remove`.
+- **Not in the design yet:** the time line under the failure reason (the condition time is not in the model yet), a game display name (the template name is shown in title case), and an Update needed screen.
 
 ## Storage
 
 - The panel session (`PanelSession`: session cookie value, CSRF token, sign-in time, as JSON) is kept only in the platform secure store, under the key `gameplane.panel.<panelId>.token`. On iOS the Keychain accessibility is first-unlock, this device only, so a backup never carries it to another phone. On first start (no `panels/` folder yet) every stored session is deleted, because iOS keeps Keychain items across an uninstall.
+- The id of the panel shown at start is kept in app-private storage, `current_panel`.
 - Everything else lives in app-private storage, `panels/<panelId>/`: `connection.json` (address, account name, instance name, cached server list, language, accent colours), `cache/` and `widgets/`. Android Auto Backup and device transfer are switched off (`allowBackup=false`, `data_extraction_rules.xml`) so none of it reaches Google. Excluding the folder from iCloud backup on iOS needs a small native call and is not done yet.
 - A panel entry has a fixed address: a new address is a new panel. `update()` refuses an address change unless a new session is given. A `401` deletes only the session (`PanelStore.signOut`), the entry stays. `remove()` wipes session, connection file, cache and widget snapshots; callers run `signOut()` on the panel first, best effort. One unreadable `connection.json` is skipped by `list()`.
 
