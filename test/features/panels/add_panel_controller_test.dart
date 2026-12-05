@@ -20,7 +20,7 @@ CertificateDetails _details(List<int> der) => CertificateDetails(
 /// refused with [refused]; a probe with a pin is refused with
 /// [refusedPinned] when it is set, else it answers as a Gameplane panel.
 class _Probes {
-  _Probes({required this.refused, this.refusedPinned});
+  _Probes({required this.refused});
 
   final CertificateDetails refused;
   CertificateDetails? refusedPinned;
