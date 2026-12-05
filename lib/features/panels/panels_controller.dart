@@ -201,7 +201,8 @@ class PanelsController extends ChangeNotifier {
     } finally {
       done.complete();
       if (identical(_updates[panelId], tail)) {
-        _updates.remove(panelId);
+        // The removed entry is [tail], already complete.
+        unawaited(_updates.remove(panelId));
       }
     }
   }
