@@ -6398,5 +6398,197 @@
   "mobile.registries.share_needs_key": {
     "defaultMessage": "Set a key here first; a key from the installation is not shared.",
     "description": "Mobile app: switch help"
+  },
+  "mobile.dns.add": {
+    "defaultMessage": "Add zone",
+    "description": "Mobile app: DNS: button and page title"
+  },
+  "mobile.dns.added": {
+    "defaultMessage": "{name} was added",
+    "description": "Mobile app: toast"
+  },
+  "mobile.dns.at_provider": {
+    "defaultMessage": "At a provider",
+    "description": "Mobile app: Add zone: segment"
+  },
+  "mobile.dns.host_here": {
+    "defaultMessage": "Host here",
+    "description": "Mobile app: Add zone: segment"
+  },
+  "mobile.dns.zone": {
+    "defaultMessage": "Zone",
+    "description": "Mobile app: Add zone: field; zone page tab"
+  },
+  "mobile.dns.zone_invalid": {
+    "defaultMessage": "Use a domain such as example.org.",
+    "description": "Mobile app: form error"
+  },
+  "mobile.dns.providers.cloudflare": {
+    "defaultMessage": "Cloudflare",
+    "description": "Mobile app: DNS provider"
+  },
+  "mobile.dns.providers.hetzner": {
+    "defaultMessage": "Hetzner",
+    "description": "Mobile app: DNS provider"
+  },
+  "mobile.dns.providers.ovh": {
+    "defaultMessage": "OVH",
+    "description": "Mobile app: DNS provider"
+  },
+  "mobile.dns.providers.rfc2136": {
+    "defaultMessage": "RFC 2136 (dynamic update)",
+    "description": "Mobile app: DNS provider"
+  },
+  "mobile.dns.cred.apiToken": {
+    "defaultMessage": "API token",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.endpoint": {
+    "defaultMessage": "Endpoint",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.applicationKey": {
+    "defaultMessage": "Application key",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.applicationSecret": {
+    "defaultMessage": "Application secret",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.consumerKey": {
+    "defaultMessage": "Consumer key",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.server": {
+    "defaultMessage": "Server",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.tsigName": {
+    "defaultMessage": "TSIG key name",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.tsigAlgorithm": {
+    "defaultMessage": "TSIG algorithm",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.cred.tsigSecret": {
+    "defaultMessage": "TSIG secret",
+    "description": "Mobile app: DNS credential"
+  },
+  "mobile.dns.secret_helper": {
+    "defaultMessage": "Stored as a secret. Never shown again.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.nameservers": {
+    "defaultMessage": "Name servers",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.nameservers_helper": {
+    "defaultMessage": "The host names the domain is delegated to, separated by commas. The first one is the primary.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.contact": {
+    "defaultMessage": "Contact address",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.contact_helper": {
+    "defaultMessage": "The e-mail address in the zone’s SOA record.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.default_ttl": {
+    "defaultMessage": "Default TTL",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.ttl_helper": {
+    "defaultMessage": "Seconds, from 60 to 86400.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.credentials": {
+    "defaultMessage": "Credentials",
+    "description": "Mobile app: zone row"
+  },
+  "mobile.dns.credentials_set": {
+    "defaultMessage": "Stored",
+    "description": "Mobile app: zone row value"
+  },
+  "mobile.dns.credentials_missing": {
+    "defaultMessage": "Missing",
+    "description": "Mobile app: zone row value"
+  },
+  "mobile.dns.edit_title": {
+    "defaultMessage": "Edit {name}",
+    "description": "Mobile app: sheet title"
+  },
+  "mobile.dns.replace_credentials": {
+    "defaultMessage": "New credentials",
+    "description": "Mobile app: sheet section label"
+  },
+  "mobile.dns.add_record": {
+    "defaultMessage": "Add record",
+    "description": "Mobile app: button and sheet title"
+  },
+  "mobile.dns.edit_record": {
+    "defaultMessage": "Edit record",
+    "description": "Mobile app: sheet title"
+  },
+  "mobile.dns.record_type": {
+    "defaultMessage": "Type",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.record_name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.record_name_helper": {
+    "defaultMessage": "Publishes {name}. Use @ for the zone itself.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.record_values": {
+    "defaultMessage": "Values",
+    "description": "Mobile app: form field"
+  },
+  "mobile.dns.record_values_helper": {
+    "defaultMessage": "One value per line.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.dns.owner_admin": {
+    "defaultMessage": "Admin",
+    "description": "Mobile app: record owner tag"
+  },
+  "mobile.dns.owner_gameplane": {
+    "defaultMessage": "Gameplane",
+    "description": "Mobile app: record owner tag"
+  },
+  "mobile.dns.provider_records": {
+    "defaultMessage": "Records of game servers routed to this zone show here. Other records stay at the provider.",
+    "description": "Mobile app: records empty body"
+  },
+  "mobile.dns.import_action": {
+    "defaultMessage": "Import a zone file",
+    "description": "Mobile app: button"
+  },
+  "mobile.dns.zone_files": {
+    "defaultMessage": "Zone files",
+    "description": "Mobile app: file picker label"
+  },
+  "mobile.dns.import_title": {
+    "defaultMessage": "Import into {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.dns.import_body": {
+    "defaultMessage": "{file} ({size}) is read once into this zone’s own records. SOA and the zone’s NS records are skipped. It works only while the zone has no records of its own.",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.dns.import": {
+    "defaultMessage": "Import",
+    "description": "Mobile app: confirm button"
+  },
+  "mobile.dns.imported": {
+    "defaultMessage": "{parsed, plural, one {# record} other {# records}} imported, {ignored} skipped, {rejected} refused",
+    "description": "Mobile app: toast and sheet text"
+  },
+  "mobile.dns.import_done": {
+    "defaultMessage": "Lines that were not imported",
+    "description": "Mobile app: sheet title"
   }
 }
