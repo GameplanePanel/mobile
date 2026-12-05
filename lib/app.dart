@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:home_widget/home_widget.dart';
 
 import 'core/i18n/i18n.dart';
 import 'core/i18n/language_catalog.dart';
@@ -20,6 +21,10 @@ import 'features/settings/app_info.dart';
 import 'features/settings/app_settings_controller.dart';
 import 'features/settings/language_page.dart';
 import 'features/signin/sign_in_screen.dart';
+import 'features/widgets/widget_background.dart';
+import 'features/widgets/widget_link.dart';
+import 'features/widgets/widget_storage.dart';
+import 'features/widgets/widget_sync.dart';
 import 'ui/i18n_scope.dart';
 import 'ui/navigation.dart';
 import 'ui/theme/accent.dart';
@@ -45,10 +50,19 @@ class GameplaneApp extends StatefulWidget {
 class _GameplaneAppState extends State<GameplaneApp>
     with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
-  final PanelsController _panels = PanelsController(
-    store: PanelStore(),
+  final PanelStore _store = PanelStore();
+  late final PanelsController _panels = PanelsController(
+    store: _store,
     current: CurrentPanelFile(),
+    onServersSaved: () => unawaited(_publishWidgets()),
   );
+  late final WidgetSync _widgets = WidgetSync(
+    store: _store,
+    storage: HomeWidgetStorage(),
+  );
+  final WidgetLinkController _links = WidgetLinkController();
+  StreamSubscription<Uri?>? _widgetClicks;
+  Future<void> _widgetWork = Future<void>.value();
   final AppSettingsController _settings = AppSettingsController(
     store: AppSettingsStore(),
   );
@@ -84,6 +98,72 @@ class _GameplaneAppState extends State<GameplaneApp>
       _translator = translator;
     });
     await _panels.load();
+    unawaited(_startWidgets());
+  }
+
+  /// Home-screen widgets (FR-029 to FR-033): publish what is known, start the
+  /// periodic refresh, refresh every panel once now, and listen for taps on a
+  /// widget. Every step is best effort: a failure leaves the app as it is.
+  Future<void> _startWidgets() async {
+    await _publishWidgets();
+    await scheduleWidgetRefresh();
+    final translator = _translator;
+    if (translator != null) {
+      try {
+        await _widgets.refreshAll(translator: translator);
+        await _panels.reloadFromStore();
+      } on Object {
+        // No widget refresh now; the periodic one tries again.
+      }
+    }
+    try {
+      _openWidgetLink(await HomeWidget.initiallyLaunchedFromHomeWidget());
+      _widgetClicks = HomeWidget.widgetClicked.listen(
+        _openWidgetLink,
+        onError: (Object _) {},
+      );
+    } on Object {
+      // No widget plugin on this build: taps cannot arrive.
+    }
+  }
+
+  /// Writes the snapshots from what the app holds, one run after the other.
+  Future<void> _publishWidgets() {
+    _widgetWork = _widgetWork.then((_) async {
+      final translator = _translator;
+      if (translator == null || _panels.rootView == RootView.loading) return;
+      try {
+        await _widgets.publish(
+          panels: [for (final e in _panels.panels) e.connection],
+          signedIn: {
+            for (final e in _panels.panels)
+              if (e.signedIn) e.id,
+          },
+          translator: translator,
+        );
+      } on Object {
+        // The widgets keep what they show; the next change writes again.
+      }
+    });
+    return _widgetWork;
+  }
+
+  void _openWidgetLink(Uri? uri) {
+    final link = WidgetLink.parse(uri);
+    if (link == null || !_panels.panels.any((p) => p.id == link.panelId)) {
+      return;
+    }
+    unawaited(_showWidgetLink(link));
+  }
+
+  /// A tap on a widget: show the panel it belongs to, then its server (or
+  /// the list). Screens above the root close first.
+  Future<void> _showWidgetLink(WidgetLink link) async {
+    _navigator.currentState?.popUntil((r) => r.isFirst);
+    if (_panels.current?.id != link.panelId) {
+      await _panels.select(link.panelId);
+    }
+    _links.open(link);
   }
 
   /// The settings or the phone's languages changed: load the pack of the
@@ -102,6 +182,7 @@ class _GameplaneAppState extends State<GameplaneApp>
     final translator = await _loadTranslator(tag);
     if (!mounted || load != _languageLoads) return;
     setState(() => _translator = translator);
+    unawaited(_publishWidgets());
   }
 
   static Future<Translator> _loadTranslator(String language) async {
@@ -123,12 +204,17 @@ class _GameplaneAppState extends State<GameplaneApp>
     if (key != _rootKey) {
       _rootKey = key;
       _navigator.currentState?.popUntil((r) => r.isFirst);
+      // A panel signed in, signed out, added or removed: the widgets must
+      // follow at once (a removed or signed-out panel shows no server data).
+      unawaited(_publishWidgets());
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_widgetClicks?.cancel());
+    _links.dispose();
     _panels.removeListener(_panelsChanged);
     _settings.removeListener(_settingsChanged);
     _panelInfo.dispose();
@@ -174,24 +260,27 @@ class _GameplaneAppState extends State<GameplaneApp>
                         controller: _panelInfo,
                         child: PanelsScope(
                           controller: _panels,
-                          child: Stack(
-                            textDirection:
-                                Directionality.maybeOf(context) ??
-                                TextDirection.ltr,
-                            children: [
-                              Positioned.fill(
-                                child: ExcludeSemantics(
-                                  excluding: _lock.locked,
-                                  child: navigator,
-                                ),
-                              ),
-                              if (_lock.locked)
+                          child: WidgetLinkScope(
+                            controller: _links,
+                            child: Stack(
+                              textDirection:
+                                  Directionality.maybeOf(context) ??
+                                  TextDirection.ltr,
+                              children: [
                                 Positioned.fill(
-                                  child: LockScreen(controller: _lock),
-                                )
-                              else if (_lock.covered)
-                                const Positioned.fill(child: PrivacyCover()),
-                            ],
+                                  child: ExcludeSemantics(
+                                    excluding: _lock.locked,
+                                    child: navigator,
+                                  ),
+                                ),
+                                if (_lock.locked)
+                                  Positioned.fill(
+                                    child: LockScreen(controller: _lock),
+                                  )
+                                else if (_lock.covered)
+                                  const Positioned.fill(child: PrivacyCover()),
+                              ],
+                            ),
                           ),
                         ),
                       ),

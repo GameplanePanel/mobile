@@ -1362,5 +1362,129 @@
   "mobile.update.other_panels": {
     "defaultMessage": "Other panels",
     "description": "Mobile app: Update needed: button that opens the list of panels"
+  },
+  "mobile.widget.updated": {
+    "defaultMessage": "Updated {time}",
+    "description": "Mobile app: home-screen widget: age of the data as a clock time; {time} is replaced on the phone by the time of the data, for example 18:42"
+  },
+  "mobile.widget.data_from": {
+    "defaultMessage": "Data from {time}",
+    "description": "Mobile app: home-screen widget: stale data marker; {time} is replaced on the phone by the clock time of the last data"
+  },
+  "mobile.widget.from_time": {
+    "defaultMessage": "From {time}",
+    "description": "Mobile app: home-screen widget: short stale data marker in the list header; {time} is replaced on the phone by the clock time of the last data"
+  },
+  "mobile.widget.cannot_reach": {
+    "defaultMessage": "Cannot reach the panel",
+    "description": "Mobile app: home-screen widget: shown with the last known data when the panel does not answer"
+  },
+  "mobile.widget.sign_in.title": {
+    "defaultMessage": "Sign in",
+    "description": "Mobile app: home-screen widget: title when the phone holds no session for the panel"
+  },
+  "mobile.widget.sign_in.body": {
+    "defaultMessage": "Open Gameplane to sign in",
+    "description": "Mobile app: home-screen widget: text under the sign in title"
+  },
+  "mobile.widget.no_access.title": {
+    "defaultMessage": "No access",
+    "description": "Mobile app: home-screen widget: title when the user may no longer see the server"
+  },
+  "mobile.widget.no_access.body": {
+    "defaultMessage": "You can no longer see this server",
+    "description": "Mobile app: home-screen widget: text under the no access title"
+  },
+  "mobile.widget.gone.title": {
+    "defaultMessage": "Server is gone",
+    "description": "Mobile app: home-screen widget: title when the server was deleted or renamed"
+  },
+  "mobile.widget.gone.body": {
+    "defaultMessage": "Tap to pick another",
+    "description": "Mobile app: home-screen widget: text under the server is gone title"
+  },
+  "mobile.widget.no_data.title": {
+    "defaultMessage": "Nothing to show yet",
+    "description": "Mobile app: home-screen widget: title before the first list of servers was read"
+  },
+  "mobile.widget.no_data.body": {
+    "defaultMessage": "Open Gameplane to load your servers",
+    "description": "Mobile app: home-screen widget: text under the nothing to show title"
+  },
+  "mobile.widget.list_title": {
+    "defaultMessage": "My servers",
+    "description": "Mobile app: home-screen widget: title of the widget that lists the user's servers"
+  },
+  "mobile.widget.empty": {
+    "defaultMessage": "No servers yet",
+    "description": "Mobile app: home-screen widget: list widget when the panel has no server for the user"
+  },
+  "mobile.widget.more": {
+    "defaultMessage": "{shown} of {total} servers · open the app for the rest",
+    "description": "Mobile app: home-screen widget: footer of a list that does not show every server; {shown} and {total} are replaced on the phone by the numbers"
+  },
+  "mobile.widget.players_of": {
+    "defaultMessage": "{online}/{max} players",
+    "description": "Mobile app: home-screen widget: players online of the most the server takes"
+  },
+  "mobile.widget.players_count": {
+    "defaultMessage": "{n, plural, one {# player} other {# players}}",
+    "description": "Mobile app: home-screen widget: players online when the most is not known"
+  },
+  "mobile.widget.setup.title": {
+    "defaultMessage": "Server widget",
+    "description": "Mobile app: widget setup: title of the screen"
+  },
+  "mobile.widget.setup.panel": {
+    "defaultMessage": "Panel",
+    "description": "Mobile app: widget setup: label of the group that chooses the panel"
+  },
+  "mobile.widget.setup.show": {
+    "defaultMessage": "Show",
+    "description": "Mobile app: widget setup: label of the group that chooses what the widget shows"
+  },
+  "mobile.widget.setup.not_signed_in": {
+    "defaultMessage": "Not signed in",
+    "description": "Mobile app: widget setup: second line of a panel the phone holds no session for"
+  },
+  "mobile.widget.setup.my_servers": {
+    "defaultMessage": "My servers",
+    "description": "Mobile app: widget setup: choice that shows a short list of the user's servers"
+  },
+  "mobile.widget.setup.my_servers_body": {
+    "defaultMessage": "A short list with their state",
+    "description": "Mobile app: widget setup: second line of the my servers choice"
+  },
+  "mobile.widget.setup.loading": {
+    "defaultMessage": "Loading servers",
+    "description": "Mobile app: widget setup: screen reader text while the servers of the chosen panel load"
+  },
+  "mobile.widget.setup.cannot_load": {
+    "defaultMessage": "Could not read the servers of this panel. Check the connection and open this screen again.",
+    "description": "Mobile app: widget setup: message when the servers of the chosen panel cannot be read"
+  },
+  "mobile.widget.setup.add": {
+    "defaultMessage": "Add widget",
+    "description": "Mobile app: widget setup: button that adds the widget"
+  },
+  "mobile.widget.setup.lock.title": {
+    "defaultMessage": "Widgets show without unlocking",
+    "description": "Mobile app: widget setup: title of the notice when app lock is on"
+  },
+  "mobile.widget.setup.lock.body": {
+    "defaultMessage": "App lock is on. This widget shows server names and state on the home screen without unlocking the app.",
+    "description": "Mobile app: widget setup: body of the notice when app lock is on"
+  },
+  "mobile.widget.setup.signed_out.title": {
+    "defaultMessage": "Sign in first",
+    "description": "Mobile app: widget setup: title when no panel is signed in"
+  },
+  "mobile.widget.setup.signed_out.body": {
+    "defaultMessage": "Sign in to a panel in Gameplane, then add the widget.",
+    "description": "Mobile app: widget setup: body when no panel is signed in"
+  },
+  "mobile.widget.setup.signed_out.open": {
+    "defaultMessage": "Open Gameplane",
+    "description": "Mobile app: widget setup: button that opens the app when no panel is signed in"
   }
 }

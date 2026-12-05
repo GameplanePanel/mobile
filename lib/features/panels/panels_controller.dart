@@ -26,10 +26,18 @@ enum RootView { loading, addPanel, signIn, servers }
 /// and decides the root screen: no panel gives Add panel, a panel without a
 /// token gives Sign in, else Servers.
 class PanelsController extends ChangeNotifier {
-  PanelsController({required this._store, required this._current});
+  PanelsController({
+    required this._store,
+    required this._current,
+    this.onServersSaved,
+  });
 
   final PanelStore _store;
   final CurrentPanelFile _current;
+
+  /// Called after the last known server list of a panel was kept (the home
+  /// screen widgets show it).
+  final VoidCallback? onServersSaved;
 
   bool _loaded = false;
   bool _disposed = false;
@@ -201,6 +209,14 @@ class PanelsController extends ChangeNotifier {
             ? PanelEntry(connection: conn, signedIn: p.signedIn)
             : p,
     ];
+    onServersSaved?.call();
+  }
+
+  /// Reads the stored panels again (a background task may have kept a newer
+  /// server list) and tells the listeners.
+  Future<void> reloadFromStore() async {
+    await _reload();
+    _notify();
   }
 
   /// Keeps the accent colours of [panelId] (`[light, dark]` ARGB values, or
