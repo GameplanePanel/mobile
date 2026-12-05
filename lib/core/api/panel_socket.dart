@@ -96,10 +96,14 @@ Future<PanelSocket> openWebSocket(
         body: body,
       );
     }
-    final socket = await response.detachSocket();
-    final ws = WebSocket.fromUpgradedSocket(socket, serverSide: false)
-      ..pingInterval = const Duration(seconds: 30);
-    return _IoPanelSocket(ws, client);
+    // The upgraded socket is owned, and closed, by the returned object.
+    return _IoPanelSocket(
+      WebSocket.fromUpgradedSocket(
+        await response.detachSocket(),
+        serverSide: false,
+      )..pingInterval = const Duration(seconds: 30),
+      client,
+    );
   } on Object {
     client.close(force: true);
     rethrow;

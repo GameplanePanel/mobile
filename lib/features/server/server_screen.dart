@@ -7,7 +7,6 @@ import '../../core/api/errors.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
-import '../../ui/messages.dart';
 import '../../ui/theme/theme.dart';
 import '../panels/panels_scope.dart';
 import '../servers/server_item.dart';

@@ -389,7 +389,7 @@ class PanelClient {
   /// the dashboard's default.
   Future<ConsoleMode> consoleMode(ServerTarget target) async {
     try {
-      return _parse(
+      return _parse<ConsoleMode>(
         await _json(
           'GET',
           '${_serverPath(target)}/template',
