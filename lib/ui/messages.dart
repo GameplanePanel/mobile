@@ -1,3 +1,4 @@
+import '../core/api/edge_trust.dart';
 import '../core/api/errors.dart';
 import '../core/i18n/translator.dart';
 
@@ -16,6 +17,15 @@ BannerText panelErrorText(Translator t, Object error) => switch (error) {
   CannotReachPanel() => BannerText(
     t.text('mobile.banner.cannot_reach.title'),
     t.text('mobile.banner.cannot_reach.body'),
+  ),
+  // Edge build only: names the refused certificate, so a changed one can
+  // be trusted again on Add panel.
+  CertificateNotTrusted(:final certificate?) when edgeBuild => BannerText(
+    t.text('mobile.banner.certificate.title'),
+    t.text(
+      'mobile.edge_trust.not_trusted',
+      args: {'fingerprint': certificate.sha256},
+    ),
   ),
   CertificateNotTrusted() => BannerText(
     t.text('mobile.banner.certificate.title'),

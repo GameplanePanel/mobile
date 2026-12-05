@@ -1,0 +1,681 @@
+{
+  "file": "145871227-79433",
+  "name": "Screen / Tablet — Home / Light",
+  "type": "FRAME",
+  "x": 1274,
+  "y": 59843,
+  "width": 1194,
+  "height": 834,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Tab=Home",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 834,
+      "component": "Tab=Home",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [36, 4, 24, 4],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Home", "Servers", "Backups", "More"]
+    },
+    {
+      "name": "Separator",
+      "type": "RECTANGLE",
+      "x": 96,
+      "y": 0,
+      "width": 1,
+      "height": 834,
+      "fills": [{"type": "SOLID", "color": "#EFC3D6"}],
+      "variables": {"fills/0/color": "separator"}
+    },
+    {
+      "name": "Status bar (tablet)",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 1194,
+      "height": 28,
+      "component": "Status bar (tablet)",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [6, 20, 0, 20],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41  Fri 4 Dec"]
+    },
+    {
+      "name": "Title block",
+      "type": "FRAME",
+      "x": 136,
+      "y": 52,
+      "width": 500,
+      "height": 61,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 500,
+          "height": 41,
+          "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Home",
+          "font": ["Geist", 700, 34],
+          "lineHeight": {"value": 41, "unit": "PIXELS"},
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 43,
+          "width": 500,
+          "height": 18,
+          "fills": [{"type": "SOLID", "color": "#6E5262"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "homelab.example.net · admin",
+          "font": ["Geist", 400, 14],
+          "variables": {"fills/0/color": "muted"}
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 136,
+      "y": 133,
+      "width": 500,
+      "height": 495,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Needs attention",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 500,
+          "height": 176,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 4,
+            "padding": [16, 0, 4, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Heading",
+              "type": "FRAME",
+              "x": 0,
+              "y": 16,
+              "width": 500,
+              "height": 20,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 0,
+                "padding": [0, 16, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 16,
+                  "y": 0,
+                  "width": 468,
+                  "height": 20,
+                  "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+                  "layoutAlignSelf": "STRETCH",
+                  "text": "Needs attention",
+                  "font": ["Geist", 600, 15],
+                  "variables": {"fills/0/color": "foreground"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 40,
+              "width": 500,
+              "height": 64,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["AR", "ark-island", "Failed · out of memory", "Failed"]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 108,
+              "width": 500,
+              "height": 64,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["node-3 · remote-lab", "Node not ready for 12 min", "Not ready"]
+            }
+          ]
+        },
+        {
+          "name": "Row",
+          "type": "FRAME",
+          "x": 0,
+          "y": 192,
+          "width": 500,
+          "height": 103,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 158.67,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Servers running", "4", "of 6 · 1 failed"]
+            },
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 170.67,
+              "y": 0,
+              "width": 158.67,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Players online", "16", "peak 23 today"]
+            },
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 341.33,
+              "y": 0,
+              "width": 158.67,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Nodes ready", "5/6", "2 clusters"]
+            }
+          ]
+        },
+        {
+          "name": "Cluster resources",
+          "type": "FRAME",
+          "x": 0,
+          "y": 311,
+          "width": 500,
+          "height": 184,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [16, 16, 16, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 16,
+              "width": 468,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Cluster resources",
+              "font": ["Geist", 600, 15],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Level=40",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 48,
+              "width": 468,
+              "height": 32,
+              "component": "Level=40",
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["CPU", "6.2 of 16 cores"]
+            },
+            {
+              "name": "Level=60",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 92,
+              "width": 468,
+              "height": 32,
+              "component": "Level=60",
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Memory", "41 of 64 GB"]
+            },
+            {
+              "name": "Level=60",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 136,
+              "width": 468,
+              "height": 32,
+              "component": "Level=60",
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Storage", "310 of 500 GB"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 668,
+      "y": 133,
+      "width": 486,
+      "height": 528,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Recent backups",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 486,
+          "height": 244,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 4,
+            "padding": [16, 0, 4, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Heading",
+              "type": "FRAME",
+              "x": 0,
+              "y": 16,
+              "width": 486,
+              "height": 20,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 0,
+                "padding": [0, 16, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 16,
+                  "y": 0,
+                  "width": 454,
+                  "height": 20,
+                  "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+                  "layoutAlignSelf": "STRETCH",
+                  "text": "Recent backups",
+                  "font": ["Geist", 600, 15],
+                  "variables": {"fills/0/color": "foreground"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=None",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 40,
+              "width": 486,
+              "height": 64,
+              "component": "Trailing=None",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["MC", "mc-survival", "Today 16:00 · 1.2 GB", "Done"]
+            },
+            {
+              "name": "Trailing=None",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 108,
+              "width": 486,
+              "height": 64,
+              "component": "Trailing=None",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["VH", "valheim-friends", "Today 04:00 · 640 MB", "Done"]
+            },
+            {
+              "name": "Trailing=None",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 176,
+              "width": 486,
+              "height": 64,
+              "component": "Trailing=None",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["AR", "ark-island", "Yesterday 21:30", "Failed"]
+            }
+          ]
+        },
+        {
+          "name": "Recent activity",
+          "type": "FRAME",
+          "x": 0,
+          "y": 260,
+          "width": 486,
+          "height": 268,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [16, 16, 4, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 16,
+              "width": 454,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Recent activity",
+              "font": ["Geist", 600, 15],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Time line",
+              "type": "FRAME",
+              "x": 16,
+              "y": 48,
+              "width": 454,
+              "height": 216,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Tone=Success",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 454,
+                  "height": 54,
+                  "component": "Tone=Success",
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "gap": 12,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["admin started mc-survival", "Today 18:02"]
+                },
+                {
+                  "name": "Tone=Neutral",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 54,
+                  "width": 454,
+                  "height": 54,
+                  "component": "Tone=Neutral",
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "gap": 12,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["maya backed up valheim-friends", "Today 16:00"]
+                },
+                {
+                  "name": "Tone=Warning",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 108,
+                  "width": 454,
+                  "height": 54,
+                  "component": "Tone=Warning",
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "gap": 12,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["kai failed to sign in", "Today 15:41"]
+                },
+                {
+                  "name": "Tone=Neutral",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 162,
+                  "width": 454,
+                  "height": 54,
+                  "component": "Tone=Neutral",
+                  "layout": {
+                    "mode": "HORIZONTAL",
+                    "gap": 12,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["admin updated a user · kai", "Today 11:20"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

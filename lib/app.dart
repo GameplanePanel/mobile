@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:home_widget/home_widget.dart';
 
 import 'core/i18n/i18n.dart';
 import 'core/i18n/language_catalog.dart';
@@ -19,9 +20,16 @@ import 'features/lock/lock_screen.dart';
 import 'features/settings/app_info.dart';
 import 'features/settings/app_settings_controller.dart';
 import 'features/settings/language_page.dart';
+import 'features/session/session.dart';
 import 'features/signin/sign_in_screen.dart';
+import 'features/widgets/widget_background.dart';
+import 'features/widgets/widget_link.dart';
+import 'features/widgets/widget_storage.dart';
+import 'features/widgets/widget_sync.dart';
 import 'ui/i18n_scope.dart';
+import 'ui/components/components.dart';
 import 'ui/navigation.dart';
+import 'ui/page.dart';
 import 'ui/theme/accent.dart';
 import 'ui/theme/theme.dart';
 
@@ -45,10 +53,20 @@ class GameplaneApp extends StatefulWidget {
 class _GameplaneAppState extends State<GameplaneApp>
     with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
-  final PanelsController _panels = PanelsController(
-    store: PanelStore(),
+  final PanelStore _store = PanelStore();
+  late final PanelsController _panels = PanelsController(
+    store: _store,
     current: CurrentPanelFile(),
+    onServersSaved: () => unawaited(_publishWidgets()),
   );
+  final HomeWidgetStorage _widgetStorage = HomeWidgetStorage();
+  late final WidgetSync _widgets = WidgetSync(
+    store: _store,
+    storage: _widgetStorage,
+  );
+  final WidgetLinkController _links = WidgetLinkController();
+  StreamSubscription<Uri?>? _widgetClicks;
+  Future<void> _widgetWork = Future<void>.value();
   final AppSettingsController _settings = AppSettingsController(
     store: AppSettingsStore(),
   );
@@ -57,9 +75,12 @@ class _GameplaneAppState extends State<GameplaneApp>
     auth: LocalDeviceAuth(),
   );
   final PanelInfoController _panelInfo = PanelInfoController();
+  late final PanelSession _session = PanelSession(panels: _panels);
+  final GpToastController _toast = GpToastController();
   Translator? _translator;
   AppInfo? _appInfo;
   String _rootKey = '';
+  String _widgetKey = '';
   int _languageLoads = 0;
 
   @override
@@ -85,6 +106,92 @@ class _GameplaneAppState extends State<GameplaneApp>
       _translator = translator;
     });
     await _panels.load();
+    unawaited(_startWidgets());
+  }
+
+  /// Home-screen widgets (FR-029 to FR-033): publish what is known, start the
+  /// periodic refresh, refresh every panel once now, and listen for taps on a
+  /// widget. Every step is best effort: a failure leaves the app as it is.
+  Future<void> _startWidgets() async {
+    // Taps first: a launch from a widget must not wait for the refresh.
+    try {
+      _openWidgetLink(await HomeWidget.initiallyLaunchedFromHomeWidget());
+      _widgetClicks = HomeWidget.widgetClicked.listen(
+        _openWidgetLink,
+        onError: (Object _) {},
+      );
+    } on Object {
+      // No widget plugin on this build: taps cannot arrive.
+    }
+    await _publishWidgets();
+    await scheduleWidgetRefresh();
+    unawaited(_refreshWidgets());
+  }
+
+  Future<void> _refreshWidgets() async {
+    final translator = _translator;
+    if (translator == null) return;
+    try {
+      await _widgets.refreshAll(translator: translator);
+      await _panels.reloadFromStore();
+    } on Object {
+      // No widget refresh now; the periodic one tries again.
+    }
+  }
+
+  /// Writes the snapshots from what the app holds, one run after the other.
+  Future<void> _publishWidgets() {
+    _widgetWork = _widgetWork.then((_) async {
+      final translator = _translator;
+      if (translator == null || _panels.rootView == RootView.loading) return;
+      try {
+        await _widgets.publish(
+          panels: [for (final e in _panels.panels) e.connection],
+          translator: translator,
+        );
+        // A removed panel leaves no widget choice (server names) behind.
+        await _widgetStorage.removeChoicesOutside({
+          for (final e in _panels.panels) e.id,
+        });
+      } on Object {
+        // The widgets keep what they show; the next change writes again.
+      }
+    });
+    return _widgetWork;
+  }
+
+  /// Opens what a tap on a widget (or a link from another app) names. A link
+  /// whose panel, or whose server in the panel's known list, does not exist
+  /// does nothing: no open screen is closed for it.
+  void _openWidgetLink(Uri? uri) {
+    final link = WidgetLink.parse(uri);
+    if (link == null) return;
+    final entry = _panels.panels.where((p) => p.id == link.panelId).firstOrNull;
+    if (entry == null) return;
+    final name = link.name;
+    final conn = entry.connection;
+    if (name != null &&
+        entry.signedIn &&
+        conn.serversFetchedAt != null &&
+        !conn.servers.any(
+          (s) =>
+              s.name == name &&
+              s.cluster == (link.cluster ?? '') &&
+              s.namespace == (link.namespace ?? ''),
+        )) {
+      return;
+    }
+    unawaited(_showWidgetLink(link));
+  }
+
+  /// A tap on a widget: show the panel it belongs to, then its server (or
+  /// the list). Screens above the root close first.
+  Future<void> _showWidgetLink(WidgetLink link) async {
+    _navigator.currentState?.popUntil((r) => r.isFirst);
+    if (_panels.current?.id != link.panelId) {
+      await _panels.select(link.panelId);
+    }
+    _links.open(link);
   }
 
   /// The settings or the phone's languages changed: load the pack of the
@@ -103,6 +210,7 @@ class _GameplaneAppState extends State<GameplaneApp>
     final translator = await _loadTranslator(tag);
     if (!mounted || load != _languageLoads) return;
     setState(() => _translator = translator);
+    unawaited(_publishWidgets());
   }
 
   static Future<Translator> _loadTranslator(String language) async {
@@ -132,20 +240,37 @@ class _GameplaneAppState extends State<GameplaneApp>
   Future<bool> didPopRoute() async => _lock.locked || _lock.covered;
 
   void _panelsChanged() {
+    _session.bind(
+      _panels.rootView == RootView.servers ? _panels.current?.connection : null,
+    );
     final key = _panels.rootKey;
     if (key != _rootKey) {
       _rootKey = key;
       _navigator.currentState?.popUntil((r) => r.isFirst);
+    }
+    // A panel signed in, signed out, added or removed: the widgets must
+    // follow at once (a removed or signed-out panel shows no server data).
+    // The root can stay the same (another panel is signed out or removed), so
+    // the set of panels and their sign-in state is compared on its own.
+    final widgetKey = [for (final e in _panels.panels) '${e.id}:${e.signedIn}']
+        .join(',');
+    if (widgetKey != _widgetKey) {
+      _widgetKey = widgetKey;
+      unawaited(_publishWidgets());
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_widgetClicks?.cancel());
+    _links.dispose();
     _panels.removeListener(_panelsChanged);
     _settings.removeListener(_settingsChanged);
     _lock.removeListener(_lockChanged);
     _panelInfo.dispose();
+    _session.dispose();
+    _toast.dispose();
     _lock.dispose();
     _settings.dispose();
     _panels.dispose();
@@ -188,27 +313,43 @@ class _GameplaneAppState extends State<GameplaneApp>
                         controller: _panelInfo,
                         child: PanelsScope(
                           controller: _panels,
-                          child: Stack(
-                            textDirection:
-                                Directionality.maybeOf(context) ??
-                                TextDirection.ltr,
-                            children: [
-                              Positioned.fill(
-                                child: ExcludeFocus(
-                                  excluding: _lock.locked || _lock.covered,
-                                  child: ExcludeSemantics(
-                                    excluding: _lock.locked,
-                                    child: navigator,
+                          child: WidgetLinkScope(
+                            controller: _links,
+                            child: Stack(
+                              textDirection:
+                                  Directionality.maybeOf(context) ??
+                                  TextDirection.ltr,
+                              children: [
+                                Positioned.fill(
+                                  child: ExcludeFocus(
+                                    excluding: _lock.locked || _lock.covered,
+                                    child: ExcludeSemantics(
+                                      excluding: _lock.locked,
+                                      child: SessionScope(
+                                        session: _session,
+                                        child: AppToastScope(
+                                          controller: _toast,
+                                          child: GpToastLayer(
+                                            controller: _toast,
+                                            bottomInset:
+                                                96 +
+                                                MediaQuery.paddingOf(context)
+                                                    .bottom,
+                                            child: navigator,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                              if (_lock.locked)
-                                Positioned.fill(
-                                  child: LockScreen(controller: _lock),
-                                )
-                              else if (_lock.covered)
-                                const Positioned.fill(child: PrivacyCover()),
-                            ],
+                                if (_lock.locked)
+                                  Positioned.fill(
+                                    child: LockScreen(controller: _lock),
+                                  )
+                                else if (_lock.covered)
+                                  const Positioned.fill(child: PrivacyCover()),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -240,13 +381,19 @@ class _Root extends StatelessWidget {
       RootView.loading => const _Splash(),
       RootView.addPanel => const AddPanelScreen(key: ValueKey('add')),
       RootView.signIn => SignInScreen(
-        key: ValueKey('signin:${current!.id}'),
+        // The edge build's trusted certificate is part of the key: a newly
+        // trusted one gets a new client.
+        key: ValueKey(
+          'signin:${current!.id}:${current.connection.trustedCertificate?.sha256}',
+        ),
         address: current.connection.address,
         existing: current.connection,
         sessionEnded: panels.sessionEnded(current.id),
       ),
       RootView.servers => CompatGate(
-        key: ValueKey('compat:${current!.id}'),
+        key: ValueKey(
+          'compat:${current!.id}:${current.connection.trustedCertificate?.sha256}',
+        ),
         connection: current.connection,
         child: HomeShell(
           key: ValueKey('servers:${current.id}'),

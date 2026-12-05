@@ -45,24 +45,23 @@ class _DashboardPageState extends State<DashboardPage> {
       children: [
         Text(
           context.t('mobile.dashboard.intro'),
-          style: GpText.body.copyWith(color: c.muted),
+          style: GpText.bodySmall.copyWith(color: c.muted),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             for (final (icon, id) in const [
-              (GpIcons.server, 'mobile.dashboard.item.servers'),
-              (GpIcons.fileText, 'mobile.dashboard.item.files'),
-              (GpIcons.archive, 'mobile.dashboard.item.backups'),
-              (GpIcons.users, 'mobile.dashboard.item.users'),
-              (GpIcons.layers, 'mobile.dashboard.item.admin'),
+              (GpIcons.palette, 'mobile.dashboard.item.themes'),
+              (GpIcons.link, 'mobile.dashboard.item.share_page'),
+              (GpIcons.package, 'mobile.dashboard.item.module_form'),
             ])
               GpRow(icon: icon, title: context.t(id)),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
           decoration: BoxDecoration(
             color: c.surface,
             borderRadius: BorderRadius.circular(GpSpace.cardRadius),
@@ -76,7 +75,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   children: [
                     Text(
                       context.t('mobile.dashboard.panel_label'),
-                      style: GpText.caption.copyWith(color: c.muted),
+                      style: GpText.chip.copyWith(color: c.muted),
                     ),
                     const SizedBox(height: 2),
                     Text(

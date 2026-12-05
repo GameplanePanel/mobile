@@ -15,6 +15,7 @@ Future<bool> showConfirmSheet(
   required String body,
   required String confirmLabel,
   GpButtonKind confirmKind = GpButtonKind.danger,
+  Widget? extra,
 }) async {
   final colors = context.colors;
   final result = await Navigator.of(context).push<bool>(
@@ -26,6 +27,7 @@ Future<bool> showConfirmSheet(
         body: body,
         confirmLabel: confirmLabel,
         confirmKind: confirmKind,
+        extra: extra,
       ),
     ),
   );
@@ -90,6 +92,14 @@ class GpSheetFrame extends StatelessWidget {
   }
 }
 
+/// Lets the sheet shown in [context] be closed by a tap on the scrim (or
+/// not, while a request runs). Back is blocked separately with a
+/// `PopScope`.
+void setSheetDismissible(BuildContext context, bool dismissible) {
+  final route = ModalRoute.of(context);
+  if (route is _SheetRoute) route.dismissible = dismissible;
+}
+
 class _SheetRoute<T> extends PopupRoute<T> {
   _SheetRoute({
     required this.scrim,
@@ -104,8 +114,17 @@ class _SheetRoute<T> extends PopupRoute<T> {
   @override
   Color get barrierColor => scrim;
 
+  bool _dismissible = true;
+
+  /// Whether a tap on the scrim closes the sheet; off while it is busy.
+  set dismissible(bool value) {
+    if (value == _dismissible) return;
+    _dismissible = value;
+    changedInternalState();
+  }
+
   @override
-  bool get barrierDismissible => true;
+  bool get barrierDismissible => _dismissible;
 
   @override
   String get barrierLabel => dismissLabel;
@@ -118,13 +137,17 @@ class _SheetRoute<T> extends PopupRoute<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => Align(
-    alignment: Alignment.bottomCenter,
-    child: Semantics(
-      scopesRoute: true,
-      namesRoute: true,
-      explicitChildNodes: true,
-      child: builder(context),
+  ) => Padding(
+    // A text field in the sheet stays above the keyboard.
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: Semantics(
+        scopesRoute: true,
+        namesRoute: true,
+        explicitChildNodes: true,
+        child: builder(context),
+      ),
     ),
   );
 
@@ -149,12 +172,16 @@ class _ConfirmSheet extends StatelessWidget {
     required this.body,
     required this.confirmLabel,
     required this.confirmKind,
+    this.extra,
   });
 
   final String title;
   final String body;
   final String confirmLabel;
   final GpButtonKind confirmKind;
+
+  /// Shown between the body and the buttons (the optional ban reason).
+  final Widget? extra;
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +197,12 @@ class _ConfirmSheet extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(body, style: GpText.bodySmall.copyWith(color: c.muted)),
-        const SizedBox(height: 28),
+        if (extra != null) ...[
+          const SizedBox(height: 12),
+          extra!,
+          const SizedBox(height: 12),
+        ] else
+          const SizedBox(height: 28),
         GpButton(
           label: confirmLabel,
           kind: confirmKind,

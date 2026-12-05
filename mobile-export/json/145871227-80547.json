@@ -1,0 +1,1077 @@
+{
+  "file": "145871227-80547",
+  "name": "Screen / Tablet — Server settings / Dark",
+  "type": "FRAME",
+  "x": 5096,
+  "y": 59843,
+  "width": 1194,
+  "height": 834,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Tab=Servers",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 834,
+      "component": "Tab=Servers",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [36, 4, 24, 4],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Home", "Servers", "Backups", "More"]
+    },
+    {
+      "name": "Separator",
+      "type": "RECTANGLE",
+      "x": 96,
+      "y": 0,
+      "width": 1,
+      "height": 834,
+      "fills": [{"type": "SOLID", "color": "#232227"}],
+      "variables": {"fills/0/color": "separator"}
+    },
+    {
+      "name": "Status bar (tablet)",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 1194,
+      "height": 28,
+      "component": "Status bar (tablet)",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [6, 20, 0, 20],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41  Fri 4 Dec"]
+    },
+    {
+      "name": "Separator",
+      "type": "RECTANGLE",
+      "x": 496,
+      "y": 0,
+      "width": 1,
+      "height": 834,
+      "fills": [{"type": "SOLID", "color": "#232227"}],
+      "variables": {"fills/0/color": "separator"}
+    },
+    {
+      "name": "Title block",
+      "type": "FRAME",
+      "x": 120,
+      "y": 52,
+      "width": 352,
+      "height": 61,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 352,
+          "height": 41,
+          "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Servers",
+          "font": ["Geist", 700, 34],
+          "lineHeight": {"value": 41, "unit": "PIXELS"},
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 43,
+          "width": 352,
+          "height": 18,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "homelab.example.net · admin",
+          "font": ["Geist", 400, 14],
+          "variables": {"fills/0/color": "muted"}
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 120,
+      "y": 125,
+      "width": 352,
+      "height": 780,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Search field",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 352,
+          "height": 48,
+          "component": "Search field",
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 10,
+            "padding": [0, 14, 0, 14],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+          "texts": ["Search servers"]
+        },
+        {
+          "name": "List",
+          "type": "FRAME",
+          "x": 0,
+          "y": 60,
+          "width": 352,
+          "height": 720,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 352,
+              "height": 124,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#FF4FA3"}],
+              "strokeWeight": 2,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "accent"},
+              "texts": [
+                "MC",
+                "mc-survival",
+                "Minecraft Java",
+                "14/20",
+                "·",
+                "homelab",
+                "Running",
+                "CPU",
+                "30%",
+                "Memory",
+                "35%"
+              ]
+            },
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 136,
+              "width": 352,
+              "height": 96,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["VH", "valheim-friends", "Valheim", "0/10", "·", "homelab", "Sleeping"]
+            },
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 244,
+              "width": 352,
+              "height": 124,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["PW", "palworld", "Palworld", "0/32", "·", "remote-lab", "Starting", "CPU", "82%", "Memory", "24%"]
+            },
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 380,
+              "width": 352,
+              "height": 96,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["AR", "ark-island", "ARK: Survival Evolved", "0/70", "·", "homelab", "Failed"]
+            },
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 488,
+              "width": 352,
+              "height": 124,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": [
+                "FA",
+                "factorio-mp",
+                "Factorio",
+                "2/8",
+                "·",
+                "remote-lab",
+                "Stopping",
+                "CPU",
+                "8%",
+                "Memory",
+                "12%"
+              ]
+            },
+            {
+              "name": "Server row",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 624,
+              "width": 352,
+              "height": 96,
+              "component": "Server row",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["TE", "terraria-world", "Terraria", "0/8", "·", "remote-lab", "Stopped"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Detail header",
+      "type": "FRAME",
+      "x": 529,
+      "y": 52,
+      "width": 633,
+      "height": 68,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 16,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Server header",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 569,
+          "height": 68,
+          "component": "Server header",
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 14,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutGrow": 1,
+          "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+        },
+        {
+          "name": "Icon=More",
+          "type": "INSTANCE",
+          "x": 585,
+          "y": 10,
+          "width": 48,
+          "height": 48,
+          "component": "Icon=More",
+          "cornerRadius": 24,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tabs area",
+      "type": "FRAME",
+      "x": 497,
+      "y": 136,
+      "width": 697,
+      "height": 49,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Selected=Settings",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 697,
+          "height": 49,
+          "component": "Selected=Settings",
+          "fills": [{"type": "SOLID", "color": "#121114"}],
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "background"},
+          "texts": [
+            "Overview",
+            "Console",
+            "Logs",
+            "Players",
+            "Files",
+            "Mods",
+            "Modpacks",
+            "Backups",
+            "Events",
+            "Settings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Separator",
+      "type": "RECTANGLE",
+      "x": 777,
+      "y": 185,
+      "width": 1,
+      "height": 649,
+      "fills": [{"type": "SOLID", "color": "#232227"}],
+      "variables": {"fills/0/color": "separator"}
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 513,
+      "y": 201,
+      "width": 248,
+      "height": 552,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 248,
+          "height": 48,
+          "fills": [{"type": "SOLID", "color": "#331525"}],
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "default-soft"},
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=settings"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "General",
+              "font": ["Geist", 600, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 56,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=tag"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Version",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 112,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=gamepad"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Game configuration",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 168,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=cpu"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Resources",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 224,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=network"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Networking",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 280,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=variable"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Environment",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 336,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=sliders"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Lifecycle",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 392,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=calendar"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Scheduled backups",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 448,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=radio"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Network capture",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "type": "FRAME",
+          "x": 0,
+          "y": 504,
+          "width": 248,
+          "height": 48,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 12, 0, 12],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Icon",
+              "type": "INSTANCE",
+              "x": 12,
+              "y": 12,
+              "width": 24,
+              "height": 24,
+              "component": "Name=mapPin"
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 48,
+              "y": 14,
+              "width": 188,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Placement",
+              "font": ["Geist", 500, 15],
+              "variables": {"fills/0/color": "foreground"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 793,
+      "y": 205,
+      "width": 384,
+      "height": 413,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 384,
+          "height": 29,
+          "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "General",
+          "font": ["Geist", 700, 22],
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "State=Disabled",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 41,
+          "width": 384,
+          "height": 103,
+          "opacity": 0.5,
+          "component": "State=Disabled",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Name", "mc-survival", "The name cannot change."]
+        },
+        {
+          "name": "State=Filled",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 156,
+          "width": 384,
+          "height": 103,
+          "component": "State=Filled",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Description", "Friends survival, season 3", "Shown in the server list."]
+        },
+        {
+          "name": "State=Disabled",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 271,
+          "width": 384,
+          "height": 78,
+          "opacity": 0.5,
+          "component": "State=Disabled",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Template", "Minecraft Java"]
+        },
+        {
+          "name": "Button row",
+          "type": "FRAME",
+          "x": 0,
+          "y": 361,
+          "width": 384,
+          "height": 52,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Kind=Secondary, State=Disabled",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 186,
+              "height": 52,
+              "opacity": 0.4,
+              "component": "Kind=Secondary, State=Disabled",
+              "fills": [{"type": "SOLID", "color": "#232128"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "variables": {"fills/0/color": "default", "strokes/0/color": "border"},
+              "texts": ["Discard"]
+            },
+            {
+              "name": "Kind=Primary, State=Disabled",
+              "type": "INSTANCE",
+              "x": 198,
+              "y": 0,
+              "width": 186,
+              "height": 52,
+              "opacity": 0.4,
+              "component": "Kind=Primary, State=Disabled",
+              "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "variables": {"fills/0/color": "accent"},
+              "texts": ["Save changes"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

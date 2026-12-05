@@ -52,19 +52,19 @@ class UpdateNeededScreen extends StatelessWidget {
                             width: 72,
                             height: 72,
                             decoration: BoxDecoration(
-                              color: c.accentSoft,
-                              borderRadius: BorderRadius.circular(20),
+                              color: c.defaultSoft,
+                              borderRadius: BorderRadius.circular(22),
                             ),
                             child: Center(
                               child: GpIcon(
                                 updateApp ? GpIcons.download : GpIcons.server,
-                                color: c.accentSoftForeground,
-                                size: 36,
+                                color: c.defaultSoftForeground,
+                                size: 32,
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 36),
                         Semantics(
                           header: true,
                           child: Text(
@@ -75,13 +75,13 @@ class UpdateNeededScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         Text(
                           context.t('mobile.update.$key.body'),
                           textAlign: TextAlign.center,
                           style: GpText.body.copyWith(color: c.muted),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 36),
                         GpGroup(
                           children: [
                             GpRow(
@@ -116,7 +116,7 @@ class UpdateNeededScreen extends StatelessWidget {
                   pushScreen<void>(context, const PanelsPane(closable: true)),
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
             ],
           ),
         ),

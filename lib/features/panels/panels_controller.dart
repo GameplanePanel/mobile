@@ -27,10 +27,18 @@ enum RootView { loading, addPanel, signIn, servers }
 /// and decides the root screen: no panel gives Add panel, a panel without a
 /// token gives Sign in, else Servers.
 class PanelsController extends ChangeNotifier {
-  PanelsController({required this._store, required this._current});
+  PanelsController({
+    required this._store,
+    required this._current,
+    this.onServersSaved,
+  });
 
   final PanelStore _store;
   final CurrentPanelFile _current;
+
+  /// Called after the last known server list of a panel was kept (the home
+  /// screen widgets show it).
+  final VoidCallback? onServersSaved;
 
   bool _loaded = false;
   bool _disposed = false;
@@ -115,13 +123,18 @@ class PanelsController extends ChangeNotifier {
     required PanelSession session,
     String username = '',
     PanelConnection? existing,
+    PinnedCertificate? trustedCertificate,
   }) async {
+    // The edge build keeps the certificate the user chose to trust; release
+    // builds never store one.
+    final pin = edgeBuild ? trustedCertificate : null;
     final PanelConnection conn;
     if (existing != null) {
       conn = existing.copyWith(
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin ?? existing.trustedCertificate,
       );
       await _store.update(conn, session: session);
     } else {
@@ -131,6 +144,7 @@ class PanelsController extends ChangeNotifier {
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin,
       );
       await _store.add(conn, session: session);
     }
@@ -238,10 +252,20 @@ class PanelsController extends ChangeNotifier {
     String panelId,
     List<CachedServer> servers,
     DateTime fetchedAt,
-  ) => _update(
-    panelId,
-    (c) => c.copyWith(servers: servers, serversFetchedAt: fetchedAt),
-  );
+  ) async {
+    await _update(
+      panelId,
+      (c) => c.copyWith(servers: servers, serversFetchedAt: fetchedAt),
+    );
+    onServersSaved?.call();
+  }
+
+  /// Reads the stored panels again (a background task may have kept a newer
+  /// server list) and tells the listeners.
+  Future<void> reloadFromStore() async {
+    await _reload();
+    _notify();
+  }
 
   /// Keeps the accent colours of [panelId] (`[light, dark]` ARGB values, or
   /// empty for the app's own colour) and redraws the app with them.
@@ -256,6 +280,22 @@ class PanelsController extends ChangeNotifier {
     },
     notify: true,
   );
+
+  /// Edge build only: trusts [certificate] for the stored panel [panelId]
+  /// (its certificate changed and the user chose to trust the new one on
+  /// Add panel). Does nothing in release builds.
+  Future<void> trustCertificate(
+    String panelId,
+    PinnedCertificate certificate,
+  ) async {
+    if (!edgeBuild) return;
+    await _update(
+      panelId,
+      (c) => c.copyWith(trustedCertificate: certificate),
+      skip: (c) => c.trustedCertificate == certificate,
+      notify: true,
+    );
+  }
 
   /// Signs out on the panel (best effort), then wipes the panel from the
   /// phone. The next panel is shown when [panelId] was current.

@@ -55,7 +55,7 @@ class _AppLockPageState extends State<AppLockPage> {
             title: context.t('mobile.app_lock.no_screen_lock.title'),
             body: context.t('mobile.app_lock.no_screen_lock.body'),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
         ],
         GpGroup(
           children: [
@@ -75,7 +75,7 @@ class _AppLockPageState extends State<AppLockPage> {
         ),
         SettingsNote(context.t('mobile.app_lock.note')),
         if (on) ...[
-          const SizedBox(height: 24),
+          const SizedBox(height: 14),
           GpSectionLabel(context.t('mobile.app_lock.delay.title')),
           GpGroup(
             children: [
@@ -91,23 +91,23 @@ class _AppLockPageState extends State<AppLockPage> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: c.surfaceSecondary,
-              borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: c.border),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                GpIcon(GpIcons.info, color: c.muted, size: 22),
-                const SizedBox(width: 16),
+                GpIcon(GpIcons.info, color: c.muted, size: 20),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     context.t('mobile.app_lock.widgets.note'),
-                    style: GpText.body.copyWith(color: c.muted),
+                    style: GpText.small.copyWith(color: c.muted),
                   ),
                 ),
               ],

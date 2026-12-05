@@ -5,6 +5,7 @@ library;
 export 'banner.dart';
 export 'button.dart';
 export 'command_field.dart';
+export 'extra.dart';
 export 'feedback.dart';
 export 'icons.dart';
 export 'log_view.dart';

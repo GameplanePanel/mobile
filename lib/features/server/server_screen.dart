@@ -7,22 +7,33 @@ import '../../core/api/errors.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
+import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
 import '../panels/panels_scope.dart';
 import '../servers/server_item.dart';
+import '../session/session.dart';
 import 'backups_controller.dart';
 import 'backups_tab.dart';
 import 'console_controller.dart';
 import 'console_tab.dart';
 import 'events_controller.dart';
+import 'events_tab.dart';
+import 'files/files_controller.dart';
+import 'files/files_tab.dart';
 import 'logs_controller.dart';
 import 'logs_tab.dart';
+import 'mods/modpacks_tab.dart';
+import 'mods/mods_controller.dart';
+import 'mods/mods_tab.dart';
 import 'overview_tab.dart';
 import 'players_controller.dart';
 import 'live_stream.dart';
 import 'players_tab.dart';
 import 'server_controller.dart';
+import 'server_menu.dart';
 import 'server_tabs.dart';
+import 'settings/settings_tab.dart';
+import 'settings/share_links_page.dart';
 
 /// "Server" (`Screen / Server` in `mobile.fig`): header, tabs Overview,
 /// Console, Logs, Players and Backups (each shown only when the panel
@@ -64,6 +75,9 @@ class _ServerScreenState extends State<ServerScreen> {
   late final LogsController _logs;
   late final PlayersController _players;
   late final BackupsController _backups;
+  late final FilesController _files;
+  late final ModsController _mods;
+  late final ModpackController _modpack;
   late final AppLifecycleListener _lifecycle;
   final GpToastController _toast = GpToastController();
   ServerTab _tab = ServerTab.overview;
@@ -90,6 +104,13 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs = LogsController(client: client, server: _controller);
     _players = PlayersController(client: client, server: _controller);
     _backups = BackupsController(client: client, server: _controller);
+    _files = FilesController(client: client, server: _controller);
+    _mods = ModsController(client: client, server: _controller);
+    _modpack = ModpackController(
+      client: client,
+      server: _controller,
+      mods: _mods,
+    );
     _controller.addListener(_accessChanged);
     _console.addListener(_streamsChanged);
     _logs.addListener(_streamsChanged);
@@ -119,6 +140,9 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs.dispose();
     _players.dispose();
     _backups.dispose();
+    _files.dispose();
+    _modpack.dispose();
+    _mods.dispose();
     _events.dispose();
     _controller.dispose();
     _toast.dispose();
@@ -197,6 +221,9 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs.setActive(_shown && _tab == ServerTab.logs);
     _players.setActive(_shown && _tab == ServerTab.players);
     _backups.setActive(_shown && _tab == ServerTab.backups);
+    _files.setActive(_shown && _tab == ServerTab.files);
+    _mods.setActive(_shown && _tab == ServerTab.mods);
+    _modpack.setActive(_shown && _tab == ServerTab.modpacks);
   }
 
   void _outcome(PowerAction action, Object? error) {
@@ -245,6 +272,36 @@ class _ServerScreenState extends State<ServerScreen> {
     await _controller.run(action);
   }
 
+  /// The entries of the ⋮ button; none until the access is known, and none
+  /// on a server that is gone or shown from the last known list.
+  List<ServerMenuItem> _menuItems(BuildContext context) {
+    final ctl = _controller;
+    if (!ctl.accessLoaded || ctl.gone || ctl.access == null) return const [];
+    final session = SessionScope.of(context);
+    return serverMenuItems(
+      session: session,
+      target: ctl.target,
+      can: ctl.can,
+      canShare: ServerRights(session, ctl).shareLinks,
+    );
+  }
+
+  Future<void> _openMenu(List<ServerMenuItem> items) async {
+    final chosen = await showServerMenu(context, items);
+    if (chosen == null || !mounted) return;
+    switch (chosen) {
+      case ServerMenuItem.run:
+        await runServerAction(context, _controller.target);
+      case ServerMenuItem.clone:
+        await cloneServer(context, _controller.target);
+      case ServerMenuItem.share:
+        await pushScreen<void>(
+          context,
+          ShareLinksPage(target: _controller.target),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _controller,
@@ -261,6 +318,14 @@ class _ServerScreenState extends State<ServerScreen> {
       final tab = tabs.contains(_tab) ? _tab : ServerTab.overview;
       final wide = widget.embedded;
       final c = context.colors;
+      final menu = _menuItems(context);
+      final more = menu.isEmpty || ctl.offline
+          ? null
+          : GpBarAction(
+              icon: GpIcons.more,
+              label: context.t('mobile.server.menu.title'),
+              onPressed: () => unawaited(_openMenu(menu)),
+            );
       final top = wide
           ? SizedBox(height: MediaQuery.paddingOf(context).top + 8)
           : GpTopBar.compact(
@@ -270,23 +335,29 @@ class _ServerScreenState extends State<ServerScreen> {
                 onPressed: () =>
                     unawaited(Navigator.of(context).maybePop<void>()),
               ),
+              trailing: more,
             );
       if (ctl.gone) {
         return GpScreen(
           topBar: top,
-          body: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
-              child: GpEmptyState(
-                icon: GpIcons.lock,
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(24, 150, 24, 24),
+            children: [
+              GpEmptyState(
+                icon: GpIcons.eye,
                 title: context.t('mobile.server.gone.title'),
                 body: context.t('mobile.error.server_not_found'),
-                actionLabel: wide ? null : context.t('mobile.common.back'),
-                onAction: wide
-                    ? null
-                    : () => unawaited(Navigator.of(context).maybePop<void>()),
               ),
-            ),
+              if (!wide) ...[
+                const SizedBox(height: 16),
+                GpButton(
+                  label: context.t('mobile.server.back_to_servers'),
+                  kind: GpButtonKind.secondary,
+                  onPressed: () =>
+                      unawaited(Navigator.of(context).maybePop<void>()),
+                ),
+              ],
+            ],
           ),
         );
       }
@@ -305,6 +376,7 @@ class _ServerScreenState extends State<ServerScreen> {
                 item: widget.item,
                 controller: ctl,
                 actions: wide && buttons.isNotEmpty ? buttons : null,
+                more: wide ? more : null,
               ),
               const SizedBox(height: 12),
               if (tabs.length > 1)
@@ -333,7 +405,22 @@ class _ServerScreenState extends State<ServerScreen> {
     ),
     ServerTab.console => ConsoleTab(controller: _console),
     ServerTab.logs => LogsTab(controller: _logs),
-    ServerTab.players => PlayersTab(controller: _players, toast: _toast),
+    ServerTab.players => PlayersTab(
+      controller: _players,
+      toast: _toast,
+      serverName: widget.item.name,
+    ),
+    ServerTab.files => FilesTab(controller: _files),
+    ServerTab.mods => ModsTab(controller: _mods),
+    ServerTab.modpacks => ModpacksTab(
+      controller: _modpack,
+      onOpenFiles: (path) {
+        unawaited(_files.open(path.startsWith('/') ? path : '/$path'));
+        _select(ServerTab.files);
+      },
+    ),
+    ServerTab.events => EventsTab(controller: _events),
+    ServerTab.settings => SettingsTab(controller: _controller),
     ServerTab.backups => BackupsTab(
       controller: _backups,
       serverName: widget.item.name,
@@ -377,7 +464,9 @@ class _ServerScreenState extends State<ServerScreen> {
       ServerActions.powerRestart,
       ServerActions.powerStop,
     ].any(ctl.can);
-    if (!anyPower) return const _ReadOnlyNote();
+    if (!anyPower) {
+      return GpNoticeBar(text: context.t('mobile.server.read_only'));
+    }
     if (buttons.isEmpty) return null;
     return GpActionBar(separator: true, children: buttons);
   }
@@ -388,10 +477,15 @@ class _ServerScreenState extends State<ServerScreen> {
     GpButtonKind kind,
   ) {
     final ctl = _controller;
+    final server = ctl.server;
+    final state = server == null ? widget.item.state : serverStateOf(server);
+    // Restart waits until the server has reached the state it is heading
+    // for.
     final disabled =
         ctl.offline ||
         ctl.refreshFailed ||
-        (ctl.running != null && ctl.running != action);
+        (ctl.running != null && ctl.running != action) ||
+        (action == PowerAction.restart && state == ServerState.starting);
     return GpButton(
       label: context.t('mobile.server.${action.name}'),
       kind: kind,
@@ -408,11 +502,15 @@ class _Header extends StatelessWidget {
     required this.item,
     required this.controller,
     required this.actions,
+    this.more,
   });
 
   final ServerItem item;
   final ServerController controller;
   final List<Widget>? actions;
+
+  /// The ⋮ button, in the header on a wide screen.
+  final GpBarAction? more;
 
   @override
   Widget build(BuildContext context) {
@@ -468,37 +566,16 @@ class _Header extends StatelessWidget {
           if (actions != null)
             for (final a in actions!) ...[
               const SizedBox(width: 12),
-              SizedBox(width: 110, child: a),
+              SizedBox(width: 126, child: a),
             ],
-        ],
-      ),
-    );
-  }
-}
-
-class _ReadOnlyNote extends StatelessWidget {
-  const _ReadOnlyNote();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final bottom = MediaQuery.paddingOf(context).bottom;
-    return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border(top: BorderSide(color: c.separator)),
-      ),
-      padding: EdgeInsets.fromLTRB(24, 16, 24, 16 + bottom),
-      child: Row(
-        children: [
-          GpIcon(GpIcons.eye, color: c.muted, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              context.t('mobile.server.read_only'),
-              style: GpText.caption.copyWith(color: c.muted),
+          if (more != null) ...[
+            const SizedBox(width: 8),
+            GpIconButton(
+              icon: more!.icon,
+              label: more!.label,
+              onPressed: more!.onPressed,
             ),
-          ),
+          ],
         ],
       ),
     );
