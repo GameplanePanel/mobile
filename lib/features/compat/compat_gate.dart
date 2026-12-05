@@ -40,7 +40,8 @@ class _CompatGateState extends State<CompatGate> {
   void initState() {
     super.initState();
     _client = PanelsScope.read(context).clientFor(widget.connection);
-    unawaited(_check());
+    // After this build: the version of an earlier panel must not show.
+    unawaited(Future<void>.microtask(_check));
   }
 
   @override
@@ -51,9 +52,11 @@ class _CompatGateState extends State<CompatGate> {
   }
 
   Future<void> _check() async {
+    if (_disposed) return;
     final panels = PanelsScope.read(context);
     final settings = AppSettingsScope.read(context);
     final panelInfo = PanelInfoScope.read(context);
+    panelInfo.version = null;
     try {
       final info = await _client.installation();
       if (_disposed) return;
@@ -64,10 +67,13 @@ class _CompatGateState extends State<CompatGate> {
       return;
     } on PanelException {
       // Cannot judge now (offline, an answer the app does not know): open.
-      panelInfo.version = null;
+      if (!_disposed) panelInfo.version = null;
     } on FormatException {
       // An answer in a shape the app does not know: open.
-      panelInfo.version = null;
+      if (!_disposed) panelInfo.version = null;
+    } on Object {
+      // Anything else cannot decide either: open as usual.
+      if (!_disposed) panelInfo.version = null;
     } finally {
       if (!_disposed) setState(() => _checking = false);
     }

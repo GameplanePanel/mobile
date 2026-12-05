@@ -11,13 +11,16 @@ import 'settings_page.dart';
 
 /// The licence texts of one package, from Flutter's [LicenseRegistry].
 class PackageLicence {
-  const PackageLicence({required this.name, required this.paragraphs});
+  PackageLicence({required this.name, required this.paragraphs});
 
   final String name;
   final List<LicenseParagraph> paragraphs;
 
   /// The licence's usual name, read from its text; empty when not known.
-  String get kind {
+  /// Worked out once (when the licences load), never while building.
+  late final String kind = _kindOf(paragraphs);
+
+  static String _kindOf(List<LicenseParagraph> paragraphs) {
     final text = paragraphs.map((p) => p.text).join(' ').toLowerCase();
     if (text.contains('sil open font license')) {
       return 'SIL Open Font License 1.1';
@@ -52,9 +55,16 @@ Future<List<PackageLicence>> loadLicences() async {
   }
   final names = byPackage.keys.toList()
     ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-  return [
-    for (final n in names) PackageLicence(name: n, paragraphs: byPackage[n]!),
-  ];
+  final licences = <PackageLicence>[];
+  for (final n in names) {
+    final licence = PackageLicence(name: n, paragraphs: byPackage[n]!);
+    // Read the kind here, off the build path, and let frames run between.
+    if (licence.kind.isNotEmpty || licence.paragraphs.isNotEmpty) {
+      licences.add(licence);
+    }
+    await Future<void>.delayed(Duration.zero);
+  }
+  return licences;
 }
 
 /// Open-source licences: one row per package (drawn with widgets, not a
@@ -136,24 +146,26 @@ class LicenceTextPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return SettingsPage(
+    final paragraphs = licence.paragraphs;
+    return SettingsPage.builder(
       title: licence.name,
-      children: [
-        for (final p in licence.paragraphs)
-          Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: p.indent > 0 ? 12.0 * p.indent : 0,
-              bottom: 12,
-            ),
-            child: Text(
-              p.text,
-              textAlign: p.indent == LicenseParagraph.centeredIndent
-                  ? TextAlign.center
-                  : TextAlign.start,
-              style: GpText.small.copyWith(color: c.muted),
-            ),
+      itemCount: paragraphs.length,
+      itemBuilder: (context, i) {
+        final p = paragraphs[i];
+        return Padding(
+          padding: EdgeInsetsDirectional.only(
+            start: p.indent > 0 ? 12.0 * p.indent : 0,
+            bottom: 12,
           ),
-      ],
+          child: Text(
+            p.text,
+            textAlign: p.indent == LicenseParagraph.centeredIndent
+                ? TextAlign.center
+                : TextAlign.start,
+            style: GpText.small.copyWith(color: c.muted),
+          ),
+        );
+      },
     );
   }
 }

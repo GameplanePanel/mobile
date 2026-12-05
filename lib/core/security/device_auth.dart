@@ -20,11 +20,15 @@ class AuthPrompt {
     required this.reason,
     required this.title,
     required this.cancel,
+    this.hint,
   });
 
   final String reason;
   final String title;
   final String cancel;
+
+  /// The line under the title on Android; the phone's English text when null.
+  final String? hint;
 }
 
 /// The phone's own unlock (fingerprint, face or code).
@@ -62,6 +66,7 @@ class LocalDeviceAuth implements DeviceAuth {
         authMessages: <AuthMessages>[
           AndroidAuthMessages(
             signInTitle: prompt.title,
+            signInHint: prompt.hint,
             cancelButton: prompt.cancel,
           ),
           IOSAuthMessages(cancelButton: prompt.cancel),

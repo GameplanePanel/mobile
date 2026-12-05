@@ -119,11 +119,17 @@ class GpColors {
   /// These colours with another accent: the accent token and the tokens
   /// derived from it (text on it, the soft tints). The rest is unchanged.
   /// The soft tints are the accent mixed into the background.
-  GpColors withAccent(Color accent) {
+  GpColors withAccent(Color chosen) {
     final dark = brightness == Brightness.dark;
-    final onAccent = accent.computeLuminance() > 0.6
-        ? const Color(0xFF1A0A12)
-        : const Color(0xFFFFFFFF);
+    // A custom accent too close to the background (a light accent in light
+    // mode, a dark one in dark mode) is moved away from it until it reads at
+    // 3:1, the least for a control.
+    final accent = _readable(chosen, background, towards: dark ? _white : _ink);
+    // Text on the accent: whichever of white and dark text reads better.
+    final onAccent =
+        contrastRatio(_white, accent) >= contrastRatio(_ink, accent)
+        ? _white
+        : _ink;
     final soft = Color.lerp(background, accent, dark ? 0.18 : 0.14)!;
     final softText = Color.lerp(
       accent,
@@ -141,7 +147,9 @@ class GpColors {
       accentForeground: onAccent,
       accentSoft: dark ? soft : accentSoft,
       accentSoftForeground: softText,
-      defaultFill: defaultFill,
+      // The neutral fill (the switch track, secondary buttons) follows the
+      // accent in light mode; dark mode keeps its neutral grey.
+      defaultFill: dark ? defaultFill : Color.lerp(background, accent, 0.2)!,
       defaultForeground: defaultForeground,
       defaultSoft: soft,
       defaultSoftForeground: softText,
@@ -165,6 +173,33 @@ class GpColors {
       fieldForeground: fieldForeground,
       scrim: scrim,
     );
+  }
+
+  static const Color _white = Color(0xFFFFFFFF);
+  static const Color _ink = Color(0xFF1A0A12);
+
+  /// WCAG 2 contrast ratio of two colours, 1 to 21.
+  static double contrastRatio(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    final hi = la > lb ? la : lb;
+    final lo = la > lb ? lb : la;
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  /// [colour] moved towards [towards] until it has a contrast of 3 against
+  /// [against] (unchanged when it already has).
+  static Color _readable(
+    Color colour,
+    Color against, {
+    required Color towards,
+  }) {
+    var result = colour;
+    for (var step = 1; step <= 20; step++) {
+      if (contrastRatio(result, against) >= 3) return result;
+      result = Color.lerp(colour, towards, step * 0.05)!;
+    }
+    return result;
   }
 
   /// Two sets are equal when they have the same mode and accent: the other

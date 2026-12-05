@@ -15,18 +15,36 @@ class SettingsPage extends StatelessWidget {
     required this.children,
     this.embedded = false,
     super.key,
-  });
+  }) : itemCount = null,
+       itemBuilder = null;
+
+  /// A page whose [itemCount] items are built when they scroll into view
+  /// (long texts).
+  const SettingsPage.builder({
+    required this.title,
+    required int this.itemCount,
+    required IndexedWidgetBuilder this.itemBuilder,
+    this.embedded = false,
+    super.key,
+  }) : children = const <Widget>[];
 
   final String title;
   final List<Widget> children;
+  final int? itemCount;
+  final IndexedWidgetBuilder? itemBuilder;
   final bool embedded;
 
   @override
   Widget build(BuildContext context) {
-    final list = ListView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-      children: children,
-    );
+    const padding = EdgeInsets.fromLTRB(24, 8, 24, 32);
+    final builder = itemBuilder;
+    final list = builder == null
+        ? ListView(padding: padding, children: children)
+        : ListView.builder(
+            padding: padding,
+            itemCount: itemCount,
+            itemBuilder: builder,
+          );
     if (embedded) {
       return ColoredBox(
         color: context.colors.background,

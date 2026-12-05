@@ -176,18 +176,40 @@ class PanelsController extends ChangeNotifier {
     }
   }
 
-  /// Keeps the last known server list of [panelId] for offline display.
-  Future<void> saveServers(
+  final Map<String, Future<void>> _updates = <String, Future<void>>{};
+
+  /// Changes the stored connection of [panelId] with [change], applied to the
+  /// newest stored connection. Updates of one panel run one after the other,
+  /// so a slow write never overwrites what a later one saved. [skip] says
+  /// the change is already there. Best effort: a removed panel or a disk
+  /// that refuses leave things as they are.
+  Future<void> _update(
     String panelId,
-    List<CachedServer> servers,
-    DateTime fetchedAt,
+    PanelConnection Function(PanelConnection) change, {
+    bool Function(PanelConnection)? skip,
+    bool notify = false,
+  }) {
+    final previous = _updates[panelId] ?? Future<void>.value();
+    final run = previous.then((_) => _updateNow(panelId, change, skip, notify));
+    final tail = run.then((_) {}, onError: (Object _) {});
+    _updates[panelId] = tail;
+    return run.whenComplete(() {
+      if (identical(_updates[panelId], tail)) {
+        _updates.remove(panelId);
+      }
+    });
+  }
+
+  Future<void> _updateNow(
+    String panelId,
+    PanelConnection Function(PanelConnection) change,
+    bool Function(PanelConnection)? skip,
+    bool notify,
   ) async {
     final entry = _panels.where((p) => p.id == panelId).firstOrNull;
     if (entry == null) return;
-    final conn = entry.connection.copyWith(
-      servers: servers,
-      serversFetchedAt: fetchedAt,
-    );
+    if (skip != null && skip(entry.connection)) return;
+    final conn = change(entry.connection);
     try {
       await _store.update(conn);
     } on Object {
@@ -201,34 +223,32 @@ class PanelsController extends ChangeNotifier {
             ? PanelEntry(connection: conn, signedIn: p.signedIn)
             : p,
     ];
+    if (notify) _notify();
   }
+
+  /// Keeps the last known server list of [panelId] for offline display.
+  Future<void> saveServers(
+    String panelId,
+    List<CachedServer> servers,
+    DateTime fetchedAt,
+  ) => _update(
+    panelId,
+    (c) => c.copyWith(servers: servers, serversFetchedAt: fetchedAt),
+  );
 
   /// Keeps the accent colours of [panelId] (`[light, dark]` ARGB values, or
   /// empty for the app's own colour) and redraws the app with them.
-  Future<void> saveAccent(String panelId, List<int> colors) async {
-    final entry = _panels.where((p) => p.id == panelId).firstOrNull;
-    if (entry == null) return;
-    final old = entry.connection.accentColors;
-    if (old.length == colors.length &&
-        [for (var i = 0; i < old.length; i++) old[i] == colors[i]]
-            .every((e) => e)) {
-      return;
-    }
-    final conn = entry.connection.copyWith(accentColors: colors);
-    try {
-      await _store.update(conn);
-    } on Object {
-      return; // removed meanwhile, or the disk refused: best effort
-    }
-    if (!_panels.any((p) => p.id == panelId)) return;
-    _panels = [
-      for (final p in _panels)
-        p.id == panelId
-            ? PanelEntry(connection: conn, signedIn: p.signedIn)
-            : p,
-    ];
-    _notify();
-  }
+  Future<void> saveAccent(String panelId, List<int> colors) => _update(
+    panelId,
+    (c) => c.copyWith(accentColors: colors),
+    skip: (c) {
+      final old = c.accentColors;
+      return old.length == colors.length &&
+          [for (var i = 0; i < old.length; i++) old[i] == colors[i]]
+              .every((e) => e);
+    },
+    notify: true,
+  );
 
   /// Signs out on the panel (best effort), then wipes the panel from the
   /// phone. The next panel is shown when [panelId] was current.

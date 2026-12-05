@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
 
 import '../../core/security/device_auth.dart';
+import '../../core/security/screen_privacy.dart';
 import '../settings/app_settings_controller.dart';
 
 /// Decides when the app is locked and runs the phone's unlock (FR-012).
@@ -17,11 +20,14 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
   AppLockController({
     required this._settings,
     required this._auth,
+    ScreenPrivacy? privacy,
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  }) : _privacy = privacy ?? const PlatformScreenPrivacy(),
+       _now = now ?? DateTime.now;
 
   final AppSettingsController _settings;
   final DeviceAuth _auth;
+  final ScreenPrivacy _privacy;
   final DateTime Function() _now;
 
   DeviceLockStatus _status = DeviceLockStatus.available;
@@ -30,7 +36,9 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
   bool _authenticating = false;
   bool _notRecognised = false;
   bool _disposed = false;
+  bool? _secure;
   DateTime? _leftAt;
+  Stopwatch? _away;
 
   DeviceLockStatus get status => _status;
 
@@ -69,17 +77,30 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
     if (_authenticating) return;
     switch (state) {
       case AppLifecycleState.inactive:
-        _covered = true;
+        // On Android this is also split-screen and the notification shade,
+        // where the app stays in use: only hidden/paused cover it there.
+        if (defaultTargetPlatform != TargetPlatform.android) {
+          _covered = true;
+        }
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
         _covered = true;
         _leftAt ??= _now();
+        _away ??= Stopwatch()..start();
       case AppLifecycleState.resumed:
         _covered = false;
         final left = _leftAt;
+        final away = _away;
         _leftAt = null;
-        if (left != null &&
-            _now().difference(left) >= _settings.settings.lockAfter.duration) {
+        _away = null;
+        away?.stop();
+        // The longer of the monotonic and the wall clock counts: a clock set
+        // back cannot shorten the time away, and a monotonic clock that
+        // stops while the phone sleeps cannot either.
+        final gone = left == null || away == null
+            ? null
+            : _longer(away.elapsed, _now().difference(left));
+        if (gone != null && gone >= _settings.settings.lockAfter.duration) {
           _locked = true;
           _notRecognised = false;
         }
@@ -90,6 +111,8 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
     }
     _notify();
   }
+
+  static Duration _longer(Duration a, Duration b) => a > b ? a : b;
 
   /// Asks the phone to unlock the app.
   Future<void> unlock(AuthPrompt prompt) async {
@@ -104,7 +127,14 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
       case AuthOutcome.canceled:
         break;
       case AuthOutcome.noScreenLock:
-        _status = DeviceLockStatus.noScreenLock;
+        // A failed sheet is not proof that the phone has no lock: ask again
+        // and only stop enforcing when the phone itself says so.
+        final status = await _auth.status();
+        if (status == DeviceLockStatus.noScreenLock) {
+          _status = status;
+        } else {
+          _notRecognised = true;
+        }
     }
     _notify();
   }
@@ -115,7 +145,10 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
     if (_authenticating || _status != DeviceLockStatus.available) return false;
     final outcome = await _run(prompt);
     if (outcome == AuthOutcome.noScreenLock) {
-      _status = DeviceLockStatus.noScreenLock;
+      final status = await _auth.status();
+      if (status == DeviceLockStatus.noScreenLock) {
+        _status = status;
+      }
     }
     if (outcome != AuthOutcome.success) {
       _notify();
@@ -141,11 +174,19 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
     } finally {
       _authenticating = false;
       _leftAt = null;
+      _away = null;
     }
   }
 
   void _notify() {
-    if (!_disposed) notifyListeners();
+    if (_disposed) return;
+    // The window is kept out of the app switcher and screenshots (Android)
+    // exactly while app lock is enforced.
+    if (_secure != enabled) {
+      _secure = enabled;
+      unawaited(_privacy.setSecure(secure: enabled));
+    }
+    notifyListeners();
   }
 
   @override

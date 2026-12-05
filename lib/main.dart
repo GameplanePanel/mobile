@@ -15,7 +15,12 @@ void _registerAssetLicences() {
   };
   LicenseRegistry.addLicense(() async* {
     for (final MapEntry(:key, :value) in assets.entries) {
-      final text = await rootBundle.loadString(value);
+      final String text;
+      try {
+        text = await rootBundle.loadString(value);
+      } on Object {
+        continue; // one missing text must not hide the others
+      }
       yield LicenseEntryWithLineBreaks(<String>[key], text);
     }
   });
