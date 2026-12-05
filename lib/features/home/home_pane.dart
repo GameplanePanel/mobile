@@ -243,7 +243,7 @@ class _HomePaneState extends State<HomePane> {
     final tiles = <Widget>[serversTile, playersTile, ?nodesTile, ?backupsTile];
     final activity = home.activity.data?.list.take(5).toList() ?? const <J>[];
 
-    return [
+    final left = <Widget>[
       if (offline)
         GpBanner(
           kind: GpBannerKind.info,
@@ -330,6 +330,8 @@ class _HomePaneState extends State<HomePane> {
             const SizedBox(height: 8),
           ],
         ),
+    ];
+    final right = <Widget>[
       if (home.canBackups && backupRows.isNotEmpty)
         GpSectionCard(
           title: t.text('mobile.home.recent_backups'),
@@ -354,6 +356,28 @@ class _HomePaneState extends State<HomePane> {
               ),
           ],
         ),
+    ];
+    if (!widget.wide || right.isEmpty) return [...left, ...right];
+    // Tablet: two columns, the state of the fleet left, recent backups and
+    // activity right.
+    Widget column(List<Widget> children) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, w) in children.indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          w,
+        ],
+      ],
+    );
+    return [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(flex: 4, child: column(left)),
+          const SizedBox(width: 24),
+          Expanded(flex: 4, child: column(right)),
+        ],
+      ),
     ];
   }
 

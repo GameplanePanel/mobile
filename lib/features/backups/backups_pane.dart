@@ -9,6 +9,7 @@ import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
 import '../../ui/page.dart';
+import '../../ui/theme/theme.dart';
 import '../home/home_pane.dart' show backupPhase;
 import '../server/settings/cron_text.dart';
 import '../server/settings/schedule_page.dart';
@@ -57,6 +58,11 @@ class _BackupsPaneState extends State<BackupsPane> {
   final Map<_List, Loadable<J>> _data = {};
   String? _server;
   PanelSession? _session;
+
+  /// A tablet shows the chosen backup ([_openBackup], a uid) beside the
+  /// list; set by [build] from the width it gets.
+  bool _twoPane = false;
+  String? _openBackup;
 
   @override
   void didChangeDependencies() {
@@ -355,25 +361,32 @@ class _BackupsPaneState extends State<BackupsPane> {
         ?repo,
       ].join(' · '),
       tag: GpTag(label: label, tone: tone),
-      chevron: true,
-      onPressed: () => unawaited(
-        pushScreen<void>(
-          context,
-          BackupDetailsScreen(
-            backup: b,
-            cluster: item.cluster,
-            rights: BackupRights(
-              restoreExisting: item.may('backups:restore'),
-              restoreNew: item.may('backups:restore'),
-              download: item.may('backups:read'),
-              delete: item.may('backups:write'),
-            ),
-            onChanged: () => unawaited(_reload()),
-          ),
-        ),
-      ),
+      chevron: !_twoPane,
+      selected: _twoPane && _openBackup == b.at('metadata.uid').s,
+      onPressed: () {
+        if (_twoPane) {
+          setState(() => _openBackup = b.at('metadata.uid').s);
+        } else {
+          unawaited(pushScreen<void>(context, _details(item)));
+        }
+      },
     );
   }
+
+  /// The page of one backup: pushed on a phone, beside the list on a
+  /// tablet.
+  Widget _details(J item) => BackupDetailsScreen(
+    key: ValueKey(item.resource.at('metadata.uid').s),
+    backup: item.resource,
+    cluster: item.cluster,
+    rights: BackupRights(
+      restoreExisting: item.may('backups:restore'),
+      restoreNew: item.may('backups:restore'),
+      download: item.may('backups:read'),
+      delete: item.may('backups:write'),
+    ),
+    onChanged: () => unawaited(_reload()),
+  );
 
   Widget _scheduleRow(BuildContext context, J item) {
     final t = I18nScope.of(context);
@@ -437,7 +450,45 @@ class _BackupsPaneState extends State<BackupsPane> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final lists = _lists;
+      final list = lists.contains(_list) ? _list : lists.firstOrNull;
+      _twoPane = widget.wide && box.maxWidth >= 720 && list == _List.backups;
+      final page = _page(context);
+      if (!_twoPane) return page;
+      final loadable = _current!;
+      return Row(
+        children: [
+          SizedBox(width: 420, child: page),
+          Container(width: 1, color: context.colors.separator),
+          Expanded(
+            child: ListenableBuilder(
+              listenable: loadable,
+              builder: (context, _) {
+                final server = _server;
+                final rows = [
+                  for (final i in loadable.data?.items ?? const <J>[])
+                    if (server == null || i.serverName == server) i,
+                ]..sort((a, b) => _time(b).compareTo(_time(a)));
+                final open =
+                    rows
+                        .where(
+                          (i) => i.resource.at('metadata.uid').s == _openBackup,
+                        )
+                        .firstOrNull ??
+                    rows.firstOrNull;
+                if (open == null) return const SizedBox.shrink();
+                return PaneEmbed(child: _details(open));
+              },
+            ),
+          ),
+        ],
+      );
+    },
+  );
+
+  Widget _page(BuildContext context) {
     final t = I18nScope.of(context);
     final lists = _lists;
     final title = t.text('mobile.backups.title');

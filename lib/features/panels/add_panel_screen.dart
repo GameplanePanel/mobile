@@ -8,6 +8,7 @@ import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
+import '../account/shared_link_page.dart';
 import '../signin/sign_in_screen.dart';
 import 'add_panel_controller.dart';
 import 'panels_scope.dart';
@@ -47,7 +48,16 @@ class _AddPanelScreenState extends State<AddPanelScreen> {
     super.dispose();
   }
 
-  Future<void> _continue() async => _open(await _controller.submit());
+  Future<void> _continue() async {
+    // A share link pasted here opens the server it shares, without
+    // signing in (the app does not receive web links from the system).
+    final shared = SharedLink.parse(Uri.tryParse(_address.text.trim()));
+    if (shared != null) {
+      await pushScreen<void>(context, SharedLinkPage(link: shared));
+      return;
+    }
+    await _open(await _controller.submit());
+  }
 
   /// Edge build only: asks in a confirm sheet, then trusts the shown
   /// certificate for this address and continues.

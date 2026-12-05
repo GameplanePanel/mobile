@@ -5082,5 +5082,301 @@
   "mobile.dns.delete_record_body": {
     "defaultMessage": "The record is removed from the zone.",
     "description": "Mobile app: confirm text"
+  },
+  "mobile.common.copy": {
+    "defaultMessage": "Copy",
+    "description": "Mobile app: button that copies a value"
+  },
+  "mobile.mcp.title": {
+    "defaultMessage": "MCP tokens",
+    "description": "Mobile app: More: Your account row and page title"
+  },
+  "mobile.mcp.intro": {
+    "defaultMessage": "Personal tokens let an AI assistant read your panel with your rights. Each token is shown once.",
+    "description": "Mobile app: MCP tokens: text above the list"
+  },
+  "mobile.mcp.create": {
+    "defaultMessage": "Create token",
+    "description": "Mobile app: MCP tokens: button"
+  },
+  "mobile.mcp.create_title": {
+    "defaultMessage": "New MCP token",
+    "description": "Mobile app: MCP tokens: sheet title"
+  },
+  "mobile.mcp.create_body": {
+    "defaultMessage": "Name the assistant that will use it and choose when it expires.",
+    "description": "Mobile app: MCP tokens: sheet text"
+  },
+  "mobile.mcp.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: MCP tokens: field"
+  },
+  "mobile.mcp.expiry": {
+    "defaultMessage": "Expires after",
+    "description": "Mobile app: MCP tokens: section label"
+  },
+  "mobile.mcp.created_title": {
+    "defaultMessage": "Copy your token now",
+    "description": "Mobile app: MCP tokens: sheet title after create"
+  },
+  "mobile.mcp.created_body": {
+    "defaultMessage": "This is the only time the token is shown. Keep it like a password.",
+    "description": "Mobile app: MCP tokens: sheet text after create"
+  },
+  "mobile.mcp.how_to_connect": {
+    "defaultMessage": "How to connect",
+    "description": "Mobile app: MCP tokens: button and sheet title"
+  },
+  "mobile.mcp.how_to_connect_body": {
+    "defaultMessage": "Add this to the configuration of your MCP client, with your token in place.",
+    "description": "Mobile app: MCP tokens: text above the client configuration"
+  },
+  "mobile.mcp.token_placeholder": {
+    "defaultMessage": "<your token>",
+    "description": "Mobile app: MCP tokens: placeholder for the token in the configuration"
+  },
+  "mobile.mcp.empty.title": {
+    "defaultMessage": "No token yet",
+    "description": "Mobile app: MCP tokens: empty state"
+  },
+  "mobile.mcp.empty.body": {
+    "defaultMessage": "Create a token to connect an AI assistant such as Claude Desktop to this panel.",
+    "description": "Mobile app: MCP tokens: empty state text"
+  },
+  "mobile.mcp.used": {
+    "defaultMessage": "used {when}",
+    "description": "Mobile app: MCP tokens: last use"
+  },
+  "mobile.mcp.never_used": {
+    "defaultMessage": "never used",
+    "description": "Mobile app: MCP tokens: no use yet"
+  },
+  "mobile.mcp.expires": {
+    "defaultMessage": "expires {date}",
+    "description": "Mobile app: MCP tokens: expiry"
+  },
+  "mobile.mcp.revoke_title": {
+    "defaultMessage": "Revoke token {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.mcp.revoke_body": {
+    "defaultMessage": "Assistants that use it lose access at once.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.mcp.revoked": {
+    "defaultMessage": "Token {name} was revoked",
+    "description": "Mobile app: toast"
+  },
+  "mobile.sftp.title": {
+    "defaultMessage": "SFTP access",
+    "description": "Mobile app: More: Your account row and page title"
+  },
+  "mobile.sftp.address": {
+    "defaultMessage": "SFTP address",
+    "description": "Mobile app: SFTP: row"
+  },
+  "mobile.sftp.host_key": {
+    "defaultMessage": "Host key",
+    "description": "Mobile app: SFTP: row with the server host key fingerprint"
+  },
+  "mobile.sftp.sign_in_as": {
+    "defaultMessage": "Sign in as",
+    "description": "Mobile app: SFTP: section label"
+  },
+  "mobile.sftp.login_all": {
+    "defaultMessage": "Lists every server you can read, one folder each",
+    "description": "Mobile app: SFTP: what the plain username opens"
+  },
+  "mobile.sftp.login_one": {
+    "defaultMessage": "Opens straight in the files of that server",
+    "description": "Mobile app: SFTP: what username+server opens"
+  },
+  "mobile.sftp.server_placeholder": {
+    "defaultMessage": "server",
+    "description": "Mobile app: SFTP: example server name when none is known"
+  },
+  "mobile.sftp.password": {
+    "defaultMessage": "Password",
+    "description": "Mobile app: SFTP: section label"
+  },
+  "mobile.sftp.password_set": {
+    "defaultMessage": "Set",
+    "description": "Mobile app: SFTP: password state"
+  },
+  "mobile.sftp.password_none": {
+    "defaultMessage": "No password yet",
+    "description": "Mobile app: SFTP: password state"
+  },
+  "mobile.sftp.password_none_body": {
+    "defaultMessage": "Generate one, or sign in with an SSH key.",
+    "description": "Mobile app: SFTP: password state text"
+  },
+  "mobile.sftp.generate": {
+    "defaultMessage": "Generate",
+    "description": "Mobile app: SFTP: button"
+  },
+  "mobile.sftp.created": {
+    "defaultMessage": "Created {when}",
+    "description": "Mobile app: SFTP: password creation date"
+  },
+  "mobile.sftp.used": {
+    "defaultMessage": "last used {when}",
+    "description": "Mobile app: SFTP: last use"
+  },
+  "mobile.sftp.never_used": {
+    "defaultMessage": "never used",
+    "description": "Mobile app: SFTP: no use yet"
+  },
+  "mobile.sftp.generated_title": {
+    "defaultMessage": "Your new SFTP password",
+    "description": "Mobile app: SFTP: sheet title"
+  },
+  "mobile.sftp.generated_body": {
+    "defaultMessage": "This is the only time it is shown. Copy it into your SFTP client now.",
+    "description": "Mobile app: SFTP: sheet text"
+  },
+  "mobile.sftp.regenerate": {
+    "defaultMessage": "Regenerate",
+    "description": "Mobile app: SFTP: password action"
+  },
+  "mobile.sftp.regenerate_title": {
+    "defaultMessage": "Make a new password?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.sftp.regenerate_body": {
+    "defaultMessage": "The old password stops working and its sessions are closed.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.sftp.revoke": {
+    "defaultMessage": "Revoke",
+    "description": "Mobile app: SFTP: password action"
+  },
+  "mobile.sftp.revoke_title": {
+    "defaultMessage": "Revoke SFTP password?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.sftp.revoke_body": {
+    "defaultMessage": "Sign-ins with the password stop working and open sessions are closed. SSH keys keep working.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.sftp.revoked": {
+    "defaultMessage": "SFTP password revoked",
+    "description": "Mobile app: toast"
+  },
+  "mobile.sftp.keys": {
+    "defaultMessage": "SSH keys",
+    "description": "Mobile app: SFTP: section label"
+  },
+  "mobile.sftp.add_key": {
+    "defaultMessage": "Add SSH key",
+    "description": "Mobile app: SFTP: row and button"
+  },
+  "mobile.sftp.add_key_title": {
+    "defaultMessage": "Add SSH key",
+    "description": "Mobile app: SFTP: sheet title"
+  },
+  "mobile.sftp.add_key_body": {
+    "defaultMessage": "Paste the public key (the .pub file), never the private key.",
+    "description": "Mobile app: SFTP: sheet text"
+  },
+  "mobile.sftp.key_name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: SFTP: field"
+  },
+  "mobile.sftp.key_name_placeholder": {
+    "defaultMessage": "laptop",
+    "description": "Mobile app: SFTP: field placeholder"
+  },
+  "mobile.sftp.public_key": {
+    "defaultMessage": "Public key",
+    "description": "Mobile app: SFTP: field"
+  },
+  "mobile.sftp.public_key_helper": {
+    "defaultMessage": "Ed25519, ECDSA or RSA of 3072 bits or more.",
+    "description": "Mobile app: SFTP: field help"
+  },
+  "mobile.sftp.remove_key_title": {
+    "defaultMessage": "Remove SSH key {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.sftp.remove_key_body": {
+    "defaultMessage": "Sign-ins with this key stop working and its sessions are closed.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.sftp.key_removed": {
+    "defaultMessage": "Key {name} was removed",
+    "description": "Mobile app: toast"
+  },
+  "mobile.sftp.username_title": {
+    "defaultMessage": "SFTP username",
+    "description": "Mobile app: SFTP: sheet title"
+  },
+  "mobile.sftp.username_body": {
+    "defaultMessage": "The name you sign in with over SFTP.",
+    "description": "Mobile app: SFTP: sheet text"
+  },
+  "mobile.sftp.username": {
+    "defaultMessage": "Username",
+    "description": "Mobile app: SFTP: field"
+  },
+  "mobile.sftp.username_helper": {
+    "defaultMessage": "Leave empty to use your display name.",
+    "description": "Mobile app: SFTP: field help"
+  },
+  "mobile.sftp.not_enabled.title": {
+    "defaultMessage": "SFTP is off",
+    "description": "Mobile app: SFTP: state"
+  },
+  "mobile.sftp.not_enabled.body": {
+    "defaultMessage": "SFTP is not turned on for this panel’s cluster. An administrator can turn it on.",
+    "description": "Mobile app: SFTP: state text"
+  },
+  "mobile.shared.title": {
+    "defaultMessage": "Shared server",
+    "description": "Mobile app: Shared server link: page title"
+  },
+  "mobile.shared.address": {
+    "defaultMessage": "Join address",
+    "description": "Mobile app: Shared server link: row"
+  },
+  "mobile.shared.players": {
+    "defaultMessage": "Players online",
+    "description": "Mobile app: Shared server link: row"
+  },
+  "mobile.shared.panel": {
+    "defaultMessage": "Panel",
+    "description": "Mobile app: Shared server link: row"
+  },
+  "mobile.shared.start": {
+    "defaultMessage": "Start server",
+    "description": "Mobile app: Shared server link: button"
+  },
+  "mobile.shared.starting": {
+    "defaultMessage": "Starting… this can take a minute.",
+    "description": "Mobile app: Shared server link: progress text"
+  },
+  "mobile.shared.view_only": {
+    "defaultMessage": "This link can only show the server. Ask its owner to start it.",
+    "description": "Mobile app: Shared server link: view-only note"
+  },
+  "mobile.shared.stopped.title": {
+    "defaultMessage": "Stopped by its owner",
+    "description": "Mobile app: Shared server link: banner"
+  },
+  "mobile.shared.stopped.body": {
+    "defaultMessage": "A share link cannot start a server its owner stopped.",
+    "description": "Mobile app: Shared server link: banner text"
+  },
+  "mobile.shared.gone.title": {
+    "defaultMessage": "This link is not available",
+    "description": "Mobile app: Shared server link: invalid, expired or revoked"
+  },
+  "mobile.shared.gone.body": {
+    "defaultMessage": "It may have expired or been revoked. Ask the person who shared it for a new one.",
+    "description": "Mobile app: Shared server link: text"
+  },
+  "mobile.shared.no_sign_in": {
+    "defaultMessage": "You are not signed in to see this; anyone with the link sees the same.",
+    "description": "Mobile app: Shared server link: footnote"
   }
 }

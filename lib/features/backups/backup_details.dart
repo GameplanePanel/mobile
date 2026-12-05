@@ -267,7 +267,8 @@ class BackupDetailsScreen extends StatelessWidget {
       t.text('mobile.backup.restore_started', args: {'name': target}),
     );
     onChanged?.call();
-    Navigator.of(context).pop<void>();
+    // Beside the list on a tablet there is nothing to go back to.
+    if (!PaneEmbed.of(context)) Navigator.of(context).pop<void>();
   }
 
   Future<void> _createRestore(PanelSession session, String server) =>
@@ -350,6 +351,7 @@ class BackupDetailsScreen extends StatelessWidget {
     );
     if (!done || !context.mounted) return;
     onChanged?.call();
-    Navigator.of(context).pop<void>();
+    // Beside the list on a tablet there is nothing to go back to.
+    if (!PaneEmbed.of(context)) Navigator.of(context).pop<void>();
   }
 }

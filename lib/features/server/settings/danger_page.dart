@@ -146,7 +146,9 @@ class DangerZonePage extends StatelessWidget {
       ),
       success: t.text('mobile.danger.transfer.done', args: {'name': name}),
     );
-    if (done && context.mounted) Navigator.of(context).pop<void>();
+    if (done && context.mounted && !PaneEmbed.of(context)) {
+      Navigator.of(context).pop<void>();
+    }
   }
 
   Future<void> _wipe(BuildContext context) async {

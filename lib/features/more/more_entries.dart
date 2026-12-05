@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../ui/components/components.dart';
+import '../account/mcp_tokens_page.dart';
+import '../account/sftp_page.dart';
 import '../admin/audit_page.dart';
 import '../admin/clusters_page.dart';
 import '../admin/dns_page.dart';
@@ -113,5 +115,22 @@ List<MoreEntry> adminEntries(PanelSession session) {
         titleId: 'mobile.dns.title',
         build: (_) => const DnsZonesPage(),
       ),
+    // Your account: every signed-in user. The panel has no list-level
+    // answer for `sftp.connect`, so SFTP access shows for everyone, as in
+    // the dashboard; the page says when SFTP is off.
+    MoreEntry(
+      id: 'sftp',
+      group: MoreGroup.account,
+      icon: GpIcons.folder,
+      titleId: 'mobile.sftp.title',
+      build: (_) => const SftpAccessPage(),
+    ),
+    MoreEntry(
+      id: 'mcp-tokens',
+      group: MoreGroup.account,
+      icon: GpIcons.key,
+      titleId: 'mobile.mcp.title',
+      build: (_) => const McpTokensPage(),
+    ),
   ];
 }
