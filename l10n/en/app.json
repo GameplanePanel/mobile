@@ -4459,10 +4459,6 @@
     "defaultMessage": "Problem",
     "description": "Mobile app: Modules: source state"
   },
-  "mobile.modules.sources_dashboard": {
-    "defaultMessage": "Add a source or upload a module file in the dashboard.",
-    "description": "Mobile app: Modules: note"
-  },
   "mobile.modules.delete_source_title": {
     "defaultMessage": "Delete source {name}?",
     "description": "Mobile app: Modules: confirm"
@@ -5614,5 +5610,125 @@
   "mobile.tunnel.remote_port_value": {
     "defaultMessage": "Remote port {port}",
     "description": "Mobile app: Networking: port mapping row"
+  },
+  "mobile.modules.create_server": {
+    "defaultMessage": "Create a server with it",
+    "description": "Mobile app: Module page: button"
+  },
+  "mobile.modules.add_source.title": {
+    "defaultMessage": "Add source",
+    "description": "Mobile app: Module sources: button and page title"
+  },
+  "mobile.modules.add_source.save": {
+    "defaultMessage": "Add source",
+    "description": "Mobile app: Add source: button"
+  },
+  "mobile.modules.add_source.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.name_invalid": {
+    "defaultMessage": "Lowercase letters, digits and -",
+    "description": "Mobile app: Add source: field error"
+  },
+  "mobile.modules.add_source.kind": {
+    "defaultMessage": "Kind",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.kind_oci": {
+    "defaultMessage": "OCI registry",
+    "description": "Mobile app: Add source: kind"
+  },
+  "mobile.modules.add_source.kind_git": {
+    "defaultMessage": "Git repository",
+    "description": "Mobile app: Add source: kind"
+  },
+  "mobile.modules.add_source.kind_http": {
+    "defaultMessage": "HTTP archive",
+    "description": "Mobile app: Add source: kind"
+  },
+  "mobile.modules.add_source.url": {
+    "defaultMessage": "Address",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.modules": {
+    "defaultMessage": "Modules",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.modules_helper": {
+    "defaultMessage": "The module names in the registry, separated by commas.",
+    "description": "Mobile app: Add source: field help"
+  },
+  "mobile.modules.add_source.ref": {
+    "defaultMessage": "Branch or tag",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.sub_path": {
+    "defaultMessage": "Folder",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.secret": {
+    "defaultMessage": "Credentials secret",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.secret_none": {
+    "defaultMessage": "None",
+    "description": "Mobile app: Add source: field placeholder"
+  },
+  "mobile.modules.add_source.secret_helper": {
+    "defaultMessage": "The name of a Secret in the panel’s namespace, for a private source.",
+    "description": "Mobile app: Add source: field help"
+  },
+  "mobile.modules.add_source.refresh": {
+    "defaultMessage": "Read again every",
+    "description": "Mobile app: Add source: field"
+  },
+  "mobile.modules.add_source.refresh_helper": {
+    "defaultMessage": "A duration such as 30m or 1h.",
+    "description": "Mobile app: Add source: field help"
+  },
+  "mobile.modules.add_source.added": {
+    "defaultMessage": "Source {name} was added",
+    "description": "Mobile app: toast"
+  },
+  "mobile.modules.upload.title": {
+    "defaultMessage": "Upload module file",
+    "description": "Mobile app: Module sources: action"
+  },
+  "mobile.modules.upload.bundles": {
+    "defaultMessage": "Module bundles",
+    "description": "Mobile app: file picker type label"
+  },
+  "mobile.modules.upload.choose_source": {
+    "defaultMessage": "Upload to which source?",
+    "description": "Mobile app: Upload module: picker title"
+  },
+  "mobile.modules.upload.no_source.title": {
+    "defaultMessage": "Make an upload source?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.modules.upload.no_source.body": {
+    "defaultMessage": "Uploaded modules live in a source of their own. The app makes one called uploads.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.modules.upload.no_source.action": {
+    "defaultMessage": "Make it",
+    "description": "Mobile app: confirm button"
+  },
+  "mobile.modules.upload.confirm_title": {
+    "defaultMessage": "Upload {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.modules.upload.confirm_body": {
+    "defaultMessage": "{name} {version} for {game} ({size}) goes to the source {source}. Then install it from the catalog.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.modules.upload.action": {
+    "defaultMessage": "Upload",
+    "description": "Mobile app: confirm button"
+  },
+  "mobile.modules.upload.done": {
+    "defaultMessage": "{name} was uploaded",
+    "description": "Mobile app: toast"
   }
 }

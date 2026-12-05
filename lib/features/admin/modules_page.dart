@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
+import '../../core/api/errors.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
 import '../../ui/page.dart';
+import '../create/create_server_flow.dart';
+import '../home/home_shell.dart';
 import '../session/session.dart';
 import 'admin_common.dart';
+import 'module_source_actions.dart';
 
 /// "Modules" (role permission `modules:read`): the game templates of every
 /// module source (`GET /modules/catalog`) with search and state chips; a
@@ -251,6 +255,12 @@ class ModulePage extends StatelessWidget {
                 ),
             ],
           ),
+          if (installed && _canCreate(context))
+            GpButton(
+              label: t.text('mobile.modules.create_server'),
+              kind: GpButtonKind.secondary,
+              onPressed: () => unawaited(_createServer(context)),
+            ),
           if (manage && !installed)
             GpButton(
               label: t.text('mobile.modules.install'),
@@ -273,6 +283,30 @@ class ModulePage extends StatelessWidget {
               body: t.text('mobile.modules.read_only'),
             ),
         ],
+      ),
+    );
+  }
+
+  static bool _canCreate(BuildContext context) {
+    final perms = SessionScope.of(context).perms;
+    return perms.any('servers:create') || perms.any('servers:write');
+  }
+
+  /// The New server flow with this module's template chosen.
+  Future<void> _createServer(BuildContext context) async {
+    final shell = ShellScope.maybeOf(context);
+    await pushScreen<void>(
+      context,
+      CreateServerFlow(
+        existing: shell?.servers.items ?? const [],
+        initialTemplate: module['name'].s,
+        onCreated: (item) {
+          unawaited(shell?.servers.refresh());
+          if (context.mounted) {
+            Navigator.of(context).popUntil((r) => r.isFirst);
+          }
+          shell?.openServer(item);
+        },
       ),
     );
   }
@@ -415,7 +449,8 @@ class ModulePage extends StatelessWidget {
 }
 
 /// Where modules come from (`GET /modules/sources`): kind, address, last
-/// sync and state; with `modules:manage` a source can be deleted.
+/// sync and state; with `modules:manage` Add source, Upload module file
+/// and delete a source.
 class ModuleSourcesPage extends StatelessWidget {
   const ModuleSourcesPage({required this.manage, super.key});
 
@@ -434,9 +469,24 @@ class ModuleSourcesPage extends StatelessWidget {
     return LoadedPage(
       title: t.text('mobile.modules.sources'),
       fetch: (c) => c.call('GET', '/modules/sources'),
+      fab: (context, data, reload) => manage
+          ? GpFab(
+              icon: GpIcons.plus,
+              label: t.text('mobile.modules.add_source.title'),
+              onPressed: () => unawaited(_add(context, reload)),
+            )
+          : null,
+      action: (context, reload) => manage
+          ? GpBarAction(
+              icon: GpIcons.upload,
+              label: t.text('mobile.modules.upload.title'),
+              onPressed: () => unawaited(_upload(context, reload)),
+            )
+          : null,
       builder: (context, data, reload) {
         final sources = rowsOf(data);
         return GpListBody(
+          fab: manage,
           onRefresh: reload,
           children: [
             if (sources.isEmpty)
@@ -478,11 +528,35 @@ class ModuleSourcesPage extends StatelessWidget {
                     ),
                 ],
               ),
-            if (manage) Text(t.text('mobile.modules.sources_dashboard')),
           ],
         );
       },
     );
+  }
+
+  Future<void> _add(
+    BuildContext context,
+    Future<void> Function() reload,
+  ) async {
+    await pushScreen<void>(context, const AddModuleSourcePage());
+    await reload();
+  }
+
+  Future<void> _upload(
+    BuildContext context,
+    Future<void> Function() reload,
+  ) async {
+    final session = SessionScope.read(context);
+    final List<J> sources;
+    try {
+      sources = rowsOf(await session.client.call('GET', '/modules/sources'));
+    } on PanelException catch (e) {
+      await session.handle(e);
+      if (context.mounted && e is! SignedOut) showErrorToast(context, e);
+      return;
+    }
+    if (!context.mounted) return;
+    await uploadModuleBundle(context, sources, reload);
   }
 
   static bool _ready(J s) {

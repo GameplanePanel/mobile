@@ -38,8 +38,13 @@ class CreateServerFlow extends StatefulWidget {
   const CreateServerFlow({
     required this.existing,
     required this.onCreated,
+    this.initialTemplate,
     super.key,
   });
+
+  /// The template to start with ("Create a server with it" on a module):
+  /// chosen as soon as the places that offer it are read.
+  final String? initialTemplate;
 
   /// Servers already known, to say a name is taken before asking the
   /// panel.
@@ -107,7 +112,18 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
   }
 
   void _changed() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    final first = widget.initialTemplate;
+    if (first != null &&
+        _template == null &&
+        _placements.data != null &&
+        _placements.data!.any(
+          (p) => p.templates.any((t) => t['metadata']['name'].s == first),
+        )) {
+      _pickTemplate(first);
+      return;
+    }
+    setState(() {});
   }
 
   @override

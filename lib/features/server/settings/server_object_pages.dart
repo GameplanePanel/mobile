@@ -534,8 +534,7 @@ class _HealthChecksPageState extends State<HealthChecksPage>
   }
 
   Map<String, Object?> get _probes => {
-    for (final k in _probeKinds)
-      if (_value(k) case final v?) k: v,
+    for (final k in _probeKinds) k: ?_value(k),
   };
 
   bool get _dirty {
