@@ -20,7 +20,7 @@
     "description": "Mobile app: the panel replied with a server error that is not a Gameplane error, such as a proxy error page"
   },
   "mobile.error.server_not_found": {
-    "defaultMessage": "This server does not exist or you no longer have access to it.",
+    "defaultMessage": "This server does not exist any more, or you can no longer see it.",
     "description": "Mobile app: a per-server route answered 404, which the panel uses for a missing server and a hidden one alike"
   },
   "mobile.error.action_forbidden": {
@@ -220,11 +220,11 @@
     "description": "Mobile app: Servers screen: warning banner body when one cluster did not answer; its servers show Unknown"
   },
   "mobile.servers.partial.title": {
-    "defaultMessage": "Partial list",
+    "defaultMessage": "Some servers could not be listed",
     "description": "Mobile app: Servers screen: warning banner title when the panel could not list every server and names no cluster"
   },
   "mobile.servers.partial.body": {
-    "defaultMessage": "Some servers may be missing from this list.",
+    "defaultMessage": "The panel answered with part of the list. Pull down to try again.",
     "description": "Mobile app: Servers screen: warning banner body when the panel could not list every server and names no cluster"
   },
   "mobile.servers.offline.title": {
@@ -240,7 +240,7 @@
     "description": "Mobile app: Servers screen: empty state title"
   },
   "mobile.servers.empty.body": {
-    "defaultMessage": "Servers you can see on this panel show up here. Create servers in the panel on the web.",
+    "defaultMessage": "Servers you can see on this panel show up here.",
     "description": "Mobile app: Servers screen: empty state body"
   },
   "mobile.time.updated_just_now": {
@@ -428,7 +428,7 @@
     "description": "Mobile app: Panels screen: screen reader label of the remove button of a panel"
   },
   "mobile.panels.note": {
-    "defaultMessage": "Removing a panel signs you out of it on this phone. The panel itself does not change.",
+    "defaultMessage": "Tap a panel to switch to it. Removing a panel signs you out of it on this phone; the panel itself does not change.",
     "description": "Mobile app: Panels screen: note under the list"
   },
   "mobile.panels.add": {
@@ -508,7 +508,7 @@
     "description": "Mobile app: Servers: screen reader label of a loading placeholder row"
   },
   "mobile.servers.no_match.title": {
-    "defaultMessage": "No servers match",
+    "defaultMessage": "No server matches",
     "description": "Mobile app: Servers: title when the search and filters match nothing"
   },
   "mobile.servers.no_match.body_filters": {
@@ -516,7 +516,7 @@
     "description": "Mobile app: Servers: body when the filters match nothing"
   },
   "mobile.servers.no_match.body_query": {
-    "defaultMessage": "Nothing matches \"{query}\" with these filters.",
+    "defaultMessage": "Nothing matches \"{query}\". Check the spelling or clear the search.",
     "description": "Mobile app: Servers: body when the search text and filters match nothing"
   },
   "mobile.servers.filter.state": {
@@ -584,7 +584,7 @@
     "description": "Mobile app: Server: button that wakes a sleeping server"
   },
   "mobile.server.gone.title": {
-    "defaultMessage": "This server is not available",
+    "defaultMessage": "Not found or no access",
     "description": "Mobile app: Server: title when the server does not exist or the user may not see it any more"
   },
   "mobile.server.sleeping.title": {
@@ -816,7 +816,7 @@
     "description": "Mobile app: Console: title when the server is stopped, sleeping or still starting"
   },
   "mobile.console.not_running.body": {
-    "defaultMessage": "Start the server to use the console.",
+    "defaultMessage": "The console opens when the server runs. Start it on Overview.",
     "description": "Mobile app: Console: body when the server is not running"
   },
   "mobile.console.none.title": {
@@ -860,11 +860,11 @@
     "description": "Mobile app: Logs: note next to Live"
   },
   "mobile.logs.history_only": {
-    "defaultMessage": "History only",
+    "defaultMessage": "Recent logs",
     "description": "Mobile app: Logs: state when only past lines are shown"
   },
   "mobile.logs.history_note": {
-    "defaultMessage": "Live view is not allowed",
+    "defaultMessage": "Pull down for newer lines",
     "description": "Mobile app: Logs: note when the user may read history but not the live stream"
   },
   "mobile.logs.history_note_stopped": {
@@ -876,11 +876,11 @@
     "description": "Mobile app: Logs: button that loads the previous page of history"
   },
   "mobile.logs.empty.title": {
-    "defaultMessage": "No log lines yet",
+    "defaultMessage": "No logs yet",
     "description": "Mobile app: Logs: title when there are no lines"
   },
   "mobile.logs.empty.body_live": {
-    "defaultMessage": "New lines show up here as the server writes them.",
+    "defaultMessage": "Lines show up here as soon as the server writes some.",
     "description": "Mobile app: Logs: body of the empty state of a live view"
   },
   "mobile.logs.empty.body": {
@@ -888,11 +888,11 @@
     "description": "Mobile app: Logs: body of the empty state of history"
   },
   "mobile.logs.no_matches.title": {
-    "defaultMessage": "No matches",
+    "defaultMessage": "No line matches",
     "description": "Mobile app: Logs: title when the search finds nothing"
   },
   "mobile.logs.no_matches.body": {
-    "defaultMessage": "No line contains \"{query}\".",
+    "defaultMessage": "Nothing in the last {n} lines matches \"{query}\".",
     "description": "Mobile app: Logs: body when the search finds nothing"
   },
   "mobile.players.online": {
@@ -916,11 +916,11 @@
     "description": "Mobile app: Players: line when the game cannot tell how many are online"
   },
   "mobile.players.count_only.title": {
-    "defaultMessage": "Only the count is shown",
+    "defaultMessage": "You cannot see who is online",
     "description": "Mobile app: Players: title when the user may see how many players are online but not who"
   },
   "mobile.players.count_only.body": {
-    "defaultMessage": "You can see how many players are online, not who they are.",
+    "defaultMessage": "Your access shows the number of players, not their names.",
     "description": "Mobile app: Players: body when only the count is allowed"
   },
   "mobile.players.empty.title": {
@@ -928,7 +928,7 @@
     "description": "Mobile app: Players: title when no player is online"
   },
   "mobile.players.empty.body": {
-    "defaultMessage": "Players show up here when they join.",
+    "defaultMessage": "Players show up here when they join. The list updates by itself.",
     "description": "Mobile app: Players: body when no player is online"
   },
   "mobile.players.not_running.title": {
@@ -936,11 +936,11 @@
     "description": "Mobile app: Players: title when the server is not running"
   },
   "mobile.players.not_running.body": {
-    "defaultMessage": "Players can be seen once the server is running.",
+    "defaultMessage": "Players show up here when the server runs.",
     "description": "Mobile app: Players: body when the server is not running"
   },
   "mobile.players.read_only": {
-    "defaultMessage": "You can see who is online but not moderate them.",
+    "defaultMessage": "You can see who is online but not kick or ban",
     "description": "Mobile app: Players: note when the user may not kick or ban"
   },
   "mobile.players.actions_for": {
@@ -972,11 +972,11 @@
     "description": "Mobile app: Players: title of the sheet that asks before kick"
   },
   "mobile.players.confirm_kick.body": {
-    "defaultMessage": "They are disconnected and can join again.",
-    "description": "Mobile app: Players: body of the sheet that asks before kick"
+    "defaultMessage": "{name} is disconnected from {server} and can join again.",
+    "description": "Mobile app: Players: body of the kick confirm sheet; {name} is the player, {server} the server name"
   },
   "mobile.players.confirm_kick.action": {
-    "defaultMessage": "Kick",
+    "defaultMessage": "Kick player",
     "description": "Mobile app: Players: confirm button of the kick sheet"
   },
   "mobile.players.toast_kick": {
@@ -992,11 +992,11 @@
     "description": "Mobile app: Players: title of the sheet that asks before ban"
   },
   "mobile.players.confirm_ban.body": {
-    "defaultMessage": "They are disconnected and cannot join again until unbanned.",
-    "description": "Mobile app: Players: body of the sheet that asks before ban"
+    "defaultMessage": "{name} is disconnected from {server} and cannot join until someone unbans them.",
+    "description": "Mobile app: Players: body of the ban confirm sheet; {name} is the player, {server} the server name"
   },
   "mobile.players.confirm_ban.action": {
-    "defaultMessage": "Ban",
+    "defaultMessage": "Ban player",
     "description": "Mobile app: Players: confirm button of the ban sheet"
   },
   "mobile.players.toast_ban": {
@@ -1012,11 +1012,11 @@
     "description": "Mobile app: Players: title of the sheet that asks before unban"
   },
   "mobile.players.confirm_unban.body": {
-    "defaultMessage": "They can join the server again.",
-    "description": "Mobile app: Players: body of the sheet that asks before unban"
+    "defaultMessage": "They can join {server} again.",
+    "description": "Mobile app: Players: body of the unban confirm sheet; {server} is the server name"
   },
   "mobile.players.confirm_unban.action": {
-    "defaultMessage": "Unban",
+    "defaultMessage": "Unban player",
     "description": "Mobile app: Players: confirm button of the unban sheet"
   },
   "mobile.players.toast_unban": {
@@ -1032,7 +1032,7 @@
     "description": "Mobile app: Players: title when the ban list is empty"
   },
   "mobile.players.nobody_banned.body": {
-    "defaultMessage": "Banned players show up here.",
+    "defaultMessage": "Players you ban show up here, and you can unban them.",
     "description": "Mobile app: Players: body when the ban list is empty"
   },
   "mobile.backups.back_up_now": {
@@ -1040,7 +1040,7 @@
     "description": "Mobile app: Backups: button that starts a manual backup"
   },
   "mobile.backups.running_button": {
-    "defaultMessage": "Backup running",
+    "defaultMessage": "Backup running…",
     "description": "Mobile app: Backups: disabled button while a backup runs"
   },
   "mobile.backups.confirm.title": {
@@ -1048,11 +1048,11 @@
     "description": "Mobile app: Backups: title of the sheet that asks before a manual backup"
   },
   "mobile.backups.confirm.body": {
-    "defaultMessage": "A backup of the server is made to the same destination as before. Players can stay online.",
+    "defaultMessage": "The backup goes where the last backup went. The server keeps running.",
     "description": "Mobile app: Backups: body of the sheet that asks before a manual backup"
   },
   "mobile.backups.confirm.action": {
-    "defaultMessage": "Back up now",
+    "defaultMessage": "Start backup",
     "description": "Mobile app: Backups: confirm button of the manual backup sheet"
   },
   "mobile.backups.toast_started": {
@@ -1486,5 +1486,121 @@
   "mobile.widget.setup.signed_out.open": {
     "defaultMessage": "Open Gameplane",
     "description": "Mobile app: widget setup: button that opens the app when no panel is signed in"
+  },
+  "mobile.servers.empty.dashboard.title": {
+    "defaultMessage": "Done in the dashboard",
+    "description": "Mobile app: Servers screen: title of the note under the empty state"
+  },
+  "mobile.servers.empty.dashboard.body": {
+    "defaultMessage": "Create a server in your panel in a browser. It then shows up here.",
+    "description": "Mobile app: Servers screen: body of the note under the empty state; servers are created in the dashboard"
+  },
+  "mobile.servers.clear_search": {
+    "defaultMessage": "Clear search",
+    "description": "Mobile app: Servers: button of the no results state that empties the search field"
+  },
+  "mobile.servers.results": {
+    "defaultMessage": "{n, plural, one {# result} other {# results}}",
+    "description": "Mobile app: Servers: how many servers match the search text, for example \"2 results\""
+  },
+  "mobile.servers.count_shown": {
+    "defaultMessage": "{n, plural, one {# server shown} other {# servers shown}}",
+    "description": "Mobile app: Servers: how many servers the partial list shows, for example \"3 servers shown\""
+  },
+  "mobile.server.progress.starting": {
+    "defaultMessage": "Starting…",
+    "description": "Mobile app: Server Overview: title of the progress card while the server starts"
+  },
+  "mobile.server.progress.stopping": {
+    "defaultMessage": "Stopping…",
+    "description": "Mobile app: Server Overview: title of the progress card while the server stops"
+  },
+  "mobile.server.progress.starting_body": {
+    "defaultMessage": "The game is loading its world. This can take a minute.",
+    "description": "Mobile app: Server Overview: line of the progress card while the server starts"
+  },
+  "mobile.server.progress.stopping_body": {
+    "defaultMessage": "The game saves its world and shuts down. This can take a minute.",
+    "description": "Mobile app: Server Overview: line of the progress card while the server stops"
+  },
+  "mobile.server.progress.seconds": {
+    "defaultMessage": "{n} s",
+    "description": "Mobile app: Server Overview: seconds since the server began to start or stop, for example \"20 s\""
+  },
+  "mobile.server.progress.minutes": {
+    "defaultMessage": "{n} min",
+    "description": "Mobile app: Server Overview: minutes since the server began to start or stop, for example \"2 min\""
+  },
+  "mobile.server.back_to_servers": {
+    "defaultMessage": "Back to servers",
+    "description": "Mobile app: button of the \"Not found or no access\" screen; goes back to the server list"
+  },
+  "mobile.stream.offline": {
+    "defaultMessage": "Offline",
+    "description": "Mobile app: Console: state in the status strip when the server does not run"
+  },
+  "mobile.console.not_running.note": {
+    "defaultMessage": "Server not running",
+    "description": "Mobile app: Console: note on the right of the status strip when the server does not run"
+  },
+  "mobile.stream.lines_missed": {
+    "defaultMessage": "Lines may be missed",
+    "description": "Mobile app: Console: note on the right of the status strip while the stream reconnects"
+  },
+  "mobile.stream.gap_line": {
+    "defaultMessage": "— Reconnected {time}. Some lines may be missing. —",
+    "description": "Mobile app: Console: line in the output where the stream reconnected; {time} is the time of the reconnect, such as 18:41:58"
+  },
+  "mobile.logs.matches": {
+    "defaultMessage": "{n, plural, one {# match} other {# matches}}",
+    "description": "Mobile app: Logs: note in the status strip, how many shown lines contain the search text"
+  },
+  "mobile.logs.no_match_note": {
+    "defaultMessage": "No match",
+    "description": "Mobile app: Logs: note in the status strip when no shown line contains the search text"
+  },
+  "mobile.logs.new_lines": {
+    "defaultMessage": "{n, plural, one {# new line} other {# new lines}}",
+    "description": "Mobile app: Logs: lines that came in while paused; also the button that jumps to them"
+  },
+  "mobile.players.ban_reason": {
+    "defaultMessage": "Reason (optional)",
+    "description": "Mobile app: Players: label of the optional reason field of the ban confirm sheet"
+  },
+  "mobile.players.ban_reason_hint": {
+    "defaultMessage": "Shown in the ban list",
+    "description": "Mobile app: Players: placeholder of the optional ban reason field"
+  },
+  "mobile.players.unban": {
+    "defaultMessage": "Unban",
+    "description": "Mobile app: Players: text button on a row of the banned list"
+  },
+  "mobile.players.banned_count": {
+    "defaultMessage": "{n, plural, one {# banned player} other {# banned players}}",
+    "description": "Mobile app: Players: line above the banned list"
+  },
+  "mobile.backups.confirm.body_destination": {
+    "defaultMessage": "The backup goes to {destination}, where the last backup went. The server keeps running.",
+    "description": "Mobile app: Backups: body of the confirm sheet; {destination} is the backup destination of the last backup"
+  },
+  "mobile.backups.status_running_label": {
+    "defaultMessage": "Running",
+    "description": "Mobile app: Backups: status on the right of a running backup"
+  },
+  "mobile.backups.read_only": {
+    "defaultMessage": "You can see backups but not start one",
+    "description": "Mobile app: Backups: notice at the bottom without the right to start a backup"
+  },
+  "mobile.backups.started_now": {
+    "defaultMessage": "Started just now",
+    "description": "Mobile app: Backups: second line of a running backup"
+  },
+  "mobile.backups.started_minutes": {
+    "defaultMessage": "{n, plural, one {Started # min ago} other {Started # min ago}}",
+    "description": "Mobile app: Backups: second line of a running backup"
+  },
+  "mobile.backups.started_at": {
+    "defaultMessage": "Started {when}",
+    "description": "Mobile app: Backups: second line of a running backup; {when} is like \"Today 16:00\""
   }
 }

@@ -15,33 +15,62 @@ import 'players_controller.dart';
 /// `players.count`, `players.kick`, `players.ban`, `players.bans`,
 /// `players.unban`).
 class PlayersTab extends StatelessWidget {
-  const PlayersTab({required this.controller, required this.toast, super.key});
+  const PlayersTab({
+    required this.controller,
+    required this.toast,
+    required this.serverName,
+    super.key,
+  });
 
   final PlayersController controller;
   final GpToastController toast;
+
+  /// Named in the confirm sheets ("Alex is disconnected from mc-survival").
+  final String serverName;
 
   Future<void> _moderate(
     BuildContext context,
     ModerationAction action,
     OnlinePlayer player, {
     bool confirm = true,
+    String? reason,
   }) async {
     final key = action.name;
+    var why = reason;
     if (confirm) {
-      final ok = await showConfirmSheet(
-        context,
-        title: context.t('mobile.players.confirm_$key.title', {
-          'name': player.name,
-        }),
-        body: context.t('mobile.players.confirm_$key.body'),
-        confirmLabel: context.t('mobile.players.confirm_$key.action'),
-        confirmKind: action == ModerationAction.unban
-            ? GpButtonKind.primary
-            : GpButtonKind.danger,
-      );
-      if (!ok || !context.mounted) return;
+      final reasonField = action == ModerationAction.ban
+          ? TextEditingController()
+          : null;
+      try {
+        final ok = await showConfirmSheet(
+          context,
+          title: context.t('mobile.players.confirm_$key.title', {
+            'name': player.name,
+          }),
+          body: context.t('mobile.players.confirm_$key.body', {
+            'name': player.name,
+            'server': serverName,
+          }),
+          confirmLabel: context.t('mobile.players.confirm_$key.action'),
+          confirmKind: action == ModerationAction.unban
+              ? GpButtonKind.primary
+              : GpButtonKind.danger,
+          extra: reasonField == null
+              ? null
+              : GpTextField(
+                  label: context.t('mobile.players.ban_reason'),
+                  placeholder: context.t('mobile.players.ban_reason_hint'),
+                  controller: reasonField,
+                ),
+        );
+        if (!ok || !context.mounted) return;
+        final text = reasonField?.text.trim() ?? '';
+        why = text.isEmpty ? null : text;
+      } finally {
+        reasonField?.dispose();
+      }
     }
-    final outcome = await controller.moderate(action, player);
+    final outcome = await controller.moderate(action, player, reason: why);
     if (!context.mounted) return;
     final failed = outcome.error != null;
     toast.show(
@@ -55,8 +84,9 @@ class PlayersTab extends StatelessWidget {
         error: failed,
         actionLabel: failed ? context.t('mobile.common.retry') : null,
         onAction: failed
-            ? () =>
-                  unawaited(_moderate(context, action, player, confirm: false))
+            ? () => unawaited(
+                _moderate(context, action, player, confirm: false, reason: why),
+              )
             : null,
       ),
     );
@@ -82,12 +112,15 @@ class PlayersTab extends StatelessWidget {
       final t = I18nScope.of(context);
       final ctl = controller;
       if (!ctl.serverRunning) {
-        return _Centered(
-          child: GpEmptyState(
-            icon: GpIcons.users,
-            title: context.t('mobile.players.not_running.title'),
-            body: context.t('mobile.players.not_running.body'),
-          ),
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(24, 88, 24, 24),
+          children: [
+            GpEmptyState(
+              icon: GpIcons.users,
+              title: context.t('mobile.players.not_running.title'),
+              body: context.t('mobile.players.not_running.body'),
+            ),
+          ],
         );
       }
       final error = ctl.error;
@@ -120,18 +153,31 @@ class PlayersTab extends StatelessWidget {
         else if (list != null)
           ..._online(context, list),
       ];
-      return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-        itemCount: children.length,
-        itemBuilder: (context, i) => children[i],
-        separatorBuilder: (context, i) => const SizedBox(height: 12),
+      final readOnly =
+          !ctl.showBanned &&
+          ctl.canRoster &&
+          !(ctl.canKick || ctl.canBan) &&
+          controller.online.isNotEmpty;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+              itemCount: children.length,
+              itemBuilder: (context, i) => children[i],
+              separatorBuilder: (context, i) => const SizedBox(height: 12),
+            ),
+          ),
+          if (readOnly)
+            GpNoticeBar(text: context.t('mobile.players.read_only')),
+        ],
       );
     },
   );
 
   List<Widget> _online(BuildContext context, PlayerList list) {
     final t = I18nScope.of(context);
-    final c = context.colors;
     final count = list.onlineKnown
         ? (list.maxKnown
               ? context.t('mobile.players.count_of', {
@@ -141,22 +187,17 @@ class PlayersTab extends StatelessWidget {
               : context.t('mobile.players.count', {'n': list.online}))
         : context.t('mobile.players.count_unknown');
     final updated = controller.fetchedAt == null
-        ? ''
+        ? null
         : updatedAgo(t, controller.fetchedAt!);
-    final header = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        children: [
-          Text(count, style: GpText.caption.copyWith(color: c.muted)),
-          const Spacer(),
-          Text(updated, style: GpText.caption.copyWith(color: c.muted)),
-        ],
-      ),
-    );
     if (!controller.canRoster) {
       return [
-        header,
-        GpNoticeCard(
+        _CountTile(
+          value: list.onlineKnown
+              ? playersText(list.online, list.maxKnown ? list.max : null)
+              : '–',
+        ),
+        const SizedBox(height: 28),
+        GpEmptyState(
           icon: GpIcons.eye,
           title: context.t('mobile.players.count_only.title'),
           body: context.t('mobile.players.count_only.body'),
@@ -166,20 +207,17 @@ class PlayersTab extends StatelessWidget {
     final players = controller.online;
     if (players.isEmpty) {
       return [
-        header,
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
-          child: GpEmptyState(
-            icon: GpIcons.users,
-            title: context.t('mobile.players.empty.title'),
-            body: context.t('mobile.players.empty.body'),
-          ),
+        const SizedBox(height: 44),
+        GpEmptyState(
+          icon: GpIcons.users,
+          title: context.t('mobile.players.empty.title'),
+          body: context.t('mobile.players.empty.body'),
         ),
       ];
     }
     final moderate = controller.canKick || controller.canBan;
     return [
-      header,
+      _ListMeta(start: count, end: updated),
       _Card(
         children: [
           for (final p in players)
@@ -196,31 +234,26 @@ class PlayersTab extends StatelessWidget {
             ),
         ],
       ),
-      if (!moderate)
-        Text(
-          context.t('mobile.players.read_only'),
-          style: GpText.small.copyWith(color: c.muted),
-        ),
     ];
   }
 
   List<Widget> _banned(BuildContext context) {
     final banned = controller.banned;
-    final c = context.colors;
     if (banned == null) return const [_Skeleton()];
     if (banned.isEmpty) {
       return [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
-          child: GpEmptyState(
-            icon: GpIcons.ban,
-            title: context.t('mobile.players.nobody_banned.title'),
-            body: context.t('mobile.players.nobody_banned.body'),
-          ),
+        const SizedBox(height: 44),
+        GpEmptyState(
+          icon: GpIcons.ban,
+          title: context.t('mobile.players.nobody_banned.title'),
+          body: context.t('mobile.players.nobody_banned.body'),
         ),
       ];
     }
     return [
+      _ListMeta(
+        start: context.t('mobile.players.banned_count', {'n': banned.length}),
+      ),
       _Card(
         children: [
           for (final b in banned)
@@ -231,6 +264,7 @@ class PlayersTab extends StatelessWidget {
               menuLabel: controller.canUnban
                   ? context.t('mobile.players.unban_player', {'name': b.name})
                   : null,
+              actionText: context.t('mobile.players.unban'),
               onMenu: controller.canUnban
                   ? () => unawaited(
                       _moderate(
@@ -243,8 +277,6 @@ class PlayersTab extends StatelessWidget {
                       ),
                     )
                   : null,
-              menuIcon: GpIcons.userX,
-              menuColor: c.accent,
             ),
         ],
       ),
@@ -252,18 +284,84 @@ class PlayersTab extends StatelessWidget {
   }
 }
 
-class _Centered extends StatelessWidget {
-  const _Centered({required this.child});
+/// The muted line above a list: "14 of 20 online" in bold and "Updated
+/// just now".
+class _ListMeta extends StatelessWidget {
+  const _ListMeta({required this.start, this.end});
 
-  final Widget child;
+  final String start;
+  final String? end;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: child,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              start,
+              style: GpText.chip.copyWith(
+                color: c.muted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          if (end != null)
+            Text(end!, style: GpText.small.copyWith(color: c.muted)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The Players stat tile of the Overview, for an access that shows only
+/// the count.
+class _CountTile extends StatelessWidget {
+  const _CountTile({required this.value});
+
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final label = context.t('mobile.server.players');
+    final sub = context.t('mobile.server.players_online');
+    return Semantics(
+      container: true,
+      label: context.t('mobile.server.stat_label', {
+        'label': label,
+        'value': value,
+        'sub': sub,
+      }),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+          border: Border.all(color: c.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                GpIcon(GpIcons.users, color: c.muted, size: 16),
+                const SizedBox(width: 6),
+                Text(label, style: GpText.chip.copyWith(color: c.muted)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(value, style: GpText.statValue.copyWith(color: c.foreground)),
+            const SizedBox(height: 6),
+            Text(sub, style: GpText.tiny.copyWith(color: c.muted)),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _Skeleton extends StatelessWidget {
@@ -314,8 +412,7 @@ class _PlayerRow extends StatelessWidget {
     required this.busy,
     required this.menuLabel,
     required this.onMenu,
-    this.menuIcon = GpIcons.more,
-    this.menuColor,
+    this.actionText,
   });
 
   final String name;
@@ -323,16 +420,18 @@ class _PlayerRow extends StatelessWidget {
   final bool busy;
   final String? menuLabel;
   final VoidCallback? onMenu;
-  final GpIcons menuIcon;
-  final Color? menuColor;
+
+  /// A text button ("Unban") in place of the ⋮ button.
+  final String? actionText;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final initials = initialsOf('', name);
+    final trailing = busy || onMenu != null;
     return Container(
-      constraints: const BoxConstraints(minHeight: 68),
-      padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
+      constraints: BoxConstraints(minHeight: trailing ? 68 : 60),
+      padding: EdgeInsets.fromLTRB(16, 10, trailing ? 4 : 16, 10),
       child: Row(
         children: [
           Container(
@@ -346,11 +445,14 @@ class _PlayerRow extends StatelessWidget {
             child: ExcludeSemantics(
               child: Text(
                 initials,
-                style: GpText.chip.copyWith(color: c.defaultSoftForeground),
+                style: GpText.chip.copyWith(
+                  color: c.defaultSoftForeground,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,10 +461,7 @@ class _PlayerRow extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GpText.rowTitle.copyWith(
-                    color: c.foreground,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: GpText.rowTitle.copyWith(color: c.foreground),
                 ),
                 if (detail != null && detail!.isNotEmpty) ...[
                   const SizedBox(height: 2),
@@ -370,7 +469,7 @@ class _PlayerRow extends StatelessWidget {
                     detail!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GpText.caption.copyWith(color: c.muted),
+                    style: GpText.small.copyWith(color: c.muted),
                   ),
                 ],
               ],
@@ -378,10 +477,25 @@ class _PlayerRow extends StatelessWidget {
           ),
           if (busy)
             const Padding(padding: EdgeInsets.all(12), child: _Spinner())
+          else if (onMenu != null && actionText != null)
+            GpPressable(
+              label: menuLabel ?? actionText!,
+              onPressed: onMenu,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(
+                  actionText!,
+                  style: GpText.bannerTitle.copyWith(
+                    color: c.accentSoftForeground,
+                  ),
+                ),
+              ),
+            )
           else if (onMenu != null)
             GpIconButton(
-              icon: menuIcon,
-              color: menuColor,
+              icon: GpIcons.more,
               label: menuLabel ?? name,
               onPressed: onMenu,
             ),

@@ -68,17 +68,22 @@ class LogsController extends ChangeNotifier {
   /// The tab shows the live stream (else history).
   bool get liveMode => canLive && serverUp;
 
-  /// Lines to show: the paused snapshot or the live lines, narrowed by the
-  /// search text.
-  List<GpLogLine> get visible {
-    final base = _frozen ?? _lines;
+  /// Lines to show: the paused snapshot or the live lines. A search marks
+  /// the lines that match ([matches]) and keeps the others around them.
+  List<GpLogLine> get visible => _frozen ?? _lines;
+
+  /// The line contains the search text.
+  bool matches(GpLogLine line) {
     final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return base;
-    return [
-      for (final l in base)
-        if (l.text.toLowerCase().contains(q)) l,
-    ];
+    return q.isNotEmpty && line.text.toLowerCase().contains(q);
   }
+
+  /// How many shown lines match the search text.
+  int get matchCount => visible.where(matches).length;
+
+  /// Lines that came in since the view was paused.
+  int get newLines => _newLines;
+  int _newLines = 0;
 
   bool get hasLines => _lines.isNotEmpty;
 
@@ -100,6 +105,7 @@ class LogsController extends ChangeNotifier {
     _source = source;
     _lines.clear();
     _frozen = null;
+    _newLines = 0;
     _older = null;
     _historyLoaded = false;
     _error = null;
@@ -119,6 +125,7 @@ class LogsController extends ChangeNotifier {
 
   void togglePaused() {
     _frozen = paused ? null : List<GpLogLine>.of(_lines);
+    _newLines = 0;
     _notify();
   }
 
@@ -183,6 +190,7 @@ class LogsController extends ChangeNotifier {
     }
     for (final piece in text.replaceAll('\r', '').split('\n')) {
       if (piece.isEmpty) continue;
+      if (paused) _newLines++;
       _lines.add(
         GpLogLine(
           piece,
