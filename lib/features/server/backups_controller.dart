@@ -10,10 +10,11 @@ import 'server_controller.dart';
 enum BackupStart { started, noDestination, failed }
 
 /// The Backups tab of one server: the backups of this server (newest
-/// first) and "Back up now". The destination comes from the newest backup
-/// of the server (`spec.repoRef.name`), because the app does not read the
-/// panel's destinations; a server with no backup yet is sent to the
-/// dashboard.
+/// first, each with its raw object for the details screen), its schedule
+/// (`GET /schedules`, with `schedules.view`), the destinations (`GET
+/// /backup-destinations`; when they cannot be read, the destination of the
+/// newest backup) and a restore of the server that is running (`GET
+/// /restores`, with `restores.view`), and "Back up now".
 class BackupsController extends ChangeNotifier {
   BackupsController({required this._client, required this._server});
 
@@ -21,6 +22,10 @@ class BackupsController extends ChangeNotifier {
   final ServerController _server;
 
   List<Backup> _backups = const [];
+  Map<String, J> _raw = const {};
+  J? _scheduleObj;
+  List<String>? _destinations;
+  J? _restoring;
   Object? _error;
   bool _loaded = false;
   bool _fetching = false;
@@ -31,6 +36,19 @@ class BackupsController extends ChangeNotifier {
   Timer? _timer;
 
   List<Backup> get backups => _backups;
+
+  /// The raw `Backup` object of [b].
+  J raw(Backup b) => _raw[b.name] ?? J.none;
+
+  /// The server's first backup schedule, when it has one.
+  J? get schedule => _scheduleObj;
+
+  /// A restore of this server that is running (the tab shows a banner and
+  /// no buttons).
+  J? get restoring => _restoring;
+  ServerTarget get target => _server.target;
+  String? get templateName => _server.server?.templateName;
+  bool can(String action) => _server.can(action);
   Object? get error => _error;
   bool get loading => !_loaded;
   bool get starting => _starting;
@@ -45,6 +63,10 @@ class BackupsController extends ChangeNotifier {
   String? get destination =>
       _backups.map((b) => b.repoName).whereType<String>().firstOrNull;
 
+  /// Where a backup may go: the panel's destinations, or the destination of
+  /// the newest backup when they cannot be read.
+  List<String> get destinations => _destinations ?? [?destination];
+
   void setActive(bool active) {
     if (_active == active) return;
     _active = active;
@@ -55,7 +77,7 @@ class BackupsController extends ChangeNotifier {
     }
   }
 
-  void _schedule() {
+  void _schedulePoll() {
     _timer?.cancel();
     _timer = null;
     if (!_active || _disposed) return;
@@ -76,12 +98,17 @@ class BackupsController extends ChangeNotifier {
     _fetching = true;
     _refreshAgain = false;
     try {
-      final all = await _client.backups(_server.target);
-      _backups = [
-        for (final b in all)
-          if (b.serverName == _server.target.name) b,
-      ]..sort((a, b) => _time(b).compareTo(_time(a)));
+      final target = _server.target;
+      final answer = await _client.call('GET', '/backups', query: target.query);
+      final mine = [
+        for (final j in answer.items)
+          if (j.at('spec.serverRef.name').s == target.name) j,
+      ];
+      _raw = {for (final j in mine) j.at('metadata.name').s: j};
+      _backups = [for (final j in mine) Backup.fromJson(JsonObject.of(j.raw))]
+        ..sort((a, b) => _time(b).compareTo(_time(a)));
       _error = null;
+      await _readExtras(target);
     } on SignedOut {
       await _server.signOut();
     } on ApiError catch (e) {
@@ -95,7 +122,7 @@ class BackupsController extends ChangeNotifier {
       _loaded = true;
       _fetching = false;
       _notify();
-      _schedule();
+      _schedulePoll();
       if (_refreshAgain && !_disposed) {
         _refreshAgain = false;
         unawaited(refresh());
@@ -103,12 +130,48 @@ class BackupsController extends ChangeNotifier {
     }
   }
 
+  /// The schedule, destinations and restores; each is left out when it
+  /// cannot be read.
+  Future<void> _readExtras(ServerTarget target) async {
+    Future<J?> read(String path) async {
+      try {
+        return await _client.call('GET', path, query: target.query);
+      } on ApiError {
+        return null;
+      }
+    }
+
+    if (_server.can(ServerActions.schedulesView)) {
+      final s = await read('/schedules');
+      _scheduleObj = s?.items
+          .where((j) => j.at('spec.serverRef.name').s == target.name)
+          .firstOrNull;
+    }
+    final d = await read('/backup-destinations');
+    _destinations = d == null ? null : [for (final j in d.items) j['name'].s];
+    if (_server.can(ServerActions.restoresView)) {
+      final r = await read('/restores');
+      _restoring = r?.items
+          .where(
+            (j) =>
+                j.at('spec.serverRef.name').s == target.name &&
+                const {
+                  'Pending',
+                  'Suspending',
+                  'Running',
+                  'Resuming',
+                }.contains(j.at('status.phase').s),
+          )
+          .firstOrNull;
+    }
+  }
+
   static DateTime _time(Backup b) =>
       b.createdAt ?? b.startedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
   /// Starts a manual backup.
-  Future<BackupStart> backUpNow() async {
-    final target = destination;
+  Future<BackupStart> backUpNow(String? to) async {
+    final target = to ?? destination;
     if (target == null) return BackupStart.noDestination;
     if (_starting) return BackupStart.failed;
     _starting = true;

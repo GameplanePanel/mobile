@@ -1080,8 +1080,8 @@
     "description": "Mobile app: Backups: title of the sheet that asks before a manual backup"
   },
   "mobile.backups.confirm.body": {
-    "defaultMessage": "The backup goes where the last backup went. The server keeps running.",
-    "description": "Mobile app: Backups: body of the sheet that asks before a manual backup"
+    "defaultMessage": "The server keeps running while it is backed up.",
+    "description": "Mobile app: Backups: confirm text when the destination is unknown"
   },
   "mobile.backups.confirm.action": {
     "defaultMessage": "Start backup",
@@ -1122,22 +1122,6 @@
   "mobile.backups.empty.body": {
     "defaultMessage": "This server has not been backed up.",
     "description": "Mobile app: Backups: body when the server has no backup"
-  },
-  "mobile.backups.dashboard.title": {
-    "defaultMessage": "Done in the dashboard",
-    "description": "Mobile app: Backups: title of the note that restore and schedules are in the dashboard"
-  },
-  "mobile.backups.dashboard.body": {
-    "defaultMessage": "Restore a backup and set schedules in your panel in a browser.",
-    "description": "Mobile app: Backups: body of the note that restore and schedules are in the dashboard"
-  },
-  "mobile.backups.dashboard_destination.title": {
-    "defaultMessage": "Set up a destination in the dashboard",
-    "description": "Mobile app: Backups: title of the note when the server has no backup yet"
-  },
-  "mobile.backups.dashboard_destination.body": {
-    "defaultMessage": "Choose where backups go in your panel in a browser. After the first backup you can start one from here.",
-    "description": "Mobile app: Backups: body of the note when the server has no backup yet"
   },
   "mobile.servers.panels_button": {
     "defaultMessage": "Panels",
@@ -1584,8 +1568,8 @@
     "description": "Mobile app: Players: line above the banned list"
   },
   "mobile.backups.confirm.body_destination": {
-    "defaultMessage": "The backup goes to {destination}, where the last backup went. The server keeps running.",
-    "description": "Mobile app: Backups: body of the confirm sheet; {destination} is the backup destination of the last backup"
+    "defaultMessage": "The backup goes to {destination}. The server keeps running.",
+    "description": "Mobile app: Backups: confirm text"
   },
   "mobile.backups.status_running_label": {
     "defaultMessage": "Running",
@@ -3954,5 +3938,381 @@
   "mobile.danger.delete.done": {
     "defaultMessage": "{name} was deleted",
     "description": "Mobile app: toast after deleting a server"
+  },
+  "mobile.backups.choose_destination": {
+    "defaultMessage": "Where should the backup go?",
+    "description": "Mobile app: Backups: destination sheet title"
+  },
+  "mobile.backups.choose_server": {
+    "defaultMessage": "Choose a server",
+    "description": "Mobile app: Backups: server sheet title"
+  },
+  "mobile.backups.no_server": {
+    "defaultMessage": "There is no server you may do this for",
+    "description": "Mobile app: Backups: toast when no server allows the action"
+  },
+  "mobile.backups.upload": {
+    "defaultMessage": "Upload",
+    "description": "Mobile app: Backups tab: button to upload a backup archive"
+  },
+  "mobile.backups.no_schedule": {
+    "defaultMessage": "No schedule",
+    "description": "Mobile app: Backups tab: schedule line"
+  },
+  "mobile.backups.no_schedule_body": {
+    "defaultMessage": "Back this server up on a schedule",
+    "description": "Mobile app: Backups tab: schedule line text"
+  },
+  "mobile.backups.next_run": {
+    "defaultMessage": "next {when}",
+    "description": "Mobile app: Backups: next scheduled run"
+  },
+  "mobile.backups.no_destination.title": {
+    "defaultMessage": "No backup destination yet",
+    "description": "Mobile app: Backups: notice"
+  },
+  "mobile.backups.no_destination.body": {
+    "defaultMessage": "An administrator adds one in Panel settings › Backup destinations.",
+    "description": "Mobile app: Backups: notice text"
+  },
+  "mobile.backups.restoring.title": {
+    "defaultMessage": "Restoring",
+    "description": "Mobile app: Backups tab: banner while a restore runs"
+  },
+  "mobile.backups.restoring.body": {
+    "defaultMessage": "The server is stopped while its data is replaced. It starts again when the restore is done.",
+    "description": "Mobile app: Backups tab: banner text"
+  },
+  "mobile.backups.list.backups": {
+    "defaultMessage": "Backups",
+    "description": "Mobile app: Backups screen: list switch"
+  },
+  "mobile.backups.list.schedules": {
+    "defaultMessage": "Schedules",
+    "description": "Mobile app: Backups screen: list switch"
+  },
+  "mobile.backups.list.restores": {
+    "defaultMessage": "Restores",
+    "description": "Mobile app: Backups screen: list switch"
+  },
+  "mobile.backups.filter.server": {
+    "defaultMessage": "Server",
+    "description": "Mobile app: Backups screen: filter chip"
+  },
+  "mobile.backups.filter.count": {
+    "defaultMessage": "{n} of {total}",
+    "description": "Mobile app: Backups screen: count of shown items with a filter"
+  },
+  "mobile.backups.partial.title": {
+    "defaultMessage": "Some clusters did not answer",
+    "description": "Mobile app: Backups screen: warning banner; the list is incomplete"
+  },
+  "mobile.backups.no_access.title": {
+    "defaultMessage": "No backups to show",
+    "description": "Mobile app: Backups screen: user without any backup right"
+  },
+  "mobile.backups.no_access.body": {
+    "defaultMessage": "Your role does not include backups. Ask an administrator.",
+    "description": "Mobile app: Backups screen: text"
+  },
+  "mobile.backups.empty_backups.title": {
+    "defaultMessage": "No backups yet",
+    "description": "Mobile app: Backups screen: empty list"
+  },
+  "mobile.backups.empty_backups.body": {
+    "defaultMessage": "Backups of the servers you can see show here.",
+    "description": "Mobile app: Backups screen: empty list text"
+  },
+  "mobile.backups.empty_schedules.title": {
+    "defaultMessage": "No schedules yet",
+    "description": "Mobile app: Backups screen: empty list"
+  },
+  "mobile.backups.empty_schedules.body": {
+    "defaultMessage": "Schedules back servers up by themselves.",
+    "description": "Mobile app: Backups screen: empty list text"
+  },
+  "mobile.backups.empty_restores.title": {
+    "defaultMessage": "No restores yet",
+    "description": "Mobile app: Backups screen: empty list"
+  },
+  "mobile.backups.empty_restores.body": {
+    "defaultMessage": "Restores that ran or run show here with their result.",
+    "description": "Mobile app: Backups screen: empty list text"
+  },
+  "mobile.restore.phase.done": {
+    "defaultMessage": "Restored",
+    "description": "Mobile app: restore result"
+  },
+  "mobile.restore.phase.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: restore result"
+  },
+  "mobile.restore.phase.running": {
+    "defaultMessage": "Running",
+    "description": "Mobile app: restore phase"
+  },
+  "mobile.restore.phase.waiting": {
+    "defaultMessage": "Waiting for confirmation",
+    "description": "Mobile app: restore phase of an uploaded archive"
+  },
+  "mobile.schedule.active": {
+    "defaultMessage": "Active",
+    "description": "Mobile app: schedule state"
+  },
+  "mobile.schedule.edit": {
+    "defaultMessage": "Edit",
+    "description": "Mobile app: schedule action"
+  },
+  "mobile.schedule.view": {
+    "defaultMessage": "Open",
+    "description": "Mobile app: schedule action without write right"
+  },
+  "mobile.schedule.pause": {
+    "defaultMessage": "Pause",
+    "description": "Mobile app: schedule action"
+  },
+  "mobile.schedule.resume": {
+    "defaultMessage": "Resume",
+    "description": "Mobile app: schedule action"
+  },
+  "mobile.schedule.new": {
+    "defaultMessage": "New schedule",
+    "description": "Mobile app: Backups screen: button"
+  },
+  "mobile.schedule.delete_one_title": {
+    "defaultMessage": "Delete this schedule?",
+    "description": "Mobile app: schedule: confirm"
+  },
+  "mobile.schedule.deleted": {
+    "defaultMessage": "Schedule deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.backup.details": {
+    "defaultMessage": "Backup",
+    "description": "Mobile app: backup details: title"
+  },
+  "mobile.backup.failed": {
+    "defaultMessage": "The backup failed",
+    "description": "Mobile app: backup details: banner"
+  },
+  "mobile.backup.created": {
+    "defaultMessage": "Created",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.started": {
+    "defaultMessage": "Started",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.completed": {
+    "defaultMessage": "Finished",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.size": {
+    "defaultMessage": "Size",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.kind": {
+    "defaultMessage": "Kind",
+    "description": "Mobile app: backup details: row (manual or scheduled)"
+  },
+  "mobile.backup.destination": {
+    "defaultMessage": "Destination",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.snapshot": {
+    "defaultMessage": "Snapshot",
+    "description": "Mobile app: backup details: row"
+  },
+  "mobile.backup.copy_snapshot": {
+    "defaultMessage": "Copy snapshot id",
+    "description": "Mobile app: backup details: copy button"
+  },
+  "mobile.backup.restore": {
+    "defaultMessage": "Restore",
+    "description": "Mobile app: backup details: button"
+  },
+  "mobile.backup.restore_title": {
+    "defaultMessage": "Restore this backup",
+    "description": "Mobile app: backup restore: sheet title"
+  },
+  "mobile.backup.restore_body": {
+    "defaultMessage": "Choose where its data goes.",
+    "description": "Mobile app: backup restore: sheet text"
+  },
+  "mobile.backup.restore_existing": {
+    "defaultMessage": "Onto {name}",
+    "description": "Mobile app: backup restore: choice"
+  },
+  "mobile.backup.restore_existing_body": {
+    "defaultMessage": "The server stops, its data is replaced, then it starts again.",
+    "description": "Mobile app: backup restore: choice text"
+  },
+  "mobile.backup.restore_new": {
+    "defaultMessage": "To a new server",
+    "description": "Mobile app: backup restore: choice"
+  },
+  "mobile.backup.restore_new_body": {
+    "defaultMessage": "A new server copies the settings of {name} and starts with this data. Nothing on {name} changes.",
+    "description": "Mobile app: backup restore: choice text"
+  },
+  "mobile.backup.new_name": {
+    "defaultMessage": "Name of the new server",
+    "description": "Mobile app: backup restore: field"
+  },
+  "mobile.backup.restore_confirm_title": {
+    "defaultMessage": "Replace the data of {name}?",
+    "description": "Mobile app: backup restore: confirm"
+  },
+  "mobile.backup.restore_confirm_body": {
+    "defaultMessage": "Everything changed since this backup is lost.",
+    "description": "Mobile app: backup restore: confirm text"
+  },
+  "mobile.backup.restore_started": {
+    "defaultMessage": "Restoring {name}…",
+    "description": "Mobile app: toast after a restore started"
+  },
+  "mobile.backup.download_title": {
+    "defaultMessage": "Download backup",
+    "description": "Mobile app: backup download: sheet title"
+  },
+  "mobile.backup.download_size": {
+    "defaultMessage": "About {size}.",
+    "description": "Mobile app: backup download: size"
+  },
+  "mobile.backup.download_warning": {
+    "defaultMessage": "The file holds the server's files, including passwords in its settings. Keep it safe.",
+    "description": "Mobile app: backup download: warning"
+  },
+  "mobile.backup.format_targz": {
+    "defaultMessage": "For Linux and macOS; keeps file permissions",
+    "description": "Mobile app: backup download: format choice"
+  },
+  "mobile.backup.format_zip": {
+    "defaultMessage": "Opens anywhere",
+    "description": "Mobile app: backup download: format choice"
+  },
+  "mobile.backup.delete": {
+    "defaultMessage": "Delete backup",
+    "description": "Mobile app: backup details: button"
+  },
+  "mobile.backup.delete_title": {
+    "defaultMessage": "Delete this backup?",
+    "description": "Mobile app: backup delete: confirm"
+  },
+  "mobile.backup.delete_body": {
+    "defaultMessage": "It is removed from its destination. This cannot be undone.",
+    "description": "Mobile app: backup delete: confirm text"
+  },
+  "mobile.backup.deleted": {
+    "defaultMessage": "Backup deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.upload.title": {
+    "defaultMessage": "Upload a backup",
+    "description": "Mobile app: upload: title"
+  },
+  "mobile.upload.step": {
+    "defaultMessage": "Step {n} of {count}",
+    "description": "Mobile app: upload: wizard step"
+  },
+  "mobile.upload.choose_body": {
+    "defaultMessage": "Choose a .tar.gz or .zip file: a backup downloaded from Gameplane, or the files of a world.",
+    "description": "Mobile app: upload: step 1 text"
+  },
+  "mobile.upload.choose": {
+    "defaultMessage": "Choose file",
+    "description": "Mobile app: upload: button"
+  },
+  "mobile.upload.change": {
+    "defaultMessage": "Change",
+    "description": "Mobile app: upload: button"
+  },
+  "mobile.upload.archives": {
+    "defaultMessage": "Archives",
+    "description": "Mobile app: upload: file type group"
+  },
+  "mobile.upload.wrong_type": {
+    "defaultMessage": "Choose a .tar.gz or .zip file",
+    "description": "Mobile app: toast"
+  },
+  "mobile.upload.send": {
+    "defaultMessage": "Upload",
+    "description": "Mobile app: upload: button"
+  },
+  "mobile.upload.uploading_body": {
+    "defaultMessage": "Keep the app open. Cancel removes the part already sent.",
+    "description": "Mobile app: upload: step 2 text"
+  },
+  "mobile.upload.checking": {
+    "defaultMessage": "The panel checks the archive…",
+    "description": "Mobile app: upload: step 3 while checking"
+  },
+  "mobile.upload.checked": {
+    "defaultMessage": "The archive passed its checks",
+    "description": "Mobile app: upload: step 3 banner"
+  },
+  "mobile.upload.kind": {
+    "defaultMessage": "Kind",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.kind_gameplane": {
+    "defaultMessage": "Gameplane backup",
+    "description": "Mobile app: upload: archive kind"
+  },
+  "mobile.upload.kind_plain": {
+    "defaultMessage": "Plain archive",
+    "description": "Mobile app: upload: archive kind"
+  },
+  "mobile.upload.unpacked": {
+    "defaultMessage": "Unpacked size",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.template": {
+    "defaultMessage": "Game",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.game_version": {
+    "defaultMessage": "Game version",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.top_folder": {
+    "defaultMessage": "Use the contents of {folder}",
+    "description": "Mobile app: upload: switch"
+  },
+  "mobile.upload.top_folder_body": {
+    "defaultMessage": "Every file sits in this one folder.",
+    "description": "Mobile app: upload: switch text"
+  },
+  "mobile.upload.replaces": {
+    "defaultMessage": "This replaces all data on {name}",
+    "description": "Mobile app: upload: step 4 banner"
+  },
+  "mobile.upload.replaces_body": {
+    "defaultMessage": "The server stops, its files are replaced by the archive, then it starts again.",
+    "description": "Mobile app: upload: step 4 text"
+  },
+  "mobile.upload.file": {
+    "defaultMessage": "File",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.size": {
+    "defaultMessage": "Size",
+    "description": "Mobile app: upload: row"
+  },
+  "mobile.upload.confirm": {
+    "defaultMessage": "Confirm restore",
+    "description": "Mobile app: upload: button"
+  },
+  "mobile.upload.refused.title": {
+    "defaultMessage": "The archive was refused",
+    "description": "Mobile app: upload: refused state"
+  },
+  "mobile.upload.refused.body": {
+    "defaultMessage": "It failed the panel's checks. Nothing was written.",
+    "description": "Mobile app: upload: refused text"
+  },
+  "mobile.upload.try_other": {
+    "defaultMessage": "Choose another file",
+    "description": "Mobile app: upload: button"
   }
 }
