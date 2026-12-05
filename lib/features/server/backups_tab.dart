@@ -30,7 +30,11 @@ class BackupsTab extends StatelessWidget {
       final ok = await showConfirmSheet(
         context,
         title: context.t('mobile.backups.confirm.title', {'name': serverName}),
-        body: context.t('mobile.backups.confirm.body'),
+        body: controller.destination == null
+            ? context.t('mobile.backups.confirm.body')
+            : context.t('mobile.backups.confirm.body_destination', {
+                'destination': controller.destination!,
+              }),
         confirmLabel: context.t('mobile.backups.confirm.action'),
         confirmKind: GpButtonKind.primary,
       );
@@ -85,16 +89,14 @@ class BackupsTab extends StatelessWidget {
               GpSkeleton(height: 64, radius: 12),
             ],
           )
-        else if (backups.isEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 56, 16, 0),
-            child: GpEmptyState(
-              icon: GpIcons.archive,
-              title: context.t('mobile.backups.empty.title'),
-              body: context.t('mobile.backups.empty.body'),
-            ),
-          )
-        else
+        else if (backups.isEmpty) ...[
+          const SizedBox(height: 28),
+          GpEmptyState(
+            icon: GpIcons.archive,
+            title: context.t('mobile.backups.empty.title'),
+            body: context.t('mobile.backups.empty.body'),
+          ),
+        ] else
           _BackupList(backups: backups),
         GpNoticeCard(
           icon: GpIcons.monitor,
@@ -119,12 +121,13 @@ class BackupsTab extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               itemCount: children.length,
               itemBuilder: (context, i) => children[i],
-              separatorBuilder: (context, i) => const SizedBox(height: 16),
+              separatorBuilder: (context, i) => const SizedBox(height: 12),
             ),
           ),
-          if (canStart)
+          if (!ctl.canCreate && !ctl.loading)
+            GpNoticeBar(text: context.t('mobile.backups.read_only'))
+          else if (canStart)
             GpActionBar(
-              separator: true,
               children: [
                 GpButton(
                   label: context.t(
@@ -192,7 +195,7 @@ class _BackupRow extends StatelessWidget {
           )
         : running
         ? (
-            context.t('mobile.backups.status_running'),
+            context.t('mobile.backups.status_running_label'),
             c.warningSoftForeground,
             c.warningSoft,
             GpIcons.refresh,
@@ -204,15 +207,23 @@ class _BackupRow extends StatelessWidget {
             GpIcons.check,
           );
     final at = backup.startedAt ?? backup.createdAt;
-    final title = at == null ? backup.name : whenText(t, at);
+    final title = running
+        ? context.t('mobile.backups.status_running')
+        : at == null
+        ? backup.name
+        : whenText(t, at);
     final parts = <String>[
-      if (!running && !failed && backup.size != null) sizeText(backup.size!),
-      context.t(
-        backup.scheduled
-            ? 'mobile.backups.kind_scheduled'
-            : 'mobile.backups.kind_manual',
-      ),
-      if (backup.repoName != null) backup.repoName!,
+      if (running)
+        _startedText(context, at)
+      else ...[
+        if (!failed && backup.size != null) sizeText(backup.size!),
+        context.t(
+          backup.scheduled
+              ? 'mobile.backups.kind_scheduled'
+              : 'mobile.backups.kind_manual',
+        ),
+        if (backup.repoName != null) backup.repoName!,
+      ],
     ];
     final message = failed ? backup.failureMessage : null;
     return Semantics(
@@ -225,18 +236,18 @@ class _BackupRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 40,
+              height: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: tileColor,
                 shape: BoxShape.circle,
               ),
               child: running
-                  ? GpSpin(child: GpIcon(icon, color: statusColor, size: 22))
-                  : GpIcon(icon, color: statusColor, size: 22),
+                  ? GpSpin(child: GpIcon(icon, color: statusColor, size: 20))
+                  : GpIcon(icon, color: statusColor, size: 20),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -248,14 +259,18 @@ class _BackupRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     parts.join(' · '),
-                    style: GpText.caption.copyWith(color: c.muted),
+                    style: GpText.small.copyWith(color: c.muted),
                   ),
                   if (message != null && message.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(
                       message,
-                      style: GpText.caption.copyWith(color: statusColor),
+                      style: GpText.small.copyWith(color: statusColor),
                     ),
+                  ],
+                  if (running) ...[
+                    const SizedBox(height: 10),
+                    GpProgressBar(color: c.accent),
                   ],
                 ],
               ),
@@ -267,4 +282,17 @@ class _BackupRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "Started just now", "Started 4 min ago" or "Started Today 16:00".
+String _startedText(BuildContext context, DateTime? at) {
+  if (at == null) return context.t('mobile.backups.started_now');
+  final minutes = DateTime.now().difference(at).inMinutes;
+  if (minutes < 1) return context.t('mobile.backups.started_now');
+  if (minutes < 60) {
+    return context.t('mobile.backups.started_minutes', {'n': minutes});
+  }
+  return context.t('mobile.backups.started_at', {
+    'when': whenText(I18nScope.of(context), at),
+  });
 }

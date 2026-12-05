@@ -36,7 +36,7 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const padding = EdgeInsets.fromLTRB(24, 8, 24, 32);
+    const padding = EdgeInsets.fromLTRB(24, 12, 24, 32);
     final builder = itemBuilder;
     final list = builder == null
         ? ListView(padding: padding, children: children)
@@ -101,7 +101,10 @@ class SettingsNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-    child: Text(text, style: GpText.body.copyWith(color: context.colors.muted)),
+    padding: const EdgeInsets.only(top: 14),
+    child: Text(
+      text,
+      style: GpText.caption.copyWith(color: context.colors.muted),
+    ),
   );
 }
