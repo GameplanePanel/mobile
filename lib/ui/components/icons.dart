@@ -64,6 +64,12 @@ enum GpIcons {
   monitor,
   xCircle,
   moon,
+  chevronRight,
+  languages,
+  palette,
+  fileText,
+  logOut,
+  download,
 }
 
 const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
@@ -188,6 +194,43 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
   GpIcons.monitor: [_Rect(2, 3, 20, 14, 2), _PathShape('M8 21h8M12 17v4')],
   GpIcons.xCircle: [_Circle(12, 12, 10), _PathShape('m15 9-6 6M9 9l6 6')],
   GpIcons.moon: [_PathShape('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')],
+  GpIcons.chevronRight: [_PathShape('m9 18 6-6-6-6')],
+  GpIcons.languages: [
+    _PathShape('m5 8 6 6'),
+    _PathShape('m4 14 6-6 2-3'),
+    _PathShape('M2 5h12'),
+    _PathShape('M7 2h1'),
+    _PathShape('m22 22-5-10-5 10'),
+    _PathShape('M14 18h6'),
+  ],
+  GpIcons.palette: [
+    _PathShape(
+      'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 '
+      '0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+    ),
+    _Circle(13.5, 6.5, 0.5),
+    _Circle(17.5, 10.5, 0.5),
+    _Circle(6.5, 12.5, 0.5),
+    _Circle(8.5, 7.5, 0.5),
+  ],
+  GpIcons.fileText: [
+    _PathShape(
+      'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 '
+      '3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z',
+    ),
+    _PathShape('M14 2v5a1 1 0 0 0 1 1h5'),
+    _PathShape('M10 9H8M16 13H8M16 17H8'),
+  ],
+  GpIcons.logOut: [
+    _PathShape('m16 17 5-5-5-5'),
+    _PathShape('M21 12H9'),
+    _PathShape('M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'),
+  ],
+  GpIcons.download: [
+    _PathShape('M12 15V3'),
+    _PathShape('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'),
+    _PathShape('m7 10 5 5 5-5'),
+  ],
 };
 
 final Map<GpIcons, Path> _pathCache = <GpIcons, Path>{};

@@ -12,6 +12,7 @@ export 'nav.dart';
 export 'pressable.dart';
 export 'rows.dart';
 export 'scaffold.dart';
+export 'settings.dart';
 export 'sheet.dart';
 export 'state_chip.dart';
 export 'text_field.dart';
