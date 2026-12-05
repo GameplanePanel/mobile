@@ -1,0 +1,194 @@
+{
+  "file": "145871227-61973",
+  "name": "Screen / Nodes — Join command / Dark",
+  "type": "FRAME",
+  "x": 2820,
+  "y": 44177,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Add node"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 256,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 20,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Run this on the machine you want to join to homelab:",
+          "font": ["Geist", 400, 14],
+          "lineHeight": {"value": 20, "unit": "PIXELS"},
+          "variables": {"fills/0/color": "muted"}
+        },
+        {
+          "name": "Code block",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 32,
+          "width": 342,
+          "height": 84,
+          "component": "Code block",
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [12, 14, 12, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+          "texts": ["curl -sfL https://homelab.example.net/\njoin.sh | K3S_TOKEN=K10c4…e2f1 \\\n  sh -s - agent"]
+        },
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 128,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Copy command"]
+        },
+        {
+          "name": "Info note",
+          "type": "FRAME",
+          "x": 0,
+          "y": 192,
+          "width": 342,
+          "height": 64,
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [14, 14, 14, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface-secondary", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Icon / alert",
+              "type": "FRAME",
+              "x": 14,
+              "y": 14,
+              "width": 20,
+              "height": 20,
+              "clips": true,
+              "children": [
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 1.65,
+                  "y": 2.49,
+                  "width": 16.68,
+                  "height": 15.01,
+                  "strokes": [{"type": "SOLID", "color": "#9E98A6"}],
+                  "strokeWeight": 1.67,
+                  "variables": {"strokes/0/color": "muted"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 10,
+                  "y": 7.5,
+                  "width": 0.01,
+                  "height": 6.67,
+                  "strokes": [{"type": "SOLID", "color": "#9E98A6"}],
+                  "strokeWeight": 1.67,
+                  "variables": {"strokes/0/color": "muted"}
+                }
+              ]
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 46,
+              "y": 14,
+              "width": 282,
+              "height": 36,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "Anyone with this command can add a machine to the cluster for the next hour. Keep it private.",
+              "font": ["Geist", 400, 13],
+              "lineHeight": {"value": 18, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

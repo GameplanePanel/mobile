@@ -1,0 +1,342 @@
+{
+  "file": "145871227-53034",
+  "name": "Screen / All backups — Filtered / Light",
+  "type": "FRAME",
+  "x": 1410,
+  "y": 38854,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Large",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 118,
+      "component": "Kind=Large",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Backups", "All servers you can see"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 130,
+      "width": 342,
+      "height": 308,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Options=3, Selected=1",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 44,
+          "component": "Options=3, Selected=1",
+          "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [4, 4, 4, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "default"},
+          "texts": ["Backups", "Schedules", "Restores"]
+        },
+        {
+          "name": "Filters",
+          "type": "FRAME",
+          "x": 0,
+          "y": 56,
+          "width": 342,
+          "height": 48,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Selected=Yes",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 6,
+              "width": 124,
+              "height": 36,
+              "component": "Selected=Yes",
+              "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "default-soft"},
+              "texts": ["mc-survival"]
+            },
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 132,
+              "y": 6,
+              "width": 82,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["State"]
+            },
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 222,
+              "y": 6,
+              "width": 94,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Cluster"]
+            }
+          ]
+        },
+        {
+          "name": "List meta",
+          "type": "FRAME",
+          "x": 0,
+          "y": 116,
+          "width": 342,
+          "height": 17,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 4, 0, 4],
+            "primary": "SPACE_BETWEEN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 4,
+              "y": 0,
+              "width": 97,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "text": "2 of 12 backups",
+              "font": ["Geist", 500, 13],
+              "variables": {"fills/0/color": "muted"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 233,
+              "y": 0,
+              "width": 105,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "text": "Updated just now",
+              "font": ["Geist", 400, 13],
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Group",
+          "type": "FRAME",
+          "x": 0,
+          "y": 145,
+          "width": 342,
+          "height": 163,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 342,
+              "height": 81,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["MC", "mc-survival", "Today 16:00 · 1.2 GB · nas-restic", "Done"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 81,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#EFC3D6"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 82,
+              "width": 342,
+              "height": 81,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["MC", "mc-survival", "Today 04:00 · 1.2 GB · nas-restic", "Done"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tab=Backups",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 746,
+      "width": 390,
+      "height": 98,
+      "component": "Tab=Backups",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Home", "Servers", "Backups", "More"]
+    },
+    {
+      "name": "Floating action button",
+      "type": "INSTANCE",
+      "x": 211,
+      "y": 674,
+      "width": 163,
+      "height": 56,
+      "component": "Floating action button",
+      "fills": [{"type": "SOLID", "color": "#DB2777"}],
+      "effects": [{"type": "DROP_SHADOW", "radius": 24, "visible": true}],
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 22, 0, 18],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "accent"},
+      "texts": ["Back up now"]
+    }
+  ]
+}

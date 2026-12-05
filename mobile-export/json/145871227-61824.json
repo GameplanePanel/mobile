@@ -1,0 +1,274 @@
+{
+  "file": "145871227-61824",
+  "name": "Screen / Nodes — Filtered / Light",
+  "type": "FRAME",
+  "x": 1410,
+  "y": 44177,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Nodes"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 287,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Row",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 103,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Ready nodes", "5 / 6", "2 clusters"]
+            },
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 177,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["CPU in use", "39%", "6.2 of 16 cores"]
+            }
+          ]
+        },
+        {
+          "name": "Filters",
+          "type": "FRAME",
+          "x": 0,
+          "y": 115,
+          "width": 342,
+          "height": 48,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 6,
+              "width": 120,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["All clusters"]
+            },
+            {
+              "name": "Selected=Yes",
+              "type": "INSTANCE",
+              "x": 128,
+              "y": 6,
+              "width": 111,
+              "height": 36,
+              "component": "Selected=Yes",
+              "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "default-soft"},
+              "texts": ["Not ready"]
+            }
+          ]
+        },
+        {
+          "name": "Node",
+          "type": "FRAME",
+          "x": 0,
+          "y": 175,
+          "width": 342,
+          "height": 112,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 8,
+            "padding": [4, 0, 16, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=None",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 4,
+              "width": 342,
+              "height": 64,
+              "component": "Trailing=None",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["node-3", "remote-lab · 4 cores · 16 GB", "Not ready"]
+            },
+            {
+              "name": "Meters",
+              "type": "FRAME",
+              "x": 0,
+              "y": 76,
+              "width": 342,
+              "height": 20,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 12,
+                "padding": [0, 16, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 16,
+                  "y": 0,
+                  "width": 310,
+                  "height": 20,
+                  "fills": [{"type": "SOLID", "color": "#6E5262"}],
+                  "layoutAlignSelf": "STRETCH",
+                  "text": "No measurements: the node does not report.",
+                  "font": ["Geist", 400, 14],
+                  "lineHeight": {"value": 20, "unit": "PIXELS"},
+                  "variables": {"fills/0/color": "muted"}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}
