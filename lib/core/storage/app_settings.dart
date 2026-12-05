@@ -89,23 +89,49 @@ class AppSettingsStore {
     return File(p.join(base.path, 'settings.json'));
   }
 
-  /// The stored settings; defaults when the file is missing or unreadable.
+  /// The stored settings. Defaults when there is no file; when the file is
+  /// there but cannot be read or understood, app lock stays ON (fail closed)
+  /// and the rest is default, so damage never opens a locked app.
   Future<AppSettings> read() async {
+    final File file;
     try {
-      final file = await _file();
+      file = await _file();
       if (!await file.exists()) return const AppSettings();
-      final decoded = jsonDecode(await file.readAsString());
-      if (decoded is! Map<Object?, Object?>) return const AppSettings();
-      return AppSettings.fromJson(decoded.cast());
     } on Object {
       return const AppSettings();
     }
+    try {
+      final decoded = jsonDecode(await file.readAsString());
+      if (decoded is! Map<Object?, Object?>) {
+        return const AppSettings(appLock: true);
+      }
+      return AppSettings.fromJson(decoded.cast());
+    } on Object {
+      return const AppSettings(appLock: true);
+    }
   }
 
-  Future<void> write(AppSettings settings) async {
+  Future<void> _pending = Future<void>.value();
+  int _writes = 0;
+
+  /// Writes one after the other (a write waits for the one before it), each
+  /// through its own temporary file, so two saves never share a file.
+  Future<void> write(AppSettings settings) {
+    final run = _pending.then((_) => _writeNow(settings));
+    // The chain goes on after a failure; the caller still sees the error.
+    _pending = run.then((_) {}, onError: (Object _) {});
+    return run;
+  }
+
+  Future<void> _writeNow(AppSettings settings) async {
     final target = await _file();
-    final tmp = File('${target.path}.tmp');
-    await tmp.writeAsString(jsonEncode(settings.toJson()), flush: true);
-    await tmp.rename(target.path);
+    final tmp = File('${target.path}.${_writes++}.tmp');
+    try {
+      await tmp.writeAsString(jsonEncode(settings.toJson()), flush: true);
+      await tmp.rename(target.path);
+    } on Object {
+      if (await tmp.exists()) await tmp.delete();
+      rethrow;
+    }
   }
 }

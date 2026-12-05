@@ -1340,7 +1340,7 @@
     "description": "Mobile app: Update needed: title when the panel is too old for the app"
   },
   "mobile.update.panel.body": {
-    "defaultMessage": "This app is newer than this panel can work with. Ask the panel admin to update Gameplane. Nothing from the panel is shown until then.",
+    "defaultMessage": "This app is newer than this panel can work with. Ask the panel admin to update Gameplane.",
     "description": "Mobile app: Update needed: body when the panel is too old"
   },
   "mobile.update.panel_row": {

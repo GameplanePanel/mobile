@@ -82,6 +82,7 @@ class _GameplaneAppState extends State<GameplaneApp>
     WidgetsBinding.instance.addObserver(this);
     _panels.addListener(_panelsChanged);
     _settings.addListener(_settingsChanged);
+    _lock.addListener(_lockChanged);
     unawaited(_start());
   }
 
@@ -199,6 +200,18 @@ class _GameplaneAppState extends State<GameplaneApp>
     }
   }
 
+  /// While the lock screen or the privacy cover is up nothing behind it may
+  /// keep the keyboard (a command field, say), so the focus is dropped.
+  void _lockChanged() {
+    if (_lock.locked || _lock.covered) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+  }
+
+  /// The back button must not pop a screen hidden behind the lock.
+  @override
+  Future<bool> didPopRoute() async => _lock.locked || _lock.covered;
+
   void _panelsChanged() {
     final key = _panels.rootKey;
     if (key != _rootKey) {
@@ -217,6 +230,7 @@ class _GameplaneAppState extends State<GameplaneApp>
     _links.dispose();
     _panels.removeListener(_panelsChanged);
     _settings.removeListener(_settingsChanged);
+    _lock.removeListener(_lockChanged);
     _panelInfo.dispose();
     _lock.dispose();
     _settings.dispose();
@@ -268,9 +282,12 @@ class _GameplaneAppState extends State<GameplaneApp>
                                   TextDirection.ltr,
                               children: [
                                 Positioned.fill(
-                                  child: ExcludeSemantics(
-                                    excluding: _lock.locked,
-                                    child: navigator,
+                                  child: ExcludeFocus(
+                                    excluding: _lock.locked || _lock.covered,
+                                    child: ExcludeSemantics(
+                                      excluding: _lock.locked,
+                                      child: navigator,
+                                    ),
                                   ),
                                 ),
                                 if (_lock.locked)

@@ -13,6 +13,7 @@ AuthPrompt unlockPrompt(BuildContext context) => AuthPrompt(
   reason: context.t('mobile.lock.reason'),
   title: context.t('mobile.lock.reason'),
   cancel: context.t('mobile.common.cancel'),
+  hint: context.t('mobile.lock.body'),
 );
 
 /// Covers the app while it is locked (FR-012): the app mark, a line and
