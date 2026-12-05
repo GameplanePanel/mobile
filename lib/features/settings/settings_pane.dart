@@ -17,6 +17,7 @@ class SettingsPane extends StatefulWidget {
 
 class _SettingsPaneState extends State<SettingsPane> {
   bool _busy = false;
+  bool _failed = false;
 
   Future<void> _signOut() async {
     final panels = PanelsScope.read(context);
@@ -29,9 +30,15 @@ class _SettingsPaneState extends State<SettingsPane> {
       confirmLabel: context.t('mobile.settings.sign_out'),
     );
     if (!ok || !mounted) return;
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
     try {
       await panels.signOut(current.id);
+    } on Object {
+      // The session stays on the phone: say so instead of looking signed out.
+      if (mounted) setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -46,6 +53,14 @@ class _SettingsPaneState extends State<SettingsPane> {
     body: ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       children: [
+        if (_failed) ...[
+          GpBanner(
+            kind: GpBannerKind.error,
+            title: context.t('mobile.settings.sign_out_failed.title'),
+            body: context.t('mobile.settings.sign_out_failed.body'),
+          ),
+          const SizedBox(height: 16),
+        ],
         GpButton(
           label: context.t('mobile.settings.sign_out'),
           kind: GpButtonKind.secondary,

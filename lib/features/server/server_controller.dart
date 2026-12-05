@@ -115,8 +115,10 @@ class ServerController extends ChangeNotifier {
       if (previous is! ApiError || !previous.isForbidden) _error = null;
       // Access can change while the screen is open; it is read again on
       // every poll.
-      _access = null;
-      _access = await _client.serverAccessOrNull(target);
+      // A failed read keeps the last good answer (the buttons are disabled
+      // by [refreshFailed] meanwhile).
+      final access = await _client.serverAccessOrNull(target);
+      _access = access;
       _accessLoaded = true;
       _refreshFailed = false;
     } on SignedOut {

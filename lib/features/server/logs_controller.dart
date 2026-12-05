@@ -36,6 +36,7 @@ class LogsController extends ChangeNotifier {
   bool _disposed = false;
   bool _historyLoaded = false;
   bool _historyBusy = false;
+  bool _reloadQueued = false;
   String? _older;
   Object? _error;
   int _epoch = 0;
@@ -84,6 +85,13 @@ class LogsController extends ChangeNotifier {
   void setActive(bool active) {
     if (_active == active) return;
     _active = active;
+    if (!active && _status == LiveStatus.accessChanged) {
+      // The notice was shown; the next visit reads the access again.
+      _stream?.dispose();
+      _stream = null;
+      _status = LiveStatus.idle;
+      _notify();
+    }
     _sync();
   }
 
@@ -190,7 +198,12 @@ class LogsController extends ChangeNotifier {
 
   /// Reads the newest page of history ([fresh]) or the next older one.
   Future<void> _loadHistory({required bool fresh}) async {
-    if (_historyBusy) return;
+    if (_historyBusy) {
+      // A new source (or a reload) asked while a page is in flight: read
+      // again when it ends.
+      if (fresh) _reloadQueued = true;
+      return;
+    }
     final epoch = _epoch;
     _historyBusy = true;
     _error = null;
@@ -214,8 +227,15 @@ class LogsController extends ChangeNotifier {
       await _server.signOut();
     } on ApiError catch (e) {
       if (e.isForbidden || e.isNotFoundOrHidden) {
-        _status = LiveStatus.accessChanged;
-        unawaited(_server.stillCan(ServerActions.logsHistory));
+        // The agent answers 404 when the log file is not there: that is not
+        // a revocation. Only a changed access answer is.
+        final allowed = await _server.stillCan(ServerActions.logsHistory);
+        if (_disposed || epoch != _epoch) return;
+        if (allowed) {
+          _error = e;
+        } else {
+          _status = LiveStatus.accessChanged;
+        }
       } else if (e.status == 409) {
         // The log changed under the cursor: start again from the end.
         _historyLoaded = false;
@@ -229,6 +249,10 @@ class LogsController extends ChangeNotifier {
     } finally {
       _historyBusy = false;
       _notify();
+      if (_reloadQueued && !_disposed) {
+        _reloadQueued = false;
+        _sync();
+      }
     }
   }
 

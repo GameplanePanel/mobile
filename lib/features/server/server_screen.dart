@@ -19,6 +19,7 @@ import 'logs_controller.dart';
 import 'logs_tab.dart';
 import 'overview_tab.dart';
 import 'players_controller.dart';
+import 'live_stream.dart';
 import 'players_tab.dart';
 import 'server_controller.dart';
 import 'server_tabs.dart';
@@ -35,6 +36,7 @@ class ServerScreen extends StatefulWidget {
     this.offline = false,
     this.fetchedAt,
     this.embedded = false,
+    this.active = true,
     super.key,
   });
 
@@ -45,6 +47,11 @@ class ServerScreen extends StatefulWidget {
   final bool offline;
   final DateTime? fetchedAt;
   final bool embedded;
+
+  /// The screen is on show. On a wide screen the second pane stays built
+  /// when another tab of the shell is selected; it then pauses its polling
+  /// and streams.
+  final bool active;
 
   @override
   State<ServerScreen> createState() => _ServerScreenState();
@@ -62,6 +69,7 @@ class _ServerScreenState extends State<ServerScreen> {
   ServerTab _tab = ServerTab.overview;
   bool _foreground = true;
   bool _eventsRequested = false;
+  bool _streamClosed = false;
   Timer? _eventsTimer;
 
   @override
@@ -83,13 +91,15 @@ class _ServerScreenState extends State<ServerScreen> {
     _players = PlayersController(client: client, server: _controller);
     _backups = BackupsController(client: client, server: _controller);
     _controller.addListener(_accessChanged);
+    _console.addListener(_streamsChanged);
+    _logs.addListener(_streamsChanged);
     _lifecycle = AppLifecycleListener(
       onResume: () => _setForeground(true),
       onHide: () => _setForeground(false),
     );
-    _controller.resume();
+    if (widget.active) _controller.resume();
     _eventsTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (_foreground && _tab == ServerTab.overview) {
+      if (_shown && _tab == ServerTab.overview) {
         unawaited(_events.refresh());
       }
     });
@@ -101,6 +111,8 @@ class _ServerScreenState extends State<ServerScreen> {
     _lifecycle.dispose();
     _eventsTimer?.cancel();
     _controller.removeListener(_accessChanged);
+    _console.removeListener(_streamsChanged);
+    _logs.removeListener(_streamsChanged);
     // The tab controllers stop their streams and timers before the shared
     // client closes with the server controller.
     _console.dispose();
@@ -113,9 +125,23 @@ class _ServerScreenState extends State<ServerScreen> {
     super.dispose();
   }
 
+  @override
+  void didUpdateWidget(ServerScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.active != widget.active) _applyShown();
+  }
+
+  /// In front of the user: the app is in the foreground and the screen is
+  /// not hidden behind another tab of the shell.
+  bool get _shown => _foreground && widget.active;
+
   void _setForeground(bool foreground) {
     _foreground = foreground;
-    if (foreground) {
+    _applyShown();
+  }
+
+  void _applyShown() {
+    if (_shown) {
       _controller.resume();
     } else {
       _controller.pause();
@@ -123,13 +149,36 @@ class _ServerScreenState extends State<ServerScreen> {
     _applyActive();
   }
 
-  /// A tab whose access was withdrawn gives way to Overview.
+  /// A live tab the panel closed because the access changed stays on
+  /// screen with its notice until the user leaves it.
+  bool _closed(ServerTab tab) => switch (tab) {
+    ServerTab.console => _console.status == LiveStatus.accessChanged,
+    ServerTab.logs => _logs.status == LiveStatus.accessChanged,
+    _ => false,
+  };
+
+  void _streamsChanged() {
+    if (!mounted) return;
+    final closed = _closed(_tab);
+    if (closed != _streamClosed) setState(() => _streamClosed = closed);
+  }
+
+  /// A tab whose access was withdrawn gives way to Overview, unless it
+  /// shows the access-changed notice.
   void _accessChanged() {
     if (!mounted) return;
     if (_controller.accessLoaded &&
         !_tab.visible(_controller) &&
         _tab != ServerTab.overview) {
-      _select(ServerTab.overview);
+      // The live view reports the revocation a moment after the access is
+      // read; look again once it has.
+      unawaited(
+        Future<void>.delayed(Duration.zero, () {
+          if (mounted && !_tab.visible(_controller) && !_closed(_tab)) {
+            _select(ServerTab.overview);
+          }
+        }),
+      );
     }
     if (!_eventsRequested && _controller.can(ServerActions.eventsView)) {
       _eventsRequested = true;
@@ -144,10 +193,10 @@ class _ServerScreenState extends State<ServerScreen> {
   }
 
   void _applyActive() {
-    _console.setActive(_foreground && _tab == ServerTab.console);
-    _logs.setActive(_foreground && _tab == ServerTab.logs);
-    _players.setActive(_foreground && _tab == ServerTab.players);
-    _backups.setActive(_foreground && _tab == ServerTab.backups);
+    _console.setActive(_shown && _tab == ServerTab.console);
+    _logs.setActive(_shown && _tab == ServerTab.logs);
+    _players.setActive(_shown && _tab == ServerTab.players);
+    _backups.setActive(_shown && _tab == ServerTab.backups);
   }
 
   void _outcome(PowerAction action, Object? error) {
@@ -201,7 +250,14 @@ class _ServerScreenState extends State<ServerScreen> {
     listenable: _controller,
     builder: (context, _) {
       final ctl = _controller;
-      final tabs = visibleTabs(ctl);
+      final shownTabs = visibleTabs(ctl);
+      final keep = !shownTabs.contains(_tab) && _closed(_tab);
+      final tabs = keep
+          ? [
+              for (final t in ServerTab.values)
+                if (t == _tab || shownTabs.contains(t)) t,
+            ]
+          : shownTabs;
       final tab = tabs.contains(_tab) ? _tab : ServerTab.overview;
       final wide = widget.embedded;
       final c = context.colors;

@@ -24,6 +24,7 @@ class BackupsController extends ChangeNotifier {
   Object? _error;
   bool _loaded = false;
   bool _fetching = false;
+  bool _refreshAgain = false;
   bool _starting = false;
   bool _active = false;
   bool _disposed = false;
@@ -65,8 +66,15 @@ class BackupsController extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (_fetching || _disposed) return;
+    if (_disposed) return;
+    if (_fetching) {
+      // Honoured when the read in flight ends, so the refresh after "Back up
+      // now" is not lost.
+      _refreshAgain = true;
+      return;
+    }
     _fetching = true;
+    _refreshAgain = false;
     try {
       final all = await _client.backups(_server.target);
       _backups = [
@@ -88,6 +96,10 @@ class BackupsController extends ChangeNotifier {
       _fetching = false;
       _notify();
       _schedule();
+      if (_refreshAgain && !_disposed) {
+        _refreshAgain = false;
+        unawaited(refresh());
+      }
     }
   }
 
