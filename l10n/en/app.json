@@ -5810,5 +5810,121 @@
   "mobile.clusters.kubeconfig_download": {
     "defaultMessage": "Download kubeconfig",
     "description": "Mobile app: Cluster configuration: row"
+  },
+  "mobile.users.extra_roles": {
+    "defaultMessage": "Extra roles",
+    "description": "Mobile app: User edit: section label"
+  },
+  "mobile.users.extra_roles_body": {
+    "defaultMessage": "Extra roles give this user more permissions on one cluster and namespace, on top of the panel role.",
+    "description": "Mobile app: User edit: text"
+  },
+  "mobile.users.grant.action": {
+    "defaultMessage": "Grant role",
+    "description": "Mobile app: Grant role: confirm button"
+  },
+  "mobile.users.grant.adds": {
+    "defaultMessage": "Adds: {list}",
+    "description": "Mobile app: Grant role: permissions added"
+  },
+  "mobile.users.grant.removes": {
+    "defaultMessage": "Removes: {list}",
+    "description": "Mobile app: Grant role: permissions removed"
+  },
+  "mobile.users.grant.all_namespaces": {
+    "defaultMessage": "all namespaces",
+    "description": "Mobile app: Grant role: namespace *"
+  },
+  "mobile.users.grant.body": {
+    "defaultMessage": "Choose the cluster, the namespace and the role. You see what changes before it is saved.",
+    "description": "Mobile app: Grant role: sheet text"
+  },
+  "mobile.users.grant.done": {
+    "defaultMessage": "Role granted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.users.grant.namespace": {
+    "defaultMessage": "Namespace",
+    "description": "Mobile app: Grant role: field"
+  },
+  "mobile.users.grant.namespace_helper": {
+    "defaultMessage": "* means every namespace of the cluster.",
+    "description": "Mobile app: Grant role: field help"
+  },
+  "mobile.users.grant.next": {
+    "defaultMessage": "Review",
+    "description": "Mobile app: Grant role: sheet button"
+  },
+  "mobile.users.grant.revoke": {
+    "defaultMessage": "Revoke role",
+    "description": "Mobile app: Revoke role: confirm button"
+  },
+  "mobile.users.grant.revoked": {
+    "defaultMessage": "Role revoked",
+    "description": "Mobile app: toast"
+  },
+  "mobile.users.grant.scope": {
+    "defaultMessage": "Cluster {cluster}, namespace {namespace}",
+    "description": "Mobile app: Grant role: scope line"
+  },
+  "mobile.users.grant.title": {
+    "defaultMessage": "Grant a role",
+    "description": "Mobile app: Grant role: row and sheet title"
+  },
+  "mobile.users.no_keys": {
+    "defaultMessage": "No SSH keys.",
+    "description": "Mobile app: User SFTP: empty text"
+  },
+  "mobile.users.no_tokens": {
+    "defaultMessage": "No MCP tokens",
+    "description": "Mobile app: User MCP tokens: empty title"
+  },
+  "mobile.users.panel_role": {
+    "defaultMessage": "Panel role",
+    "description": "Mobile app: User edit: field"
+  },
+  "mobile.users.panel_role_helper": {
+    "defaultMessage": "The role this user has across the whole panel.",
+    "description": "Mobile app: User edit: field help"
+  },
+  "mobile.users.providers.body": {
+    "defaultMessage": "Sign-in providers are set up in the installation settings and the dashboard.",
+    "description": "Mobile app: Sign-in providers: text"
+  },
+  "mobile.users.providers.none.body": {
+    "defaultMessage": "Only panel accounts can sign in.",
+    "description": "Mobile app: Sign-in providers: empty body"
+  },
+  "mobile.users.providers.none.title": {
+    "defaultMessage": "No sign-in providers",
+    "description": "Mobile app: Sign-in providers: empty title"
+  },
+  "mobile.users.providers.tab": {
+    "defaultMessage": "Sign-in",
+    "description": "Mobile app: Users: tab"
+  },
+  "mobile.users.service.body": {
+    "defaultMessage": "Service accounts for automation are not in the panel yet. Use an MCP token or an API token of a user for now.",
+    "description": "Mobile app: Service accounts: empty body"
+  },
+  "mobile.users.service.tab": {
+    "defaultMessage": "Service",
+    "description": "Mobile app: Users: tab"
+  },
+  "mobile.users.service.title": {
+    "defaultMessage": "No service accounts",
+    "description": "Mobile app: Service accounts: empty title"
+  },
+  "mobile.users.sftp_of": {
+    "defaultMessage": "SFTP of {name}",
+    "description": "Mobile app: User SFTP: page title"
+  },
+  "mobile.users.sftp_revoke_body": {
+    "defaultMessage": "The user can no longer sign in to SFTP with it.",
+    "description": "Mobile app: User SFTP: confirm text"
+  },
+  "mobile.users.tokens_of": {
+    "defaultMessage": "MCP tokens of {name}",
+    "description": "Mobile app: User MCP tokens: page title"
   }
 }

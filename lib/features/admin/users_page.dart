@@ -9,8 +9,9 @@ import '../../ui/navigation.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
 import 'admin_common.dart';
+import 'user_admin_pages.dart';
 
-enum _UserAction { role, password, delete }
+enum _UserAction { edit, password, sftp, tokens, delete }
 
 /// "Users and roles": Users (`users:read`; `GET /users` with search; with
 /// `users:manage` Create user `POST /users`, and per user Change role
@@ -36,6 +37,7 @@ class _UsersPageState extends State<UsersPage> {
     final tabs = [
       if (perms.global('users:read')) 0,
       if (perms.global('roles:read')) 1,
+      if (perms.global('users:read')) ...[2, 3],
     ];
     final tab = tabs.contains(_tab) ? _tab : tabs.firstOrNull ?? 0;
     return GpPage(
@@ -48,17 +50,25 @@ class _UsersPageState extends State<UsersPage> {
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
               child: GpSegmented(
                 labels: [
-                  t.text('mobile.users.users'),
-                  t.text('mobile.users.roles'),
+                  for (final i in tabs)
+                    switch (i) {
+                      0 => t.text('mobile.users.users'),
+                      1 => t.text('mobile.users.roles'),
+                      2 => t.text('mobile.users.service.tab'),
+                      _ => t.text('mobile.users.providers.tab'),
+                    },
                 ],
-                selected: tab,
-                onSelected: (i) => setState(() => _tab = i),
+                selected: tabs.indexOf(tab),
+                onSelected: (i) => setState(() => _tab = tabs[i]),
               ),
             ),
           Expanded(
-            child: tab == 0
-                ? _UsersList(manage: perms.global('users:manage'))
-                : _RolesList(manage: perms.global('roles:manage')),
+            child: switch (tab) {
+              0 => _UsersList(manage: perms.global('users:manage')),
+              1 => _RolesList(manage: perms.global('roles:manage')),
+              2 => const ServiceAccountsList(),
+              _ => const SignInProvidersList(),
+            },
           ),
         ],
       ),
@@ -220,18 +230,27 @@ class _UsersListState extends State<_UsersList> {
       context,
       title: name,
       actions: [
-        if (_roles.isNotEmpty)
-          GpOption(
-            value: _UserAction.role,
-            title: t.text('mobile.users.change_role'),
-            icon: GpIcons.shield,
-          ),
+        GpOption(
+          value: _UserAction.edit,
+          title: t.text('mobile.common.edit'),
+          icon: GpIcons.pencil,
+        ),
         if (local)
           GpOption(
             value: _UserAction.password,
             title: t.text('mobile.users.reset_password'),
             icon: GpIcons.key,
           ),
+        GpOption(
+          value: _UserAction.sftp,
+          title: t.text('mobile.sftp.title'),
+          icon: GpIcons.folder,
+        ),
+        GpOption(
+          value: _UserAction.tokens,
+          title: t.text('mobile.mcp.title'),
+          icon: GpIcons.key,
+        ),
         if (!me)
           GpOption(
             value: _UserAction.delete,
@@ -244,15 +263,16 @@ class _UsersListState extends State<_UsersList> {
     if (action == null || !mounted) return;
     final path = '/users/$id';
     switch (action) {
-      case _UserAction.role:
-        final role = await _pickRole(u['role'].os);
-        if (role == null || !mounted) return;
-        final done = await runCall(
+      case _UserAction.edit:
+        await pushScreen<void>(context, UserEditPage(user: u, roles: _roles));
+        await _users!.load();
+      case _UserAction.sftp:
+        await pushScreen<void>(
           context,
-          () => session.client.call('PATCH', path, body: {'role': role}),
-          success: t.text('mobile.settings.saved'),
+          UserSftpPage(user: u, manage: widget.manage),
         );
-        if (done) await _users!.load();
+      case _UserAction.tokens:
+        await pushScreen<void>(context, UserMcpTokensPage(user: u));
       case _UserAction.password:
         final password = TextEditingController();
         try {
