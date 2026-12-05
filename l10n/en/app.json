@@ -467,21 +467,17 @@
     "defaultMessage": "Settings",
     "description": "Mobile app: title of the Settings screen"
   },
-  "mobile.settings.subtitle": {
-    "defaultMessage": "This phone and your account",
-    "description": "Mobile app: subtitle of the Settings screen"
-  },
   "mobile.settings.sign_out": {
     "defaultMessage": "Sign out",
     "description": "Mobile app: Settings: button that signs out of the current panel"
   },
   "mobile.settings.confirm_sign_out.title": {
-    "defaultMessage": "Sign out?",
-    "description": "Mobile app: Settings: title of the sheet that asks before signing out"
+    "defaultMessage": "Sign out of {address}?",
+    "description": "Mobile app: Settings: title of the sign-out confirmation; {address} is the panel host name"
   },
   "mobile.settings.confirm_sign_out.body": {
-    "defaultMessage": "You are signed out of this panel on this phone. Your servers and account on the panel do not change.",
-    "description": "Mobile app: Settings: body of the sheet that asks before signing out"
+    "defaultMessage": "This phone forgets your sign-in for this panel. The panel stays in your list, and your widgets for it show \"Sign in\".",
+    "description": "Mobile app: Settings: body of the sign-out confirmation"
   },
   "mobile.shell.no_server.title": {
     "defaultMessage": "Pick a server",
@@ -1106,5 +1102,257 @@
   "mobile.servers.panels_button": {
     "defaultMessage": "Panels",
     "description": "Mobile app: button label read by screen readers: opens the Panels screen"
+  },
+  "mobile.settings.value_on": {
+    "defaultMessage": "On",
+    "description": "Mobile app: Settings: value of a row whose setting is on"
+  },
+  "mobile.settings.value_off": {
+    "defaultMessage": "Off",
+    "description": "Mobile app: Settings: value of a row whose setting is off"
+  },
+  "mobile.settings.app_lock.title": {
+    "defaultMessage": "App lock",
+    "description": "Mobile app: Settings: row and page title for requiring the phone unlock to open the app"
+  },
+  "mobile.settings.language.title": {
+    "defaultMessage": "Language",
+    "description": "Mobile app: Settings: row and page title for the app language"
+  },
+  "mobile.settings.appearance.title": {
+    "defaultMessage": "Appearance",
+    "description": "Mobile app: Settings: row and page title for light or dark and accent colours"
+  },
+  "mobile.settings.appearance.value": {
+    "defaultMessage": "Follows the phone",
+    "description": "Mobile app: Settings: value of the Appearance row; the app follows the phone light or dark setting"
+  },
+  "mobile.settings.dashboard.title": {
+    "defaultMessage": "Done in the dashboard",
+    "description": "Mobile app: Settings: row and page title for what is done in the web dashboard; also the title of a note"
+  },
+  "mobile.settings.about.title": {
+    "defaultMessage": "About",
+    "description": "Mobile app: Settings: row and page title for app information"
+  },
+  "mobile.app_lock.switch.title": {
+    "defaultMessage": "Require unlock to open",
+    "description": "Mobile app: App lock: title of the switch"
+  },
+  "mobile.app_lock.switch.body": {
+    "defaultMessage": "Uses your phone's fingerprint, face or code",
+    "description": "Mobile app: App lock: line under the switch title"
+  },
+  "mobile.app_lock.note": {
+    "defaultMessage": "The app asks for the unlock each time it opens. Your sign-in to the panel stays on this phone either way.",
+    "description": "Mobile app: App lock: note under the switch"
+  },
+  "mobile.app_lock.delay.title": {
+    "defaultMessage": "Lock again after",
+    "description": "Mobile app: App lock: heading above the choice of when the app locks again"
+  },
+  "mobile.app_lock.delay.now": {
+    "defaultMessage": "Leaving the app",
+    "description": "Mobile app: App lock: the app locks as soon as it is left"
+  },
+  "mobile.app_lock.delay.minute": {
+    "defaultMessage": "1 minute away",
+    "description": "Mobile app: App lock: the app locks after it was out of sight for one minute"
+  },
+  "mobile.app_lock.delay.five": {
+    "defaultMessage": "5 minutes away",
+    "description": "Mobile app: App lock: the app locks after it was out of sight for five minutes"
+  },
+  "mobile.app_lock.widgets.note": {
+    "defaultMessage": "Home-screen widgets still show server names and state without unlocking. Remove a widget if you do not want that.",
+    "description": "Mobile app: App lock: note that widgets are not covered by the lock"
+  },
+  "mobile.app_lock.no_screen_lock.title": {
+    "defaultMessage": "This phone has no screen lock",
+    "description": "Mobile app: App lock: warning title when the phone has no fingerprint, face or code"
+  },
+  "mobile.app_lock.no_screen_lock.body": {
+    "defaultMessage": "Set a fingerprint, face or code in the phone's settings first. Then you can turn app lock on.",
+    "description": "Mobile app: App lock: warning body when the phone has no screen lock"
+  },
+  "mobile.lock.title": {
+    "defaultMessage": "Gameplane is locked",
+    "description": "Mobile app: Lock screen: title"
+  },
+  "mobile.lock.body": {
+    "defaultMessage": "Unlock with your fingerprint, face or phone code.",
+    "description": "Mobile app: Lock screen: line under the title"
+  },
+  "mobile.lock.unlock": {
+    "defaultMessage": "Unlock",
+    "description": "Mobile app: Lock screen: button that asks the phone to unlock"
+  },
+  "mobile.lock.not_recognised": {
+    "defaultMessage": "Not recognised. Try again or use your phone code.",
+    "description": "Mobile app: Lock screen: shown after a failed unlock try"
+  },
+  "mobile.lock.reason": {
+    "defaultMessage": "Unlock Gameplane",
+    "description": "Mobile app: Lock screen: text of the phone's own unlock sheet"
+  },
+  "mobile.language.phone": {
+    "defaultMessage": "Same as the phone",
+    "description": "Mobile app: Language: option that follows the phone language"
+  },
+  "mobile.language.note": {
+    "defaultMessage": "The app offers the languages it carries. If it does not have the phone's language, it uses the panel's default, else English.",
+    "description": "Mobile app: Language: note under the list"
+  },
+  "mobile.appearance.mode.title": {
+    "defaultMessage": "Light or dark",
+    "description": "Mobile app: Appearance: heading above the light and dark samples"
+  },
+  "mobile.appearance.mode.light": {
+    "defaultMessage": "Light",
+    "description": "Mobile app: Appearance: light sample label"
+  },
+  "mobile.appearance.mode.dark": {
+    "defaultMessage": "Dark",
+    "description": "Mobile app: Appearance: dark sample label"
+  },
+  "mobile.appearance.mode.note": {
+    "defaultMessage": "The app follows your phone. Change it in the phone's display settings.",
+    "description": "Mobile app: Appearance: note under the samples"
+  },
+  "mobile.appearance.accent.title": {
+    "defaultMessage": "Accent colours",
+    "description": "Mobile app: Appearance: heading above the colour samples"
+  },
+  "mobile.appearance.accent.label": {
+    "defaultMessage": "Colours in use",
+    "description": "Mobile app: Appearance: screen reader label of the colour samples"
+  },
+  "mobile.appearance.accent.from_panel": {
+    "defaultMessage": "From your panel",
+    "description": "Mobile app: Appearance: says the accent colour comes from the panel preferences"
+  },
+  "mobile.appearance.dashboard.body": {
+    "defaultMessage": "Change your accent colours in your panel preferences. The app picks them up the next time it opens. Custom style sheets and marketplace themes do not apply to the app.",
+    "description": "Mobile app: Appearance: note that accent colours are changed in the dashboard"
+  },
+  "mobile.about.tagline": {
+    "defaultMessage": "The app for your Gameplane panel",
+    "description": "Mobile app: About: line under the app name"
+  },
+  "mobile.about.app_version": {
+    "defaultMessage": "App version",
+    "description": "Mobile app: About: row label"
+  },
+  "mobile.about.panel_version": {
+    "defaultMessage": "Panel version",
+    "description": "Mobile app: About: row label"
+  },
+  "mobile.about.panel": {
+    "defaultMessage": "Panel",
+    "description": "Mobile app: About: row label for the panel address"
+  },
+  "mobile.about.licences": {
+    "defaultMessage": "Open-source licences",
+    "description": "Mobile app: About: row that opens the licences list"
+  },
+  "mobile.about.privacy.title": {
+    "defaultMessage": "Privacy",
+    "description": "Mobile app: About: row title"
+  },
+  "mobile.about.privacy.body": {
+    "defaultMessage": "The app talks only to your panel. No analytics, no crash reports, no ads.",
+    "description": "Mobile app: About: privacy statement"
+  },
+  "mobile.about.source": {
+    "defaultMessage": "Gameplane is open source. Source code: github.com/GameplanePanel/mobile",
+    "description": "Mobile app: About: note with the source code address"
+  },
+  "mobile.licences.title": {
+    "defaultMessage": "Open-source licences",
+    "description": "Mobile app: Licences: page title"
+  },
+  "mobile.licences.loading": {
+    "defaultMessage": "Loading licences…",
+    "description": "Mobile app: Licences: shown while the list is read"
+  },
+  "mobile.licences.none": {
+    "defaultMessage": "No licences found.",
+    "description": "Mobile app: Licences: shown when the list is empty"
+  },
+  "mobile.dashboard.intro": {
+    "defaultMessage": "The app covers the everyday jobs. These are done in your panel in a browser, on this phone or a computer:",
+    "description": "Mobile app: Done in the dashboard: text above the list"
+  },
+  "mobile.dashboard.item.servers": {
+    "defaultMessage": "Create or delete a server",
+    "description": "Mobile app: Done in the dashboard: list item"
+  },
+  "mobile.dashboard.item.files": {
+    "defaultMessage": "Files, mods and modpacks",
+    "description": "Mobile app: Done in the dashboard: list item"
+  },
+  "mobile.dashboard.item.backups": {
+    "defaultMessage": "Restore a backup, backup schedules and destinations",
+    "description": "Mobile app: Done in the dashboard: list item"
+  },
+  "mobile.dashboard.item.users": {
+    "defaultMessage": "Users, roles and clusters",
+    "description": "Mobile app: Done in the dashboard: list item"
+  },
+  "mobile.dashboard.item.admin": {
+    "defaultMessage": "Modules, themes and panel settings",
+    "description": "Mobile app: Done in the dashboard: list item"
+  },
+  "mobile.dashboard.panel_label": {
+    "defaultMessage": "Your panel",
+    "description": "Mobile app: Done in the dashboard: label above the panel address"
+  },
+  "mobile.dashboard.copy": {
+    "defaultMessage": "Copy the panel address",
+    "description": "Mobile app: Done in the dashboard: screen reader label of the copy button"
+  },
+  "mobile.dashboard.copied": {
+    "defaultMessage": "Panel address copied",
+    "description": "Mobile app: Done in the dashboard: toast after copying"
+  },
+  "mobile.dashboard.note": {
+    "defaultMessage": "Copy the address and open it in your browser. The app never opens the dashboard inside itself.",
+    "description": "Mobile app: Done in the dashboard: note under the address"
+  },
+  "mobile.update.app.title": {
+    "defaultMessage": "Update the app",
+    "description": "Mobile app: Update needed: title when the app is too old for the panel"
+  },
+  "mobile.update.app.body": {
+    "defaultMessage": "This panel is newer than this app can work with. Get the latest Gameplane app where you installed it (F-Droid or the GitHub releases), then open it again.",
+    "description": "Mobile app: Update needed: body when the app is too old"
+  },
+  "mobile.update.panel.title": {
+    "defaultMessage": "The panel needs an update",
+    "description": "Mobile app: Update needed: title when the panel is too old for the app"
+  },
+  "mobile.update.panel.body": {
+    "defaultMessage": "This app is newer than this panel can work with. Ask the panel admin to update Gameplane. Nothing from the panel is shown until then.",
+    "description": "Mobile app: Update needed: body when the panel is too old"
+  },
+  "mobile.update.panel_row": {
+    "defaultMessage": "Panel",
+    "description": "Mobile app: Update needed: row label for the panel address"
+  },
+  "mobile.update.app_row": {
+    "defaultMessage": "This app",
+    "description": "Mobile app: Update needed: row label for the app version"
+  },
+  "mobile.update.app_version": {
+    "defaultMessage": "Version {version}",
+    "description": "Mobile app: Update needed: the app version"
+  },
+  "mobile.update.check_again": {
+    "defaultMessage": "Check again",
+    "description": "Mobile app: Update needed: button that reads the panel version again"
+  },
+  "mobile.update.other_panels": {
+    "defaultMessage": "Other panels",
+    "description": "Mobile app: Update needed: button that opens the list of panels"
   }
 }

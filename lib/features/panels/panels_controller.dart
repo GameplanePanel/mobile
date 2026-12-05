@@ -192,6 +192,33 @@ class PanelsController extends ChangeNotifier {
     ];
   }
 
+  /// Keeps the accent colours of [panelId] (`[light, dark]` ARGB values, or
+  /// empty for the app's own colour) and redraws the app with them.
+  Future<void> saveAccent(String panelId, List<int> colors) async {
+    final entry = _panels.where((p) => p.id == panelId).firstOrNull;
+    if (entry == null) return;
+    final old = entry.connection.accentColors;
+    if (old.length == colors.length &&
+        [for (var i = 0; i < old.length; i++) old[i] == colors[i]]
+            .every((e) => e)) {
+      return;
+    }
+    final conn = entry.connection.copyWith(accentColors: colors);
+    try {
+      await _store.update(conn);
+    } on Object {
+      return; // removed meanwhile, or the disk refused: best effort
+    }
+    if (!_panels.any((p) => p.id == panelId)) return;
+    _panels = [
+      for (final p in _panels)
+        p.id == panelId
+            ? PanelEntry(connection: conn, signedIn: p.signedIn)
+            : p,
+    ];
+    _notify();
+  }
+
   /// Signs out on the panel (best effort), then wipes the panel from the
   /// phone. The next panel is shown when [panelId] was current.
   Future<void> remove(String panelId) async {

@@ -146,7 +146,7 @@ class _HomeShellState extends State<HomeShell> {
                   ],
                 ),
                 const _Centered(child: PanelsPane()),
-                const _Centered(child: SettingsPane()),
+                const SettingsPane(),
               ],
             ),
           ),

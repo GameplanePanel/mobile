@@ -3,15 +3,26 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import 'core/i18n/i18n.dart';
+import 'core/i18n/language_catalog.dart';
+import 'core/security/device_auth.dart';
+import 'core/storage/app_settings.dart';
 import 'core/storage/panel_store.dart';
+import 'features/compat/compat_gate.dart';
+import 'features/compat/panel_info_scope.dart';
 import 'features/panels/add_panel_screen.dart';
 import 'features/panels/current_panel.dart';
 import 'features/panels/panels_controller.dart';
 import 'features/panels/panels_scope.dart';
 import 'features/home/home_shell.dart';
+import 'features/lock/app_lock_controller.dart';
+import 'features/lock/lock_screen.dart';
+import 'features/settings/app_info.dart';
+import 'features/settings/app_settings_controller.dart';
+import 'features/settings/language_page.dart';
 import 'features/signin/sign_in_screen.dart';
 import 'ui/i18n_scope.dart';
 import 'ui/navigation.dart';
+import 'ui/theme/accent.dart';
 import 'ui/theme/theme.dart';
 
 /// The product name, shown while the app starts. A name, not a message: it
@@ -31,29 +42,66 @@ class GameplaneApp extends StatefulWidget {
   State<GameplaneApp> createState() => _GameplaneAppState();
 }
 
-class _GameplaneAppState extends State<GameplaneApp> {
+class _GameplaneAppState extends State<GameplaneApp>
+    with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
   final PanelsController _panels = PanelsController(
     store: PanelStore(),
     current: CurrentPanelFile(),
   );
+  final AppSettingsController _settings = AppSettingsController(
+    store: AppSettingsStore(),
+  );
+  late final AppLockController _lock = AppLockController(
+    settings: _settings,
+    auth: LocalDeviceAuth(),
+  );
+  final PanelInfoController _panelInfo = PanelInfoController();
   Translator? _translator;
+  AppInfo? _appInfo;
   String _rootKey = '';
+  int _languageLoads = 0;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _panels.addListener(_panelsChanged);
+    _settings.addListener(_settingsChanged);
     unawaited(_start());
   }
 
   Future<void> _start() async {
-    final language = WidgetsBinding.instance.platformDispatcher.locale
-        .toLanguageTag();
-    final translator = await _loadTranslator(language);
+    final info = await AppInfo.load();
+    await _settings.load(await bundledLanguages());
+    final translator = await _loadTranslator(
+      _settings.effectiveLanguage(phoneLanguageTags()),
+    );
+    await _lock.start();
     if (!mounted) return;
-    setState(() => _translator = translator);
+    setState(() {
+      _appInfo = info;
+      _translator = translator;
+    });
     await _panels.load();
+  }
+
+  /// The settings or the phone's languages changed: load the pack of the
+  /// language now in use when it is another one.
+  void _settingsChanged() => unawaited(_reloadLanguage());
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => unawaited(_reloadLanguage());
+
+  Future<void> _reloadLanguage() async {
+    final current = _translator;
+    if (current == null) return;
+    final tag = _settings.effectiveLanguage(phoneLanguageTags());
+    if (tag == current.language) return;
+    final load = ++_languageLoads;
+    final translator = await _loadTranslator(tag);
+    if (!mounted || load != _languageLoads) return;
+    setState(() => _translator = translator);
   }
 
   static Future<Translator> _loadTranslator(String language) async {
@@ -80,7 +128,12 @@ class _GameplaneAppState extends State<GameplaneApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _panels.removeListener(_panelsChanged);
+    _settings.removeListener(_settingsChanged);
+    _panelInfo.dispose();
+    _lock.dispose();
+    _settings.dispose();
     _panels.dispose();
     super.dispose();
   }
@@ -94,23 +147,67 @@ class _GameplaneAppState extends State<GameplaneApp> {
     pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
         GpPageRoute<T>(builder: builder, settings: settings),
     home: const _Root(),
-    builder: (context, navigator) {
-      final colors = GpColors.of(MediaQuery.platformBrightnessOf(context));
-      final translator = _translator;
-      final Widget child = translator == null || navigator == null
-          ? const _Splash()
-          : I18nScope(
-              translator: translator,
-              child: PanelsScope(controller: _panels, child: navigator),
-            );
-      return GpTheme(
-        colors: colors,
-        child: DefaultTextStyle(
-          style: GpText.body.copyWith(color: colors.foreground),
-          child: ColoredBox(color: colors.background, child: child),
-        ),
-      );
-    },
+    builder: (context, navigator) => ListenableBuilder(
+      listenable: Listenable.merge([_panels, _lock]),
+      builder: (context, _) {
+        final brightness = MediaQuery.platformBrightnessOf(context);
+        var colors = GpColors.of(brightness);
+        final accent = accentForBrightness(
+          _panels.current?.connection.accentColors ?? const <int>[],
+          brightness,
+        );
+        if (accent != null) colors = colors.withAccent(Color(accent));
+        final translator = _translator;
+        final info = _appInfo;
+        final Widget child =
+            translator == null || navigator == null || info == null
+            ? const _Splash()
+            : I18nScope(
+                translator: translator,
+                child: AppInfoScope(
+                  info: info,
+                  child: AppSettingsScope(
+                    controller: _settings,
+                    child: AppLockScope(
+                      controller: _lock,
+                      child: PanelInfoScope(
+                        controller: _panelInfo,
+                        child: PanelsScope(
+                          controller: _panels,
+                          child: Stack(
+                            textDirection:
+                                Directionality.maybeOf(context) ??
+                                TextDirection.ltr,
+                            children: [
+                              Positioned.fill(
+                                child: ExcludeSemantics(
+                                  excluding: _lock.locked,
+                                  child: navigator,
+                                ),
+                              ),
+                              if (_lock.locked)
+                                Positioned.fill(
+                                  child: LockScreen(controller: _lock),
+                                )
+                              else if (_lock.covered)
+                                const Positioned.fill(child: PrivacyCover()),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+        return GpTheme(
+          colors: colors,
+          child: DefaultTextStyle(
+            style: GpText.body.copyWith(color: colors.foreground),
+            child: ColoredBox(color: colors.background, child: child),
+          ),
+        );
+      },
+    ),
   );
 }
 
@@ -131,9 +228,13 @@ class _Root extends StatelessWidget {
         existing: current.connection,
         sessionEnded: panels.sessionEnded(current.id),
       ),
-      RootView.servers => HomeShell(
-        key: ValueKey('servers:${current!.id}'),
+      RootView.servers => CompatGate(
+        key: ValueKey('compat:${current!.id}'),
         connection: current.connection,
+        child: HomeShell(
+          key: ValueKey('servers:${current.id}'),
+          connection: current.connection,
+        ),
       ),
     };
   }
