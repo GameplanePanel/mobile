@@ -173,6 +173,12 @@ class ActionRequest {
   };
 }
 
+/// A download the user stopped (its `cancel` completed). Not a panel
+/// failure: callers end quietly.
+class DownloadCancelled implements Exception {
+  const DownloadCancelled();
+}
+
 /// HTTP client of one panel. Authenticated requests carry
 /// `Cookie: gameplane_session=<token>`, plus `X-Gameplane-CSRF` on every
 /// mutation; TLS uses the platform trust store only (no certificate
@@ -918,13 +924,24 @@ class PanelClient {
       }
     } on PanelException {
       rethrow;
+    } on http.RequestAbortedException {
+      _removePartial(out);
+      throw const DownloadCancelled();
+    } on FileSystemException {
+      // The phone could not write the file: not a network failure.
+      _removePartial(out);
+      rethrow;
     } on Exception catch (e) {
-      try {
-        if (out.existsSync()) out.deleteSync();
-      } on FileSystemException {
-        // Nothing more to clean up.
-      }
+      _removePartial(out);
       throw _mapTransportError(e, _trust?.lastRefused);
+    }
+  }
+
+  static void _removePartial(File out) {
+    try {
+      if (out.existsSync()) out.deleteSync();
+    } on FileSystemException {
+      // Nothing more to clean up.
     }
   }
 

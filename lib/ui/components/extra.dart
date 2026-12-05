@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../core/security/secret_clipboard.dart';
 import '../i18n_scope.dart';
 import '../theme/theme.dart';
 import 'button.dart';
@@ -446,10 +447,14 @@ class GpCodeBlock extends StatelessWidget {
     required this.text,
     this.copyLabel,
     this.onCopied,
+    this.sensitive = false,
     super.key,
   });
 
   final String text;
+
+  /// A secret: copied as one ([SecretClipboard]), cleared after a minute.
+  final bool sensitive;
 
   /// Label of the copy button; no button when null.
   final String? copyLabel;
@@ -482,7 +487,11 @@ class GpCodeBlock extends StatelessWidget {
               icon: GpIcons.copy,
               label: copyLabel!,
               onPressed: () {
-                unawaited(Clipboard.setData(ClipboardData(text: text)));
+                unawaited(
+                  sensitive
+                      ? SecretClipboard.copy(text)
+                      : Clipboard.setData(ClipboardData(text: text)),
+                );
                 onCopied?.call();
               },
             ),

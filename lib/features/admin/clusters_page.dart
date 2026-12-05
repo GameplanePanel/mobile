@@ -334,7 +334,9 @@ class NodesPage extends StatelessWidget {
           GpCodeBlock(
             text: command,
             copyLabel: t.text('mobile.nodes.copy'),
-            onCopied: () => copyText(context, command),
+            sensitive: true,
+            onCopied: () =>
+                showToast(context, t.text('mobile.common.copied_secret')),
           ),
         ],
       ),

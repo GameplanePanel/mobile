@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/api/errors.dart';
+import '../core/security/secret_clipboard.dart';
 import '../features/session/session.dart';
 import 'components/components.dart';
 import 'i18n_scope.dart';
@@ -73,6 +74,14 @@ void showErrorToast(
 void copyText(BuildContext context, String text, {String? message}) {
   unawaited(Clipboard.setData(ClipboardData(text: text)));
   showToast(context, message ?? context.t('mobile.common.copied'));
+}
+
+/// Copies a secret (a password, a token, a join command): marked sensitive
+/// on Android and cleared from the clipboard after a minute if it is still
+/// there ([SecretClipboard]).
+void copySecret(BuildContext context, String text, {String? message}) {
+  unawaited(SecretClipboard.copy(text));
+  showToast(context, message ?? context.t('mobile.common.copied_secret'));
 }
 
 /// Runs a panel call for a button: a toast says [success] when it worked;
@@ -483,21 +492,27 @@ class _GpFormSheetState<T> extends State<GpFormSheet<T>> {
   bool _busy = false;
   Object? _error;
 
+  void _setBusy(bool busy) {
+    setState(() => _busy = busy);
+    // While the request runs the sheet stays open: its answer (a token
+    // shown once, a new link) must reach the caller.
+    setSheetDismissible(context, !busy);
+  }
+
   Future<void> _submit() async {
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
+    _setBusy(true);
+    setState(() => _error = null);
     final session = SessionScope.read(context);
     try {
       final value = await widget.onSubmit();
       if (!mounted) return;
+      _setBusy(false);
       Navigator.of(context).pop(value);
     } on PanelException catch (e) {
       await session.handle(e);
       if (mounted) setState(() => _error = e);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) _setBusy(false);
     }
   }
 
@@ -507,26 +522,29 @@ class _GpFormSheetState<T> extends State<GpFormSheet<T>> {
     builder: (context, _) {
       final ok = widget.canSubmit?.call() ?? true;
       final error = _error;
-      return GpScrollSheet(
-        title: widget.title,
-        body: widget.body,
-        actions: [
-          GpButton(
-            label: widget.submitLabel,
-            kind: widget.danger ? GpButtonKind.danger : GpButtonKind.primary,
-            busy: _busy,
-            onPressed: ok ? () => unawaited(_submit()) : null,
-          ),
-          GpButton(
-            label: context.t('mobile.common.cancel'),
-            kind: GpButtonKind.secondary,
-            onPressed: _busy ? null : () => Navigator.of(context).pop<void>(),
-          ),
-        ],
-        children: [
-          ...widget.fields(context, () => setState(() {})),
-          if (error != null) GpErrorBanner(error: error),
-        ],
+      return PopScope(
+        canPop: !_busy,
+        child: GpScrollSheet(
+          title: widget.title,
+          body: widget.body,
+          actions: [
+            GpButton(
+              label: widget.submitLabel,
+              kind: widget.danger ? GpButtonKind.danger : GpButtonKind.primary,
+              busy: _busy,
+              onPressed: ok ? () => unawaited(_submit()) : null,
+            ),
+            GpButton(
+              label: context.t('mobile.common.cancel'),
+              kind: GpButtonKind.secondary,
+              onPressed: _busy ? null : () => Navigator.of(context).pop<void>(),
+            ),
+          ],
+          children: [
+            ...widget.fields(context, () => setState(() {})),
+            if (error != null) GpErrorBanner(error: error),
+          ],
+        ),
       );
     },
   );

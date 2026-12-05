@@ -247,7 +247,7 @@ class _SftpBody extends StatelessWidget {
             GpButton(
               label: t.text('mobile.common.copy'),
               onPressed: () {
-                copyText(context, shown);
+                copySecret(context, shown);
                 Navigator.of(context).pop<void>();
               },
             ),

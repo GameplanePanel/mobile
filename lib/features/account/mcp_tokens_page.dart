@@ -191,11 +191,18 @@ class McpTokensPage extends StatelessWidget {
       ),
     );
     name.dispose();
-    if (created == null || !context.mounted) return;
-    await reload();
+    if (created == null) return;
     final token = created['token'].os;
-    if (token == null || !context.mounted) return;
-    await showGpSheet<void>(
+    // The token is shown once: show it first, reload the list after.
+    if (token != null && context.mounted) {
+      await _showToken(context, token);
+    }
+    await reload();
+  }
+
+  Future<void> _showToken(BuildContext context, String token) {
+    final t = I18nScope.of(context);
+    return showGpSheet<void>(
       context,
       builder: (context) => GpScrollSheet(
         title: t.text('mobile.mcp.created_title'),
@@ -205,7 +212,7 @@ class McpTokensPage extends StatelessWidget {
           const SizedBox(height: 16),
           GpButton(
             label: t.text('mobile.common.copy'),
-            onPressed: () => copyText(context, token),
+            onPressed: () => copySecret(context, token),
           ),
           const SizedBox(height: 8),
           GpButton(
@@ -236,6 +243,7 @@ class McpTokensPage extends StatelessWidget {
         children: [
           GpCodeBlock(
             text: config,
+            sensitive: token != null,
             copyLabel: t.text('mobile.common.copy'),
             onCopied: () => showToast(context, _copied(t)),
           ),

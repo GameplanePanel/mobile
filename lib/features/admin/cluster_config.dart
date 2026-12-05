@@ -341,7 +341,7 @@ class ClusterSftpPage extends StatelessWidget {
             const SizedBox(height: 16),
             GpButton(
               label: t.text('mobile.common.copy'),
-              onPressed: () => copyText(context, shown),
+              onPressed: () => copySecret(context, shown),
             ),
           ],
         ),

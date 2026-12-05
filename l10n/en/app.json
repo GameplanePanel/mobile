@@ -6590,5 +6590,33 @@
   "mobile.dns.import_done": {
     "defaultMessage": "Lines that were not imported",
     "description": "Mobile app: sheet title"
+  },
+  "mobile.common.copied_secret": {
+    "defaultMessage": "Copied. It is cleared from the clipboard in a minute.",
+    "description": "Mobile app: toast after copying a secret"
+  },
+  "mobile.download.not_saved": {
+    "defaultMessage": "Not saved",
+    "description": "Mobile app: toast: the save screen was closed"
+  },
+  "mobile.download.saved_as": {
+    "defaultMessage": "{name} was saved",
+    "description": "Mobile app: toast"
+  },
+  "mobile.dns.clusters_failed": {
+    "defaultMessage": "Zones of {list} could not be read.",
+    "description": "Mobile app: DNS: warning banner"
+  },
+  "mobile.destinations.cred_name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: form field"
+  },
+  "mobile.destinations.cred_value": {
+    "defaultMessage": "Value",
+    "description": "Mobile app: form field"
+  },
+  "mobile.destinations.cred_add": {
+    "defaultMessage": "Add another credential",
+    "description": "Mobile app: button"
   }
 }

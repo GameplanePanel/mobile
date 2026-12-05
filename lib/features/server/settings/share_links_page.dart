@@ -137,12 +137,11 @@ class _ShareLinksPageState extends State<ShareLinksPage> {
         );
       },
     );
-    if (link == null || !mounted) return;
-    await _load();
-    if (!mounted) return;
+    if (link == null) return;
+    // The link is shown once: show it first, reload the list after.
     final token = link['token'].os;
-    if (token == null) return;
-    await _showCreated(_url(token));
+    if (token != null && mounted) await _showCreated(_url(token));
+    if (mounted) await _load();
   }
 
   Future<void> _showCreated(String url) => showGpSheet<void>(

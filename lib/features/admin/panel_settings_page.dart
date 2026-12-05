@@ -301,7 +301,7 @@ class _AboutPage extends StatelessWidget {
 /// Backup destinations (`GET /backup-destinations`): address, stored
 /// secrets and creation; with `destinations:manage` Add
 /// (`POST /backup-destinations` with name, restic address, repository
-/// password and storage credentials as key=value lines) and Delete (the
+/// password and storage credentials as name/value pairs, the values hidden) and Delete (the
 /// backups themselves stay).
 class DestinationsPage extends StatelessWidget {
   const DestinationsPage({required this.manage, super.key});
@@ -372,7 +372,10 @@ class DestinationsPage extends StatelessWidget {
     final name = TextEditingController();
     final url = TextEditingController();
     final password = TextEditingController();
-    final credentials = TextEditingController();
+    // Storage credentials: name and hidden value per row.
+    final creds = <(TextEditingController, TextEditingController)>[
+      (TextEditingController(), TextEditingController()),
+    ];
     try {
       final ok = await showFormSheet<bool>(
         context,
@@ -402,23 +405,41 @@ class DestinationsPage extends StatelessWidget {
             placeholder: '',
             obscureText: true,
           ),
-          GpTextField(
-            label: t.text('mobile.destinations.credentials'),
-            controller: credentials,
-            placeholder: 'AWS_ACCESS_KEY_ID=…',
-            mono: true,
-            maxLines: 4,
-            minLines: 2,
-            helper: t.text('mobile.destinations.credentials_help'),
+          GpSectionLabel(t.text('mobile.destinations.credentials')),
+          for (final (i, (key, value)) in creds.indexed) ...[
+            GpTextField(
+              label: t.text('mobile.destinations.cred_name'),
+              controller: key,
+              placeholder: i == 0
+                  ? 'AWS_ACCESS_KEY_ID'
+                  : 'AWS_SECRET_ACCESS_KEY',
+              mono: true,
+            ),
+            GpTextField(
+              label: t.text('mobile.destinations.cred_value'),
+              controller: value,
+              placeholder: '',
+              mono: true,
+              obscureText: true,
+              helper: i == creds.length - 1
+                  ? t.text('mobile.destinations.credentials_help')
+                  : null,
+            ),
+          ],
+          GpButton(
+            label: t.text('mobile.destinations.cred_add'),
+            kind: GpButtonKind.secondary,
+            onPressed: () {
+              creds.add((TextEditingController(), TextEditingController()));
+              refresh();
+            },
           ),
         ],
         onSubmit: () async {
-          final creds = <String, String>{
-            for (final line in credentials.text.split('\n'))
-              if (line.contains('='))
-                line.substring(0, line.indexOf('=')).trim(): line
-                    .substring(line.indexOf('=') + 1)
-                    .trim(),
+          final credentials = <String, String>{
+            for (final (key, value) in creds)
+              if (key.text.trim().isNotEmpty && value.text.isNotEmpty)
+                key.text.trim(): value.text,
           };
           await session.client.call(
             'POST',
@@ -427,7 +448,7 @@ class DestinationsPage extends StatelessWidget {
               'name': name.text.trim(),
               'url': url.text.trim(),
               'password': password.text,
-              if (creds.isNotEmpty) 'credentials': creds,
+              if (credentials.isNotEmpty) 'credentials': credentials,
             },
           );
           return true;
@@ -441,7 +462,10 @@ class DestinationsPage extends StatelessWidget {
       name.dispose();
       url.dispose();
       password.dispose();
-      credentials.dispose();
+      for (final (key, value) in creds) {
+        key.dispose();
+        value.dispose();
+      }
     }
   }
 
