@@ -127,6 +127,50 @@
     "defaultMessage": "The app only connects to panels with a trusted certificate. Ask the panel admin to fix it.",
     "description": "Mobile app: error banner body: the TLS certificate is not trusted"
   },
+  "mobile.edge_trust.section": {
+    "defaultMessage": "Test build: certificate of this panel",
+    "description": "Mobile app, edge (test) build only: Add panel screen: heading above the details of the panel certificate the phone does not trust"
+  },
+  "mobile.edge_trust.subject": {
+    "defaultMessage": "Subject",
+    "description": "Mobile app, edge (test) build only: Add panel screen: row title, the subject (who the certificate is for) of the untrusted certificate"
+  },
+  "mobile.edge_trust.issuer": {
+    "defaultMessage": "Issuer",
+    "description": "Mobile app, edge (test) build only: Add panel screen: row title, who issued the untrusted certificate"
+  },
+  "mobile.edge_trust.validity": {
+    "defaultMessage": "Valid",
+    "description": "Mobile app, edge (test) build only: Add panel screen: row title, the validity period of the untrusted certificate"
+  },
+  "mobile.edge_trust.validity_value": {
+    "defaultMessage": "{from} to {until}",
+    "description": "Mobile app, edge (test) build only: Add panel screen: validity period of the certificate; {from} and {until} are dates (YYYY-MM-DD, UTC)"
+  },
+  "mobile.edge_trust.fingerprint": {
+    "defaultMessage": "SHA-256 fingerprint",
+    "description": "Mobile app, edge (test) build only: Add panel screen: row title, the SHA-256 fingerprint of the untrusted certificate"
+  },
+  "mobile.edge_trust.trust": {
+    "defaultMessage": "Trust this certificate (test build)",
+    "description": "Mobile app, edge (test) build only: Add panel screen: button that asks to trust the shown certificate for this panel"
+  },
+  "mobile.edge_trust.confirm.title": {
+    "defaultMessage": "Trust this certificate?",
+    "description": "Mobile app, edge (test) build only: confirm sheet title before trusting a panel certificate the phone does not trust"
+  },
+  "mobile.edge_trust.confirm.body": {
+    "defaultMessage": "Test build only. The app will accept the certificate {fingerprint} for {host} and nothing else. Compare the fingerprint with the one on the panel's machine first: anyone holding this certificate's key could read your session.",
+    "description": "Mobile app, edge (test) build only: confirm sheet body before trusting a certificate; {fingerprint} is its SHA-256 fingerprint, {host} the panel host"
+  },
+  "mobile.edge_trust.confirm.action": {
+    "defaultMessage": "Trust certificate",
+    "description": "Mobile app, edge (test) build only: confirm sheet button that trusts the certificate for this panel"
+  },
+  "mobile.edge_trust.not_trusted": {
+    "defaultMessage": "The panel shows the certificate {fingerprint}. In this test build you can trust it by adding the panel's address again.",
+    "description": "Mobile app, edge (test) build only: error banner body when the panel certificate is not trusted; {fingerprint} is the SHA-256 fingerprint of the certificate the panel shows now"
+  },
   "mobile.banner.not_answering.title": {
     "defaultMessage": "The panel is not answering",
     "description": "Mobile app: error banner title: the panel replied with a server error that is not a Gameplane error, such as a proxy error page"

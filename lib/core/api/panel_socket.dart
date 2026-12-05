@@ -3,6 +3,8 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'edge_trust.dart';
+
 /// A text WebSocket to the panel, as the live views use it.
 abstract interface class PanelSocket {
   /// Text frames; done when the socket is closed (by either side).
@@ -45,19 +47,22 @@ const String _handshakeGuid = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 const int _refusedBodyLimit = 16 * 1024;
 
 /// Opens a WebSocket over `dart:io`. The scheme must be `wss`; TLS uses the
-/// platform trust store only (no certificate callback), and a redirect is
+/// platform trust store only (no certificate callback; [trust], given by the
+/// edge build only, adds the panel's pinned certificate), and a redirect is
 /// never followed, so the session cookie goes nowhere else. The upgrade is
 /// written out here (instead of `WebSocket.connect`) because that call
 /// follows redirects.
 Future<PanelSocket> openWebSocket(
   Uri url,
   Map<String, String> headers,
-  Duration timeout,
-) async {
+  Duration timeout, {
+  PanelTrust? trust,
+}) async {
   if (url.scheme != 'wss') {
     throw ArgumentError.value(url, 'url', 'only wss is allowed');
   }
-  final client = HttpClient()..connectionTimeout = timeout;
+  final client = (trust?.httpClient() ?? HttpClient())
+    ..connectionTimeout = timeout;
   try {
     final request = await client
         .openUrl('GET', url.replace(scheme: 'https'))

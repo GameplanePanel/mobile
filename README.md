@@ -30,3 +30,13 @@ Every merge to `master` publishes an Android package to the GitHub pre-release
 the project key once the `GAMEPLANE_ANDROID_*` secrets are set; until then it
 uses a throwaway debug key, so uninstall the previous edge build before
 installing a new one.
+
+The edge build can reach a test panel with a self-signed certificate: when
+the certificate is not trusted, the Add panel screen shows its subject,
+issuer, validity and SHA-256 fingerprint and offers "Trust this certificate
+(test build)". After you confirm, that one certificate is accepted for that
+panel's host and port only; any other certificate is still refused, a changed
+certificate has to be trusted again, and removing the panel forgets it.
+Compare the fingerprint with the panel's before you trust it
+(`openssl x509 -noout -fingerprint -sha256 -in <cert>`). Release builds do
+not have this: they trust the platform certificate store only.

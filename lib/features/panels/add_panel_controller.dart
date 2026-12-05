@@ -14,18 +14,47 @@ enum AddPanelProblem {
 }
 
 /// Checks a typed address: https only, then `probePanel` tells a Gameplane
-/// panel from anything else. There is no "trust anyway".
+/// panel from anything else. Release builds have no "trust anyway". The
+/// edge build ([edgeBuild]) shows the refused certificate
+/// ([untrustedCertificate]) and lets the user trust it for this address
+/// ([trustCertificate]).
 class AddPanelController extends ChangeNotifier {
-  AddPanelController({this._probe = probePanel});
+  AddPanelController({
+    this._probe = probePanel,
+    this._probeTrusted = _probeWithPin,
+  });
+
+  static Future<PanelProbe> _probeWithPin(String address, String sha256) =>
+      probePanel(address, trustedCertificate: sha256);
 
   final Future<PanelProbe> Function(String address) _probe;
+  final Future<PanelProbe> Function(String address, String sha256)
+  _probeTrusted;
 
   String _text = '';
   bool _busy = false;
   AddPanelProblem? _problem;
   bool _disposed = false;
+  CertificateDetails? _untrusted;
+  String? _trusted;
+  String? _address;
 
   bool get busy => _busy;
+
+  /// The normalized address last probed, or null.
+  String? get address => _address;
+
+  /// Edge build only: the certificate the panel showed when it was refused
+  /// ([AddPanelProblem.certificateNotTrusted]). Always null in release
+  /// builds.
+  CertificateDetails? get untrustedCertificate =>
+      edgeBuild && _problem == AddPanelProblem.certificateNotTrusted
+      ? _untrusted
+      : null;
+
+  /// Edge build only: the fingerprint the user chose to trust for the typed
+  /// address, passed on to sign-in. Always null in release builds.
+  String? get trustedCertificate => edgeBuild ? _trusted : null;
 
   /// The problem to show: a field error ([AddPanelProblem.notHttps]) or a
   /// banner (the others).
@@ -46,6 +75,9 @@ class AddPanelController extends ChangeNotifier {
     if (text == _text) return;
     _text = text;
     _problem = null;
+    _untrusted = null;
+    _trusted = null;
+    _address = null;
     _notify();
   }
 
@@ -61,18 +93,27 @@ class AddPanelController extends ChangeNotifier {
       _notify();
       return null;
     }
+    _address = address;
     _busy = true;
     _problem = null;
+    _untrusted = null;
     _notify();
     try {
-      final probe = await _probe(address);
+      final pin = trustedCertificate;
+      final probe = pin == null
+          ? await _probe(address)
+          : await _probeTrusted(address, pin);
       if (!probe.isGameplane) {
         _problem = AddPanelProblem.notGameplane;
         return null;
       }
       return address;
-    } on CertificateNotTrusted {
+    } on CertificateNotTrusted catch (e) {
       _problem = AddPanelProblem.certificateNotTrusted;
+      // A pinned certificate that is refused again was replaced: the new one
+      // is shown and must be trusted anew.
+      _trusted = null;
+      _untrusted = edgeBuild ? e.certificate : null;
       return null;
     } on PanelNotAnswering {
       _problem = AddPanelProblem.notAnswering;
@@ -84,6 +125,16 @@ class AddPanelController extends ChangeNotifier {
       _busy = false;
       _notify();
     }
+  }
+
+  /// Edge build only: trusts [untrustedCertificate] for the typed address
+  /// (after the user confirmed) and probes again. Returns like [submit];
+  /// null at once in release builds.
+  Future<String?> trustCertificate() async {
+    final cert = untrustedCertificate;
+    if (!edgeBuild || cert == null || _busy) return null;
+    _trusted = cert.sha256;
+    return submit();
   }
 
   void _notify() {

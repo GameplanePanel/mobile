@@ -60,6 +60,7 @@ class PanelConnection {
     this.serversFetchedAt,
     this.language,
     this.accentColors = const <int>[],
+    this.trustedCertificate,
   });
 
   factory PanelConnection.fromJson(Map<String, Object?> json) {
@@ -79,6 +80,7 @@ class PanelConnection {
       serversFetchedAt: fetched == null ? null : DateTime.parse(fetched),
       language: json['language'] as String?,
       accentColors: <int>[for (final c in accents) c! as int],
+      trustedCertificate: json['trustedCertificate'] as String?,
     );
   }
 
@@ -103,11 +105,16 @@ class PanelConnection {
   /// Chosen accent colours as ARGB integers (the panel's, or the user's own).
   final List<int> accentColors;
 
+  /// Edge build only: SHA-256 fingerprint of the certificate the user chose
+  /// to trust for this panel (`CertificateDetails.sha256`), or null. Release
+  /// builds never read it. Data stored before it existed has none.
+  final String? trustedCertificate;
+
   static const Object _keep = Object();
 
   /// Copy with changes. The address cannot change: a new address is a new
-  /// panel. Pass `null` for [language] or [serversFetchedAt] to clear them;
-  /// leave them out to keep them.
+  /// panel. Pass `null` for [language], [serversFetchedAt] or
+  /// [trustedCertificate] to clear them; leave them out to keep them.
   PanelConnection copyWith({
     String? accountName,
     String? instanceName,
@@ -116,6 +123,7 @@ class PanelConnection {
     Object? serversFetchedAt = _keep,
     Object? language = _keep,
     List<int>? accentColors,
+    Object? trustedCertificate = _keep,
   }) => PanelConnection(
     panelId: panelId,
     address: address,
@@ -128,6 +136,9 @@ class PanelConnection {
         : serversFetchedAt as DateTime?,
     language: identical(language, _keep) ? this.language : language as String?,
     accentColors: accentColors ?? this.accentColors,
+    trustedCertificate: identical(trustedCertificate, _keep)
+        ? this.trustedCertificate
+        : trustedCertificate as String?,
   );
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -140,5 +151,6 @@ class PanelConnection {
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
     'language': language,
     'accentColors': accentColors,
+    'trustedCertificate': ?trustedCertificate,
   };
 }

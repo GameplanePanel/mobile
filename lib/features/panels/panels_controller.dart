@@ -123,13 +123,18 @@ class PanelsController extends ChangeNotifier {
     required PanelSession session,
     String username = '',
     PanelConnection? existing,
+    String? trustedCertificate,
   }) async {
+    // The edge build keeps the certificate the user chose to trust; release
+    // builds never store one.
+    final pin = edgeBuild ? trustedCertificate : null;
     final PanelConnection conn;
     if (existing != null) {
       conn = existing.copyWith(
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin ?? existing.trustedCertificate,
       );
       await _store.update(conn, session: session);
     } else {
@@ -139,6 +144,7 @@ class PanelsController extends ChangeNotifier {
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin,
       );
       await _store.add(conn, session: session);
     }
@@ -274,6 +280,19 @@ class PanelsController extends ChangeNotifier {
     },
     notify: true,
   );
+
+  /// Edge build only: trusts the certificate with fingerprint [sha256] for
+  /// the stored panel [panelId] (its certificate changed and the user chose
+  /// to trust the new one on Add panel). Does nothing in release builds.
+  Future<void> trustCertificate(String panelId, String sha256) async {
+    if (!edgeBuild) return;
+    await _update(
+      panelId,
+      (c) => c.copyWith(trustedCertificate: sha256),
+      skip: (c) => c.trustedCertificate == sha256,
+      notify: true,
+    );
+  }
 
   /// Signs out on the panel (best effort), then wipes the panel from the
   /// phone. The next panel is shown when [panelId] was current.

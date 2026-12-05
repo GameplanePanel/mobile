@@ -20,6 +20,7 @@ class SignInScreen extends StatefulWidget {
     required this.address,
     this.existing,
     this.sessionEnded = false,
+    this.trustedCertificate,
     super.key,
   });
 
@@ -32,6 +33,9 @@ class SignInScreen extends StatefulWidget {
   /// Shows "Your session ended. Sign in again."
   final bool sessionEnded;
 
+  /// Edge build only: the certificate fingerprint trusted on Add panel.
+  final String? trustedCertificate;
+
   @override
   State<SignInScreen> createState() => _SignInScreenState();
 }
@@ -41,6 +45,7 @@ class _SignInScreenState extends State<SignInScreen> {
     panels: PanelsScope.read(context),
     address: widget.address,
     existing: widget.existing,
+    trustedCertificate: widget.trustedCertificate,
   );
   late final TextEditingController _username = TextEditingController(
     text: widget.existing?.username ?? '',
