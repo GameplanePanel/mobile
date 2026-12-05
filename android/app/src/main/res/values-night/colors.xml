@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark colours of the home-screen widgets: the dark "Gameplane colours" of
+     mobile.fig. -->
+<resources>
+    <color name="widget_background">#FF1C1A20</color>
+    <color name="widget_border">#FF2C2932</color>
+    <color name="widget_foreground">#FFF5F3F7</color>
+    <color name="widget_muted">#FF9E98A6</color>
+    <color name="widget_tile_background">#FF331525</color>
+    <color name="widget_tile_text">#FFFF8AC4</color>
+    <color name="widget_warning_text">#FFF6AD4C</color>
+
+    <color name="state_running_dot">#FF21C45D</color>
+    <color name="state_running_text">#FF42BD66</color>
+    <color name="state_running_chip">#FF0B2211</color>
+    <color name="state_warning_dot">#FFF59F0A</color>
+    <color name="state_warning_text">#FFF6AD4C</color>
+    <color name="state_warning_chip">#FF331F05</color>
+    <color name="state_stopped_dot">#FF9E98A6</color>
+    <color name="state_stopped_text">#FF9E98A6</color>
+    <color name="state_stopped_chip">#FF232128</color>
+    <color name="state_sleeping_dot">#FFA78BFA</color>
+    <color name="state_sleeping_text">#FFA78BFA</color>
+    <color name="state_sleeping_chip">#FF282337</color>
+    <color name="state_failed_dot">#FFE0304F</color>
+    <color name="state_failed_text">#FFF87171</color>
+    <color name="state_failed_chip">#FF2E1317</color>
+</resources>
