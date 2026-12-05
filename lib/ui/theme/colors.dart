@@ -116,6 +116,68 @@ class GpColors {
     scrim: Color(0x662A0F1E),
   );
 
+  /// These colours with another accent: the accent token and the tokens
+  /// derived from it (text on it, the soft tints). The rest is unchanged.
+  /// The soft tints are the accent mixed into the background.
+  GpColors withAccent(Color accent) {
+    final dark = brightness == Brightness.dark;
+    final onAccent = accent.computeLuminance() > 0.6
+        ? const Color(0xFF1A0A12)
+        : const Color(0xFFFFFFFF);
+    final soft = Color.lerp(background, accent, dark ? 0.18 : 0.14)!;
+    final softText = Color.lerp(
+      accent,
+      dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+      dark ? 0.35 : 0.25,
+    )!;
+    return GpColors(
+      brightness: brightness,
+      background: background,
+      foreground: foreground,
+      surface: surface,
+      surfaceSecondary: surfaceSecondary,
+      overlay: overlay,
+      accent: accent,
+      accentForeground: onAccent,
+      accentSoft: dark ? soft : accentSoft,
+      accentSoftForeground: softText,
+      defaultFill: defaultFill,
+      defaultForeground: defaultForeground,
+      defaultSoft: soft,
+      defaultSoftForeground: softText,
+      success: success,
+      successSoft: successSoft,
+      successSoftForeground: successSoftForeground,
+      warning: warning,
+      warningSoft: warningSoft,
+      warningSoftForeground: warningSoftForeground,
+      danger: danger,
+      dangerSoft: dangerSoft,
+      dangerSoftForeground: dangerSoftForeground,
+      sleep: sleep,
+      sleepSoft: sleepSoft,
+      muted: muted,
+      border: border,
+      separator: separator,
+      fieldBackground: fieldBackground,
+      fieldBorder: fieldBorder,
+      fieldPlaceholder: fieldPlaceholder,
+      fieldForeground: fieldForeground,
+      scrim: scrim,
+    );
+  }
+
+  /// Two sets are equal when they have the same mode and accent: the other
+  /// tokens follow from those two.
+  @override
+  bool operator ==(Object other) =>
+      other is GpColors &&
+      other.brightness == brightness &&
+      other.accent == accent;
+
+  @override
+  int get hashCode => Object.hash(brightness, accent);
+
   final Brightness brightness;
   final Color background;
   final Color foreground;
