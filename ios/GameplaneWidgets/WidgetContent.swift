@@ -23,7 +23,9 @@ enum WidgetContent {
         parts.scheme = "gameplane"
         parts.host = "widget"
         parts.path = "/" + path
-        parts.queryItems = items
+        // The bare "homeWidget" item is how the home_widget plugin tells a
+        // widget tap from any other link.
+        parts.queryItems = items + [URLQueryItem(name: "homeWidget", value: nil)]
         return parts.url
     }
 

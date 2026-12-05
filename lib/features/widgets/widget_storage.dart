@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:home_widget/home_widget.dart';
@@ -98,5 +99,29 @@ class HomeWidgetStorage implements WidgetStorage {
   Future<int> installed() async {
     await _init();
     return (await HomeWidget.getInstalledWidgets()).length;
+  }
+
+  /// Android: deletes the choice of every widget on a home screen that points
+  /// to a panel not in [panelIds], so no server name of a removed panel stays
+  /// on the phone. Best effort; a no-op on iOS, where the system keeps the
+  /// choice.
+  Future<void> removeChoicesOutside(Set<String> panelIds) async {
+    if (!Platform.isAndroid) return;
+    await _init();
+    for (final info in await HomeWidget.getInstalledWidgets()) {
+      final id = info.androidWidgetId;
+      if (id == null) continue;
+      final key = WidgetKeys.config(id);
+      final text = await HomeWidget.getWidgetData<String>(key);
+      if (text == null) continue;
+      try {
+        final json = jsonDecode(text);
+        final panel = json is Map<Object?, Object?> ? json['panelId'] : null;
+        if (panel is String && panelIds.contains(panel)) continue;
+      } on FormatException {
+        // An unreadable choice shows nothing either way: it goes too.
+      }
+      await HomeWidget.saveWidgetData<String>(key, null);
+    }
   }
 }

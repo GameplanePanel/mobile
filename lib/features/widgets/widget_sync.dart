@@ -15,7 +15,7 @@ import 'widget_storage.dart';
 /// only writer of what they show.
 ///
 /// Two ways in. [publish] writes what the app already knows (its cached
-/// server list and the sign-in state of every panel) and needs no network:
+/// server list and the stored session of every panel) and needs no network:
 /// the app calls it after each list it read and whenever a panel is signed
 /// in, out or removed. [refreshAll] asks every signed-in panel for its list
 /// and is what the periodic background task, and the app on open, run.
@@ -32,16 +32,19 @@ class WidgetSync {
   /// Writes the snapshots of [panels] from what the phone holds, deletes the
   /// snapshots of panels that are gone and asks the platform to redraw.
   ///
-  /// [signedIn] says which panels hold a session. A signed-in panel whose
-  /// list was never read has no snapshot; the widgets then say so.
+  /// Whether a panel is signed in is read from the stored session. A
+  /// signed-in panel whose list was never read has no snapshot; the widgets
+  /// then say so. A snapshot that a refresh wrote at the same time as the
+  /// stored list or later keeps its status and its access gaps (the app's
+  /// cached list says nothing about them); only newer data replaces them.
   Future<void> publish({
     required List<PanelConnection> panels,
-    required Set<String> signedIn,
     required Translator translator,
   }) async {
     final previous = await _previousPanels();
     for (final conn in panels) {
-      if (!signedIn.contains(conn.panelId)) {
+      final fetched = conn.serversFetchedAt;
+      if (await _store.session(conn.panelId) == null) {
         await _write(
           WidgetSnapshot.of(
             conn,
@@ -49,14 +52,21 @@ class WidgetSync {
             translator: translator,
           ),
         );
-      } else if (conn.serversFetchedAt != null) {
+      } else if (fetched != null) {
+        final last = await _lastSnapshot(conn.panelId);
+        final keepLast =
+            last != null &&
+            last.status != WidgetStatus.signIn &&
+            last.fetchedAt != null &&
+            !last.fetchedAt!.isBefore(fetched);
         await _write(
           WidgetSnapshot.of(
             conn,
-            status: WidgetStatus.ok,
+            status: keepLast ? last.status : WidgetStatus.ok,
             translator: translator,
             servers: conn.servers,
-            fetchedAt: conn.serversFetchedAt,
+            fetchedAt: keepLast ? last.fetchedAt : fetched,
+            noAccess: keepLast ? last.noAccess : const <WidgetAccessGap>[],
           ),
         );
       } else {
@@ -66,6 +76,46 @@ class WidgetSync {
       }
     }
     await _finish(panels, previous, translator);
+  }
+
+  /// The status, time and access gaps of the snapshot written last, or null.
+  Future<
+    ({
+      WidgetStatus status,
+      DateTime? fetchedAt,
+      List<WidgetAccessGap> noAccess,
+    })?
+  >
+  _lastSnapshot(String panelId) async {
+    try {
+      final text = await _storage.read(WidgetKeys.snapshot(panelId));
+      if (text == null) return null;
+      final json = jsonDecode(text);
+      if (json is! Map<Object?, Object?>) return null;
+      final status = WidgetStatus.values
+          .where((s) => s.wire == json['status'])
+          .firstOrNull;
+      if (status == null) return null;
+      final at = json['fetchedAt'];
+      final gaps = json['noAccess'];
+      return (
+        status: status,
+        fetchedAt: at is int ? DateTime.fromMillisecondsSinceEpoch(at) : null,
+        noAccess: [
+          if (gaps is List<Object?>)
+            for (final g in gaps)
+              if (g is Map<Object?, Object?> &&
+                  g['cluster'] is String &&
+                  g['namespace'] is String)
+                WidgetAccessGap(
+                  cluster: g['cluster']! as String,
+                  namespace: g['namespace']! as String,
+                ),
+        ],
+      );
+    } on Object {
+      return null;
+    }
   }
 
   /// Reads the server list of every signed-in panel and writes the
@@ -123,7 +173,9 @@ class WidgetSync {
     } on SignedOut {
       return of(WidgetStatus.signIn);
     } on ApiError catch (e) {
-      if (e.isForbidden) return of(WidgetStatus.noAccess);
+      if (e.isForbidden) {
+        return of(WidgetStatus.noAccess, fetchedAt: DateTime.now());
+      }
       return of(
         WidgetStatus.unreachable,
         servers: conn.servers,

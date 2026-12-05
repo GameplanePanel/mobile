@@ -76,6 +76,9 @@ struct GameplaneServerWidget: Widget {
         .configurationDisplayName("Server")
         .description("State and players of one server.")
         .supportedFamilies([.systemSmall, .systemMedium])
+        // The small widget is not offered in StandBy, which shows widgets on
+        // a locked, charging phone.
+        .disfavoredLocations([.standBy], for: [.systemSmall])
     }
 }
 

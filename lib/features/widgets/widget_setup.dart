@@ -8,6 +8,7 @@ import 'package:home_widget/home_widget.dart';
 
 import '../../core/api/client.dart';
 import '../../core/i18n/translator.dart';
+import '../../core/security/device_auth.dart';
 import '../../core/storage/app_settings.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../core/storage/panel_store.dart';
@@ -15,6 +16,7 @@ import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
+import '../lock/lock_screen.dart';
 import '../servers/server_item.dart';
 import 'widget_background.dart';
 import 'widget_storage.dart';
@@ -127,12 +129,14 @@ class WidgetSetupScreen extends StatefulWidget {
     required this.appWidgetId,
     this.store,
     this.storage,
+    this.auth,
     super.key,
   });
 
   final int appWidgetId;
   final PanelStore? store;
   final WidgetStorage? storage;
+  final DeviceAuth? auth;
 
   @override
   State<WidgetSetupScreen> createState() => _WidgetSetupScreenState();
@@ -145,8 +149,13 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
 
   late final PanelStore _store = widget.store ?? PanelStore();
   late final WidgetStorage _storage = widget.storage ?? HomeWidgetStorage();
+  late final DeviceAuth _auth = widget.auth ?? LocalDeviceAuth();
 
   bool _loaded = false;
+
+  /// App lock is on and the phone unlock was not given: no panel or account
+  /// name is shown and no panel is asked for its servers.
+  bool _locked = false;
   bool _lockOn = false;
   bool _adding = false;
   List<_PanelChoice> _panels = const [];
@@ -165,8 +174,30 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
   }
 
   Future<void> _load() async {
-    var panels = const <_PanelChoice>[];
     var lockOn = false;
+    try {
+      lockOn = (await AppSettingsStore().read()).appLock;
+    } on Object {
+      // Unreadable settings: the lock is assumed on rather than skipped.
+      lockOn = true;
+    }
+    if (!mounted) return;
+    if (lockOn) {
+      // App lock is on: the setup shows panel and account names and reads
+      // servers, so it asks for the phone unlock first (FR-012).
+      final outcome = await _auth.authenticate(unlockPrompt(context));
+      if (!mounted) return;
+      if (outcome != AuthOutcome.success &&
+          outcome != AuthOutcome.noScreenLock) {
+        setState(() {
+          _locked = true;
+          _lockOn = true;
+          _loaded = true;
+        });
+        return;
+      }
+    }
+    var panels = const <_PanelChoice>[];
     try {
       final list = await _store.list();
       panels = [
@@ -176,7 +207,6 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
             signedIn: await _store.session(conn.panelId) != null,
           ),
       ];
-      lockOn = (await AppSettingsStore().read()).appLock;
     } on Object {
       // No panel can be read: the screen says to sign in first.
     }
@@ -185,9 +215,18 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
     setState(() {
       _panels = panels;
       _lockOn = lockOn;
+      _locked = false;
       _loaded = true;
     });
     if (first != null) await _choosePanel(first.connection.panelId);
+  }
+
+  void _unlockAgain() {
+    setState(() {
+      _loaded = false;
+      _locked = false;
+    });
+    unawaited(_load());
   }
 
   PanelConnection? get _panel => _panels
@@ -292,14 +331,10 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
         }),
       );
       final conns = await _store.list();
-      final signedIn = <String>{
-        for (final c in conns)
-          if (await _store.session(c.panelId) != null) c.panelId,
-      };
       await WidgetSync(
         store: _store,
         storage: _storage,
-      ).publish(panels: conns, signedIn: signedIn, translator: translator);
+      ).publish(panels: conns, translator: translator);
       await scheduleWidgetRefresh();
       await HomeWidget.finishHomeWidgetConfigure();
     } on Object {
@@ -319,6 +354,23 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
     );
     if (!_loaded) {
       return GpScreen(topBar: topBar, body: const SizedBox.expand());
+    }
+    if (_locked) {
+      return GpScreen(
+        topBar: topBar,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: GpEmptyState(
+              icon: GpIcons.lock,
+              title: context.t('mobile.lock.title'),
+              body: context.t('mobile.lock.body'),
+              actionLabel: context.t('mobile.lock.unlock'),
+              onAction: _unlockAgain,
+            ),
+          ),
+        ),
+      );
     }
     if (!_panels.any((p) => p.signedIn)) {
       return GpScreen(

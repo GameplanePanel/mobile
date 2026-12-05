@@ -140,7 +140,9 @@ class WidgetSnapshot {
   });
 
   /// The snapshot of [connection] for [status] from [servers] read at
-  /// [fetchedAt]. A signed-out or refused panel keeps no server data.
+  /// [fetchedAt]. A signed-out or refused panel keeps no server data (a
+  /// refused one keeps the time of the answer, so a later write from older
+  /// data does not replace it).
   factory WidgetSnapshot.of(
     PanelConnection connection, {
     required WidgetStatus status,
@@ -155,7 +157,7 @@ class WidgetSnapshot {
       panelId: connection.panelId,
       host: connection.instanceName,
       status: status,
-      fetchedAt: keep ? fetchedAt : null,
+      fetchedAt: keep || status == WidgetStatus.noAccess ? fetchedAt : null,
       servers: keep
           ? [for (final s in servers) WidgetServer.from(s, translator)]
           : const <WidgetServer>[],

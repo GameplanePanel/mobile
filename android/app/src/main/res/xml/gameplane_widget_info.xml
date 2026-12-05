@@ -14,4 +14,5 @@
     android:initialLayout="@layout/widget_message"
     android:configure="io.gameplane.gameplane.WidgetConfigureActivity"
     android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
     android:description="@string/widget_picker_description" />

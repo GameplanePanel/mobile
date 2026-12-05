@@ -54,6 +54,12 @@ struct ServerEntity: AppEntity {
             : DisplayRepresentation(title: "\(name)", subtitle: "\(game)")
     }
 
+    init(id: String, name: String, game: String) {
+        self.id = id
+        self.name = name
+        self.game = game
+    }
+
     init(_ entry: ServerEntry) {
         id = entry.entityId
         name = entry.name
@@ -70,8 +76,17 @@ struct ServerQuery: EntityQuery {
         return SnapshotStore.servers(panelId: panel.id).map(ServerEntity.init)
     }
 
+    /// Built from the identifier alone: a server that is hidden from the
+    /// account now still resolves, and the widget then says "No access"
+    /// instead of treating the choice as gone.
     func entities(for identifiers: [String]) async throws -> [ServerEntity] {
-        all().filter { identifiers.contains($0.id) }
+        let known = Dictionary(all().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return identifiers.compactMap { id in
+            if let entity = known[id] { return entity }
+            let parts = id.components(separatedBy: "\u{1F}")
+            guard parts.count == 3, !parts[2].isEmpty else { return nil }
+            return ServerEntity(id: id, name: parts[2], game: "")
+        }
     }
 
     func suggestedEntities() async throws -> [ServerEntity] { all() }

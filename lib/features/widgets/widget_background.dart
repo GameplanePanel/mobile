@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:workmanager/workmanager.dart';
 
 import '../../core/i18n/language_catalog.dart';
@@ -42,14 +44,16 @@ void widgetCallbackDispatcher() {
 
 /// One background refresh: reads every signed-in panel and rewrites the
 /// snapshots. With no widget left on a home screen the schedule is
-/// cancelled; the app registers it again at its next start.
+/// cancelled on Android; the app registers it again at its next start. iOS
+/// keeps its schedule: it cannot always count the widgets, and the system
+/// runs the task rarely anyway.
 Future<bool> refreshWidgetsInBackground() async {
   try {
     final sync = WidgetSync(store: PanelStore(), storage: HomeWidgetStorage());
     final found = await sync.refreshAll(
       translator: await loadWidgetTranslator(),
     );
-    if (found == 0) {
+    if (found == 0 && !Platform.isIOS) {
       await Workmanager().cancelByUniqueName(widgetRefreshTask);
     }
     return true;

@@ -254,6 +254,7 @@ struct WidgetBody: View {
         case let .message(icon, title, message, link):
             MessageView(icon: icon, title: title, message: message)
                 .widgetURL(link)
+                .privacySensitive()
                 .containerBackground(GP.background, for: .widget)
         case let .server(entry, host, fetchedAt, stale, link, strings):
             Group {
@@ -264,12 +265,14 @@ struct WidgetBody: View {
                 }
             }
             .widgetURL(link)
+            .privacySensitive()
             .containerBackground(GP.background, for: .widget)
         case let .list(servers, host, fetchedAt, stale, link, strings):
             ServerListView(
                 servers: servers, host: host, fetchedAt: fetchedAt, stale: stale, strings: strings, family: family
             )
             .widgetURL(link)
+            .privacySensitive()
             .containerBackground(GP.background, for: .widget)
         }
     }

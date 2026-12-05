@@ -3,6 +3,7 @@ package io.gameplane.gameplane
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.net.Uri
 import android.widget.RemoteViews
@@ -238,8 +239,18 @@ internal object WidgetRenderer {
         tap: Uri,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_list)
+        // The launcher reports the height of the widget in portrait as the
+        // maximum and in landscape as the minimum.
+        val portrait = context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
         val heightDp =
-            manager.getAppWidgetOptions(appWidgetId).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+            manager.getAppWidgetOptions(appWidgetId).getInt(
+                if (portrait) {
+                    AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
+                } else {
+                    AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
+                },
+                110,
+            )
         val capacity = ((heightDp - LIST_FIXED_DP) / LIST_ROW_DP).coerceIn(1, MAX_ROWS + 1)
         val total = snapshot.servers.size
         val fits = minOf(capacity, MAX_ROWS)

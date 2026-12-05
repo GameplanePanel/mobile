@@ -14,6 +14,13 @@ import workmanager_apple
     // launch ends, and tells the plugin how to register the plugins of that
     // background engine.
     WorkmanagerPlugin.registerLaunchHandlers()
+    // The very first launch has no stored schedule to re-register, and the
+    // system only accepts a handler registered before launch ends, so the
+    // refresh task is registered here too (the plugin ignores a repeat).
+    WorkmanagerPlugin.registerPeriodicTask(
+      withIdentifier: "io.gameplane.gameplane.widgets.refresh",
+      earliestBeginInSeconds: NSNumber(value: 30 * 60)
+    )
     WorkmanagerPlugin.setPluginRegistrantCallback { registry in
       GeneratedPluginRegistrant.register(with: registry)
     }
