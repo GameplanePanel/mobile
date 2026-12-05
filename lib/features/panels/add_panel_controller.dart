@@ -23,8 +23,8 @@ class AddPanelController extends ChangeNotifier {
   AddPanelController({
     this._probe = probePanel,
     this._probeTrusted = _probeWithPin,
-    PinnedCertificate? Function(String address)? pinFor,
-  }) : _pinFor = pinFor;
+    this._pinFor,
+  });
 
   static Future<PanelProbe> _probeWithPin(
     String address,
