@@ -1,0 +1,460 @@
+{
+  "file": "567151023-11145",
+  "name": "Screen / Console — Command refused / Dark",
+  "type": "FRAME",
+  "x": 1880,
+  "y": 21549,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+    },
+    {
+      "name": "Selected=Console",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Console",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "texts": [
+        "Overview",
+        "Console",
+        "Logs",
+        "Players",
+        "Files",
+        "Mods",
+        "Modpacks",
+        "Backups",
+        "Events",
+        "Settings"
+      ]
+    },
+    {
+      "name": "State=Live",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 236,
+      "width": 390,
+      "height": 32,
+      "component": "State=Live",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 16, 0, 16],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Live", "Last 500 lines"]
+    },
+    {
+      "name": "Output",
+      "type": "FRAME",
+      "x": 0,
+      "y": 268,
+      "width": 390,
+      "height": 438,
+      "fills": [{"type": "SOLID", "color": "#17151A"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [8, 0, 8, 0],
+        "primary": "MAX",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "field-background"},
+      "children": [
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 73,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "[18:39:12] [Server thread/INFO]: Saving the game (this may take a moment!)",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 111,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "[18:39:12] [Server thread/INFO]: Saved the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 132,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "[18:40:31] [Server thread/INFO]: Alex joined the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 170,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "[18:40:45] [Server thread/INFO]: <Alex> anyone near spawn?",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 208,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "[18:41:02] [Server thread/INFO]: <Steve> on my way",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 246,
+          "width": 390,
+          "height": 53,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 51,
+              "fills": [{"type": "SOLID", "color": "#F6AD4C"}],
+              "layoutGrow": 1,
+              "text": "[18:41:20] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2114ms or 42 ticks behind",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "warning-soft-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 301,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "[18:41:44] [Server thread/INFO]: Noor has made the advancement [Stone Age]",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 339,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#FF8AC4"}],
+              "layoutGrow": 1,
+              "text": "> list",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "accent-soft-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 360,
+          "width": 390,
+          "height": 70,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 68,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "[18:42:01] [Server thread/INFO]: There are 14 of a max of 20 players online: Steve, Alex, Noor, Kai, Mira, Jonas, Lena, Omar, Yuki, Finn, Zoe, Ravi, Elsa, Tom",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Refused",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 706,
+      "width": 390,
+      "height": 104,
+      "component": "State=Refused",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 6,
+        "padding": [8, 12, 8, 12],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["The panel refused this command. Remove line breaks and try again.", ">", "say hi\\nop Steve"]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

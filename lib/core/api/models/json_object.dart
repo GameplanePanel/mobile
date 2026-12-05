@@ -24,6 +24,9 @@ class JsonObject {
   /// Names of the fields present.
   Iterable<String> get keys => _map.keys;
 
+  /// The decoded object as it came, for a lenient reader.
+  Map<String, Object?> get raw => _map;
+
   String _at(String key) => path.isEmpty ? key : '$path.$key';
 
   Never _bad(String key, String expected) =>

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../i18n_scope.dart';
 import '../theme/theme.dart';
 import 'button.dart';
+import 'feedback.dart';
 import 'icons.dart';
 import 'pressable.dart';
 import 'state_chip.dart';
@@ -56,6 +57,9 @@ class GpServerRow extends StatelessWidget {
     required this.cluster,
     required this.state,
     required this.onPressed,
+    this.cpu,
+    this.memory,
+    this.selected = false,
     super.key,
   });
 
@@ -71,10 +75,22 @@ class GpServerRow extends StatelessWidget {
   final ServerState state;
   final VoidCallback? onPressed;
 
+  /// CPU and memory use from 0 to 1; no bars when both are null.
+  final double? cpu;
+  final double? memory;
+
+  /// The row of the server open in the second pane: accent border.
+  final bool selected;
+
+  /// Text at 130 % or more: the lines stack ("Server row (large text)").
+  static bool largeText(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) >= 13;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final meta = GpText.chip.copyWith(color: c.muted);
+    final large = largeText(context);
     return GpPressable(
       label: context.t('mobile.servers.row_label', {
         'name': name,
@@ -89,55 +105,184 @@ class GpServerRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: BorderRadius.circular(GpSpace.cardRadius),
-          border: Border.all(color: c.border),
+          border: Border.all(
+            color: selected ? c.accent : c.border,
+            width: selected ? 2 : 1,
+          ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            GpGameTile(initials: initials),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            _top(context, meta, large: large),
+            if ((cpu != null || memory != null) && large) ...[
+              const SizedBox(height: 12),
+              _Usage(
+                label: context.t('mobile.server.cpu'),
+                fraction: cpu,
+                barWidth: 64,
+              ),
+              const SizedBox(height: 6),
+              _Usage(
+                label: context.t('mobile.server.memory'),
+                fraction: memory,
+                barWidth: 64,
+              ),
+            ] else if (cpu != null || memory != null) ...[
+              const SizedBox(height: 12),
+              Row(
                 children: [
-                  Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GpText.rowTitle.copyWith(color: c.foreground),
-                  ),
-                  if (game.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      game,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GpText.caption.copyWith(color: c.muted),
+                  Expanded(
+                    child: _Usage(
+                      label: context.t('mobile.server.cpu'),
+                      fraction: cpu,
                     ),
-                  ],
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      GpIcon(GpIcons.users, color: c.muted, size: 14),
-                      Text(players, style: meta),
-                      Text('·', style: GpText.small.copyWith(color: c.muted)),
-                      GpIcon(GpIcons.server, color: c.muted, size: 14),
-                      Text(
-                        cluster,
-                        style: GpText.small.copyWith(color: c.muted),
-                      ),
-                    ],
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _Usage(
+                      label: context.t('mobile.server.memory'),
+                      fraction: memory,
+                    ),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: 12),
-            GpStateChip(state: state),
+            ],
           ],
         ),
       ),
+    );
+  }
+
+  Widget _top(BuildContext context, TextStyle meta, {required bool large}) {
+    final c = context.colors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GpGameTile(initials: initials),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                maxLines: large ? 2 : 1,
+                overflow: TextOverflow.ellipsis,
+                style: GpText.rowTitle.copyWith(color: c.foreground),
+              ),
+              if (game.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  game,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GpText.caption.copyWith(color: c.muted),
+                ),
+              ],
+              const SizedBox(height: 6),
+              if (large) ...[
+                _MetaLine(icon: GpIcons.users, text: players, style: meta),
+                const SizedBox(height: 4),
+                _MetaLine(
+                  icon: GpIcons.server,
+                  text: cluster,
+                  style: GpText.small.copyWith(color: c.muted),
+                ),
+              ] else
+                Wrap(
+                  spacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    GpIcon(GpIcons.users, color: c.muted, size: 14),
+                    Text(players, style: meta),
+                    Text('·', style: GpText.small.copyWith(color: c.muted)),
+                    GpIcon(GpIcons.server, color: c.muted, size: 14),
+                    Text(cluster, style: GpText.small.copyWith(color: c.muted)),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        GpStateChip(state: state),
+      ],
+    );
+  }
+}
+
+class _MetaLine extends StatelessWidget {
+  const _MetaLine({
+    required this.icon,
+    required this.text,
+    required this.style,
+  });
+
+  final GpIcons icon;
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      GpIcon(icon, color: context.colors.muted, size: 14),
+      const SizedBox(width: 6),
+      Flexible(child: Text(text, style: style)),
+    ],
+  );
+}
+
+class _Usage extends StatelessWidget {
+  const _Usage({required this.label, required this.fraction, this.barWidth});
+
+  final String label;
+  final double? fraction;
+
+  /// A fixed bar width (large text); the bar fills the room when null.
+  final double? barWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final f = fraction;
+    final bar = f == null
+        ? Container(
+            height: 6,
+            decoration: BoxDecoration(
+              color: c.defaultFill,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          )
+        : GpGauge(fraction: f, color: gaugeColor(c, f));
+    final width = barWidth;
+    if (width != null) {
+      return Row(
+        children: [
+          Text(label, style: GpText.small.copyWith(color: c.muted)),
+          const SizedBox(width: 8),
+          SizedBox(width: width, child: bar),
+          const SizedBox(width: 8),
+          Text(
+            f == null ? '–' : '${(f * 100).round()}%',
+            style: GpText.chip.copyWith(color: c.foreground),
+          ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Text(label, style: GpText.small.copyWith(color: c.muted)),
+        const SizedBox(width: 8),
+        Expanded(child: bar),
+        const SizedBox(width: 8),
+        SizedBox(
+          width: 34,
+          child: Text(
+            f == null ? '–' : '${(f * 100).round()}%',
+            textAlign: TextAlign.end,
+            style: GpText.chip.copyWith(color: c.foreground),
+          ),
+        ),
+      ],
     );
   }
 }

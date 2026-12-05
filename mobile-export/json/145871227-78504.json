@@ -1,0 +1,162 @@
+{
+  "file": "145871227-78504",
+  "name": "Screen / MCP tokens — Empty / Light",
+  "type": "FRAME",
+  "x": 5170,
+  "y": 53362,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "MCP tokens"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 374,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 60,
+          "fills": [{"type": "SOLID", "color": "#6E5262"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "A token lets an AI assistant read your servers through MCP. It can read what you can read, and change nothing.",
+          "font": ["Geist", 400, 14],
+          "lineHeight": {"value": 20, "unit": "PIXELS"},
+          "variables": {"fills/0/color": "muted"}
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 0, "y": 72, "width": 10, "height": 24},
+        {
+          "name": "Empty state",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 108,
+          "width": 342,
+          "height": 134,
+          "component": "Empty state",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["No MCP tokens yet", "Create one to connect an MCP client."]
+        },
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 254,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DB2777"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Create token"]
+        },
+        {
+          "name": "Group",
+          "type": "FRAME",
+          "x": 0,
+          "y": 318,
+          "width": 342,
+          "height": 56,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 342,
+              "height": 56,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["How to connect an MCP client"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

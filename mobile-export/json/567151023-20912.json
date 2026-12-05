@@ -1,0 +1,456 @@
+{
+  "file": "567151023-20912",
+  "name": "Screen / Settings · Licences / Dark",
+  "type": "FRAME",
+  "x": 7520,
+  "y": 57265,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Open-source licences"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 607,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Group",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 607,
+          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Flutter", "BSD 3-Clause"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 75,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 76,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Geist", "SIL Open Font License 1.1"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 151,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 152,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["JetBrains Mono", "SIL Open Font License 1.1"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 227,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 228,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Lucide icons", "ISC"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 303,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 304,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["flutter_secure_storage", "BSD 3-Clause"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 379,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 380,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["http", "BSD 3-Clause"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 455,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 456,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["intl", "BSD 3-Clause"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 531,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 532,
+              "width": 342,
+              "height": 75,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["web_socket_channel", "BSD 3-Clause"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

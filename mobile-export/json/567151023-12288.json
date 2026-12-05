@@ -1,0 +1,783 @@
+{
+  "file": "567151023-12288",
+  "name": "Screen / Logs / Dark",
+  "type": "FRAME",
+  "x": 0,
+  "y": 22885,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+    },
+    {
+      "name": "Selected=Logs",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Logs",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "texts": [
+        "Overview",
+        "Console",
+        "Logs",
+        "Players",
+        "Files",
+        "Mods",
+        "Modpacks",
+        "Backups",
+        "Events",
+        "Settings"
+      ]
+    },
+    {
+      "name": "Log tools",
+      "type": "FRAME",
+      "x": 0,
+      "y": 236,
+      "width": 390,
+      "height": 126,
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 10,
+        "padding": [12, 24, 12, 24],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "children": [
+        {
+          "name": "Selected=First",
+          "type": "INSTANCE",
+          "x": 24,
+          "y": 12,
+          "width": 342,
+          "height": 44,
+          "component": "Selected=First",
+          "fills": [{"type": "SOLID", "color": "#232128"}],
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [4, 4, 4, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "default"},
+          "texts": ["Game", "Pod"]
+        },
+        {
+          "name": "Search row",
+          "type": "FRAME",
+          "x": 24,
+          "y": 66,
+          "width": 342,
+          "height": 48,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Search field",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 290,
+              "height": 48,
+              "component": "Search field",
+              "fills": [{"type": "SOLID", "color": "#17151A"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 12,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 10,
+                "padding": [0, 14, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+              "texts": ["Search these logs"]
+            },
+            {
+              "name": "Icon=Pause",
+              "type": "INSTANCE",
+              "x": 294,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "component": "Icon=Pause",
+              "cornerRadius": 24,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Live",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 362,
+      "width": 390,
+      "height": 32,
+      "component": "State=Live",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 16, 0, 16],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Live", "Following · last 500 lines"]
+    },
+    {
+      "name": "Output",
+      "type": "FRAME",
+      "x": 0,
+      "y": 394,
+      "width": 390,
+      "height": 450,
+      "fills": [{"type": "SOLID", "color": "#17151A"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [8, 0, 40, 0],
+        "primary": "MAX",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "field-background"},
+      "children": [
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": -43,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:11 Starting minecraft server version 1.21.4",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": -5,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:12 Loading properties",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 16,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:12 Default game type: SURVIVAL",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 37,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:14 Preparing level \"world\"",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:19 Preparing spawn area: 84%",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 79,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#42BD66"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:20:21 Done (8.412s)! For help, type \"help\"",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "success-soft-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 117,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:31:02 Steve joined the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 138,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:33:40 Kai joined the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 159,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#F6AD4C"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:36:09 Kai lost connection: Timed out",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "warning-soft-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 197,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:36:09 Kai left the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 218,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:39:12 Saving the game (this may take a moment!)",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 256,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:39:12 Saved the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 277,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:40:31 Alex joined the game",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 298,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#F6AD4C"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:41:20 Can't keep up! Is the server overloaded? Running 2114ms or 42 ticks behind",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "warning-soft-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 336,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:41:44 Noor has made the advancement [Stone Age]",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 374,
+          "width": 390,
+          "height": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 34,
+              "fills": [{"type": "SOLID", "color": "#EDE9F0"}],
+              "layoutGrow": 1,
+              "text": "2026-12-04 18:42:15 [Server] Restarting in 5 minutes",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

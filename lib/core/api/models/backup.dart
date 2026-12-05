@@ -17,6 +17,7 @@ class Backup {
     this.size,
     this.failureMessage,
     this.snapshotReady,
+    this.scheduleName,
   });
 
   factory Backup.fromJson(JsonObject json) {
@@ -34,6 +35,10 @@ class Backup {
       size: status?.optString('size'),
       failureMessage: status?.optString('message'),
       snapshotReady: status?.optBool('snapshotReady'),
+      scheduleName: json
+          .object('spec')
+          .optObject('origin')
+          ?.optString('scheduleName'),
     );
   }
 
@@ -64,4 +69,10 @@ class Backup {
 
   /// `status.snapshotReady`; null when the panel does not report it.
   final bool? snapshotReady;
+
+  /// `spec.origin.scheduleName`: set on a backup a schedule made.
+  final String? scheduleName;
+
+  /// True for a backup a schedule made, false for a manual one.
+  bool get scheduled => (scheduleName ?? '').isNotEmpty;
 }

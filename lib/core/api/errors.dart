@@ -1,3 +1,5 @@
+import 'edge_trust.dart';
+
 /// Failures of a call to a panel. The caller maps each type to one screen
 /// state (spec 047, contracts/app.md "Behaviour rules").
 sealed class PanelException implements Exception {
@@ -70,9 +72,14 @@ class CannotReachPanel extends PanelException {
 }
 
 /// The TLS handshake failed: the certificate is not trusted by the platform
-/// trust store. There is no "trust anyway".
+/// trust store. Release builds have no "trust anyway"; the edge build lets
+/// the user trust [certificate] for this one panel (see `edge_trust.dart`).
 class CertificateNotTrusted extends PanelException {
-  const CertificateNotTrusted();
+  const CertificateNotTrusted({this.certificate});
+
+  /// The refused certificate, captured by the edge build only; always null
+  /// in release builds.
+  final CertificateDetails? certificate;
 
   @override
   String toString() => 'CertificateNotTrusted';

@@ -1,0 +1,176 @@
+{
+  "file": "567151023-25468",
+  "name": "Screen / Widgets iOS — Large / Dark",
+  "type": "FRAME",
+  "x": 1880,
+  "y": 63904,
+  "width": 390,
+  "height": 844,
+  "fills": [
+    {
+      "type": "GRADIENT_LINEAR",
+      "color": "#000000",
+      "stops": [[0, "#231433"], [0.55, "#3B1638"], [1, "#121114"]]
+    }
+  ],
+  "clips": true,
+  "children": [
+    {
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 47,
+      "component": "Status bar",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [14, 28, 0, 36],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Platform=iOS, State=OK",
+      "type": "INSTANCE",
+      "x": 26,
+      "y": 76,
+      "width": 338,
+      "height": 354,
+      "component": "Platform=iOS, State=OK",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "cornerRadius": 22,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 6,
+        "padding": [16, 16, 16, 16],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface"},
+      "texts": [
+        "My servers",
+        "homelab.example.net",
+        "18:42",
+        "mc-survival",
+        "14/20",
+        "Running",
+        "valheim-friends",
+        "0/10",
+        "Sleeping",
+        "palworld",
+        "0/32",
+        "Starting",
+        "ark-island",
+        "0/70",
+        "Failed",
+        "factorio-mp",
+        "2/8",
+        "Running",
+        "terraria-world",
+        "0/8",
+        "Stopped",
+        "satisfactory",
+        "3/4",
+        "Running",
+        "rust-main",
+        "41/100",
+        "Running",
+        "8 of 11 servers · open the app for the rest"
+      ]
+    },
+    {
+      "name": "Platform=iOS, State=OK",
+      "type": "INSTANCE",
+      "x": 26,
+      "y": 460,
+      "width": 338,
+      "height": 158,
+      "component": "Platform=iOS, State=OK",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "cornerRadius": 22,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [16, 16, 16, 16],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface"},
+      "texts": [
+        "MC",
+        "mc-survival",
+        "Minecraft Java · homelab.example.net",
+        "Running",
+        "14/20 players",
+        "Updated 18:42"
+      ]
+    },
+    {
+      "name": "Dock",
+      "type": "RECTANGLE",
+      "x": 12,
+      "y": 730,
+      "width": 366,
+      "height": 92,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.1}],
+      "cornerRadius": 34
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 32,
+      "y": 746,
+      "width": 60,
+      "height": 60,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 14
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 120.67,
+      "y": 746,
+      "width": 60,
+      "height": 60,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 14
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 209.33,
+      "y": 746,
+      "width": 60,
+      "height": 60,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 14
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 298,
+      "y": 746,
+      "width": 60,
+      "height": 60,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 14
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

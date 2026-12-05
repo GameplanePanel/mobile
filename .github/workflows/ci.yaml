@@ -43,6 +43,18 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
+      # Certificate trust of the edge (test) build: `edgeBuild` is a
+      # compile-time constant, so these files run again with the flag on
+      # (their edge-only tests are skipped in the run above).
+      - name: edge build tests (certificate trust)
+        run: >-
+          flutter test --dart-define=GAMEPLANE_EDGE=true
+          test/core/api/edge_trust_test.dart
+          test/core/api/edge_trust_tls_test.dart
+          test/core/storage/panel_connection_test.dart
+          test/features/panels/add_panel_controller_test.dart
+          test/features/panels/panels_controller_test.dart
+          test/ui/messages_test.dart
       - name: no web view and no closed-source Google services
         run: |
           set -euo pipefail

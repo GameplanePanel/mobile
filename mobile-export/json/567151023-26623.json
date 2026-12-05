@@ -1,0 +1,223 @@
+{
+  "file": "567151023-26623",
+  "name": "Screen / Widget setup — iOS edit sheet / Light",
+  "type": "FRAME",
+  "x": 3290,
+  "y": 65177,
+  "width": 390,
+  "height": 844,
+  "fills": [
+    {
+      "type": "GRADIENT_LINEAR",
+      "color": "#000000",
+      "stops": [[0, "#F9D3E4"], [0.55, "#E6DAFB"], [1, "#FFFFFF"]]
+    }
+  ],
+  "clips": true,
+  "children": [
+    {
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 47,
+      "component": "Status bar",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [14, 28, 0, 36],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Scrim",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.4}],
+      "variables": {"fills/0/color": "scrim"}
+    },
+    {
+      "name": "Edit widget (drawn by iOS)",
+      "type": "FRAME",
+      "x": 16,
+      "y": 190,
+      "width": 358,
+      "height": 397,
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "effects": [{"type": "DROP_SHADOW", "radius": 24, "visible": true}],
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 14,
+        "padding": [20, 20, 20, 20],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "overlay"},
+      "children": [
+        {
+          "name": "Platform=iOS, State=OK",
+          "type": "INSTANCE",
+          "x": 100,
+          "y": 20,
+          "width": 158,
+          "height": 158,
+          "component": "Platform=iOS, State=OK",
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "cornerRadius": 22,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [16, 16, 16, 16],
+            "primary": "SPACE_BETWEEN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "clips": true,
+          "variables": {"fills/0/color": "surface"},
+          "texts": ["MC", "Running", "mc-survival", "14/20 players", "Updated 18:42"]
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 20,
+          "y": 192,
+          "width": 318,
+          "height": 26,
+          "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Server",
+          "font": ["Geist", 600, 20],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 20,
+          "y": 232,
+          "width": 318,
+          "height": 18,
+          "fills": [{"type": "SOLID", "color": "#6E5262"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "State and players of one server.",
+          "font": ["Geist", 400, 14],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "muted"}
+        },
+        {
+          "name": "Group",
+          "type": "FRAME",
+          "x": 20,
+          "y": 264,
+          "width": 318,
+          "height": 113,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 318,
+              "height": 56,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Panel", "homelab.example.net"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 56,
+              "width": 318,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 302,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#EFC3D6"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 57,
+              "width": 318,
+              "height": 56,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [16, 16, 16, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["Server", "mc-survival"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

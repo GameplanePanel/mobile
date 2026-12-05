@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget colours: the light "Gameplane colours" of mobile.fig.
+     values-night/colors.xml holds the dark ones; the widgets follow the
+     phone's light or dark setting (FR-034). -->
+<resources>
+    <color name="widget_background">#FFFFF7FB</color>
+    <color name="widget_border">#FFEFC3D6</color>
+    <color name="widget_foreground">#FF2A0F1E</color>
+    <color name="widget_muted">#FF6E5262</color>
+    <color name="widget_tile_background">#FFF6DCE7</color>
+    <color name="widget_tile_text">#FF9D3A63</color>
+    <color name="widget_warning_text">#FF92400E</color>
+
+    <color name="state_running_dot">#FF21C45D</color>
+    <color name="state_running_text">#FF006924</color>
+    <color name="state_running_chip">#FFE0FAE4</color>
+    <color name="state_warning_dot">#FFF59F0A</color>
+    <color name="state_warning_text">#FF92400E</color>
+    <color name="state_warning_chip">#FFFEF3C7</color>
+    <color name="state_stopped_dot">#FF6E5262</color>
+    <color name="state_stopped_text">#FF6E5262</color>
+    <color name="state_stopped_chip">#FFF6DCE7</color>
+    <color name="state_sleeping_dot">#FF7C3AED</color>
+    <color name="state_sleeping_text">#FF7C3AED</color>
+    <color name="state_sleeping_chip">#FFEBE1FC</color>
+    <color name="state_failed_dot">#FFDC2828</color>
+    <color name="state_failed_text">#FFEF4444</color>
+    <color name="state_failed_chip">#FFFEE2E2</color>
+</resources>
