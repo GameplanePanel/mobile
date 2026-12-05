@@ -115,7 +115,9 @@ List<MoreEntry> adminEntries(PanelSession session) {
         titleId: 'mobile.panel.title',
         build: (_) => const PanelSettingsPage(),
       ),
-    if (p.global('config:manage'))
+    // The panel guards every /dns route with `*` cluster-wide on the
+    // cluster asked about.
+    if (p.anyClusterWide('*'))
       MoreEntry(
         id: 'dns',
         group: MoreGroup.admin,

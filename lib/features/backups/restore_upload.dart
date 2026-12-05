@@ -171,7 +171,13 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
           _step = _step == _Step.checking ? _Step.checking : _step;
         }
       });
-      if (phase != 'AwaitingConfirmation' && phase != 'Failed') {
+      // Waiting for the user, or finished (Succeeded, Failed): no more
+      // polling.
+      if (!const {
+        'AwaitingConfirmation',
+        'Succeeded',
+        'Failed',
+      }.contains(phase)) {
         _poll?.cancel();
         _poll = Timer(const Duration(seconds: 2), () => unawaited(_read()));
       }

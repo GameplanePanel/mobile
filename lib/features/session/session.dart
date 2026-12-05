@@ -55,6 +55,16 @@ class Perms {
     return false;
   }
 
+  /// [perm] cluster-wide on at least one cluster (the DNS pages need `*`
+  /// cluster-wide on the cluster they act on).
+  bool anyClusterWide(String perm) {
+    final u = user;
+    if (u == null) return false;
+    final byCluster = u.permissionsByCluster;
+    if (byCluster.isEmpty) return _has(u.permissions['*'], perm);
+    return byCluster.values.any((c) => _has(c['*'], perm));
+  }
+
   /// [perm] in [namespace] of [cluster], or cluster-wide there.
   bool inScope(String perm, {required String cluster, String? namespace}) {
     final u = user;

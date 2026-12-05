@@ -64,28 +64,23 @@ final RegExp _zoneName = RegExp(
   r'^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?)(\.[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?)+$',
 );
 
-/// "DNS zones" (`config:manage`): the domains server names are published
-/// under (`GET /dns/zones`) with kind, cluster and state. A zone opens its
-/// page; Add zone ([AddDnsZonePage]) connects one at a provider or hosts
-/// it here. A `404` or `501` means the DNS part is not installed.
+/// "DNS zones" (`*` cluster-wide): the domains server names are published
+/// under, with kind, cluster and state. The zones of every cluster where
+/// the user holds `*` are listed (`GET /dns/zones?cluster=` per cluster,
+/// each row taking the cluster asked); a cluster answering `404` or `501`
+/// has no DNS part, and when every cluster does the page says DNS is not
+/// installed. A zone opens its page; Add zone ([AddDnsZonePage]) connects
+/// one at a provider or hosts it here.
 class DnsZonesPage extends StatelessWidget {
   const DnsZonesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final t = I18nScope.of(context);
+    final perms = SessionScope.of(context).perms;
     return LoadedPage(
       title: t.text('mobile.dns.title'),
-      fetch: (c) async {
-        try {
-          return await c.call('GET', '/dns/zones');
-        } on ApiError catch (e) {
-          if (e.status == 404 || e.status == 501) {
-            return const J({'notEnabled': true});
-          }
-          rethrow;
-        }
-      },
+      fetch: (c) => _loadZones(c, perms),
       fab: (context, data, reload) =>
           data == null || data['notEnabled'].b || rowsOf(data).isEmpty
           ? null
@@ -108,11 +103,22 @@ class DnsZonesPage extends StatelessWidget {
           );
         }
         final zones = rowsOf(data);
+        final failed = data['failed'].strings;
+        final warning = failed.isEmpty
+            ? null
+            : GpBanner(
+                kind: GpBannerKind.warning,
+                title: t.text(
+                  'mobile.dns.clusters_failed',
+                  args: {'list': failed.join(', ')},
+                ),
+              );
         if (zones.isEmpty) {
           return GpListBody(
             top: 16,
             onRefresh: reload,
             children: [
+              ?warning,
               GpEmptyState(
                 icon: GpIcons.globe,
                 title: t.text('mobile.dns.empty.title'),
@@ -127,6 +133,7 @@ class DnsZonesPage extends StatelessWidget {
           fab: true,
           onRefresh: reload,
           children: [
+            ?warning,
             GpGroup(
               children: [
                 for (final z in zones)
@@ -148,6 +155,55 @@ class DnsZonesPage extends StatelessWidget {
         );
       },
     );
+  }
+
+  /// The zones of every cluster the user may manage DNS on, as one list
+  /// (`items`), with the clusters that failed (`failed`), or
+  /// `notEnabled` when no cluster has the DNS part.
+  static Future<J> _loadZones(PanelClient c, Perms perms) async {
+    var clusters = <String>['local'];
+    try {
+      clusters = [
+        for (final x in rowsOf(await c.call('GET', '/clusters')))
+          if (perms.inScope('*', cluster: x['name'].s)) x['name'].s,
+      ];
+    } on ApiError {
+      // Only the panel's own cluster is asked.
+    }
+    final items = <Object?>[];
+    final failed = <String>[];
+    var disabled = 0;
+    ApiError? firstError;
+    Future<void> one(String cluster) async {
+      try {
+        final answer = await c.call(
+          'GET',
+          '/dns/zones',
+          query: {'cluster': cluster},
+        );
+        for (final z in rowsOf(answer)) {
+          // The cluster of a row is the one that was asked.
+          items.add({...z.copy()! as Map<String, Object?>, 'cluster': cluster});
+        }
+      } on ApiError catch (e) {
+        if (e.status == 404 || e.status == 501) {
+          disabled++;
+        } else {
+          firstError ??= e;
+          failed.add(cluster);
+        }
+      }
+    }
+
+    await Future.wait([for (final cluster in clusters) one(cluster)]);
+    if (clusters.isNotEmpty && disabled == clusters.length) {
+      return const J({'notEnabled': true});
+    }
+    final error = firstError;
+    if (error != null && failed.length + disabled == clusters.length) {
+      throw error;
+    }
+    return J({'items': items, 'failed': failed});
   }
 
   Future<void> _add(
@@ -229,7 +285,10 @@ class _AddDnsZonePageState extends State<AddDnsZonePage> {
     try {
       final answer = await session.client.call('GET', '/clusters');
       if (!mounted) return;
-      final names = [for (final c in rowsOf(answer)) c['name'].s];
+      final names = [
+        for (final c in rowsOf(answer))
+          if (session.perms.inScope('*', cluster: c['name'].s)) c['name'].s,
+      ];
       setState(() {
         _clusters = names;
         _cluster ??= names.contains('local')
