@@ -4314,5 +4314,773 @@
   "mobile.upload.try_other": {
     "defaultMessage": "Choose another file",
     "description": "Mobile app: upload: button"
+  },
+  "mobile.modules.title": {
+    "defaultMessage": "Modules",
+    "description": "Mobile app: More: Modules page"
+  },
+  "mobile.modules.search": {
+    "defaultMessage": "Search modules",
+    "description": "Mobile app: Modules: search placeholder"
+  },
+  "mobile.modules.state.all": {
+    "defaultMessage": "All",
+    "description": "Mobile app: filter chip"
+  },
+  "mobile.modules.state.installed": {
+    "defaultMessage": "Installed",
+    "description": "Mobile app: Modules: state chip"
+  },
+  "mobile.modules.state.update": {
+    "defaultMessage": "Update available",
+    "description": "Mobile app: Modules: state chip"
+  },
+  "mobile.modules.state.available": {
+    "defaultMessage": "Not installed",
+    "description": "Mobile app: Modules: state chip"
+  },
+  "mobile.modules.state.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: Modules: state"
+  },
+  "mobile.modules.empty.title": {
+    "defaultMessage": "No modules yet",
+    "description": "Mobile app: Modules: empty state"
+  },
+  "mobile.modules.empty.body": {
+    "defaultMessage": "No module source has a module yet. Check the sources.",
+    "description": "Mobile app: Modules: empty state text"
+  },
+  "mobile.modules.no_match": {
+    "defaultMessage": "No module matches",
+    "description": "Mobile app: Modules: empty search"
+  },
+  "mobile.modules.read_only": {
+    "defaultMessage": "You may see modules but not install or change them.",
+    "description": "Mobile app: Modules: read-only notice"
+  },
+  "mobile.modules.failed": {
+    "defaultMessage": "The module failed",
+    "description": "Mobile app: Modules: banner"
+  },
+  "mobile.modules.game": {
+    "defaultMessage": "Game",
+    "description": "Mobile app: Modules: row"
+  },
+  "mobile.modules.installed_version": {
+    "defaultMessage": "Installed version",
+    "description": "Mobile app: Modules: row"
+  },
+  "mobile.modules.latest_version": {
+    "defaultMessage": "Newest version",
+    "description": "Mobile app: Modules: row"
+  },
+  "mobile.modules.source": {
+    "defaultMessage": "Source",
+    "description": "Mobile app: Modules: row"
+  },
+  "mobile.modules.signature": {
+    "defaultMessage": "Signature",
+    "description": "Mobile app: Modules: row"
+  },
+  "mobile.modules.unsigned": {
+    "defaultMessage": "Not checked",
+    "description": "Mobile app: Modules: signature not verified"
+  },
+  "mobile.modules.verified": {
+    "defaultMessage": "Verified ({policy})",
+    "description": "Mobile app: Modules: signature verified"
+  },
+  "mobile.modules.install": {
+    "defaultMessage": "Install",
+    "description": "Mobile app: Modules: button"
+  },
+  "mobile.modules.install_title": {
+    "defaultMessage": "Install module",
+    "description": "Mobile app: Modules: sheet title"
+  },
+  "mobile.modules.version": {
+    "defaultMessage": "Version",
+    "description": "Mobile app: Modules: field"
+  },
+  "mobile.modules.latest": {
+    "defaultMessage": "Newest (follow updates)",
+    "description": "Mobile app: Modules: version choice"
+  },
+  "mobile.modules.name": {
+    "defaultMessage": "Template name",
+    "description": "Mobile app: Modules: field"
+  },
+  "mobile.modules.name_helper": {
+    "defaultMessage": "Servers refer to the module by this name.",
+    "description": "Mobile app: Modules: field help"
+  },
+  "mobile.modules.installing": {
+    "defaultMessage": "Installing {name}…",
+    "description": "Mobile app: toast"
+  },
+  "mobile.modules.update": {
+    "defaultMessage": "Update to {version}",
+    "description": "Mobile app: Modules: button"
+  },
+  "mobile.modules.updating": {
+    "defaultMessage": "Updating {name} to {version}",
+    "description": "Mobile app: toast"
+  },
+  "mobile.modules.uninstall": {
+    "defaultMessage": "Uninstall",
+    "description": "Mobile app: Modules: button"
+  },
+  "mobile.modules.uninstall_title": {
+    "defaultMessage": "Uninstall {name}?",
+    "description": "Mobile app: Modules: confirm"
+  },
+  "mobile.modules.uninstall_body": {
+    "defaultMessage": "Servers made from the module keep running; no new server can use it.",
+    "description": "Mobile app: Modules: confirm text"
+  },
+  "mobile.modules.uninstalled": {
+    "defaultMessage": "{name} was uninstalled",
+    "description": "Mobile app: toast"
+  },
+  "mobile.modules.sources": {
+    "defaultMessage": "Sources",
+    "description": "Mobile app: Modules: sources page"
+  },
+  "mobile.modules.no_sources": {
+    "defaultMessage": "No module source",
+    "description": "Mobile app: Modules: empty sources"
+  },
+  "mobile.modules.synced": {
+    "defaultMessage": "synced {when}",
+    "description": "Mobile app: Modules: source line"
+  },
+  "mobile.modules.source_problem": {
+    "defaultMessage": "Problem",
+    "description": "Mobile app: Modules: source state"
+  },
+  "mobile.modules.sources_dashboard": {
+    "defaultMessage": "Add a source or upload a module file in the dashboard.",
+    "description": "Mobile app: Modules: note"
+  },
+  "mobile.modules.delete_source_title": {
+    "defaultMessage": "Delete source {name}?",
+    "description": "Mobile app: Modules: confirm"
+  },
+  "mobile.modules.delete_source_body": {
+    "defaultMessage": "Modules installed from it stay installed but get no updates.",
+    "description": "Mobile app: Modules: confirm text"
+  },
+  "mobile.clusters.title": {
+    "defaultMessage": "Clusters",
+    "description": "Mobile app: More: Clusters page"
+  },
+  "mobile.clusters.register": {
+    "defaultMessage": "Register cluster",
+    "description": "Mobile app: Clusters: button"
+  },
+  "mobile.clusters.register_body": {
+    "defaultMessage": "Paste a kubeconfig with access to the cluster. It is stored as a secret on the panel.",
+    "description": "Mobile app: Clusters: sheet text"
+  },
+  "mobile.clusters.registered": {
+    "defaultMessage": "Cluster registered",
+    "description": "Mobile app: toast"
+  },
+  "mobile.clusters.empty.title": {
+    "defaultMessage": "No cluster",
+    "description": "Mobile app: Clusters: empty state"
+  },
+  "mobile.clusters.empty.body": {
+    "defaultMessage": "There is no cluster you may see.",
+    "description": "Mobile app: Clusters: empty state text"
+  },
+  "mobile.clusters.healthy": {
+    "defaultMessage": "Healthy",
+    "description": "Mobile app: cluster health"
+  },
+  "mobile.clusters.unhealthy": {
+    "defaultMessage": "Unreachable",
+    "description": "Mobile app: cluster health"
+  },
+  "mobile.clusters.unknown": {
+    "defaultMessage": "Unknown",
+    "description": "Mobile app: state"
+  },
+  "mobile.clusters.overview": {
+    "defaultMessage": "Overview",
+    "description": "Mobile app: tab"
+  },
+  "mobile.clusters.unreachable": {
+    "defaultMessage": "The panel cannot reach this cluster",
+    "description": "Mobile app: Clusters: banner"
+  },
+  "mobile.clusters.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: field"
+  },
+  "mobile.clusters.display_name": {
+    "defaultMessage": "Display name",
+    "description": "Mobile app: field"
+  },
+  "mobile.clusters.kubeconfig": {
+    "defaultMessage": "Kubeconfig",
+    "description": "Mobile app: field"
+  },
+  "mobile.clusters.health": {
+    "defaultMessage": "Health",
+    "description": "Mobile app: row"
+  },
+  "mobile.clusters.version": {
+    "defaultMessage": "Kubernetes version",
+    "description": "Mobile app: row"
+  },
+  "mobile.clusters.namespace": {
+    "defaultMessage": "Control namespace",
+    "description": "Mobile app: row"
+  },
+  "mobile.clusters.checked": {
+    "defaultMessage": "Last check",
+    "description": "Mobile app: row"
+  },
+  "mobile.clusters.remove": {
+    "defaultMessage": "Remove registration",
+    "description": "Mobile app: Clusters: button"
+  },
+  "mobile.clusters.remove_title": {
+    "defaultMessage": "Remove {name}?",
+    "description": "Mobile app: Clusters: confirm"
+  },
+  "mobile.clusters.remove_body": {
+    "defaultMessage": "The panel forgets the cluster. Its servers keep running.",
+    "description": "Mobile app: Clusters: confirm text"
+  },
+  "mobile.clusters.removed": {
+    "defaultMessage": "{name} was removed",
+    "description": "Mobile app: toast"
+  },
+  "mobile.nodes.title": {
+    "defaultMessage": "Nodes",
+    "description": "Mobile app: More: Nodes page"
+  },
+  "mobile.nodes.ready_count": {
+    "defaultMessage": "{n} of {total} ready",
+    "description": "Mobile app: Nodes: count"
+  },
+  "mobile.nodes.ready": {
+    "defaultMessage": "Ready",
+    "description": "Mobile app: node state"
+  },
+  "mobile.nodes.up_since": {
+    "defaultMessage": "up since {when}",
+    "description": "Mobile app: Nodes: card line"
+  },
+  "mobile.nodes.empty": {
+    "defaultMessage": "No node data",
+    "description": "Mobile app: Nodes: empty"
+  },
+  "mobile.nodes.add": {
+    "defaultMessage": "Add node",
+    "description": "Mobile app: Nodes: button"
+  },
+  "mobile.nodes.join_title": {
+    "defaultMessage": "Join command",
+    "description": "Mobile app: Nodes: sheet title"
+  },
+  "mobile.nodes.join_body": {
+    "defaultMessage": "Run it on the new machine. It works until {when}.",
+    "description": "Mobile app: Nodes: sheet text"
+  },
+  "mobile.nodes.copy": {
+    "defaultMessage": "Copy command",
+    "description": "Mobile app: Nodes: button"
+  },
+  "mobile.nodes.ops_off": {
+    "defaultMessage": "Cluster operations are off for this installation. An administrator turns them on with clusterOps.enabled.",
+    "description": "Mobile app: Nodes: toast"
+  },
+  "mobile.users.title": {
+    "defaultMessage": "Users and roles",
+    "description": "Mobile app: More: page"
+  },
+  "mobile.users.users": {
+    "defaultMessage": "Users",
+    "description": "Mobile app: switch"
+  },
+  "mobile.users.roles": {
+    "defaultMessage": "Roles",
+    "description": "Mobile app: switch"
+  },
+  "mobile.users.search": {
+    "defaultMessage": "Search users",
+    "description": "Mobile app: placeholder"
+  },
+  "mobile.users.none": {
+    "defaultMessage": "No user matches",
+    "description": "Mobile app: empty"
+  },
+  "mobile.users.disabled": {
+    "defaultMessage": "Disabled",
+    "description": "Mobile app: user state"
+  },
+  "mobile.users.provider.local": {
+    "defaultMessage": "Local",
+    "description": "Mobile app: account kind"
+  },
+  "mobile.users.provider.oidc": {
+    "defaultMessage": "Single sign-on",
+    "description": "Mobile app: account kind"
+  },
+  "mobile.users.provider.pending": {
+    "defaultMessage": "No password yet",
+    "description": "Mobile app: account kind"
+  },
+  "mobile.users.create": {
+    "defaultMessage": "Create user",
+    "description": "Mobile app: button"
+  },
+  "mobile.users.created": {
+    "defaultMessage": "{name} was created",
+    "description": "Mobile app: toast"
+  },
+  "mobile.users.username": {
+    "defaultMessage": "Username",
+    "description": "Mobile app: field"
+  },
+  "mobile.users.first_password": {
+    "defaultMessage": "First password",
+    "description": "Mobile app: field"
+  },
+  "mobile.users.new_password": {
+    "defaultMessage": "New password",
+    "description": "Mobile app: field"
+  },
+  "mobile.users.password_helper": {
+    "defaultMessage": "At least 8 characters.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.users.role": {
+    "defaultMessage": "Role",
+    "description": "Mobile app: field"
+  },
+  "mobile.users.change_role": {
+    "defaultMessage": "Change role",
+    "description": "Mobile app: user action"
+  },
+  "mobile.users.reset_password": {
+    "defaultMessage": "Reset password",
+    "description": "Mobile app: user action"
+  },
+  "mobile.users.reset_body": {
+    "defaultMessage": "{name} signs in with the new password.",
+    "description": "Mobile app: sheet text"
+  },
+  "mobile.users.password_reset": {
+    "defaultMessage": "Password reset",
+    "description": "Mobile app: toast"
+  },
+  "mobile.users.delete_body": {
+    "defaultMessage": "The account and its sessions are deleted. Servers they own keep running.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.users.deleted": {
+    "defaultMessage": "{name} was deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.roles.new": {
+    "defaultMessage": "New role",
+    "description": "Mobile app: button"
+  },
+  "mobile.roles.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: field"
+  },
+  "mobile.roles.description": {
+    "defaultMessage": "Description",
+    "description": "Mobile app: field"
+  },
+  "mobile.roles.builtin": {
+    "defaultMessage": "Built-in",
+    "description": "Mobile app: role tag"
+  },
+  "mobile.roles.permissions": {
+    "defaultMessage": "{n, plural, one {# permission} other {# permissions}}",
+    "description": "Mobile app: role line"
+  },
+  "mobile.roles.read_only": {
+    "defaultMessage": "Built-in roles cannot be changed.",
+    "description": "Mobile app: role notice"
+  },
+  "mobile.roles.delete_title": {
+    "defaultMessage": "Delete role {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.roles.delete_body": {
+    "defaultMessage": "Users who have only this role lose its permissions.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.roles.deleted": {
+    "defaultMessage": "Role {name} was deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.audit.title": {
+    "defaultMessage": "Audit log",
+    "description": "Mobile app: More: page"
+  },
+  "mobile.audit.export": {
+    "defaultMessage": "Export",
+    "description": "Mobile app: button"
+  },
+  "mobile.audit.intact": {
+    "defaultMessage": "{n} entries checked: the chain is intact",
+    "description": "Mobile app: Audit log: integrity line"
+  },
+  "mobile.audit.broken": {
+    "defaultMessage": "The chain breaks at entry {id}",
+    "description": "Mobile app: Audit log: integrity banner"
+  },
+  "mobile.audit.filter.actor": {
+    "defaultMessage": "Person",
+    "description": "Mobile app: filter"
+  },
+  "mobile.audit.filter.result": {
+    "defaultMessage": "Result",
+    "description": "Mobile app: filter"
+  },
+  "mobile.audit.filter.method": {
+    "defaultMessage": "Method",
+    "description": "Mobile app: filter"
+  },
+  "mobile.audit.filter.source": {
+    "defaultMessage": "Source",
+    "description": "Mobile app: filter"
+  },
+  "mobile.audit.result.ok": {
+    "defaultMessage": "Done",
+    "description": "Mobile app: audit result"
+  },
+  "mobile.audit.result.refused": {
+    "defaultMessage": "Refused",
+    "description": "Mobile app: audit result"
+  },
+  "mobile.audit.result.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: audit result"
+  },
+  "mobile.audit.no_match": {
+    "defaultMessage": "No entry matches",
+    "description": "Mobile app: empty"
+  },
+  "mobile.audit.clear": {
+    "defaultMessage": "Clear filters",
+    "description": "Mobile app: button"
+  },
+  "mobile.audit.time": {
+    "defaultMessage": "Time",
+    "description": "Mobile app: row"
+  },
+  "mobile.audit.person": {
+    "defaultMessage": "Person",
+    "description": "Mobile app: row"
+  },
+  "mobile.audit.request": {
+    "defaultMessage": "Request",
+    "description": "Mobile app: row"
+  },
+  "mobile.audit.status": {
+    "defaultMessage": "Status",
+    "description": "Mobile app: row"
+  },
+  "mobile.audit.target": {
+    "defaultMessage": "Target",
+    "description": "Mobile app: row"
+  },
+  "mobile.audit.ip": {
+    "defaultMessage": "Address",
+    "description": "Mobile app: row"
+  },
+  "mobile.syslogs.title": {
+    "defaultMessage": "System logs",
+    "description": "Mobile app: More: page"
+  },
+  "mobile.syslogs.api": {
+    "defaultMessage": "API server",
+    "description": "Mobile app: switch"
+  },
+  "mobile.syslogs.operator": {
+    "defaultMessage": "Operator",
+    "description": "Mobile app: switch"
+  },
+  "mobile.syslogs.search": {
+    "defaultMessage": "Search",
+    "description": "Mobile app: placeholder"
+  },
+  "mobile.syslogs.pause": {
+    "defaultMessage": "Pause",
+    "description": "Mobile app: button"
+  },
+  "mobile.syslogs.follow": {
+    "defaultMessage": "Follow",
+    "description": "Mobile app: button"
+  },
+  "mobile.syslogs.standalone.title": {
+    "defaultMessage": "No log stream here",
+    "description": "Mobile app: System logs: standalone panel"
+  },
+  "mobile.syslogs.standalone.body": {
+    "defaultMessage": "This panel runs with Docker Compose. Read its logs on the machine with:",
+    "description": "Mobile app: System logs: text"
+  },
+  "mobile.panel.title": {
+    "defaultMessage": "Panel settings",
+    "description": "Mobile app: More: page"
+  },
+  "mobile.panel.section.general": {
+    "defaultMessage": "General",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.auth": {
+    "defaultMessage": "Authentication",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.destinations": {
+    "defaultMessage": "Backup destinations",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.modRegistries": {
+    "defaultMessage": "Mod registries",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.notifications": {
+    "defaultMessage": "Notifications",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.telemetry": {
+    "defaultMessage": "Telemetry",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.section.about": {
+    "defaultMessage": "About",
+    "description": "Mobile app: Panel settings: section"
+  },
+  "mobile.panel.dashboard_note": {
+    "defaultMessage": "Themes are set in the dashboard; the app follows the phone's appearance.",
+    "description": "Mobile app: Panel settings: note"
+  },
+  "mobile.panel.field.instanceName": {
+    "defaultMessage": "Instance name",
+    "description": "Mobile app: field"
+  },
+  "mobile.panel.field.externalURL": {
+    "defaultMessage": "External address",
+    "description": "Mobile app: field"
+  },
+  "mobile.panel.field.defaultNamespace": {
+    "defaultMessage": "Default namespace",
+    "description": "Mobile app: field"
+  },
+  "mobile.panel.help.instanceName": {
+    "defaultMessage": "Shown in notifications and the browser title.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.panel.help.externalURL": {
+    "defaultMessage": "The address people open the panel at; share links use it.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.panel.help.defaultNamespace": {
+    "defaultMessage": "Where new servers go when none is chosen.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.panel.namespace_invalid": {
+    "defaultMessage": "Lower-case letters, digits and dashes",
+    "description": "Mobile app: field error"
+  },
+  "mobile.panel.url_invalid": {
+    "defaultMessage": "Start with https:// or http://",
+    "description": "Mobile app: field error"
+  },
+  "mobile.panel.in_dashboard.title": {
+    "defaultMessage": "Changed in the dashboard",
+    "description": "Mobile app: Panel settings: notice on a read-only section"
+  },
+  "mobile.panel.in_dashboard.body": {
+    "defaultMessage": "The app shows these values; change them in your panel in a browser.",
+    "description": "Mobile app: notice text"
+  },
+  "mobile.panel.not_set": {
+    "defaultMessage": "Not set",
+    "description": "Mobile app: empty section"
+  },
+  "mobile.panel.gameplane_version": {
+    "defaultMessage": "Gameplane version",
+    "description": "Mobile app: row"
+  },
+  "mobile.panel.update_channel": {
+    "defaultMessage": "Update channel",
+    "description": "Mobile app: row"
+  },
+  "mobile.panel.licence": {
+    "defaultMessage": "Licence",
+    "description": "Mobile app: row"
+  },
+  "mobile.panel.update_how": {
+    "defaultMessage": "Update with Helm: helm upgrade gameplane with the new chart version.",
+    "description": "Mobile app: About: how to update"
+  },
+  "mobile.destinations.add": {
+    "defaultMessage": "Add destination",
+    "description": "Mobile app: button"
+  },
+  "mobile.destinations.added": {
+    "defaultMessage": "Destination added",
+    "description": "Mobile app: toast"
+  },
+  "mobile.destinations.empty": {
+    "defaultMessage": "No destination yet",
+    "description": "Mobile app: empty"
+  },
+  "mobile.destinations.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: field"
+  },
+  "mobile.destinations.url": {
+    "defaultMessage": "Restic address",
+    "description": "Mobile app: field"
+  },
+  "mobile.destinations.url_help": {
+    "defaultMessage": "For example s3:https://…, b2:bucket:path or sftp:user@host:/path.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.destinations.password": {
+    "defaultMessage": "Repository password",
+    "description": "Mobile app: field"
+  },
+  "mobile.destinations.credentials": {
+    "defaultMessage": "Storage credentials",
+    "description": "Mobile app: field"
+  },
+  "mobile.destinations.credentials_help": {
+    "defaultMessage": "One KEY=value per line, such as AWS_ACCESS_KEY_ID. Never shown again.",
+    "description": "Mobile app: field help"
+  },
+  "mobile.destinations.no_password": {
+    "defaultMessage": "No password",
+    "description": "Mobile app: destination tag"
+  },
+  "mobile.destinations.delete_title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.destinations.delete_body": {
+    "defaultMessage": "The backups themselves are not erased from the storage.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.destinations.deleted": {
+    "defaultMessage": "Destination deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.dns.title": {
+    "defaultMessage": "DNS zones",
+    "description": "Mobile app: More: page"
+  },
+  "mobile.dns.ready": {
+    "defaultMessage": "Ready",
+    "description": "Mobile app: zone state"
+  },
+  "mobile.dns.error": {
+    "defaultMessage": "Problem",
+    "description": "Mobile app: zone state"
+  },
+  "mobile.dns.paused": {
+    "defaultMessage": "Paused",
+    "description": "Mobile app: zone state"
+  },
+  "mobile.dns.kind.provider": {
+    "defaultMessage": "At a provider",
+    "description": "Mobile app: zone kind"
+  },
+  "mobile.dns.kind.hosted": {
+    "defaultMessage": "Hosted here",
+    "description": "Mobile app: zone kind"
+  },
+  "mobile.dns.kind_label": {
+    "defaultMessage": "Kind",
+    "description": "Mobile app: row"
+  },
+  "mobile.dns.provider": {
+    "defaultMessage": "Provider",
+    "description": "Mobile app: row"
+  },
+  "mobile.dns.cluster": {
+    "defaultMessage": "Cluster",
+    "description": "Mobile app: row"
+  },
+  "mobile.dns.state": {
+    "defaultMessage": "State",
+    "description": "Mobile app: row"
+  },
+  "mobile.dns.last_sync": {
+    "defaultMessage": "Last sync",
+    "description": "Mobile app: row"
+  },
+  "mobile.dns.records": {
+    "defaultMessage": "Records",
+    "description": "Mobile app: tab and row"
+  },
+  "mobile.dns.no_records": {
+    "defaultMessage": "No records",
+    "description": "Mobile app: empty"
+  },
+  "mobile.dns.empty.title": {
+    "defaultMessage": "No zone yet",
+    "description": "Mobile app: empty"
+  },
+  "mobile.dns.empty.body": {
+    "defaultMessage": "Server names are published under a zone.",
+    "description": "Mobile app: empty text"
+  },
+  "mobile.dns.add_in_dashboard": {
+    "defaultMessage": "Add a zone in the dashboard: it needs the provider's credentials.",
+    "description": "Mobile app: note"
+  },
+  "mobile.dns.not_enabled.title": {
+    "defaultMessage": "DNS is not installed",
+    "description": "Mobile app: not enabled"
+  },
+  "mobile.dns.not_enabled.body": {
+    "defaultMessage": "The DNS part of Gameplane is not installed on this cluster.",
+    "description": "Mobile app: not enabled text"
+  },
+  "mobile.dns.test": {
+    "defaultMessage": "Test",
+    "description": "Mobile app: button"
+  },
+  "mobile.dns.test_requested": {
+    "defaultMessage": "Test requested",
+    "description": "Mobile app: toast"
+  },
+  "mobile.dns.disconnect": {
+    "defaultMessage": "Disconnect",
+    "description": "Mobile app: button"
+  },
+  "mobile.dns.disconnect_title": {
+    "defaultMessage": "Disconnect {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.dns.disconnect_body": {
+    "defaultMessage": "The panel stops publishing names in this zone.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.dns.disconnected": {
+    "defaultMessage": "{name} was disconnected",
+    "description": "Mobile app: toast"
+  },
+  "mobile.dns.delete_record_title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.dns.delete_record_body": {
+    "defaultMessage": "The record is removed from the zone.",
+    "description": "Mobile app: confirm text"
   }
 }
