@@ -1,0 +1,290 @@
+{
+  "file": "145871227-8046",
+  "name": "Screen / Home — Limited access / Light",
+  "type": "FRAME",
+  "x": 3290,
+  "y": 16058,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Large",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 118,
+      "component": "Kind=Large",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Home", "homelab.example.net · maya"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 130,
+      "width": 342,
+      "height": 338,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Needs attention",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 108,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 4,
+            "padding": [16, 0, 4, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Heading",
+              "type": "FRAME",
+              "x": 0,
+              "y": 16,
+              "width": 342,
+              "height": 20,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 0,
+                "padding": [0, 16, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 16,
+                  "y": 0,
+                  "width": 310,
+                  "height": 20,
+                  "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+                  "layoutAlignSelf": "STRETCH",
+                  "text": "Needs attention",
+                  "font": ["Geist", 600, 15],
+                  "variables": {"fills/0/color": "foreground"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=Chevron",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 40,
+              "width": 342,
+              "height": 64,
+              "component": "Trailing=Chevron",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 16, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["AR", "ark-island", "Failed · out of memory", "Failed"]
+            }
+          ]
+        },
+        {
+          "name": "Row",
+          "type": "FRAME",
+          "x": 0,
+          "y": 120,
+          "width": 342,
+          "height": 103,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Servers running", "4", "of 6 · 1 failed"]
+            },
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 177,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Players online", "16", "peak 23 today"]
+            }
+          ]
+        },
+        {
+          "name": "Row",
+          "type": "FRAME",
+          "x": 0,
+          "y": 235,
+          "width": 342,
+          "height": 103,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Backups", "12", "last today 16:00"]
+            },
+            {
+              "name": "Metric tile",
+              "type": "INSTANCE",
+              "x": 177,
+              "y": 0,
+              "width": 165,
+              "height": 103,
+              "component": "Metric tile",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 4,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Asleep", "1", "wakes on connect"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tab=Home",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 746,
+      "width": 390,
+      "height": 98,
+      "component": "Tab=Home",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Home", "Servers", "Backups", "More"]
+    }
+  ]
+}

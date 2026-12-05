@@ -191,7 +191,7 @@ class _EventsCard extends StatelessWidget {
             )
           else
             for (var i = 0; i < list.length; i++)
-              _EventRow(
+              EventRow(
                 title: t.text(
                   'mobile.events.reason.${list[i].reason}',
                   fallback: list[i].reason,
@@ -199,7 +199,7 @@ class _EventsCard extends StatelessWidget {
                 detail: list[i].message.isEmpty
                     ? whenText(t, list[i].time)
                     : '${whenText(t, list[i].time)} · ${list[i].message}',
-                dot: _tone(c, list[i]),
+                dot: eventTone(c, list[i]),
                 last: i == list.length - 1,
               ),
         ],
@@ -220,7 +220,7 @@ const Set<String> _failureReasons = {
 
 /// Dot colour of an event: green when the server started, red for a
 /// failure, amber for another warning, grey otherwise.
-Color _tone(GpColors c, ServerEvent event) {
+Color eventTone(GpColors c, ServerEvent event) {
   if (event.warning) {
     return _failureReasons.contains(event.reason) ? c.danger : c.warning;
   }
@@ -228,12 +228,13 @@ Color _tone(GpColors c, ServerEvent event) {
   return c.muted;
 }
 
-class _EventRow extends StatelessWidget {
-  const _EventRow({
+class EventRow extends StatelessWidget {
+  const EventRow({
     required this.title,
     required this.detail,
     required this.dot,
     required this.last,
+    super.key,
   });
 
   final String title;

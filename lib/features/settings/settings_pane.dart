@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
+import '../../ui/page.dart';
 import '../../ui/theme/theme.dart';
 import '../lock/app_lock_controller.dart';
 import '../panels/panels_scope.dart';
@@ -28,7 +29,10 @@ enum _Page { appLock, language, appearance, dashboard, about }
 /// dashboard", About and Sign out. On a phone a row pushes its page; in a
 /// wide pane the page opens beside the list.
 class SettingsPane extends StatefulWidget {
-  const SettingsPane({super.key});
+  const SettingsPane({this.pushed = false, super.key});
+
+  /// Opened from More as "App settings": a back button leads back.
+  final bool pushed;
 
   @override
   State<SettingsPane> createState() => _SettingsPaneState();
@@ -251,7 +255,21 @@ class _SettingsPaneState extends State<SettingsPane> {
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= _twoPaneWidth;
       final list = GpScreen(
-        topBar: GpTopBar.large(title: context.t('mobile.settings.title')),
+        topBar: GpTopBar.large(
+          title: context.t(
+            widget.pushed
+                ? 'mobile.more.app_settings'
+                : 'mobile.settings.title',
+          ),
+          leading: widget.pushed && !PaneEmbed.of(context)
+              ? GpBarAction(
+                  icon: GpIcons.back,
+                  label: context.t('mobile.common.back'),
+                  onPressed: () =>
+                      unawaited(Navigator.of(context).maybePop<void>()),
+                )
+              : null,
+        ),
         body: _list(context, wide: wide),
       );
       if (!wide) return list;

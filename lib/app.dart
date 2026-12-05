@@ -20,13 +20,16 @@ import 'features/lock/lock_screen.dart';
 import 'features/settings/app_info.dart';
 import 'features/settings/app_settings_controller.dart';
 import 'features/settings/language_page.dart';
+import 'features/session/session.dart';
 import 'features/signin/sign_in_screen.dart';
 import 'features/widgets/widget_background.dart';
 import 'features/widgets/widget_link.dart';
 import 'features/widgets/widget_storage.dart';
 import 'features/widgets/widget_sync.dart';
 import 'ui/i18n_scope.dart';
+import 'ui/components/components.dart';
 import 'ui/navigation.dart';
+import 'ui/page.dart';
 import 'ui/theme/accent.dart';
 import 'ui/theme/theme.dart';
 
@@ -72,6 +75,8 @@ class _GameplaneAppState extends State<GameplaneApp>
     auth: LocalDeviceAuth(),
   );
   final PanelInfoController _panelInfo = PanelInfoController();
+  late final PanelSession _session = PanelSession(panels: _panels);
+  final GpToastController _toast = GpToastController();
   Translator? _translator;
   AppInfo? _appInfo;
   String _rootKey = '';
@@ -235,6 +240,9 @@ class _GameplaneAppState extends State<GameplaneApp>
   Future<bool> didPopRoute() async => _lock.locked || _lock.covered;
 
   void _panelsChanged() {
+    _session.bind(
+      _panels.rootView == RootView.servers ? _panels.current?.connection : null,
+    );
     final key = _panels.rootKey;
     if (key != _rootKey) {
       _rootKey = key;
@@ -261,6 +269,8 @@ class _GameplaneAppState extends State<GameplaneApp>
     _settings.removeListener(_settingsChanged);
     _lock.removeListener(_lockChanged);
     _panelInfo.dispose();
+    _session.dispose();
+    _toast.dispose();
     _lock.dispose();
     _settings.dispose();
     _panels.dispose();
@@ -315,7 +325,20 @@ class _GameplaneAppState extends State<GameplaneApp>
                                     excluding: _lock.locked || _lock.covered,
                                     child: ExcludeSemantics(
                                       excluding: _lock.locked,
-                                      child: navigator,
+                                      child: SessionScope(
+                                        session: _session,
+                                        child: AppToastScope(
+                                          controller: _toast,
+                                          child: GpToastLayer(
+                                            controller: _toast,
+                                            bottomInset:
+                                                96 +
+                                                MediaQuery.paddingOf(context)
+                                                    .bottom,
+                                            child: navigator,
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),

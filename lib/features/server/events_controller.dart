@@ -22,6 +22,9 @@ class EventsController extends ChangeNotifier {
   bool _disposed = false;
 
   List<ServerEvent> get events => _events.take(shown).toList();
+
+  /// Every event the panel returned (the Events tab).
+  List<ServerEvent> get all => _events;
   bool get loaded => _loaded;
   bool get failed => _failed;
 

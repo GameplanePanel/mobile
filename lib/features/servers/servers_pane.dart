@@ -7,7 +7,11 @@ import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/messages.dart';
+import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
+import '../create/create_server_flow.dart';
+import '../home/home_shell.dart';
+import '../session/session.dart';
 import 'filter_sheet.dart';
 import 'server_item.dart';
 import 'servers_controller.dart';
@@ -137,9 +141,40 @@ class _ServersPaneState extends State<ServersPane> {
     _FilterKind.game => filters.copyWith(game: value),
   };
 
+  /// The user may create servers somewhere (`servers:create` or
+  /// `servers:write`); New server then asks the panel where.
+  bool _canCreate(BuildContext context) {
+    final perms = SessionScope.of(context).perms;
+    return perms.any('servers:create') || perms.any('servers:write');
+  }
+
+  void _create() {
+    final shell = ShellScope.maybeOf(context);
+    unawaited(
+      pushScreen<void>(
+        context,
+        CreateServerFlow(
+          existing: _ctl.items,
+          onCreated: (item) {
+            unawaited(_ctl.refresh());
+            shell?.openServer(item);
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final host = Uri.tryParse(widget.connection.address)?.host ?? '';
+    final canCreate = _canCreate(context);
+    final list = ListenableBuilder(
+      listenable: _ctl,
+      builder: (context, _) => NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: _list(context, canCreate),
+      ),
+    );
     return GpScreen(
       topBar: GpTopBar.large(
         title: context.t('mobile.servers.title'),
@@ -148,13 +183,26 @@ class _ServersPaneState extends State<ServersPane> {
           'account': widget.connection.accountName,
         }),
       ),
-      body: ListenableBuilder(
-        listenable: _ctl,
-        builder: (context, _) => NotificationListener<ScrollNotification>(
-          onNotification: _onScroll,
-          child: _list(context),
-        ),
-      ),
+      body: canCreate
+          ? Stack(
+              children: [
+                Positioned.fill(child: list),
+                PositionedDirectional(
+                  end: 24,
+                  bottom: 24,
+                  child: ListenableBuilder(
+                    listenable: _ctl,
+                    builder: (context, _) => _ctl.items.isEmpty && !_ctl.loading
+                        ? const SizedBox.shrink()
+                        : GpFab(
+                            label: context.t('mobile.servers.new_server'),
+                            onPressed: _ctl.offline ? null : _create,
+                          ),
+                  ),
+                ),
+              ],
+            )
+          : list,
     );
   }
 
@@ -206,7 +254,7 @@ class _ServersPaneState extends State<ServersPane> {
     return Opacity(opacity: 0.5, child: IgnorePointer(child: row));
   }
 
-  Widget _list(BuildContext context) {
+  Widget _list(BuildContext context, bool canCreate) {
     final t = I18nScope.of(context);
     final ctl = _ctl;
     final visible = ctl.visible;
@@ -265,11 +313,11 @@ class _ServersPaneState extends State<ServersPane> {
           title: context.t('mobile.servers.empty.title'),
           body: context.t('mobile.servers.empty.body'),
         ),
-        GpNoticeCard(
-          icon: GpIcons.monitor,
-          title: context.t('mobile.servers.empty.dashboard.title'),
-          body: context.t('mobile.servers.empty.dashboard.body'),
-        ),
+        if (canCreate)
+          GpButton(
+            label: context.t('mobile.servers.create_server'),
+            onPressed: ctl.offline ? null : _create,
+          ),
         GpButton(
           label: context.t('mobile.servers.refresh'),
           kind: GpButtonKind.secondary,
@@ -341,7 +389,12 @@ class _ServersPaneState extends State<ServersPane> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(24, 8, 24, 24 + bottom),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            8,
+            24,
+            24 + bottom + (canCreate ? 72 : 0),
+          ),
           sliver: SliverList.separated(
             itemCount: children.length,
             itemBuilder: (context, i) => children[i],

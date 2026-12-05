@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
+import '../../core/api/errors.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/messages.dart';
@@ -119,6 +120,18 @@ class PlayersTab extends StatelessWidget {
     builder: (context, _) {
       final t = I18nScope.of(context);
       final ctl = controller;
+      if (ctl.notSupported) {
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(24, 88, 24, 24),
+          children: [
+            GpEmptyState(
+              icon: GpIcons.users,
+              title: context.t('mobile.players.not_supported.title'),
+              body: context.t('mobile.players.not_supported.body'),
+            ),
+          ],
+        );
+      }
       if (!ctl.serverRunning) {
         return ListView(
           padding: const EdgeInsets.fromLTRB(24, 88, 24, 24),
@@ -134,14 +147,11 @@ class PlayersTab extends StatelessWidget {
       final error = ctl.error;
       final list = ctl.list;
       final children = <Widget>[
-        if (ctl.canSeeBans && (ctl.canRoster || ctl.canCount))
+        if (ctl.views.length > 1)
           GpSegmented(
-            labels: [
-              context.t('mobile.players.online'),
-              context.t('mobile.players.banned'),
-            ],
-            selected: ctl.showBanned ? 1 : 0,
-            onSelected: (i) => ctl.showSegment(banned: i == 1),
+            labels: [for (final v in ctl.views) context.t(v.messageId)],
+            selected: ctl.views.indexOf(ctl.view),
+            onSelected: (i) => ctl.select(ctl.views[i]),
           ),
         if (error != null)
           Builder(
@@ -156,13 +166,17 @@ class PlayersTab extends StatelessWidget {
           ),
         if (ctl.loading)
           const _Skeleton()
-        else if (ctl.showBanned)
-          ..._banned(context)
-        else if (list != null)
-          ..._online(context, list),
+        else
+          ...switch (ctl.view) {
+            PlayersView.banned => _banned(context),
+            PlayersView.operators => _operators(context),
+            PlayersView.whitelist => _whitelist(context),
+            PlayersView.online =>
+              list == null ? const <Widget>[] : _online(context, list),
+          },
       ];
       final readOnly =
-          !ctl.showBanned &&
+          ctl.view == PlayersView.online &&
           ctl.canRoster &&
           !(ctl.canKick || ctl.canBan) &&
           controller.online.isNotEmpty;
@@ -243,6 +257,123 @@ class PlayersTab extends StatelessWidget {
         ],
       ),
     ];
+  }
+
+  List<Widget> _operators(BuildContext context) {
+    final c = context.colors;
+    final ops = controller.operators;
+    if (ops == null) return const [_Skeleton()];
+    if (ops.isEmpty) {
+      return [
+        const SizedBox(height: 44),
+        GpEmptyState(
+          icon: GpIcons.shield,
+          title: context.t('mobile.players.no_operators.title'),
+          body: context.t('mobile.players.no_operators.body'),
+        ),
+      ];
+    }
+    return [
+      _ListMeta(
+        start: context.t('mobile.players.operators_count', {'n': ops.length}),
+      ),
+      _Card(
+        children: [
+          for (final o in ops)
+            _PlayerRow(
+              name: o.name,
+              detail: o.detail,
+              busy: false,
+              menuLabel: null,
+              onMenu: null,
+            ),
+        ],
+      ),
+      Text(
+        context.t('mobile.players.operators_note'),
+        style: GpText.small.copyWith(color: c.muted),
+      ),
+    ];
+  }
+
+  List<Widget> _whitelist(BuildContext context) {
+    final list = controller.whitelist;
+    return [
+      if (controller.canWhitelistAdd)
+        _WhitelistAdd(controller: controller, toast: toast),
+      if (list == null)
+        const _Skeleton()
+      else if (list.isEmpty) ...[
+        const SizedBox(height: 32),
+        GpEmptyState(
+          icon: GpIcons.users,
+          title: context.t('mobile.players.whitelist_empty.title'),
+          body: context.t('mobile.players.whitelist_empty.body'),
+        ),
+      ] else ...[
+        _ListMeta(
+          start: context.t('mobile.players.whitelist_count', {
+            'n': list.length,
+          }),
+        ),
+        _Card(
+          children: [
+            for (final p in list)
+              _PlayerRow(
+                name: p.name,
+                detail: context.t('mobile.players.whitelisted'),
+                busy: controller.busyPlayer == p.name,
+                menuLabel: controller.canWhitelistRemove
+                    ? context.t('mobile.players.whitelist_remove_label', {
+                        'name': p.name,
+                      })
+                    : null,
+                actionText: context.t('mobile.common.remove'),
+                onMenu: controller.canWhitelistRemove
+                    ? () => unawaited(_removeFromWhitelist(context, p))
+                    : null,
+              ),
+          ],
+        ),
+      ],
+    ];
+  }
+
+  Future<void> _removeFromWhitelist(
+    BuildContext context,
+    ListedPlayer player,
+  ) async {
+    final ok = await showConfirmSheet(
+      context,
+      title: context.t('mobile.players.confirm_unwhitelist.title', {
+        'name': player.name,
+      }),
+      body: context.t('mobile.players.confirm_unwhitelist.body', {
+        'name': player.name,
+        'server': serverName,
+      }),
+      confirmLabel: context.t('mobile.common.remove'),
+    );
+    if (!ok || !context.mounted) return;
+    try {
+      await controller.removeFromWhitelist(player);
+      if (!context.mounted) return;
+      toast.show(
+        GpToastData(
+          message: context.t('mobile.players.toast_unwhitelisted', {
+            'name': player.name,
+          }),
+        ),
+      );
+    } on PanelException catch (e) {
+      if (!context.mounted || e is SignedOut) return;
+      toast.show(
+        GpToastData(
+          message: panelErrorText(I18nScope.of(context), e).title,
+          error: true,
+        ),
+      );
+    }
   }
 
   List<Widget> _banned(BuildContext context) {
@@ -595,4 +726,89 @@ class _ActionsSheet extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The field and Add button above the whitelist (`allowlist.add`).
+class _WhitelistAdd extends StatefulWidget {
+  const _WhitelistAdd({required this.controller, required this.toast});
+
+  final PlayersController controller;
+  final GpToastController toast;
+
+  @override
+  State<_WhitelistAdd> createState() => _WhitelistAddState();
+}
+
+class _WhitelistAddState extends State<_WhitelistAdd> {
+  final TextEditingController _name = TextEditingController();
+  final FocusNode _focus = FocusNode();
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _name.addListener(_changed);
+  }
+
+  void _changed() => setState(() {});
+
+  @override
+  void dispose() {
+    _name.removeListener(_changed);
+    _name.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _add() async {
+    final name = _name.text.trim();
+    if (name.isEmpty) return;
+    setState(() => _busy = true);
+    try {
+      await widget.controller.addToWhitelist(name);
+      if (!mounted) return;
+      _name.clear();
+      widget.toast.show(
+        GpToastData(
+          message: context.t('mobile.players.toast_whitelisted', {
+            'name': name,
+          }),
+        ),
+      );
+    } on PanelException catch (e) {
+      if (!mounted || e is SignedOut) return;
+      widget.toast.show(
+        GpToastData(
+          message: panelErrorText(I18nScope.of(context), e).title,
+          error: true,
+          actionLabel: context.t('mobile.common.retry'),
+          onAction: () => unawaited(_add()),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: GpSearchField(
+          controller: _name,
+          focusNode: _focus,
+          placeholder: context.t('mobile.players.whitelist_add_placeholder'),
+        ),
+      ),
+      const SizedBox(width: 12),
+      SizedBox(
+        width: 96,
+        child: GpButton(
+          label: context.t('mobile.common.add'),
+          busy: _busy,
+          onPressed: _name.text.trim().isEmpty ? null : () => unawaited(_add()),
+        ),
+      ),
+    ],
+  );
 }

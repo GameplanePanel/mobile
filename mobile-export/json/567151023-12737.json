@@ -3,7 +3,7 @@
   "name": "Screen / Logs — Search / Dark",
   "type": "FRAME",
   "x": 1880,
-  "y": 16856,
+  "y": 22885,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -65,8 +65,20 @@
         "counter": "MIN",
         "sizing": ["HUG", "FIXED"]
       },
+      "clips": true,
       "variables": {"fills/0/color": "background"},
-      "texts": ["Overview", "Console", "Logs", "Players", "Backups"]
+      "texts": [
+        "Overview",
+        "Console",
+        "Logs",
+        "Players",
+        "Files",
+        "Mods",
+        "Modpacks",
+        "Backups",
+        "Events",
+        "Settings"
+      ]
     },
     {
       "name": "Log tools",

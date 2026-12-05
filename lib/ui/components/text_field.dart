@@ -22,11 +22,17 @@ class GpEditable extends StatefulWidget {
     this.autofillHints,
     this.onSubmitted,
     this.enabled = true,
+    this.maxLines = 1,
+    this.minLines,
+    this.onChanged,
+    this.inputFormatters,
     super.key,
   });
 
   final TextEditingController controller;
   final FocusNode focusNode;
+  final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
   final TextStyle style;
   final String placeholder;
   final TextStyle placeholderStyle;
@@ -36,6 +42,11 @@ class GpEditable extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onSubmitted;
   final bool enabled;
+
+  /// Lines shown; null grows with the text. More than one makes the field
+  /// multi-line (Return adds a line).
+  final int? maxLines;
+  final int? minLines;
 
   @override
   State<GpEditable> createState() => _GpEditableState();
@@ -86,7 +97,9 @@ class _GpEditableState extends State<GpEditable>
     return _gestures.buildGestureDetector(
       behavior: HitTestBehavior.translucent,
       child: Stack(
-        alignment: AlignmentDirectional.centerStart,
+        alignment: widget.maxLines == 1
+            ? AlignmentDirectional.centerStart
+            : AlignmentDirectional.topStart,
         children: [
           if (empty)
             ExcludeSemantics(
@@ -109,12 +122,19 @@ class _GpEditableState extends State<GpEditable>
             obscureText: widget.obscureText,
             autocorrect: false,
             enableSuggestions: !widget.obscureText,
-            keyboardType: widget.keyboardType,
-            textInputAction: widget.textInputAction,
+            keyboardType: widget.maxLines == 1
+                ? widget.keyboardType
+                : TextInputType.multiline,
+            textInputAction: widget.maxLines == 1
+                ? widget.textInputAction
+                : TextInputAction.newline,
             autofillHints: widget.autofillHints,
             keyboardAppearance: c.brightness,
-            maxLines: 1,
+            maxLines: widget.maxLines,
+            minLines: widget.minLines,
             onSubmitted: widget.onSubmitted,
+            onChanged: widget.onChanged,
+            inputFormatters: widget.inputFormatters,
             rendererIgnoresPointer: true,
             contextMenuBuilder: (context, state) => _ContextMenu(state: state),
           ),
@@ -207,8 +227,16 @@ class GpTextField extends StatefulWidget {
     this.autofillHints,
     this.onSubmitted,
     this.enabled = true,
+    this.maxLines = 1,
+    this.minLines,
+    this.mono = false,
+    this.onChanged,
+    this.inputFormatters,
     super.key,
   });
+
+  final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   final String label;
   final TextEditingController controller;
@@ -222,6 +250,13 @@ class GpTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onSubmitted;
   final bool enabled;
+
+  /// See [GpEditable.maxLines].
+  final int? maxLines;
+  final int? minLines;
+
+  /// Monospace text (addresses, keys, JSON, commands).
+  final bool mono;
 
   @override
   State<GpTextField> createState() => _GpTextFieldState();
@@ -284,7 +319,10 @@ class _GpTextFieldState extends State<GpTextField> {
             const SizedBox(height: 8),
             Container(
               constraints: const BoxConstraints(minHeight: GpSpace.fieldHeight),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: widget.maxLines == 1 ? 0 : 14,
+              ),
               alignment: AlignmentDirectional.centerStart,
               decoration: BoxDecoration(
                 color: c.fieldBackground,
@@ -298,11 +336,21 @@ class _GpTextFieldState extends State<GpTextField> {
                 controller: widget.controller,
                 focusNode: _focus,
                 enabled: widget.enabled,
-                style: GpText.body.copyWith(color: c.fieldForeground),
+                maxLines: widget.maxLines,
+                minLines: widget.minLines,
+                onChanged: widget.onChanged,
+                inputFormatters: widget.inputFormatters,
+                style:
+                    (widget.mono
+                            ? GpText.mono.copyWith(fontSize: 14)
+                            : GpText.body)
+                        .copyWith(color: c.fieldForeground),
                 placeholder: widget.placeholder,
-                placeholderStyle: GpText.body.copyWith(
-                  color: c.fieldPlaceholder,
-                ),
+                placeholderStyle:
+                    (widget.mono
+                            ? GpText.mono.copyWith(fontSize: 14)
+                            : GpText.body)
+                        .copyWith(color: c.fieldPlaceholder),
                 obscureText: widget.obscureText,
                 keyboardType: widget.keyboardType,
                 textInputAction: widget.textInputAction,
