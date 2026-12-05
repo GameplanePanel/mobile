@@ -167,9 +167,9 @@ class ConsoleController extends ChangeNotifier {
   }
 
   String _decodeChunk(List<int> bytes) {
-    final decoder = _decoder ??= const Utf8Decoder(allowMalformed: true)
-        .startChunkedConversion(_TextSink(_decoded.write));
-    decoder.add(bytes);
+    (_decoder ??= const Utf8Decoder(
+      allowMalformed: true,
+    ).startChunkedConversion(_TextSink(_decoded.write))).add(bytes);
     final text = '$_escapeCarry$_decoded';
     _decoded.clear();
     // An escape sequence cut by the frame border waits for the next frame.
