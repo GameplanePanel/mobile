@@ -12,6 +12,7 @@ import '../../ui/navigation.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
 import 'admin_common.dart';
+import 'cluster_config.dart';
 
 /// "Clusters" (role permission `cluster:read`): the registered clusters
 /// with health (`GET /clusters`); Register cluster when the answer's
@@ -179,9 +180,6 @@ class _ClusterPageState extends State<ClusterPage> {
   Widget build(BuildContext context) {
     final t = I18nScope.of(context);
     final name = _c['name'].s;
-    final canRemove = _c['registrationActions'].strings.contains(
-      'cluster:remove',
-    );
     return GpPage(
       title: _c['displayName'].os?.isNotEmpty ?? false
           ? _c['displayName'].s
@@ -195,6 +193,7 @@ class _ClusterPageState extends State<ClusterPage> {
               labels: [
                 t.text('mobile.clusters.overview'),
                 t.text('mobile.nodes.title'),
+                t.text('mobile.clusters.configuration'),
               ],
               selected: _tab,
               onSelected: (i) => setState(() => _tab = i),
@@ -240,15 +239,14 @@ class _ClusterPageState extends State<ClusterPage> {
                             ),
                         ],
                       ),
-                      if (canRemove && name != 'local')
-                        GpButton(
-                          label: t.text('mobile.clusters.remove'),
-                          kind: GpButtonKind.danger,
-                          onPressed: () => unawaited(_remove(context)),
-                        ),
                     ],
                   )
-                : NodesList(cluster: name),
+                : _tab == 1
+                ? NodesList(cluster: name)
+                : ClusterConfigTab(
+                    cluster: _c,
+                    onRemove: () => unawaited(_remove(context)),
+                  ),
           ),
         ],
       ),

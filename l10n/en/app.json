@@ -5730,5 +5730,85 @@
   "mobile.modules.upload.done": {
     "defaultMessage": "{name} was uploaded",
     "description": "Mobile app: toast"
+  },
+  "mobile.clusters.configuration": {
+    "defaultMessage": "Configuration",
+    "description": "Mobile app: Cluster: tab"
+  },
+  "mobile.clusters.storage_class": {
+    "defaultMessage": "Game data storage class",
+    "description": "Mobile app: Cluster configuration: row"
+  },
+  "mobile.clusters.access": {
+    "defaultMessage": "Access",
+    "description": "Mobile app: Cluster configuration: section label"
+  },
+  "mobile.clusters.kubeconfig_body": {
+    "defaultMessage": "The kubeconfig gives read access to the cluster for a short time and is saved to Downloads. Keep it private.",
+    "description": "Mobile app: Cluster configuration: text"
+  },
+  "mobile.clusters.kubeconfig_remote": {
+    "defaultMessage": "Kubeconfig downloads for a remote cluster are managed at that cluster.",
+    "description": "Mobile app: Cluster configuration: text"
+  },
+  "mobile.clusters.kubeconfig_denied": {
+    "defaultMessage": "You may not download a kubeconfig for this cluster.",
+    "description": "Mobile app: Cluster configuration: text"
+  },
+  "mobile.clusters.kubeconfig_disabled": {
+    "defaultMessage": "Cluster operations are off for this installation (clusterOps.enabled).",
+    "description": "Mobile app: Cluster configuration: text"
+  },
+  "mobile.clusters.sftp_title": {
+    "defaultMessage": "Cluster SFTP",
+    "description": "Mobile app: Cluster SFTP: page title"
+  },
+  "mobile.clusters.sftp_off": {
+    "defaultMessage": "Not set up",
+    "description": "Mobile app: Cluster SFTP: no address"
+  },
+  "mobile.clusters.sftp_edit": {
+    "defaultMessage": "Change address",
+    "description": "Mobile app: Cluster SFTP: button and sheet title"
+  },
+  "mobile.clusters.sftp_fp_helper": {
+    "defaultMessage": "The SHA256 fingerprint of the SFTP host key, as ssh-keygen -lf shows it.",
+    "description": "Mobile app: Cluster SFTP: field help"
+  },
+  "mobile.clusters.sftp_local": {
+    "defaultMessage": "The panel’s own SFTP address and host key come from the installation settings.",
+    "description": "Mobile app: Cluster SFTP: text"
+  },
+  "mobile.clusters.sftp_tokens": {
+    "defaultMessage": "Service tokens",
+    "description": "Mobile app: Cluster SFTP: section label"
+  },
+  "mobile.clusters.sftp_tokens_body": {
+    "defaultMessage": "The SFTP endpoint of this cluster signs in to the panel with a service token. To rotate: issue a new one, update the endpoint, then revoke the old one.",
+    "description": "Mobile app: Cluster SFTP: text"
+  },
+  "mobile.clusters.sftp_issue": {
+    "defaultMessage": "Issue token",
+    "description": "Mobile app: Cluster SFTP: row"
+  },
+  "mobile.clusters.sftp_token_title": {
+    "defaultMessage": "Copy the service token now",
+    "description": "Mobile app: Cluster SFTP: sheet title"
+  },
+  "mobile.clusters.sftp_token_body": {
+    "defaultMessage": "It is shown only this once. Put it in the SFTP endpoint’s settings of this cluster.",
+    "description": "Mobile app: Cluster SFTP: sheet text"
+  },
+  "mobile.clusters.sftp_revoke_title": {
+    "defaultMessage": "Revoke token {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.clusters.sftp_revoke_body": {
+    "defaultMessage": "The SFTP endpoint that uses it can no longer sign in, and its sessions end.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.clusters.kubeconfig_download": {
+    "defaultMessage": "Download kubeconfig",
+    "description": "Mobile app: Cluster configuration: row"
   }
 }
