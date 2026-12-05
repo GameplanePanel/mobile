@@ -3,7 +3,7 @@
   "name": "Screen / Server — Limited access / Light",
   "type": "FRAME",
   "x": 6110,
-  "y": 14142,
+  "y": 20129,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -65,6 +65,7 @@
         "counter": "MIN",
         "sizing": ["HUG", "FIXED"]
       },
+      "clips": true,
       "variables": {"fills/0/color": "background"},
       "texts": ["Overview", "Logs"]
     },

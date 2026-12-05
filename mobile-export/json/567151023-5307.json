@@ -3,7 +3,7 @@
   "name": "Screen / Servers — Partial list / Light",
   "type": "FRAME",
   "x": 7050,
-  "y": 12764,
+  "y": 17415,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -357,6 +357,27 @@
       ]
     },
     {
+      "name": "Floating action button",
+      "type": "INSTANCE",
+      "x": 316,
+      "y": 674,
+      "width": 58,
+      "height": 56,
+      "component": "Floating action button",
+      "fills": [{"type": "SOLID", "color": "#DB2777"}],
+      "effects": [{"type": "DROP_SHADOW", "radius": 24, "visible": true}],
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 18, 0, 18],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "accent"}
+    },
+    {
       "name": "Tab=Servers",
       "type": "INSTANCE",
       "x": 0,
@@ -374,7 +395,7 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "texts": ["Home", "Servers", "Backups", "More"]
     }
   ]
 }

@@ -3,7 +3,7 @@
   "name": "Screen / Tablet — Settings / Dark",
   "type": "FRAME",
   "x": 5096,
-  "y": 23411,
+  "y": 58580,
   "width": 1194,
   "height": 834,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -11,13 +11,13 @@
   "variables": {"fills/0/color": "background"},
   "children": [
     {
-      "name": "Tab=Settings",
+      "name": "Tab=More",
       "type": "INSTANCE",
       "x": 0,
       "y": 0,
       "width": 96,
       "height": 834,
-      "component": "Tab=Settings",
+      "component": "Tab=More",
       "fills": [{"type": "SOLID", "color": "#1C1A20"}],
       "layout": {
         "mode": "VERTICAL",
@@ -28,7 +28,7 @@
         "sizing": ["FIXED", "FIXED"]
       },
       "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "texts": ["Home", "Servers", "Backups", "More"]
     },
     {
       "name": "Separator",
@@ -94,7 +94,7 @@
           "height": 41,
           "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
           "layoutAlignSelf": "STRETCH",
-          "text": "Settings",
+          "text": "App settings",
           "font": ["Geist", 700, 34],
           "lineHeight": {"value": 41, "unit": "PIXELS"},
           "variables": {"fills/0/color": "foreground"}

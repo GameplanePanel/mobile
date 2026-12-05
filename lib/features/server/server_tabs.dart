@@ -7,7 +7,12 @@ enum ServerTab {
   console,
   logs,
   players,
-  backups;
+  files,
+  mods,
+  modpacks,
+  backups,
+  events,
+  settings;
 
   String get messageId => 'mobile.server.tab_$name';
 
@@ -20,7 +25,16 @@ enum ServerTab {
       c.can(ServerActions.playersRoster) ||
           c.can(ServerActions.playersCount) ||
           c.can(ServerActions.playersBans),
+    files => c.can(ServerActions.filesList),
+    mods || modpacks => c.can(ServerActions.contentView),
     backups => c.can(ServerActions.backupsView),
+    events => c.can(ServerActions.eventsView),
+    settings =>
+      ServerActions.settingsSections.any(
+            (s) => c.can(ServerActions.settingsView(s)),
+          ) ||
+          c.can(ServerActions.schedulesView) ||
+          c.can(ServerActions.membersView),
   };
 }
 

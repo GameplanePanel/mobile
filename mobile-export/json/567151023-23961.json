@@ -3,7 +3,7 @@
   "name": "Screen / Server — Large text / Light",
   "type": "FRAME",
   "x": 1410,
-  "y": 24674,
+  "y": 61106,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -72,7 +72,7 @@
           "type": "FRAME",
           "x": 0,
           "y": 0,
-          "width": 569,
+          "width": 1054,
           "height": 48,
           "layout": {
             "mode": "HORIZONTAL",
@@ -271,6 +271,196 @@
                   },
                   "layoutAlignSelf": "STRETCH",
                   "texts": ["Backups"]
+                }
+              ]
+            },
+            {
+              "name": "Tab cell",
+              "type": "FRAME",
+              "x": 557,
+              "y": 0,
+              "width": 75,
+              "height": 48,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Files",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 75,
+                  "height": 48,
+                  "component": "Selected=No",
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 0,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "SPACE_BETWEEN",
+                    "counter": "CENTER",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["Files"]
+                }
+              ]
+            },
+            {
+              "name": "Tab cell",
+              "type": "FRAME",
+              "x": 632,
+              "y": 0,
+              "width": 83,
+              "height": 48,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Mods",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 83,
+                  "height": 48,
+                  "component": "Selected=No",
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 0,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "SPACE_BETWEEN",
+                    "counter": "CENTER",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["Mods"]
+                }
+              ]
+            },
+            {
+              "name": "Tab cell",
+              "type": "FRAME",
+              "x": 715,
+              "y": 0,
+              "width": 125,
+              "height": 48,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Modpacks",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 125,
+                  "height": 48,
+                  "component": "Selected=No",
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 0,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "SPACE_BETWEEN",
+                    "counter": "CENTER",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["Modpacks"]
+                }
+              ]
+            },
+            {
+              "name": "Tab cell",
+              "type": "FRAME",
+              "x": 840,
+              "y": 0,
+              "width": 94,
+              "height": 48,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Events",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 94,
+                  "height": 48,
+                  "component": "Selected=No",
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 0,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "SPACE_BETWEEN",
+                    "counter": "CENTER",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["Events"]
+                }
+              ]
+            },
+            {
+              "name": "Tab cell",
+              "type": "FRAME",
+              "x": 934,
+              "y": 0,
+              "width": 108,
+              "height": 48,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Settings",
+                  "type": "INSTANCE",
+                  "x": 0,
+                  "y": 0,
+                  "width": 108,
+                  "height": 48,
+                  "component": "Selected=No",
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 0,
+                    "padding": [0, 0, 0, 0],
+                    "primary": "SPACE_BETWEEN",
+                    "counter": "CENTER",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "layoutAlignSelf": "STRETCH",
+                  "texts": ["Settings"]
                 }
               ]
             }

@@ -92,6 +92,14 @@ class GpSheetFrame extends StatelessWidget {
   }
 }
 
+/// Lets the sheet shown in [context] be closed by a tap on the scrim (or
+/// not, while a request runs). Back is blocked separately with a
+/// `PopScope`.
+void setSheetDismissible(BuildContext context, bool dismissible) {
+  final route = ModalRoute.of(context);
+  if (route is _SheetRoute) route.dismissible = dismissible;
+}
+
 class _SheetRoute<T> extends PopupRoute<T> {
   _SheetRoute({
     required this.scrim,
@@ -106,8 +114,17 @@ class _SheetRoute<T> extends PopupRoute<T> {
   @override
   Color get barrierColor => scrim;
 
+  bool _dismissible = true;
+
+  /// Whether a tap on the scrim closes the sheet; off while it is busy.
+  set dismissible(bool value) {
+    if (value == _dismissible) return;
+    _dismissible = value;
+    changedInternalState();
+  }
+
   @override
-  bool get barrierDismissible => true;
+  bool get barrierDismissible => _dismissible;
 
   @override
   String get barrierLabel => dismissLabel;

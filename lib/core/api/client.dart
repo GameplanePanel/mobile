@@ -3,14 +3,19 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../storage/panel_connection.dart';
 import '../storage/panel_store.dart';
 import '../storage/token_store.dart';
+import 'edge_trust.dart';
 import 'errors.dart';
+import 'json_view.dart';
 import 'models/models.dart';
 import 'panel_socket.dart';
 
+export 'edge_trust.dart' show CertificateDetails, PinnedCertificate, edgeBuild;
+export 'json_view.dart';
 export 'models/models.dart';
 export 'panel_socket.dart' show PanelSocket;
 
@@ -91,16 +96,19 @@ Uri parsePanelAddress(String address) {
 /// from anything else by the response shape: a `200` JSON object with a
 /// `providers` list of `{name, kind, label}` objects. Any other answer
 /// gives `isGameplane == false`. Transport failures throw
-/// [CannotReachPanel] or [CertificateNotTrusted].
+/// [CannotReachPanel] or [CertificateNotTrusted]. [trustedCertificate] is
+/// used by the edge build only (see [PanelClient.trustedCertificate]).
 Future<PanelProbe> probePanel(
   String address, {
   http.Client? httpClient,
   Duration timeout = panelRequestTimeout,
+  PinnedCertificate? trustedCertificate,
 }) async {
   final client = PanelClient(
     baseUrl: parsePanelAddress(address),
     httpClient: httpClient,
     timeout: timeout,
+    trustedCertificate: trustedCertificate,
   );
   try {
     final response = await client._send('GET', '/auth/providers');
@@ -165,21 +173,59 @@ class ActionRequest {
   };
 }
 
+/// A download the user stopped (its `cancel` completed). Not a panel
+/// failure: callers end quietly.
+class DownloadCancelled implements Exception {
+  const DownloadCancelled();
+}
+
 /// HTTP client of one panel. Authenticated requests carry
 /// `Cookie: gameplane_session=<token>`, plus `X-Gameplane-CSRF` on every
-/// mutation; TLS uses the platform trust store only (no
-/// certificate callback is installed); bodies are JSON; every request ends
-/// within [timeout]. Failures are thrown as [PanelException]s.
+/// mutation; TLS uses the platform trust store only (no certificate
+/// callback is installed), except in the edge build, whose client for this
+/// panel also has [trustedCertificate] as a trust anchor (chain and host
+/// name are still verified, see [PanelTrust]); bodies are JSON;
+/// every request ends within [timeout]. Failures are thrown as
+/// [PanelException]s.
 class PanelClient {
   PanelClient({
-    required this.baseUrl,
-    this.readSession,
+    required Uri baseUrl,
+    SessionReader? readSession,
     http.Client? httpClient,
-    this.timeout = panelRequestTimeout,
-    this.onSignedOut,
+    Duration timeout = panelRequestTimeout,
+    Future<void> Function()? onSignedOut,
     SocketOpener? socketOpener,
-  }) : _http = httpClient ?? http.Client(),
-       _openSocket = socketOpener ?? openWebSocket;
+    PinnedCertificate? trustedCertificate,
+  }) : this._(
+         baseUrl: baseUrl,
+         readSession: readSession,
+         httpClient: httpClient,
+         timeout: timeout,
+         onSignedOut: onSignedOut,
+         socketOpener: socketOpener,
+         trust: edgeBuild
+             ? PanelTrust(baseUrl, pinned: trustedCertificate)
+             : null,
+       );
+
+  PanelClient._({
+    required this.baseUrl,
+    required this.readSession,
+    required http.Client? httpClient,
+    required this.timeout,
+    required this.onSignedOut,
+    required SocketOpener? socketOpener,
+    required PanelTrust? trust,
+  }) : _trust = trust,
+       _http =
+           httpClient ??
+           (trust == null ? http.Client() : IOClient(trust.httpClient())),
+       _openSocket =
+           socketOpener ??
+           (trust == null
+               ? openWebSocket
+               : (url, headers, timeout) =>
+                     openWebSocket(url, headers, timeout, trust: trust));
 
   /// Client for a stored panel; the session is read from the secure store on
   /// each request, so a sign-out elsewhere takes effect at once.
@@ -196,6 +242,7 @@ class PanelClient {
     onSignedOut: () => store.signOut(connection.panelId),
     httpClient: httpClient,
     timeout: timeout,
+    trustedCertificate: connection.trustedCertificate,
   );
 
   final Uri baseUrl;
@@ -208,6 +255,14 @@ class PanelClient {
   final Duration timeout;
   final http.Client _http;
   final SocketOpener _openSocket;
+
+  /// Edge build only: the certificate pinned for this panel and the last
+  /// one refused. Null in release builds.
+  final PanelTrust? _trust;
+
+  /// The certificate the user chose to trust for this panel (edge build
+  /// only; always null in release builds).
+  PinnedCertificate? get trustedCertificate => _trust?.pinned;
 
   void close() => _http.close();
 
@@ -485,7 +540,7 @@ class PanelClient {
     } on PanelException {
       rethrow;
     } on Exception catch (e) {
-      throw _mapTransportError(e);
+      throw _mapTransportError(e, _trust?.lastRefused);
     } on Error {
       // A broken handshake (for example a StateError from a duplicated
       // header) is a panel that does not answer properly.
@@ -638,6 +693,268 @@ class PanelClient {
     Backup.fromJson,
   );
 
+  // Generic calls of the screens added with the round-3 design: they read
+  // the answer with the lenient [J] reader.
+
+  /// [method] on [path] with [query] and a JSON [body]. Failures throw like
+  /// every other call ([SignedOut] after a `401`, [ApiError], …).
+  Future<J> call(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Object? body,
+    Map<String, String>? headers,
+  }) async => J(
+    await _json(method, path, body: body, query: query, extraHeaders: headers),
+  );
+
+  /// [method] on a route of [target] (`/servers/{name}` + [suffix], for
+  /// example `/files/list` or `:clone`), with the server's query and uid
+  /// header.
+  Future<J> onServer(
+    ServerTarget target,
+    String method,
+    String suffix, {
+    Map<String, String>? query,
+    Object? body,
+  }) => call(
+    method,
+    serverPath(target, suffix),
+    query: serverQuery(target, query),
+    body: body,
+    headers: _serverHeaders(target),
+  );
+
+  /// The path of [target]'s route [suffix].
+  String serverPath(ServerTarget target, [String suffix = '']) =>
+      '${_serverPath(target)}$suffix';
+
+  /// The query that selects [target], plus [extra].
+  Map<String, String> serverQuery(
+    ServerTarget target, [
+    Map<String, String>? extra,
+  ]) => <String, String>{...target.query, ...?extra};
+
+  /// The headers of a per-server request.
+  Map<String, String> serverHeaders(ServerTarget target) =>
+      _serverHeaders(target);
+
+  /// A GET whose answer is not JSON (a text file), as text.
+  Future<String> text(
+    String path, {
+    Map<String, String>? query,
+    Map<String, String>? headers,
+  }) async {
+    final response = await _send(
+      'GET',
+      path,
+      query: query,
+      extraHeaders: headers,
+      authenticated: true,
+    );
+    await _checkAuthenticated(response);
+    return utf8.decode(response.bodyBytes, allowMalformed: true);
+  }
+
+  /// Sends [body] as is (an octet stream, a text file) and reads a JSON
+  /// answer, if any. [onProgress] gets the bytes sent so far; completing
+  /// [cancel] aborts the request. No time limit applies, so a large upload
+  /// can take as long as it needs.
+  Future<J> sendStream(
+    String method,
+    String path, {
+    required Stream<List<int>> body,
+    required int length,
+    Map<String, String>? query,
+    Map<String, String>? headers,
+    String contentType = 'application/octet-stream',
+    void Function(int sent)? onProgress,
+    Future<void>? cancel,
+  }) async {
+    final session = await readSession?.call();
+    if (session == null || session.sessionToken.isEmpty) {
+      throw const SignedOut();
+    }
+    final request =
+        http.AbortableStreamedRequest(
+            method,
+            _uri(path, query),
+            abortTrigger: cancel,
+          )
+          ..followRedirects = false
+          ..contentLength = length
+          ..headers['Accept'] = 'application/problem+json, application/json'
+          ..headers['Content-Type'] = contentType
+          ..headers['Cookie'] = 'gameplane_session=${session.sessionToken}'
+          ..headers['X-Gameplane-CSRF'] = session.csrf;
+    if (headers != null) request.headers.addAll(headers);
+    _trust?.beginAttempt();
+    final http.Response response;
+    try {
+      final sending = _http.send(request);
+      var sent = 0;
+      await request.sink.addStream(
+        body.map((chunk) {
+          sent += chunk.length;
+          onProgress?.call(sent);
+          return chunk;
+        }),
+      );
+      await request.sink.close();
+      response = await http.Response.fromStream(await sending);
+    } on PanelException {
+      rethrow;
+    } on Exception catch (e) {
+      throw _mapTransportError(e, _trust?.lastRefused);
+    }
+    await _checkAuthenticated(response);
+    if (response.bodyBytes.isEmpty) return J.none;
+    try {
+      return J(jsonDecode(utf8.decode(response.bodyBytes)));
+    } on FormatException {
+      return J.none;
+    }
+  }
+
+  /// Sends one file as `multipart/form-data` (field [field]) without
+  /// holding it in memory: the parts around the file are written before
+  /// and after [body]. Used by the routes that take a form upload (a mod
+  /// file, a module bundle).
+  Future<J> sendMultipart(
+    String path, {
+    required String filename,
+    required Stream<List<int>> body,
+    required int length,
+    String field = 'file',
+    Map<String, String> fields = const {},
+    Map<String, String>? query,
+    Map<String, String>? headers,
+    void Function(int sent)? onProgress,
+    Future<void>? cancel,
+  }) {
+    final boundary =
+        'gameplane-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}';
+    final safeName = filename
+        .replaceAll('"', '_')
+        .replaceAll('\r', '_')
+        .replaceAll('\n', '_');
+    final head = StringBuffer();
+    fields.forEach((k, v) {
+      head
+        ..write('--$boundary\r\n')
+        ..write('Content-Disposition: form-data; name="$k"\r\n\r\n')
+        ..write('$v\r\n');
+    });
+    head
+      ..write('--$boundary\r\n')
+      ..write(
+        'Content-Disposition: form-data; name="$field"; '
+        'filename="$safeName"\r\n',
+      )
+      ..write('Content-Type: application/octet-stream\r\n\r\n');
+    final before = utf8.encode(head.toString());
+    final after = utf8.encode('\r\n--$boundary--\r\n');
+    Stream<List<int>> all() async* {
+      yield before;
+      yield* body;
+      yield after;
+    }
+
+    return sendStream(
+      'POST',
+      path,
+      body: all(),
+      length: before.length + length + after.length,
+      query: query,
+      headers: headers,
+      contentType: 'multipart/form-data; boundary=$boundary',
+      onProgress: onProgress,
+      cancel: cancel,
+    );
+  }
+
+  /// Streams the answer of [method] on [path] into [out] (a backup archive,
+  /// a file, a capture). [onProgress] gets the bytes written and the total
+  /// when the panel says it; completing [cancel] aborts. A failure removes
+  /// the partial file.
+  Future<void> downloadTo(
+    String path,
+    File out, {
+    String method = 'GET',
+    Map<String, Object>? query,
+    Map<String, String>? headers,
+    Object? body,
+    void Function(int done, int? total)? onProgress,
+    Future<void>? cancel,
+  }) async {
+    final session = await readSession?.call();
+    if (session == null || session.sessionToken.isEmpty) {
+      throw const SignedOut();
+    }
+    final request =
+        http.AbortableRequest(method, _uri(path, query), abortTrigger: cancel)
+          ..followRedirects = false
+          ..headers['Accept'] = '*/*'
+          ..headers['Cookie'] = 'gameplane_session=${session.sessionToken}';
+    if (method != 'GET') request.headers['X-Gameplane-CSRF'] = session.csrf;
+    if (body != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.body = jsonEncode(body);
+    }
+    if (headers != null) request.headers.addAll(headers);
+    _trust?.beginAttempt();
+    try {
+      final streamed = await _http.send(request);
+      if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
+        await _checkAuthenticated(await http.Response.fromStream(streamed));
+        return;
+      }
+      final sink = out.openWrite();
+      var done = 0;
+      try {
+        await sink.addStream(
+          streamed.stream.map((chunk) {
+            done += chunk.length;
+            onProgress?.call(done, streamed.contentLength);
+            return chunk;
+          }),
+        );
+      } finally {
+        await sink.close();
+      }
+    } on PanelException {
+      rethrow;
+    } on http.RequestAbortedException {
+      _removePartial(out);
+      throw const DownloadCancelled();
+    } on FileSystemException {
+      // The phone could not write the file: not a network failure.
+      _removePartial(out);
+      rethrow;
+    } on Exception catch (e) {
+      _removePartial(out);
+      throw _mapTransportError(e, _trust?.lastRefused);
+    }
+  }
+
+  static void _removePartial(File out) {
+    try {
+      if (out.existsSync()) out.deleteSync();
+    } on FileSystemException {
+      // Nothing more to clean up.
+    }
+  }
+
+  /// Throws for a failed answer to an authenticated request; a `401` ends
+  /// the session first.
+  Future<void> _checkAuthenticated(http.Response response) async {
+    if (response.statusCode == 401) {
+      await onSignedOut?.call();
+      throw const SignedOut();
+    }
+    _throwForStatus(response);
+  }
+
   String _serverPath(ServerTarget target) =>
       '/servers/${Uri.encodeComponent(target.name)}';
 
@@ -700,7 +1017,9 @@ class PanelClient {
     }
   }
 
-  Uri _uri(String path, Map<String, String>? query) {
+  /// The address of [path]; a [query] value is a `String` or, for a key
+  /// that repeats (`path=a&path=b`), an `Iterable<String>`.
+  Uri _uri(String path, Map<String, Object>? query) {
     final base = baseUrl.path.endsWith('/')
         ? baseUrl.path.substring(0, baseUrl.path.length - 1)
         : baseUrl.path;
@@ -756,31 +1075,37 @@ class PanelClient {
       }
       request.headers.addAll(extraHeaders);
     }
+    // Edge build: a certificate refused by an earlier request is not shown.
+    _trust?.beginAttempt();
     try {
       final streamed = await _http.send(request);
       return await http.Response.fromStream(streamed);
     } on PanelException {
       rethrow;
     } on Exception catch (e) {
-      throw _mapTransportError(e);
+      throw _mapTransportError(e, _trust?.lastRefused);
     }
   }
 }
 
-PanelException _mapTransportError(Object error) {
-  if (error is CertificateException) return const CertificateNotTrusted();
+/// [refused] is the certificate an edge-build client refused (null in
+/// release builds); it travels with [CertificateNotTrusted].
+PanelException _mapTransportError(Object error, [CertificateDetails? refused]) {
+  if (error is CertificateException) {
+    return CertificateNotTrusted(certificate: refused);
+  }
   if (error is HandshakeException &&
       '${error.osError?.message} ${error.message}'.contains(
         'CERTIFICATE_VERIFY_FAILED',
       )) {
-    return const CertificateNotTrusted();
+    return CertificateNotTrusted(certificate: refused);
   }
   if (error is http.ClientException) {
     final text = error.message;
     if (text.contains('HandshakeException') ||
         text.contains('CERTIFICATE_VERIFY_FAILED') ||
         text.contains('CertificateException')) {
-      return const CertificateNotTrusted();
+      return CertificateNotTrusted(certificate: refused);
     }
   }
   // Timeout, socket, DNS, refused, reset, malformed answer: unreachable.

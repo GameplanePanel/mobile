@@ -1,0 +1,679 @@
+{
+  "file": "145871227-22169",
+  "name": "Screen / Files — Editor / Light",
+  "type": "FRAME",
+  "x": 13630,
+  "y": 25536,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "server.properties"]
+    },
+    {
+      "name": "State=Paused",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 99,
+      "width": 390,
+      "height": 32,
+      "component": "State=Paused",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 16, 0, 16],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Saved", "/data · 1.2 KB · 17 lines"]
+    },
+    {
+      "name": "Output",
+      "type": "FRAME",
+      "x": 0,
+      "y": 131,
+      "width": 390,
+      "height": 713,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [8, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "field-background"},
+      "children": [
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 8,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutGrow": 1,
+              "text": "#Minecraft server properties",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 29,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutGrow": 1,
+              "text": "#Fri Dec 04 17:58:11 UTC 2026",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 50,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "allow-flight=false",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 71,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "difficulty=hard",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 92,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "enable-rcon=true",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 113,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "gamemode=survival",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 134,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "hardcore=false",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 155,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "level-name=world",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 176,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "max-players=20",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 197,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "motd=Friends survival, season 3",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 218,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "online-mode=true",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 239,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "pvp=true",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 260,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "server-port=25565",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 281,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "simulation-distance=10",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 302,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "spawn-protection=16",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 323,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "view-distance=12",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        },
+        {
+          "name": "Line",
+          "type": "FRAME",
+          "x": 0,
+          "y": 344,
+          "width": 390,
+          "height": 19,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [1, 16, 1, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 1,
+              "width": 358,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutGrow": 1,
+              "text": "white-list=true",
+              "font": ["JetBrains Mono", 400, 12],
+              "lineHeight": {"value": 17, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "default-foreground"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 10,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

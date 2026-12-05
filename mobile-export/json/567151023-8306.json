@@ -3,7 +3,7 @@
   "name": "Screen / Server — Read-only / Dark",
   "type": "FRAME",
   "x": 4700,
-  "y": 14142,
+  "y": 20129,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -65,6 +65,7 @@
         "counter": "MIN",
         "sizing": ["HUG", "FIXED"]
       },
+      "clips": true,
       "variables": {"fills/0/color": "background"},
       "texts": ["Overview", "Logs", "Players", "Backups"]
     },
