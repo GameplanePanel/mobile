@@ -7,6 +7,7 @@ import '../admin/audit_page.dart';
 import '../admin/clusters_page.dart';
 import '../admin/dns_page.dart';
 import '../admin/modules_page.dart';
+import '../admin/panel_config_pages.dart';
 import '../admin/panel_settings_page.dart';
 import '../admin/system_logs_page.dart';
 import '../admin/users_page.dart';
@@ -99,7 +100,14 @@ List<MoreEntry> adminEntries(PanelSession session) {
         titleId: 'mobile.syslogs.title',
         build: (_) => const SystemLogsPage(),
       ),
-    if (p.global('config:read') || p.any('destinations:read'))
+    if (const [
+          'general',
+          'auth',
+          'notifications',
+          'telemetry',
+          'modRegistries',
+        ].any((s) => sectionAllowed(p, s, 'read')) ||
+        p.any('destinations:read'))
       MoreEntry(
         id: 'panel-settings',
         group: MoreGroup.admin,

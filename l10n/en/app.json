@@ -5926,5 +5926,477 @@
   "mobile.users.tokens_of": {
     "defaultMessage": "MCP tokens of {name}",
     "description": "Mobile app: User MCP tokens: page title"
+  },
+  "mobile.auth.intro": {
+    "defaultMessage": "Local accounts plus sign-in through your own identity provider.",
+    "description": "Mobile app: Authentication: text"
+  },
+  "mobile.auth.local": {
+    "defaultMessage": "Local accounts",
+    "description": "Mobile app: Authentication: row"
+  },
+  "mobile.auth.local_body": {
+    "defaultMessage": "Username and password",
+    "description": "Mobile app: Authentication: row second line"
+  },
+  "mobile.auth.kind.oidc": {
+    "defaultMessage": "Generic OIDC",
+    "description": "Mobile app: Identity provider kind"
+  },
+  "mobile.auth.kind.google": {
+    "defaultMessage": "Google",
+    "description": "Mobile app: Identity provider kind"
+  },
+  "mobile.auth.kind.github": {
+    "defaultMessage": "GitHub through an OIDC bridge",
+    "description": "Mobile app: Identity provider kind"
+  },
+  "mobile.auth.add": {
+    "defaultMessage": "Add identity provider",
+    "description": "Mobile app: Authentication: button and sheet title"
+  },
+  "mobile.auth.edit_title": {
+    "defaultMessage": "Edit identity provider",
+    "description": "Mobile app: Authentication: sheet title"
+  },
+  "mobile.auth.rules": {
+    "defaultMessage": "Roles from groups",
+    "description": "Mobile app: Authentication: section label"
+  },
+  "mobile.auth.rule_install": {
+    "defaultMessage": "Rule {n} · from the installation",
+    "description": "Mobile app: Authentication: rule second line"
+  },
+  "mobile.auth.rule_here": {
+    "defaultMessage": "Rule {n} · set here",
+    "description": "Mobile app: Authentication: rule second line"
+  },
+  "mobile.auth.fallback_rule": {
+    "defaultMessage": "everyone else → {role}",
+    "description": "Mobile app: Authentication: fallback rule"
+  },
+  "mobile.auth.fallback": {
+    "defaultMessage": "Fallback",
+    "description": "Mobile app: Authentication: fallback second line"
+  },
+  "mobile.auth.no_access": {
+    "defaultMessage": "no access",
+    "description": "Mobile app: Authentication: fallback deny"
+  },
+  "mobile.auth.override": {
+    "defaultMessage": "Override the rules",
+    "description": "Mobile app: Authentication: row and sheet title"
+  },
+  "mobile.auth.override_body": {
+    "defaultMessage": "These rules replace the installation’s rules for the provider set up at install. The first rule that matches a group wins.",
+    "description": "Mobile app: Authentication: sheet text"
+  },
+  "mobile.auth.use_install": {
+    "defaultMessage": "Use the installation’s rules",
+    "description": "Mobile app: Authentication: button"
+  },
+  "mobile.auth.read_only": {
+    "defaultMessage": "Only the primary administrator changes how people sign in.",
+    "description": "Mobile app: Authentication: read-only notice"
+  },
+  "mobile.auth.turn_on": {
+    "defaultMessage": "Turn on",
+    "description": "Mobile app: action"
+  },
+  "mobile.auth.turn_off": {
+    "defaultMessage": "Turn off",
+    "description": "Mobile app: action"
+  },
+  "mobile.auth.turned_on": {
+    "defaultMessage": "Turned on",
+    "description": "Mobile app: toast"
+  },
+  "mobile.auth.turned_off": {
+    "defaultMessage": "Turned off",
+    "description": "Mobile app: toast"
+  },
+  "mobile.auth.last_one": {
+    "defaultMessage": "At least one way to sign in must stay on.",
+    "description": "Mobile app: error toast"
+  },
+  "mobile.auth.delete_title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.auth.delete_body": {
+    "defaultMessage": "People who sign in through it can no longer sign in this way. Their accounts stay.",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.auth.deleted": {
+    "defaultMessage": "{name} was deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.auth.kind_label": {
+    "defaultMessage": "Kind",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.name_helper": {
+    "defaultMessage": "Lowercase letters, digits and dashes. Used in the sign-in address.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.auth.display_name": {
+    "defaultMessage": "Display name",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.issuer": {
+    "defaultMessage": "Issuer",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.issuer_invalid": {
+    "defaultMessage": "Use an https:// address.",
+    "description": "Mobile app: form error"
+  },
+  "mobile.auth.client_id": {
+    "defaultMessage": "Client ID",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.client_secret": {
+    "defaultMessage": "Client secret",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.secret_keep": {
+    "defaultMessage": "Leave empty to keep the stored one",
+    "description": "Mobile app: form placeholder"
+  },
+  "mobile.auth.secret_helper": {
+    "defaultMessage": "Stored as a secret. It is never shown again.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.auth.groups_claim": {
+    "defaultMessage": "Groups claim",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.rules_label": {
+    "defaultMessage": "Roles from groups",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.rules_helper": {
+    "defaultMessage": "One rule per line: group=role. The first match wins.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.auth.default_role": {
+    "defaultMessage": "Everyone else",
+    "description": "Mobile app: form field"
+  },
+  "mobile.auth.default_role_helper": {
+    "defaultMessage": "A role name, empty for viewer, or deny for no access.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.notify.intro": {
+    "defaultMessage": "Send server health and backup results to a chat, e-mail or webhook.",
+    "description": "Mobile app: Notifications: text"
+  },
+  "mobile.notify.none.title": {
+    "defaultMessage": "No destinations",
+    "description": "Mobile app: Notifications: empty title"
+  },
+  "mobile.notify.none.body": {
+    "defaultMessage": "Add one to hear when a server fails or a backup does not finish.",
+    "description": "Mobile app: Notifications: empty body"
+  },
+  "mobile.notify.kind.discord": {
+    "defaultMessage": "Discord",
+    "description": "Mobile app: Notification kind"
+  },
+  "mobile.notify.kind.slack": {
+    "defaultMessage": "Slack",
+    "description": "Mobile app: Notification kind"
+  },
+  "mobile.notify.kind.ntfy": {
+    "defaultMessage": "ntfy",
+    "description": "Mobile app: Notification kind"
+  },
+  "mobile.notify.kind.smtp": {
+    "defaultMessage": "E-mail",
+    "description": "Mobile app: Notification kind"
+  },
+  "mobile.notify.kind.webhook": {
+    "defaultMessage": "Webhook",
+    "description": "Mobile app: Notification kind"
+  },
+  "mobile.notify.no_credentials": {
+    "defaultMessage": "Not set up",
+    "description": "Mobile app: Notifications: tag"
+  },
+  "mobile.notify.events_default": {
+    "defaultMessage": "failures and recovery",
+    "description": "Mobile app: Notifications: events summary"
+  },
+  "mobile.notify.events_all": {
+    "defaultMessage": "all events",
+    "description": "Mobile app: Notifications: events summary"
+  },
+  "mobile.notify.events_n": {
+    "defaultMessage": "{n, plural, one {# event} other {# events}}",
+    "description": "Mobile app: Notifications: events summary"
+  },
+  "mobile.notify.add": {
+    "defaultMessage": "Add destination",
+    "description": "Mobile app: Notifications: button"
+  },
+  "mobile.notify.add_title": {
+    "defaultMessage": "Add notification",
+    "description": "Mobile app: Notifications: sheet title"
+  },
+  "mobile.notify.edit_title": {
+    "defaultMessage": "Edit notification",
+    "description": "Mobile app: Notifications: sheet title"
+  },
+  "mobile.notify.test": {
+    "defaultMessage": "Send test",
+    "description": "Mobile app: action"
+  },
+  "mobile.notify.test_sent": {
+    "defaultMessage": "Test sent to {name}",
+    "description": "Mobile app: toast"
+  },
+  "mobile.notify.delete_title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.notify.delete_body": {
+    "defaultMessage": "The panel stops sending to it, and its stored credentials are removed.",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.notify.webhook_url": {
+    "defaultMessage": "Webhook address",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.topic_url": {
+    "defaultMessage": "Topic address",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.secret_helper": {
+    "defaultMessage": "Stored as a secret.",
+    "description": "Mobile app: form help"
+  },
+  "mobile.notify.https_only": {
+    "defaultMessage": "Use an https:// address.",
+    "description": "Mobile app: form error"
+  },
+  "mobile.notify.token": {
+    "defaultMessage": "Access token",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.authorization": {
+    "defaultMessage": "Authorization header",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.host": {
+    "defaultMessage": "Mail server",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.port": {
+    "defaultMessage": "Port",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.username": {
+    "defaultMessage": "Username",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.password": {
+    "defaultMessage": "Password",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.from": {
+    "defaultMessage": "From",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.to": {
+    "defaultMessage": "To",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.tls": {
+    "defaultMessage": "Encryption",
+    "description": "Mobile app: form field"
+  },
+  "mobile.notify.tls_starttls": {
+    "defaultMessage": "STARTTLS",
+    "description": "Mobile app: Encryption option"
+  },
+  "mobile.notify.tls_implicit": {
+    "defaultMessage": "TLS from the start",
+    "description": "Mobile app: Encryption option"
+  },
+  "mobile.notify.tls_none": {
+    "defaultMessage": "None",
+    "description": "Mobile app: Encryption option"
+  },
+  "mobile.notify.events": {
+    "defaultMessage": "Events",
+    "description": "Mobile app: form section label"
+  },
+  "mobile.notify.event.server_unhealthy": {
+    "defaultMessage": "Server failed",
+    "description": "Mobile app: event"
+  },
+  "mobile.notify.event.server_recovered": {
+    "defaultMessage": "Server recovered",
+    "description": "Mobile app: event"
+  },
+  "mobile.notify.event.backup_failed": {
+    "defaultMessage": "Backup failed",
+    "description": "Mobile app: event"
+  },
+  "mobile.notify.event.backup_succeeded": {
+    "defaultMessage": "Backup finished",
+    "description": "Mobile app: event"
+  },
+  "mobile.notify.event.restore_failed": {
+    "defaultMessage": "Restore failed",
+    "description": "Mobile app: event"
+  },
+  "mobile.notify.event.restore_succeeded": {
+    "defaultMessage": "Restore finished",
+    "description": "Mobile app: event"
+  },
+  "mobile.telemetry.off_title": {
+    "defaultMessage": "Telemetry is off for this installation",
+    "description": "Mobile app: banner"
+  },
+  "mobile.telemetry.off_body": {
+    "defaultMessage": "The installation settings turned it off; nothing is sent.",
+    "description": "Mobile app: banner"
+  },
+  "mobile.telemetry.basic": {
+    "defaultMessage": "Send basic usage numbers",
+    "description": "Mobile app: switch"
+  },
+  "mobile.telemetry.basic_body": {
+    "defaultMessage": "Version, number of servers, games in use. No names.",
+    "description": "Mobile app: switch help"
+  },
+  "mobile.telemetry.extended": {
+    "defaultMessage": "Send extended numbers",
+    "description": "Mobile app: switch"
+  },
+  "mobile.telemetry.extended_body": {
+    "defaultMessage": "Adds an anonymous install ID",
+    "description": "Mobile app: switch help"
+  },
+  "mobile.telemetry.sends_to": {
+    "defaultMessage": "Sends to",
+    "description": "Mobile app: row"
+  },
+  "mobile.telemetry.nowhere": {
+    "defaultMessage": "Nowhere",
+    "description": "Mobile app: row value"
+  },
+  "mobile.telemetry.last": {
+    "defaultMessage": "Last report",
+    "description": "Mobile app: row"
+  },
+  "mobile.telemetry.never": {
+    "defaultMessage": "Never",
+    "description": "Mobile app: row value"
+  },
+  "mobile.telemetry.install_id": {
+    "defaultMessage": "Install ID",
+    "description": "Mobile app: row"
+  },
+  "mobile.telemetry.none": {
+    "defaultMessage": "None",
+    "description": "Mobile app: row value"
+  },
+  "mobile.telemetry.reset": {
+    "defaultMessage": "Reset install ID",
+    "description": "Mobile app: row"
+  },
+  "mobile.telemetry.reset_title": {
+    "defaultMessage": "Reset install ID?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.telemetry.reset_body": {
+    "defaultMessage": "The next reports use a new ID, so they cannot be linked to the earlier ones.",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.telemetry.reset_action": {
+    "defaultMessage": "Reset",
+    "description": "Mobile app: confirm button"
+  },
+  "mobile.telemetry.reset_done": {
+    "defaultMessage": "Install ID reset",
+    "description": "Mobile app: toast"
+  },
+  "mobile.telemetry.preview": {
+    "defaultMessage": "Exactly what the next report contains",
+    "description": "Mobile app: section label"
+  },
+  "mobile.registries.always": {
+    "defaultMessage": "Always available",
+    "description": "Mobile app: Mod registries: row"
+  },
+  "mobile.registries.key_set": {
+    "defaultMessage": "Key set",
+    "description": "Mobile app: Mod registries: row"
+  },
+  "mobile.registries.key_install": {
+    "defaultMessage": "Key from the installation",
+    "description": "Mobile app: Mod registries: row"
+  },
+  "mobile.registries.hidden": {
+    "defaultMessage": "Hidden until a key is set",
+    "description": "Mobile app: Mod registries: row"
+  },
+  "mobile.registries.no_key": {
+    "defaultMessage": "No key",
+    "description": "Mobile app: Mod registries: tag"
+  },
+  "mobile.registries.set_key": {
+    "defaultMessage": "Set key",
+    "description": "Mobile app: action"
+  },
+  "mobile.registries.replace_key": {
+    "defaultMessage": "Replace key",
+    "description": "Mobile app: action"
+  },
+  "mobile.registries.remove_key": {
+    "defaultMessage": "Remove key",
+    "description": "Mobile app: action"
+  },
+  "mobile.registries.remove_title": {
+    "defaultMessage": "Remove the {name} key?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.registries.remove_body": {
+    "defaultMessage": "The registry is hidden from the Mods browser until a key is set again.",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.registries.key_title": {
+    "defaultMessage": "{name} API key",
+    "description": "Mobile app: sheet title"
+  },
+  "mobile.registries.key_body": {
+    "defaultMessage": "Stored as a secret. It is never shown again.",
+    "description": "Mobile app: sheet text"
+  },
+  "mobile.registries.api_key": {
+    "defaultMessage": "API key",
+    "description": "Mobile app: form field"
+  },
+  "mobile.registries.key_saved": {
+    "defaultMessage": "Key saved",
+    "description": "Mobile app: toast"
+  },
+  "mobile.registries.share": {
+    "defaultMessage": "Share the CurseForge key with servers",
+    "description": "Mobile app: switch"
+  },
+  "mobile.registries.share_body": {
+    "defaultMessage": "Lets servers download packs with it. Mods on those servers can read it.",
+    "description": "Mobile app: switch help"
+  },
+  "mobile.registries.share_needs_key": {
+    "defaultMessage": "Set a key here first; a key from the installation is not shared.",
+    "description": "Mobile app: switch help"
   }
 }

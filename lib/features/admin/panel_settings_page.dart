@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 
@@ -12,6 +11,7 @@ import '../../ui/navigation.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
 import 'admin_common.dart';
+import 'panel_config_pages.dart';
 
 /// The sections of Panel settings, in the order they show.
 const List<String> _sections = [
@@ -25,13 +25,14 @@ const List<String> _sections = [
 ];
 
 /// "Panel settings" (`config:read`; backup destinations with
-/// `destinations:read`): the admin settings as a list of sections. General
-/// is edited here (`PUT /admin/config/general`, with `config:manage`);
-/// Backup destinations are listed, added and deleted
-/// (`/backup-destinations`); About shows the versions
-/// (`GET /cluster/info`). Authentication, mod registries, notifications
-/// and telemetry are shown read-only, as the panel sends them
-/// (`GET /admin/config`).
+/// `destinations:read`; a section also with its own `config:<section>:read`):
+/// the admin settings as a list of sections. General is edited here (`PUT
+/// /admin/config/general`); Authentication, Mod registries, Notifications
+/// and Telemetry open their own pages ([AuthSettingsPage],
+/// [ModRegistriesPage], [NotificationsSettingsPage],
+/// [TelemetrySettingsPage]); Backup destinations are listed, added and
+/// deleted (`/backup-destinations`); About shows the versions (`GET
+/// /cluster/info`).
 class PanelSettingsPage extends StatelessWidget {
   const PanelSettingsPage({super.key});
 
@@ -39,11 +40,15 @@ class PanelSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = I18nScope.of(context);
     final perms = SessionScope.of(context).perms;
-    final config = perms.global('config:read');
     final destinations = perms.any('destinations:read');
     final shown = [
       for (final s in _sections)
-        if (s == 'destinations' ? destinations : config) s,
+        if (switch (s) {
+          'destinations' => destinations,
+          'about' => perms.global('config:read'),
+          _ => sectionAllowed(perms, s, 'read'),
+        })
+          s,
     ];
     return GpPage(
       title: t.text('mobile.panel.title'),
@@ -68,19 +73,21 @@ class PanelSettingsPage extends StatelessWidget {
                   onPressed: () => unawaited(
                     pushScreen<void>(context, switch (s) {
                       'general' => GeneralSettingsPage(
-                        manage: perms.global('config:manage'),
+                        manage: sectionAllowed(perms, 'general', 'manage'),
                       ),
+                      'auth' => const AuthSettingsPage(),
+                      'notifications' => const NotificationsSettingsPage(),
+                      'telemetry' => const TelemetrySettingsPage(),
+                      'modRegistries' => const ModRegistriesPage(),
                       'destinations' => DestinationsPage(
                         manage: perms.any('destinations:manage'),
                       ),
-                      'about' => const _AboutPage(),
-                      _ => _ConfigSectionPage(section: s),
+                      _ => const _AboutPage(),
                     }),
                   ),
                 ),
             ],
           ),
-          Text(t.text('mobile.panel.dashboard_note')),
         ],
       ),
     );
@@ -246,52 +253,6 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
                   ),
               ],
             ),
-    );
-  }
-}
-
-/// A section the app shows read-only: the values the panel sends.
-class _ConfigSectionPage extends StatelessWidget {
-  const _ConfigSectionPage({required this.section});
-
-  final String section;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = I18nScope.of(context);
-    return LoadedPage(
-      title: t.text('mobile.panel.section.$section'),
-      fetch: (c) => c.call('GET', '/admin/config'),
-      builder: (context, data, reload) {
-        final value = data[section];
-        return GpListBody(
-          top: 16,
-          onRefresh: reload,
-          children: [
-            GpNoticeCard(
-              icon: GpIcons.monitor,
-              title: t.text('mobile.panel.in_dashboard.title'),
-              body: t.text('mobile.panel.in_dashboard.body'),
-            ),
-            if (value.isMap)
-              GpGroup(
-                children: [
-                  for (final e in value.map.entries)
-                    GpInfoRow(
-                      label: e.key,
-                      value: e.value.isMap || e.value.isList
-                          ? const JsonEncoder.withIndent('  ')
-                                .convert(e.value.raw)
-                          : e.value.s,
-                      mono: e.value.isMap || e.value.isList,
-                    ),
-                ],
-              )
-            else
-              Text(t.text('mobile.panel.not_set')),
-          ],
-        );
-      },
     );
   }
 }
