@@ -114,8 +114,9 @@ class AppLockController extends ChangeNotifier with WidgetsBindingObserver {
   Future<bool> turnOn(AuthPrompt prompt) async {
     if (_authenticating || _status != DeviceLockStatus.available) return false;
     final outcome = await _run(prompt);
-    if (outcome == AuthOutcome.noScreenLock)
+    if (outcome == AuthOutcome.noScreenLock) {
       _status = DeviceLockStatus.noScreenLock;
+    }
     if (outcome != AuthOutcome.success) {
       _notify();
       return false;

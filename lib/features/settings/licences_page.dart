@@ -19,8 +19,9 @@ class PackageLicence {
   /// The licence's usual name, read from its text; empty when not known.
   String get kind {
     final text = paragraphs.map((p) => p.text).join(' ').toLowerCase();
-    if (text.contains('sil open font license'))
+    if (text.contains('sil open font license')) {
       return 'SIL Open Font License 1.1';
+    }
     if (text.contains('apache license')) return 'Apache 2.0';
     if (text.contains('mozilla public license')) return 'MPL 2.0';
     if (text.contains('permission is hereby granted, free of charge')) {
