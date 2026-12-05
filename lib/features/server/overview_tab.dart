@@ -524,50 +524,60 @@ class _Stats extends StatelessWidget {
     const gb = 1024 * 1024 * 1024;
 
     final c = context.colors;
+    final tiles = <Widget>[
+      _StatTile(
+        icon: GpIcons.users,
+        label: context.t('mobile.server.players'),
+        value: playersText(online, max),
+        sub: context.t('mobile.server.players_online'),
+      ),
+      _StatTile(
+        icon: GpIcons.cpu,
+        label: context.t('mobile.server.cpu'),
+        value: cpuPct == null ? '–' : '${(cpuPct * 100).round()}%',
+        sub: cpu == null || cpuLimit == null
+            ? '–'
+            : context.t('mobile.server.cpu_sub', {
+                'used': _decimal(cpu / 1000),
+                'total': _decimal(cpuLimit / 1000),
+              }),
+        fraction: cpuPct ?? 0,
+        barColor: gaugeColor(c, cpuPct ?? 0),
+      ),
+      _StatTile(
+        icon: GpIcons.memory,
+        label: context.t('mobile.server.memory'),
+        value: memPct == null ? '–' : '${(memPct * 100).round()}%',
+        sub: mem == null || memLimit == null
+            ? '–'
+            : context.t('mobile.server.memory_sub', {
+                'used': _decimal(mem / gb),
+                'total': _decimal(memLimit / gb),
+              }),
+        fraction: memPct ?? 0,
+        barColor: gaugeColor(c, memPct ?? 0),
+      ),
+    ];
+    // At 130 % text the tiles stack ("Server — Large text").
+    if (GpServerRow.largeText(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            tiles[i],
+          ],
+        ],
+      );
+    }
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.users,
-              label: context.t('mobile.server.players'),
-              value: playersText(online, max),
-              sub: context.t('mobile.server.players_online'),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.cpu,
-              label: context.t('mobile.server.cpu'),
-              value: cpuPct == null ? '–' : '${(cpuPct * 100).round()}%',
-              sub: cpu == null || cpuLimit == null
-                  ? '–'
-                  : context.t('mobile.server.cpu_sub', {
-                      'used': _decimal(cpu / 1000),
-                      'total': _decimal(cpuLimit / 1000),
-                    }),
-              fraction: cpuPct ?? 0,
-              barColor: gaugeColor(c, cpuPct ?? 0),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.memory,
-              label: context.t('mobile.server.memory'),
-              value: memPct == null ? '–' : '${(memPct * 100).round()}%',
-              sub: mem == null || memLimit == null
-                  ? '–'
-                  : context.t('mobile.server.memory_sub', {
-                      'used': _decimal(mem / gb),
-                      'total': _decimal(memLimit / gb),
-                    }),
-              fraction: memPct ?? 0,
-              barColor: gaugeColor(c, memPct ?? 0),
-            ),
-          ),
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(child: tiles[i]),
+          ],
         ],
       ),
     );

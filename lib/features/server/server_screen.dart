@@ -484,7 +484,7 @@ class _Header extends StatelessWidget {
           if (actions != null)
             for (final a in actions!) ...[
               const SizedBox(width: 12),
-              SizedBox(width: 110, child: a),
+              SizedBox(width: 126, child: a),
             ],
         ],
       ),

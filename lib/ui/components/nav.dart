@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/theme.dart';
 import 'icons.dart';
 import 'pressable.dart';
+import 'settings.dart';
 
 /// One destination of [GpBottomNav] and [GpNavRail].
 class GpNavItem {
@@ -118,7 +119,7 @@ class GpNavRail extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
 
-  static const double width = 80;
+  static const double width = 96;
 
   @override
   Widget build(BuildContext context) {
@@ -130,11 +131,13 @@ class GpNavRail extends StatelessWidget {
         color: c.surface,
         border: Border(right: BorderSide(color: c.separator)),
       ),
-      padding: EdgeInsets.fromLTRB(4, pad.top + 80, 4, pad.bottom + 12),
+      padding: EdgeInsets.fromLTRB(4, pad.top + 8, 4, pad.bottom + 24),
       child: Column(
         children: [
+          const GpAppMark(size: 44),
+          const SizedBox(height: 40),
           for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) const SizedBox(height: 16),
+            if (i > 0) const SizedBox(height: 24),
             _NavButton(
               item: items[i],
               selected: i == selected,
