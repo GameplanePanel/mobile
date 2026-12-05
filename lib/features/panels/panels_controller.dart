@@ -123,7 +123,7 @@ class PanelsController extends ChangeNotifier {
     required PanelSession session,
     String username = '',
     PanelConnection? existing,
-    String? trustedCertificate,
+    PinnedCertificate? trustedCertificate,
   }) async {
     // The edge build keeps the certificate the user chose to trust; release
     // builds never store one.
@@ -281,15 +281,18 @@ class PanelsController extends ChangeNotifier {
     notify: true,
   );
 
-  /// Edge build only: trusts the certificate with fingerprint [sha256] for
-  /// the stored panel [panelId] (its certificate changed and the user chose
-  /// to trust the new one on Add panel). Does nothing in release builds.
-  Future<void> trustCertificate(String panelId, String sha256) async {
+  /// Edge build only: trusts [certificate] for the stored panel [panelId]
+  /// (its certificate changed and the user chose to trust the new one on
+  /// Add panel). Does nothing in release builds.
+  Future<void> trustCertificate(
+    String panelId,
+    PinnedCertificate certificate,
+  ) async {
     if (!edgeBuild) return;
     await _update(
       panelId,
-      (c) => c.copyWith(trustedCertificate: sha256),
-      skip: (c) => c.trustedCertificate == sha256,
+      (c) => c.copyWith(trustedCertificate: certificate),
+      skip: (c) => c.trustedCertificate == certificate,
       notify: true,
     );
   }

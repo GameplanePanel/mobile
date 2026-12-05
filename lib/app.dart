@@ -361,7 +361,7 @@ class _Root extends StatelessWidget {
         // The edge build's trusted certificate is part of the key: a newly
         // trusted one gets a new client.
         key: ValueKey(
-          'signin:${current!.id}:${current.connection.trustedCertificate}',
+          'signin:${current!.id}:${current.connection.trustedCertificate?.sha256}',
         ),
         address: current.connection.address,
         existing: current.connection,
@@ -369,7 +369,7 @@ class _Root extends StatelessWidget {
       ),
       RootView.servers => CompatGate(
         key: ValueKey(
-          'compat:${current!.id}:${current.connection.trustedCertificate}',
+          'compat:${current!.id}:${current.connection.trustedCertificate?.sha256}',
         ),
         connection: current.connection,
         child: HomeShell(

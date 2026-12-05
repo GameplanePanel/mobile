@@ -1,3 +1,5 @@
+import '../api/edge_trust.dart';
+
 /// A server in the last known list of a panel, kept for offline display.
 class CachedServer {
   const CachedServer({
@@ -80,7 +82,10 @@ class PanelConnection {
       serversFetchedAt: fetched == null ? null : DateTime.parse(fetched),
       language: json['language'] as String?,
       accentColors: <int>[for (final c in accents) c! as int],
-      trustedCertificate: json['trustedCertificate'] as String?,
+      trustedCertificate: PinnedCertificate.tryParse(
+        sha256: json['trustedCertificate'] as String?,
+        derBase64: json['trustedCertificateDer'] as String?,
+      ),
     );
   }
 
@@ -105,10 +110,11 @@ class PanelConnection {
   /// Chosen accent colours as ARGB integers (the panel's, or the user's own).
   final List<int> accentColors;
 
-  /// Edge build only: SHA-256 fingerprint of the certificate the user chose
-  /// to trust for this panel (`CertificateDetails.sha256`), or null. Release
-  /// builds never read it. Data stored before it existed has none.
-  final String? trustedCertificate;
+  /// Edge build only: the certificate the user chose to trust for this panel
+  /// (stored as its SHA-256 fingerprint and DER), or null. Release builds
+  /// never use it. Data stored before it existed, or with only a
+  /// fingerprint, has none: the user confirms the certificate again.
+  final PinnedCertificate? trustedCertificate;
 
   static const Object _keep = Object();
 
@@ -138,7 +144,7 @@ class PanelConnection {
     accentColors: accentColors ?? this.accentColors,
     trustedCertificate: identical(trustedCertificate, _keep)
         ? this.trustedCertificate
-        : trustedCertificate as String?,
+        : trustedCertificate as PinnedCertificate?,
   );
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -151,6 +157,7 @@ class PanelConnection {
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
     'language': language,
     'accentColors': accentColors,
-    'trustedCertificate': ?trustedCertificate,
+    'trustedCertificate': ?trustedCertificate?.sha256,
+    'trustedCertificateDer': ?trustedCertificate?.derBase64,
   };
 }

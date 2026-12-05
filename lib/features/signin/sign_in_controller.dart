@@ -15,7 +15,7 @@ class SignInController extends ChangeNotifier {
     required this._panels,
     required this.address,
     this.existing,
-    String? trustedCertificate,
+    PinnedCertificate? trustedCertificate,
     this._clientFactory,
   }) : trustedCertificate = edgeBuild
            ? trustedCertificate ?? existing?.trustedCertificate
@@ -24,10 +24,10 @@ class SignInController extends ChangeNotifier {
   final PanelsController _panels;
   final PanelClient Function(Uri baseUrl)? _clientFactory;
 
-  /// Edge build only: the certificate fingerprint the user chose to trust on
-  /// the Add panel screen (or the one stored with [existing]); kept with the
-  /// panel on success. Always null in release builds.
-  final String? trustedCertificate;
+  /// Edge build only: the certificate the user chose to trust on the Add
+  /// panel screen (or the one stored with [existing]); kept with the panel
+  /// on success. Always null in release builds.
+  final PinnedCertificate? trustedCertificate;
 
   PanelClient _client(Uri baseUrl) =>
       _clientFactory?.call(baseUrl) ??

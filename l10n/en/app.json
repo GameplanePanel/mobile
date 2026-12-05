@@ -128,8 +128,8 @@
     "description": "Mobile app: error banner body: the TLS certificate is not trusted"
   },
   "mobile.edge_trust.section": {
-    "defaultMessage": "Test build: certificate of this panel",
-    "description": "Mobile app, edge (test) build only: Add panel screen: heading above the details of the panel certificate the phone does not trust"
+    "defaultMessage": "Test build: certificate the phone refused",
+    "description": "Mobile app, edge (test) build only: Add panel screen: heading above the details of the certificate the phone refused for this panel; it is the panel's own certificate or the authority that issued it"
   },
   "mobile.edge_trust.subject": {
     "defaultMessage": "Subject",
@@ -157,19 +157,23 @@
   },
   "mobile.edge_trust.confirm.title": {
     "defaultMessage": "Trust this certificate?",
-    "description": "Mobile app, edge (test) build only: confirm sheet title before trusting a panel certificate the phone does not trust"
+    "description": "Mobile app, edge (test) build only: confirm sheet title before trusting a certificate the phone refused for a panel"
   },
   "mobile.edge_trust.confirm.body": {
-    "defaultMessage": "Test build only. The app will accept the certificate {fingerprint} for {host} and nothing else. Compare the fingerprint with the one on the panel's machine first: anyone holding this certificate's key could read your session.",
-    "description": "Mobile app, edge (test) build only: confirm sheet body before trusting a certificate; {fingerprint} is its SHA-256 fingerprint, {host} the panel host"
+    "defaultMessage": "Test build only. This is the panel's own certificate or the authority that issued it. The app will trust {fingerprint} for {address} only, and still checks that the panel's certificate names this address (for a LAN IP address, an IP entry in the certificate). Subject and issuer are set by whoever made the certificate: compare only the fingerprint with the one on the panel's machine. Anyone holding this certificate's key could read your session.",
+    "description": "Mobile app, edge (test) build only: confirm sheet body before trusting a certificate; {fingerprint} is its SHA-256 fingerprint, {address} the panel host and port (host:port)"
   },
   "mobile.edge_trust.confirm.action": {
     "defaultMessage": "Trust certificate",
     "description": "Mobile app, edge (test) build only: confirm sheet button that trusts the certificate for this panel"
   },
   "mobile.edge_trust.not_trusted": {
-    "defaultMessage": "The panel shows the certificate {fingerprint}. In this test build you can trust it by adding the panel's address again.",
-    "description": "Mobile app, edge (test) build only: error banner body when the panel certificate is not trusted; {fingerprint} is the SHA-256 fingerprint of the certificate the panel shows now"
+    "defaultMessage": "The phone refused the certificate {fingerprint} (the panel's own or the authority that issued it). In this test build you can trust it by adding the panel's address again.",
+    "description": "Mobile app, edge (test) build only: error banner body when the panel certificate is not trusted; {fingerprint} is the SHA-256 fingerprint of the certificate refused now"
+  },
+  "mobile.edge_trust.already_trusted": {
+    "defaultMessage": "This certificate is already trusted for this address, but the panel's certificate does not name the address the app uses (for a LAN IP address it needs an IP entry), has expired, or is not valid for a server. Fix the certificate on the panel.",
+    "description": "Mobile app, edge (test) build only: Add panel screen: note shown instead of the trust button when the refused certificate is the one already trusted for this panel"
   },
   "mobile.banner.not_answering.title": {
     "defaultMessage": "The panel is not answering",

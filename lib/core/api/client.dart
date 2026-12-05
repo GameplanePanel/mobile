@@ -13,7 +13,7 @@ import 'errors.dart';
 import 'models/models.dart';
 import 'panel_socket.dart';
 
-export 'edge_trust.dart' show CertificateDetails, edgeBuild;
+export 'edge_trust.dart' show CertificateDetails, PinnedCertificate, edgeBuild;
 export 'models/models.dart';
 export 'panel_socket.dart' show PanelSocket;
 
@@ -100,7 +100,7 @@ Future<PanelProbe> probePanel(
   String address, {
   http.Client? httpClient,
   Duration timeout = panelRequestTimeout,
-  String? trustedCertificate,
+  PinnedCertificate? trustedCertificate,
 }) async {
   final client = PanelClient(
     baseUrl: parsePanelAddress(address),
@@ -174,8 +174,9 @@ class ActionRequest {
 /// HTTP client of one panel. Authenticated requests carry
 /// `Cookie: gameplane_session=<token>`, plus `X-Gameplane-CSRF` on every
 /// mutation; TLS uses the platform trust store only (no certificate
-/// callback is installed), except in the edge build, which also accepts
-/// [trustedCertificate] for this panel's host and port; bodies are JSON;
+/// callback is installed), except in the edge build, whose client for this
+/// panel also has [trustedCertificate] as a trust anchor (chain and host
+/// name are still verified, see [PanelTrust]); bodies are JSON;
 /// every request ends within [timeout]. Failures are thrown as
 /// [PanelException]s.
 class PanelClient {
@@ -186,7 +187,7 @@ class PanelClient {
     Duration timeout = panelRequestTimeout,
     Future<void> Function()? onSignedOut,
     SocketOpener? socketOpener,
-    String? trustedCertificate,
+    PinnedCertificate? trustedCertificate,
   }) : this._(
          baseUrl: baseUrl,
          readSession: readSession,
@@ -195,7 +196,7 @@ class PanelClient {
          onSignedOut: onSignedOut,
          socketOpener: socketOpener,
          trust: edgeBuild
-             ? PanelTrust(baseUrl, pinnedSha256: trustedCertificate)
+             ? PanelTrust(baseUrl, pinned: trustedCertificate)
              : null,
        );
 
@@ -251,9 +252,9 @@ class PanelClient {
   /// one refused. Null in release builds.
   final PanelTrust? _trust;
 
-  /// SHA-256 fingerprint of the certificate the user chose to trust for this
-  /// panel (edge build only; always null in release builds).
-  String? get trustedCertificate => _trust?.pinnedSha256;
+  /// The certificate the user chose to trust for this panel (edge build
+  /// only; always null in release builds).
+  PinnedCertificate? get trustedCertificate => _trust?.pinned;
 
   void close() => _http.close();
 
@@ -802,6 +803,8 @@ class PanelClient {
       }
       request.headers.addAll(extraHeaders);
     }
+    // Edge build: a certificate refused by an earlier request is not shown.
+    _trust?.beginAttempt();
     try {
       final streamed = await _http.send(request);
       return await http.Response.fromStream(streamed);

@@ -48,7 +48,8 @@ const int _refusedBodyLimit = 16 * 1024;
 
 /// Opens a WebSocket over `dart:io`. The scheme must be `wss`; TLS uses the
 /// platform trust store only (no certificate callback; [trust], given by the
-/// edge build only, adds the panel's pinned certificate), and a redirect is
+/// edge build only, adds the panel's pinned certificate as a trust anchor
+/// and records a refused certificate), and a redirect is
 /// never followed, so the session cookie goes nowhere else. The upgrade is
 /// written out here (instead of `WebSocket.connect`) because that call
 /// follows redirects.
@@ -61,6 +62,7 @@ Future<PanelSocket> openWebSocket(
   if (url.scheme != 'wss') {
     throw ArgumentError.value(url, 'url', 'only wss is allowed');
   }
+  trust?.beginAttempt();
   final client = (trust?.httpClient() ?? HttpClient())
     ..connectionTimeout = timeout;
   try {

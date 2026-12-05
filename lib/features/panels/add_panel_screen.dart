@@ -21,7 +21,15 @@ class AddPanelScreen extends StatefulWidget {
 }
 
 class _AddPanelScreenState extends State<AddPanelScreen> {
-  final AddPanelController _controller = AddPanelController();
+  // Re-adding a panel already on the phone probes with its stored pin
+  // (edge build only; the lookup runs at submit time).
+  late final AddPanelController _controller = AddPanelController(
+    pinFor: (address) =>
+        PanelsScope.read(context)
+            .byAddress(address)
+            ?.connection
+            .trustedCertificate,
+  );
   final TextEditingController _address = TextEditingController();
   final FocusNode _focus = FocusNode();
 
@@ -45,18 +53,28 @@ class _AddPanelScreenState extends State<AddPanelScreen> {
   /// certificate for this address and continues.
   Future<void> _trust(CertificateDetails cert) async {
     if (!edgeBuild) return;
-    final host = Uri.tryParse(_controller.address ?? '')?.host ?? '';
+    // The fingerprint shown is the one trusted: the controller refuses it
+    // when the certificate refused last is another one.
+    final shown = cert.sha256;
     final ok = await showConfirmSheet(
       context,
       title: context.t('mobile.edge_trust.confirm.title'),
       body: context.t('mobile.edge_trust.confirm.body', {
-        'host': host,
-        'fingerprint': cert.sha256,
+        'address': _hostPort(_controller.address),
+        'fingerprint': shown,
       }),
       confirmLabel: context.t('mobile.edge_trust.confirm.action'),
     );
     if (!ok || !mounted) return;
-    await _open(await _controller.trustCertificate());
+    await _open(await _controller.trustCertificate(shown));
+  }
+
+  /// `host:port` of a normalized address (IPv6 hosts in brackets).
+  static String _hostPort(String? address) {
+    final uri = Uri.tryParse(address ?? '');
+    if (uri == null || uri.host.isEmpty) return '';
+    final host = uri.host.contains(':') ? '[${uri.host}]' : uri.host;
+    return '$host:${uri.port}';
   }
 
   Future<void> _open(String? address) async {
@@ -137,6 +155,7 @@ class _AddPanelScreenState extends State<AddPanelScreen> {
               if (edgeBuild && untrusted != null) ...[
                 _UntrustedCertificate(
                   certificate: untrusted,
+                  alreadyTrusted: _controller.untrustedIsPinned,
                   busy: _controller.busy,
                   onTrust: () => unawaited(_trust(untrusted)),
                 ),
@@ -179,15 +198,19 @@ class _AddPanelScreenState extends State<AddPanelScreen> {
 }
 
 /// Edge build only: the refused certificate (subject, issuer, validity and
-/// SHA-256 fingerprint) and "Trust this certificate (test build)".
+/// SHA-256 fingerprint) and "Trust this certificate (test build)". When it
+/// is the certificate already pinned for this address ([alreadyTrusted]),
+/// a note says why it is still refused instead of the button.
 class _UntrustedCertificate extends StatelessWidget {
   const _UntrustedCertificate({
     required this.certificate,
+    required this.alreadyTrusted,
     required this.busy,
     required this.onTrust,
   });
 
   final CertificateDetails certificate;
+  final bool alreadyTrusted;
   final bool busy;
   final VoidCallback onTrust;
 
@@ -223,11 +246,17 @@ class _UntrustedCertificate extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 12),
-      GpButton(
-        label: context.t('mobile.edge_trust.trust'),
-        kind: GpButtonKind.secondary,
-        onPressed: busy ? null : onTrust,
-      ),
+      if (alreadyTrusted)
+        Text(
+          context.t('mobile.edge_trust.already_trusted'),
+          style: GpText.body.copyWith(color: context.colors.muted),
+        )
+      else
+        GpButton(
+          label: context.t('mobile.edge_trust.trust'),
+          kind: GpButtonKind.secondary,
+          onPressed: busy ? null : onTrust,
+        ),
     ],
   );
 }
