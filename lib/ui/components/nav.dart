@@ -161,7 +161,12 @@ class GpTabs extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelected;
 
-  static const double _slot = 84;
+  static const double _pad = 8;
+
+  TextStyle _style(GpColors c, bool selectedTab) => GpText.bodySmall.copyWith(
+    color: selectedTab ? c.foreground : c.muted,
+    fontWeight: selectedTab ? FontWeight.w600 : FontWeight.w400,
+  );
 
   Widget _tab(BuildContext context, int i, {required bool spread}) {
     final c = context.colors;
@@ -173,21 +178,14 @@ class GpTabs extends StatelessWidget {
         onPressed: () => onSelected(i),
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: _pad),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const SizedBox(height: 13),
+              Text(labels[i], maxLines: 1, style: _style(c, selectedTab)),
               const SizedBox(height: 10),
-              Text(
-                labels[i],
-                maxLines: 1,
-                style: GpText.body.copyWith(
-                  color: selectedTab ? c.foreground : c.muted,
-                  fontWeight: selectedTab ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: 8),
               Container(
                 height: 3,
                 width: 32,
@@ -204,6 +202,24 @@ class GpTabs extends StatelessWidget {
     return spread ? Expanded(child: Center(child: tab)) : tab;
   }
 
+  /// Width the labels need side by side, each with its padding.
+  double _needed(BuildContext context) {
+    final c = context.colors;
+    final scaler = MediaQuery.textScalerOf(context);
+    var total = 0.0;
+    for (var i = 0; i < labels.length; i++) {
+      final painter = TextPainter(
+        text: TextSpan(text: labels[i], style: _style(c, true)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      total += painter.width + 2 * _pad + 8;
+      painter.dispose();
+    }
+    return total;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -213,7 +229,7 @@ class GpTabs extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, box) {
-          final spread = labels.length * _slot <= box.maxWidth;
+          final spread = _needed(context) <= box.maxWidth;
           final row = Row(
             children: [
               for (var i = 0; i < labels.length; i++)
@@ -253,8 +269,8 @@ class GpSegmented extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(14),
+        color: c.defaultFill,
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
@@ -266,18 +282,17 @@ class GpSegmented extends StatelessWidget {
                   label: labels[i],
                   onPressed: () => onSelected(i),
                   child: Container(
-                    height: 40,
+                    constraints: const BoxConstraints(minHeight: 36),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == selected ? c.background : null,
-                      borderRadius: BorderRadius.circular(11),
-                      border: i == selected
-                          ? Border.all(color: c.border)
-                          : null,
+                      borderRadius: BorderRadius.circular(9),
                     ),
                     child: Text(
                       labels[i],
-                      style: GpText.rowTitle.copyWith(
+                      textAlign: TextAlign.center,
+                      style: GpText.bodySmall.copyWith(
                         color: i == selected ? c.foreground : c.muted,
                         fontWeight: i == selected
                             ? FontWeight.w600
@@ -318,11 +333,11 @@ class GpFilterChip extends StatelessWidget {
     final c = context.colors;
     final fg = active ? c.accentSoftForeground : c.foreground;
     return Container(
-      height: 40,
+      constraints: const BoxConstraints(minHeight: 36),
       decoration: BoxDecoration(
-        color: active ? c.defaultSoft : c.fieldBackground,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: active ? c.defaultSoft : c.fieldBorder),
+        color: active ? c.defaultSoft : c.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: active ? null : Border.all(color: c.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -332,29 +347,26 @@ class GpFilterChip extends StatelessWidget {
             onPressed: onPressed,
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
-                16,
-                0,
-                active ? 4 : 12,
-                0,
+                14,
+                8,
+                active ? 0 : 10,
+                8,
               ),
-              child: SizedBox(
-                height: 40,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: GpText.rowTitle.copyWith(
-                        color: fg,
-                        fontWeight: FontWeight.w500,
-                      ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    label,
+                    style: GpText.bodySmall.copyWith(
+                      color: fg,
+                      fontWeight: FontWeight.w500,
                     ),
-                    if (!active) ...[
-                      const SizedBox(width: 6),
-                      GpIcon(GpIcons.chevronDown, color: c.muted, size: 18),
-                    ],
+                  ),
+                  if (!active) ...[
+                    const SizedBox(width: 6),
+                    GpIcon(GpIcons.chevronDown, color: c.muted, size: 16),
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -363,13 +375,8 @@ class GpFilterChip extends StatelessWidget {
               label: clearLabel,
               onPressed: onClear,
               child: Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12, start: 4),
-                child: SizedBox(
-                  height: 40,
-                  child: Center(
-                    child: GpIcon(GpIcons.close, color: fg, size: 18),
-                  ),
-                ),
+                padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 10, 8),
+                child: GpIcon(GpIcons.close, color: fg, size: 16),
               ),
             ),
         ],

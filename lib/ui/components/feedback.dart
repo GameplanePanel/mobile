@@ -102,43 +102,49 @@ class _Toast extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final action = data.actionLabel;
     return Semantics(
       liveRegion: true,
       container: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
-        constraints: const BoxConstraints(minHeight: 52),
+        padding: action == null
+            ? const EdgeInsets.symmetric(horizontal: 16, vertical: 14)
+            : const EdgeInsets.fromLTRB(16, 4, 4, 4),
         decoration: BoxDecoration(
           color: c.overlay,
-          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: c.border),
         ),
         child: Row(
           children: [
             GpIcon(
-              data.error ? GpIcons.xCircle : GpIcons.check,
+              data.error ? GpIcons.xCircle : GpIcons.checkCircle,
               color: data.error ? c.dangerSoftForeground : c.success,
-              size: 22,
+              size: 20,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 data.message,
-                style: GpText.bodySmall.copyWith(color: c.foreground),
+                style: GpText.bodySmall.copyWith(
+                  color: c.foreground,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
-            if (data.actionLabel != null)
+            if (action != null)
               GpPressable(
-                label: data.actionLabel!,
+                label: action,
                 onPressed: onAction,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 14,
-                  ),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    data.actionLabel!,
-                    style: GpText.button.copyWith(color: c.accent),
+                    action,
+                    style: GpText.bannerTitle.copyWith(
+                      color: c.accentSoftForeground,
+                    ),
                   ),
                 ),
               ),
@@ -239,10 +245,10 @@ class GpGauge extends StatelessWidget {
   }
 }
 
-/// Colour of a usage gauge: accent, warning from 75 %, danger from 90 %.
+/// Colour of a usage gauge: accent, warning from 70 %, danger from 90 %.
 Color gaugeColor(GpColors colors, double fraction) => fraction >= 0.9
     ? colors.danger
-    : fraction >= 0.75
+    : fraction >= 0.7
     ? colors.warning
     : colors.accent;
 
@@ -276,10 +282,10 @@ class GpEmptyState extends StatelessWidget {
             height: 64,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: c.defaultSoft,
-              borderRadius: BorderRadius.circular(20),
+              color: c.defaultFill,
+              borderRadius: BorderRadius.circular(16),
             ),
-            child: GpIcon(icon, color: c.defaultSoftForeground, size: 28),
+            child: GpIcon(icon, color: c.foreground, size: 28),
           ),
         ),
         const SizedBox(height: 12),
@@ -332,16 +338,16 @@ class GpNoticeCard extends StatelessWidget {
     return Semantics(
       container: true,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: c.surfaceSecondary,
-          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: c.border),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            GpIcon(icon, color: c.muted, size: 22),
+            GpIcon(icon, color: c.muted, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -363,8 +369,9 @@ class GpNoticeCard extends StatelessWidget {
   }
 }
 
-/// Status strip of the live views: a coloured dot, the state in bold and a
-/// muted note on the right ("Live · Last 500 lines").
+/// Status strip of the live views ("Stream status"): 32 high, a coloured
+/// dot, the state in bold and a muted note on the right ("Live · Last 500
+/// lines").
 class GpStatusStrip extends StatelessWidget {
   const GpStatusStrip({
     required this.label,
@@ -384,31 +391,148 @@ class GpStatusStrip extends StatelessWidget {
       container: true,
       liveRegion: true,
       child: Container(
-        height: 44,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        constraints: const BoxConstraints(minHeight: 32),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         color: c.surface,
         child: Row(
           children: [
             Container(
-              width: 10,
-              height: 10,
+              width: 8,
+              height: 8,
               decoration: BoxDecoration(shape: BoxShape.circle, color: dot),
             ),
-            const SizedBox(width: 10),
-            Text(label, style: GpText.rowTitle.copyWith(color: c.foreground)),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: GpText.chip.copyWith(
+                color: c.foreground,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             if (note != null) ...[
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   note!,
                   textAlign: TextAlign.end,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GpText.caption.copyWith(color: c.muted),
+                  style: GpText.small.copyWith(color: c.muted),
                 ),
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Notice bar": a muted line with an eye icon at the bottom of a screen,
+/// in place of the actions the user may not take ("You can view this
+/// server but not control it").
+class GpNoticeBar extends StatelessWidget {
+  const GpNoticeBar({required this.text, super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return Semantics(
+      container: true,
+      child: Container(
+        decoration: BoxDecoration(
+          color: c.surface,
+          border: Border(top: BorderSide(color: c.separator)),
+        ),
+        padding: EdgeInsets.fromLTRB(24, 16, 24, 16 + bottom),
+        child: Row(
+          children: [
+            GpIcon(GpIcons.eye, color: c.muted, size: 18),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text, style: GpText.caption.copyWith(color: c.muted)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Indeterminate progress bar: a short [color] segment that slides along a
+/// neutral 4 px track (the "Starting…" card, a running backup).
+class GpProgressBar extends StatefulWidget {
+  const GpProgressBar({required this.color, this.height = 4, super.key});
+
+  final Color color;
+  final double height;
+
+  @override
+  State<GpProgressBar> createState() => _GpProgressBarState();
+}
+
+class _GpProgressBarState extends State<GpProgressBar>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_controller.repeat());
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final h = widget.height;
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: Container(
+        height: h,
+        decoration: BoxDecoration(
+          color: c.defaultFill,
+          borderRadius: BorderRadius.circular(h / 2),
+        ),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final segment = box.maxWidth * 0.35;
+            return AnimatedBuilder(
+              animation: _controller,
+              builder: (context, _) {
+                final t = reduce ? 0.3 : _controller.value;
+                final left = (box.maxWidth + segment) * t - segment;
+                return Stack(
+                  clipBehavior: Clip.hardEdge,
+                  children: [
+                    Positioned(
+                      left: left,
+                      top: 0,
+                      width: segment,
+                      height: h,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: widget.color,
+                          borderRadius: BorderRadius.circular(h / 2),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
         ),
       ),
     );
