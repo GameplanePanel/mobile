@@ -128,7 +128,7 @@ class _SettingsPaneState extends State<SettingsPane> {
       onPressed: () => _show(page, wide: wide),
     );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
       children: [
         if (connection != null) ...[
           Semantics(
@@ -149,7 +149,7 @@ class _SettingsPaneState extends State<SettingsPane> {
                           : connection.accountName,
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,15 +160,14 @@ class _SettingsPaneState extends State<SettingsPane> {
                               : connection.accountName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GpText.sheetTitle.copyWith(
-                            color: c.foreground,
-                          ),
+                          style: GpText.navTitle.copyWith(color: c.foreground),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           host,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GpText.body.copyWith(color: c.muted),
+                          style: GpText.caption.copyWith(color: c.muted),
                         ),
                       ],
                     ),
@@ -177,7 +176,7 @@ class _SettingsPaneState extends State<SettingsPane> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
         ],
         GpGroup(
           children: [
@@ -191,7 +190,7 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             row(
@@ -208,7 +207,7 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             row(
@@ -224,14 +223,14 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         if (_failed) ...[
           GpBanner(
             kind: GpBannerKind.error,
             title: context.t('mobile.settings.sign_out_failed.title'),
             body: context.t('mobile.settings.sign_out_failed.body'),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
         ],
         GpGroup(
           children: [

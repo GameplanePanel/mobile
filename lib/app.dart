@@ -358,13 +358,19 @@ class _Root extends StatelessWidget {
       RootView.loading => const _Splash(),
       RootView.addPanel => const AddPanelScreen(key: ValueKey('add')),
       RootView.signIn => SignInScreen(
-        key: ValueKey('signin:${current!.id}'),
+        // The edge build's trusted certificate is part of the key: a newly
+        // trusted one gets a new client.
+        key: ValueKey(
+          'signin:${current!.id}:${current.connection.trustedCertificate?.sha256}',
+        ),
         address: current.connection.address,
         existing: current.connection,
         sessionEnded: panels.sessionEnded(current.id),
       ),
       RootView.servers => CompatGate(
-        key: ValueKey('compat:${current!.id}'),
+        key: ValueKey(
+          'compat:${current!.id}:${current.connection.trustedCertificate?.sha256}',
+        ),
         connection: current.connection,
         child: HomeShell(
           key: ValueKey('servers:${current.id}'),

@@ -63,6 +63,7 @@ enum GpIcons {
   archive,
   monitor,
   xCircle,
+  checkCircle,
   moon,
   chevronRight,
   languages,
@@ -193,6 +194,7 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
   ],
   GpIcons.monitor: [_Rect(2, 3, 20, 14, 2), _PathShape('M8 21h8M12 17v4')],
   GpIcons.xCircle: [_Circle(12, 12, 10), _PathShape('m15 9-6 6M9 9l6 6')],
+  GpIcons.checkCircle: [_Circle(12, 12, 10), _PathShape('m9 12 2 2 4-4')],
   GpIcons.moon: [_PathShape('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')],
   GpIcons.chevronRight: [_PathShape('m9 18 6-6-6-6')],
   GpIcons.languages: [

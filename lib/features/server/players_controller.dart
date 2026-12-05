@@ -184,8 +184,9 @@ class PlayersController extends ChangeNotifier {
   /// Runs [action] on [player]; the outcome is also returned for a toast.
   Future<ModerationOutcome> moderate(
     ModerationAction action,
-    OnlinePlayer player,
-  ) async {
+    OnlinePlayer player, {
+    String? reason,
+  }) async {
     _busy = player.name;
     _notify();
     try {
@@ -203,6 +204,7 @@ class PlayersController extends ChangeNotifier {
             target,
             playerName: player.name,
             target: entry?.targets[ServerActions.playersBan],
+            reason: reason,
           );
         case ModerationAction.unban:
           await _client.unbanPlayer(

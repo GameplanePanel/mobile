@@ -15,14 +15,23 @@ class SignInController extends ChangeNotifier {
     required this._panels,
     required this.address,
     this.existing,
-    this._clientFactory = _defaultClient,
-  });
-
-  static PanelClient _defaultClient(Uri baseUrl) =>
-      PanelClient(baseUrl: baseUrl);
+    PinnedCertificate? trustedCertificate,
+    this._clientFactory,
+  }) : trustedCertificate = edgeBuild
+           ? trustedCertificate ?? existing?.trustedCertificate
+           : null;
 
   final PanelsController _panels;
-  final PanelClient Function(Uri baseUrl) _clientFactory;
+  final PanelClient Function(Uri baseUrl)? _clientFactory;
+
+  /// Edge build only: the certificate the user chose to trust on the Add
+  /// panel screen (or the one stored with [existing]); kept with the panel
+  /// on success. Always null in release builds.
+  final PinnedCertificate? trustedCertificate;
+
+  PanelClient _client(Uri baseUrl) =>
+      _clientFactory?.call(baseUrl) ??
+      PanelClient(baseUrl: baseUrl, trustedCertificate: trustedCertificate);
 
   /// Normalized panel address.
   final String address;
@@ -60,7 +69,7 @@ class SignInController extends ChangeNotifier {
     _error = null;
     _notify();
     final base = parsePanelAddress(address);
-    final client = _clientFactory(base);
+    final client = _client(base);
     PanelSession? opened;
     try {
       final result = await client.signIn(
@@ -79,6 +88,7 @@ class SignInController extends ChangeNotifier {
         username: username.trim(),
         session: result.session,
         existing: existing,
+        trustedCertificate: trustedCertificate,
       );
     } on ApiError catch (e) {
       if (e.status == 401 || e.id.contains('invalid_credentials')) {
@@ -98,6 +108,7 @@ class SignInController extends ChangeNotifier {
         final closer = PanelClient(
           baseUrl: base,
           readSession: () async => session,
+          trustedCertificate: trustedCertificate,
         );
         try {
           await closer.signOut();

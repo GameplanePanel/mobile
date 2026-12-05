@@ -60,10 +60,28 @@ class _ConsoleTabState extends State<ConsoleTab> {
         );
       }
       if (!ctl.serverRunning) {
-        return _Message(
-          icon: GpIcons.server,
-          title: context.t('mobile.console.not_running.title'),
-          body: context.t('mobile.console.not_running.body'),
+        final c = context.colors;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            GpStatusStrip(
+              label: context.t('mobile.stream.offline'),
+              dot: c.muted,
+              note: context.t('mobile.console.not_running.note'),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 96, 24, 24),
+                children: [
+                  GpEmptyState(
+                    icon: GpIcons.server,
+                    title: context.t('mobile.console.not_running.title'),
+                    body: context.t('mobile.console.not_running.body'),
+                  ),
+                ],
+              ),
+            ),
+          ],
         );
       }
       final closed = ctl.status == LiveStatus.accessChanged;
@@ -77,14 +95,16 @@ class _ConsoleTabState extends State<ConsoleTab> {
           }),
         ),
         LiveStatus.reconnected => (
-          context.t('mobile.stream.reconnected'),
+          context.t('mobile.stream.live'),
           c.success,
-          null,
+          context.t('mobile.console.last_lines', {
+            'n': ConsoleController.maxLines,
+          }),
         ),
         LiveStatus.reconnecting => (
           context.t('mobile.stream.reconnecting'),
           c.warning,
-          null,
+          context.t('mobile.stream.lines_missed'),
         ),
         LiveStatus.accessChanged => (
           context.t('mobile.stream.closed'),
@@ -103,15 +123,16 @@ class _ConsoleTabState extends State<ConsoleTab> {
         children: [
           GpStatusStrip(label: label, dot: dot, note: note),
           if (closed)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+            Container(
+              color: c.background,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               child: GpBanner(
                 kind: GpBannerKind.warning,
                 title: context.t('mobile.stream.access_changed.title'),
                 body: context.t('mobile.stream.access_changed.console'),
               ),
             ),
-          Expanded(child: GpLogView(lines: ctl.lines)),
+          Expanded(child: GpLogView(lines: ctl.lines, bottomPadding: 8)),
           GpCommandField(
             controller: _input,
             focusNode: _focus,

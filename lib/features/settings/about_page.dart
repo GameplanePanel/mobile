@@ -32,21 +32,24 @@ class AboutPage extends StatelessWidget {
       title: context.t('mobile.settings.about.title'),
       embedded: embedded,
       children: [
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         const Center(child: GpAppMark()),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         Text(
           productNameText,
           textAlign: TextAlign.center,
-          style: GpText.serverName.copyWith(color: c.foreground),
+          style: GpText.statValue.copyWith(
+            color: c.foreground,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
           context.t('mobile.about.tagline'),
           textAlign: TextAlign.center,
-          style: GpText.body.copyWith(color: c.muted),
+          style: GpText.caption.copyWith(color: c.muted),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 22),
         GpGroup(
           children: [
             GpRow(
@@ -66,7 +69,7 @@ class AboutPage extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             GpRow(

@@ -3,14 +3,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../storage/panel_connection.dart';
 import '../storage/panel_store.dart';
 import '../storage/token_store.dart';
+import 'edge_trust.dart';
 import 'errors.dart';
 import 'models/models.dart';
 import 'panel_socket.dart';
 
+export 'edge_trust.dart' show CertificateDetails, PinnedCertificate, edgeBuild;
 export 'models/models.dart';
 export 'panel_socket.dart' show PanelSocket;
 
@@ -91,16 +94,19 @@ Uri parsePanelAddress(String address) {
 /// from anything else by the response shape: a `200` JSON object with a
 /// `providers` list of `{name, kind, label}` objects. Any other answer
 /// gives `isGameplane == false`. Transport failures throw
-/// [CannotReachPanel] or [CertificateNotTrusted].
+/// [CannotReachPanel] or [CertificateNotTrusted]. [trustedCertificate] is
+/// used by the edge build only (see [PanelClient.trustedCertificate]).
 Future<PanelProbe> probePanel(
   String address, {
   http.Client? httpClient,
   Duration timeout = panelRequestTimeout,
+  PinnedCertificate? trustedCertificate,
 }) async {
   final client = PanelClient(
     baseUrl: parsePanelAddress(address),
     httpClient: httpClient,
     timeout: timeout,
+    trustedCertificate: trustedCertificate,
   );
   try {
     final response = await client._send('GET', '/auth/providers');
@@ -167,19 +173,51 @@ class ActionRequest {
 
 /// HTTP client of one panel. Authenticated requests carry
 /// `Cookie: gameplane_session=<token>`, plus `X-Gameplane-CSRF` on every
-/// mutation; TLS uses the platform trust store only (no
-/// certificate callback is installed); bodies are JSON; every request ends
-/// within [timeout]. Failures are thrown as [PanelException]s.
+/// mutation; TLS uses the platform trust store only (no certificate
+/// callback is installed), except in the edge build, whose client for this
+/// panel also has [trustedCertificate] as a trust anchor (chain and host
+/// name are still verified, see [PanelTrust]); bodies are JSON;
+/// every request ends within [timeout]. Failures are thrown as
+/// [PanelException]s.
 class PanelClient {
   PanelClient({
-    required this.baseUrl,
-    this.readSession,
+    required Uri baseUrl,
+    SessionReader? readSession,
     http.Client? httpClient,
-    this.timeout = panelRequestTimeout,
-    this.onSignedOut,
+    Duration timeout = panelRequestTimeout,
+    Future<void> Function()? onSignedOut,
     SocketOpener? socketOpener,
-  }) : _http = httpClient ?? http.Client(),
-       _openSocket = socketOpener ?? openWebSocket;
+    PinnedCertificate? trustedCertificate,
+  }) : this._(
+         baseUrl: baseUrl,
+         readSession: readSession,
+         httpClient: httpClient,
+         timeout: timeout,
+         onSignedOut: onSignedOut,
+         socketOpener: socketOpener,
+         trust: edgeBuild
+             ? PanelTrust(baseUrl, pinned: trustedCertificate)
+             : null,
+       );
+
+  PanelClient._({
+    required this.baseUrl,
+    required this.readSession,
+    required http.Client? httpClient,
+    required this.timeout,
+    required this.onSignedOut,
+    required SocketOpener? socketOpener,
+    required PanelTrust? trust,
+  }) : _trust = trust,
+       _http =
+           httpClient ??
+           (trust == null ? http.Client() : IOClient(trust.httpClient())),
+       _openSocket =
+           socketOpener ??
+           (trust == null
+               ? openWebSocket
+               : (url, headers, timeout) =>
+                     openWebSocket(url, headers, timeout, trust: trust));
 
   /// Client for a stored panel; the session is read from the secure store on
   /// each request, so a sign-out elsewhere takes effect at once.
@@ -196,6 +234,7 @@ class PanelClient {
     onSignedOut: () => store.signOut(connection.panelId),
     httpClient: httpClient,
     timeout: timeout,
+    trustedCertificate: connection.trustedCertificate,
   );
 
   final Uri baseUrl;
@@ -208,6 +247,14 @@ class PanelClient {
   final Duration timeout;
   final http.Client _http;
   final SocketOpener _openSocket;
+
+  /// Edge build only: the certificate pinned for this panel and the last
+  /// one refused. Null in release builds.
+  final PanelTrust? _trust;
+
+  /// The certificate the user chose to trust for this panel (edge build
+  /// only; always null in release builds).
+  PinnedCertificate? get trustedCertificate => _trust?.pinned;
 
   void close() => _http.close();
 
@@ -485,7 +532,7 @@ class PanelClient {
     } on PanelException {
       rethrow;
     } on Exception catch (e) {
-      throw _mapTransportError(e);
+      throw _mapTransportError(e, _trust?.lastRefused);
     } on Error {
       // A broken handshake (for example a StateError from a duplicated
       // header) is a panel that does not answer properly.
@@ -756,31 +803,37 @@ class PanelClient {
       }
       request.headers.addAll(extraHeaders);
     }
+    // Edge build: a certificate refused by an earlier request is not shown.
+    _trust?.beginAttempt();
     try {
       final streamed = await _http.send(request);
       return await http.Response.fromStream(streamed);
     } on PanelException {
       rethrow;
     } on Exception catch (e) {
-      throw _mapTransportError(e);
+      throw _mapTransportError(e, _trust?.lastRefused);
     }
   }
 }
 
-PanelException _mapTransportError(Object error) {
-  if (error is CertificateException) return const CertificateNotTrusted();
+/// [refused] is the certificate an edge-build client refused (null in
+/// release builds); it travels with [CertificateNotTrusted].
+PanelException _mapTransportError(Object error, [CertificateDetails? refused]) {
+  if (error is CertificateException) {
+    return CertificateNotTrusted(certificate: refused);
+  }
   if (error is HandshakeException &&
       '${error.osError?.message} ${error.message}'.contains(
         'CERTIFICATE_VERIFY_FAILED',
       )) {
-    return const CertificateNotTrusted();
+    return CertificateNotTrusted(certificate: refused);
   }
   if (error is http.ClientException) {
     final text = error.message;
     if (text.contains('HandshakeException') ||
         text.contains('CERTIFICATE_VERIFY_FAILED') ||
         text.contains('CertificateException')) {
-      return const CertificateNotTrusted();
+      return CertificateNotTrusted(certificate: refused);
     }
   }
   // Timeout, socket, DNS, refused, reset, malformed answer: unreachable.

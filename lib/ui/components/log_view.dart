@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 
+import '../i18n_scope.dart';
 import '../theme/theme.dart';
 
-/// What a line of a log or console shows as.
-enum GpLineKind { normal, dim, warning, error, success, command }
+/// What a line of a log or console shows as. A [gap] line marks where a
+/// stream reconnected; its text is the time of the reconnect.
+enum GpLineKind { normal, dim, warning, error, success, command, gap }
 
 /// One line of a [GpLogView].
 class GpLogLine {
@@ -30,6 +32,9 @@ class GpLogView extends StatelessWidget {
     required this.lines,
     this.controller,
     this.header,
+    this.marked,
+    this.bottomPadding,
+    this.physics,
     super.key,
   });
 
@@ -40,38 +45,65 @@ class GpLogView extends StatelessWidget {
   /// Shown above the oldest line (for example "Load older lines").
   final Widget? header;
 
+  /// Lines that match a search: shown with a tinted background.
+  final bool Function(GpLogLine line)? marked;
+
+  /// Space under the newest line; the bottom inset of the screen plus 8
+  /// when null.
+  final double? bottomPadding;
+  final ScrollPhysics? physics;
+
+  /// Output text: JetBrains Mono 12 on a 17 px line.
   static TextStyle style(BuildContext context) =>
-      GpText.mono.copyWith(fontSize: 13.5, height: 1.5);
+      GpText.mono.copyWith(fontSize: 12, height: 17 / 12);
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final base = style(context);
-    final bottom = MediaQuery.paddingOf(context).bottom;
+    final bottom = bottomPadding ?? 8 + MediaQuery.paddingOf(context).bottom;
     final count = lines.length + (header == null ? 0 : 1);
-    return ListView.builder(
-      controller: controller,
-      reverse: true,
-      padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + bottom),
-      itemCount: count,
-      itemBuilder: (context, i) {
-        // reverse: index 0 is the newest line.
-        final at = lines.length - 1 - i;
-        if (at < 0) return header;
-        final line = lines[at];
-        final color = switch (line.kind) {
-          GpLineKind.normal => c.foreground,
-          GpLineKind.dim => c.muted,
-          GpLineKind.warning => c.warning,
-          GpLineKind.error => c.dangerSoftForeground,
-          GpLineKind.success => c.success,
-          GpLineKind.command => c.accent,
-        };
-        return Text(
-          line.kind == GpLineKind.command ? '> ${line.text}' : line.text,
-          style: base.copyWith(color: color),
-        );
-      },
+    return ColoredBox(
+      color: c.fieldBackground,
+      child: ListView.builder(
+        controller: controller,
+        physics: physics,
+        reverse: true,
+        padding: EdgeInsets.only(top: 8, bottom: bottom),
+        itemCount: count,
+        itemBuilder: (context, i) {
+          // reverse: index 0 is the newest line.
+          final at = lines.length - 1 - i;
+          if (at < 0) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: header,
+            );
+          }
+          final line = lines[at];
+          final color = switch (line.kind) {
+            GpLineKind.normal => c.defaultForeground,
+            GpLineKind.dim => c.muted,
+            GpLineKind.warning => c.warningSoftForeground,
+            GpLineKind.error => c.dangerSoftForeground,
+            GpLineKind.success || GpLineKind.gap => c.successSoftForeground,
+            GpLineKind.command => c.accentSoftForeground,
+          };
+          final text = switch (line.kind) {
+            GpLineKind.command => '> ${line.text}',
+            GpLineKind.gap => context.t('mobile.stream.gap_line', {
+              'time': line.text,
+            }),
+            _ => line.text,
+          };
+          final mark = marked?.call(line) ?? false;
+          return Container(
+            color: mark ? c.defaultSoft : null,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            child: Text(text, style: base.copyWith(color: color)),
+          );
+        },
+      ),
     );
   }
 }

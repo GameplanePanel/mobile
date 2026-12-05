@@ -21,27 +21,37 @@ class AppearancePage extends StatelessWidget {
       embedded: embedded,
       children: [
         GpSectionLabel(context.t('mobile.appearance.mode.title')),
-        Row(
-          children: [
-            Expanded(
-              child: _ModeTile(
-                light: true,
-                selected: !dark,
-                label: context.t('mobile.appearance.mode.light'),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 150),
+                  child: _ModeTile(
+                    light: true,
+                    selected: !dark,
+                    label: context.t('mobile.appearance.mode.light'),
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _ModeTile(
-                light: false,
-                selected: dark,
-                label: context.t('mobile.appearance.mode.dark'),
+              const SizedBox(width: 16),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 150),
+                  child: _ModeTile(
+                    light: false,
+                    selected: dark,
+                    label: context.t('mobile.appearance.mode.dark'),
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         SettingsNote(context.t('mobile.appearance.mode.note')),
-        const SizedBox(height: 24),
+        const SizedBox(height: 14),
         GpSectionLabel(context.t('mobile.appearance.accent.title')),
         Semantics(
           container: true,
@@ -65,15 +75,14 @@ class AppearancePage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.t('mobile.appearance.accent.from_panel'),
-                    textAlign: TextAlign.end,
-                    style: GpText.body.copyWith(color: c.muted),
+                    style: GpText.caption.copyWith(color: c.muted),
                   ),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         GpNoticeCard(
           icon: GpIcons.monitor,
           title: context.t('mobile.settings.dashboard.title'),
@@ -111,11 +120,11 @@ class _ModeTile extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            height: 112,
+            height: 104,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: mode.background,
-              borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(
                 color: selected ? c.accent : c.border,
                 width: selected ? 2 : 1,
@@ -134,22 +143,23 @@ class _ModeTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 for (var i = 0; i < 2; i++) ...[
-                  Container(
-                    height: 20,
-                    decoration: BoxDecoration(
-                      color: mode.surface,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: mode.border),
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: mode.surface,
+                        borderRadius: BorderRadius.circular(7),
+                        border: Border.all(color: mode.border),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                 ],
                 Container(
-                  width: 48,
-                  height: 10,
+                  width: 52,
+                  height: 12,
                   decoration: BoxDecoration(
                     color: accent,
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
               ],
@@ -158,8 +168,9 @@ class _ModeTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             label,
-            style: (selected ? GpText.rowTitle : GpText.body).copyWith(
+            style: GpText.caption.copyWith(
               color: selected ? c.foreground : c.muted,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
             ),
           ),
         ],
