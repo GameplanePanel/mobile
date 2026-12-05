@@ -32,6 +32,10 @@ dependencies:
     sdk: flutter
   flutter_secure_storage: ^11.2.0
   http: ^1.6.0
+  local_auth: ^3.0.2
+  local_auth_android: ^2.3.1
+  local_auth_darwin: ^2.0.5
+  package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
 
@@ -64,6 +68,9 @@ flutter:
   # recursively: add one line per language folder.
   assets:
     - l10n/en/
+    - assets/fonts/Geist-OFL.txt
+    - assets/fonts/JetBrainsMono-OFL.txt
+    - assets/licenses/Lucide-ISC.txt
 
   # Geist (Vercel) and JetBrains Mono, SIL Open Font License 1.1; licence
   # texts in assets/fonts/. Bundled so no font is fetched at runtime.
