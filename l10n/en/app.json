@@ -503,14 +503,6 @@
     "defaultMessage": "Servers",
     "description": "Mobile app: bottom bar and navigation rail: the servers tab"
   },
-  "mobile.nav.panels": {
-    "defaultMessage": "Panels",
-    "description": "Mobile app: bottom bar and navigation rail: the panels tab"
-  },
-  "mobile.nav.settings": {
-    "defaultMessage": "Settings",
-    "description": "Mobile app: bottom bar and navigation rail: the settings tab"
-  },
   "mobile.settings.title": {
     "defaultMessage": "Settings",
     "description": "Mobile app: title of the Settings screen"
@@ -943,14 +935,6 @@
     "defaultMessage": "Nothing in the last {n} lines matches \"{query}\".",
     "description": "Mobile app: Logs: body when the search finds nothing; {n} is how many lines are shown, {query} the search text"
   },
-  "mobile.players.online": {
-    "defaultMessage": "Online",
-    "description": "Mobile app: Players: segment of the online list"
-  },
-  "mobile.players.banned": {
-    "defaultMessage": "Banned",
-    "description": "Mobile app: Players: segment of the ban list"
-  },
   "mobile.players.count": {
     "defaultMessage": "{n} online",
     "description": "Mobile app: Players: how many players are online when the cap is unknown"
@@ -1336,28 +1320,8 @@
     "description": "Mobile app: Licences: shown when the list is empty"
   },
   "mobile.dashboard.intro": {
-    "defaultMessage": "The app covers the everyday jobs. These are done in your panel in a browser, on this phone or a computer:",
-    "description": "Mobile app: Done in the dashboard: text above the list"
-  },
-  "mobile.dashboard.item.servers": {
-    "defaultMessage": "Create or delete a server",
-    "description": "Mobile app: Done in the dashboard: list item"
-  },
-  "mobile.dashboard.item.files": {
-    "defaultMessage": "Files, mods and modpacks",
-    "description": "Mobile app: Done in the dashboard: list item"
-  },
-  "mobile.dashboard.item.backups": {
-    "defaultMessage": "Restore a backup, backup schedules and destinations",
-    "description": "Mobile app: Done in the dashboard: list item"
-  },
-  "mobile.dashboard.item.users": {
-    "defaultMessage": "Users, roles and clusters",
-    "description": "Mobile app: Done in the dashboard: list item"
-  },
-  "mobile.dashboard.item.admin": {
-    "defaultMessage": "Modules, themes and panel settings",
-    "description": "Mobile app: Done in the dashboard: list item"
+    "defaultMessage": "Almost everything is in the app now. These stay in your panel in a browser, on this phone or a computer:",
+    "description": "Mobile app: Done in the dashboard: intro above the list of what stays in the web dashboard"
   },
   "mobile.dashboard.panel_label": {
     "defaultMessage": "Your panel",
@@ -1650,5 +1614,233 @@
   "mobile.backups.started_at": {
     "defaultMessage": "Started {when}",
     "description": "Mobile app: Backups: second line of a running backup; {when} is like \"Today 16:00\""
+  },
+  "mobile.nav.home": {
+    "defaultMessage": "Home",
+    "description": "Mobile app: bottom bar and rail: the Home root screen"
+  },
+  "mobile.nav.backups": {
+    "defaultMessage": "Backups",
+    "description": "Mobile app: bottom bar and rail: the Backups root screen"
+  },
+  "mobile.nav.more": {
+    "defaultMessage": "More",
+    "description": "Mobile app: bottom bar and rail: the More root screen (account, admin pages, Panels, App settings)"
+  },
+  "mobile.more.title": {
+    "defaultMessage": "More",
+    "description": "Mobile app: title of the More root screen"
+  },
+  "mobile.more.panels": {
+    "defaultMessage": "Panels",
+    "description": "Mobile app: More: row that opens the panels on this phone"
+  },
+  "mobile.more.app_settings": {
+    "defaultMessage": "App settings",
+    "description": "Mobile app: More: row and title of the settings of the app itself (lock, language, appearance)"
+  },
+  "mobile.more.group.panel": {
+    "defaultMessage": "Panel",
+    "description": "Mobile app: More: section label above Modules"
+  },
+  "mobile.more.group.admin": {
+    "defaultMessage": "Admin",
+    "description": "Mobile app: More: section label above the admin pages"
+  },
+  "mobile.more.group.account": {
+    "defaultMessage": "Your account",
+    "description": "Mobile app: More: section label above SFTP access and MCP tokens"
+  },
+  "mobile.more.group.app": {
+    "defaultMessage": "This app",
+    "description": "Mobile app: More: section label above Panels and App settings"
+  },
+  "mobile.home.title": {
+    "defaultMessage": "Home",
+    "description": "Mobile app: title of the Home root screen"
+  },
+  "mobile.backups.title": {
+    "defaultMessage": "Backups",
+    "description": "Mobile app: title of the Backups root screen"
+  },
+  "mobile.common.loading": {
+    "defaultMessage": "Loading",
+    "description": "Mobile app: screen reader label of a list skeleton while it loads"
+  },
+  "mobile.common.discard": {
+    "defaultMessage": "Discard",
+    "description": "Mobile app: button that throws away unsaved changes"
+  },
+  "mobile.common.save_changes": {
+    "defaultMessage": "Save changes",
+    "description": "Mobile app: button that saves the changes of a form"
+  },
+  "mobile.common.save": {
+    "defaultMessage": "Save",
+    "description": "Mobile app: button that saves"
+  },
+  "mobile.common.copied": {
+    "defaultMessage": "Copied",
+    "description": "Mobile app: toast after something was copied to the clipboard"
+  },
+  "mobile.common.try_again": {
+    "defaultMessage": "Try again",
+    "description": "Mobile app: button of an error state that asks the panel again"
+  },
+  "mobile.common.add": {
+    "defaultMessage": "Add",
+    "description": "Mobile app: button that adds the typed item"
+  },
+  "mobile.common.remove": {
+    "defaultMessage": "Remove",
+    "description": "Mobile app: button that removes an item"
+  },
+  "mobile.common.offline.title": {
+    "defaultMessage": "You are offline",
+    "description": "Mobile app: banner when the panel cannot be reached; the last known data stays on screen"
+  },
+  "mobile.common.offline.body": {
+    "defaultMessage": "Showing what was last loaded. It updates when the panel answers again.",
+    "description": "Mobile app: body of the offline banner"
+  },
+  "mobile.wizard.step_of": {
+    "defaultMessage": "Step {n} of {total} · {name}",
+    "description": "Mobile app: wizard progress line: number of the step, number of steps and the step name"
+  },
+  "mobile.time.just_now": {
+    "defaultMessage": "just now",
+    "description": "Mobile app: relative time under a minute ago"
+  },
+  "mobile.time.in_moments": {
+    "defaultMessage": "in a moment",
+    "description": "Mobile app: relative time less than a minute ahead"
+  },
+  "mobile.time.minutes_ago": {
+    "defaultMessage": "{n, plural, one {# min ago} other {# min ago}}",
+    "description": "Mobile app: relative time in minutes"
+  },
+  "mobile.time.hours_ago": {
+    "defaultMessage": "{n, plural, one {# h ago} other {# h ago}}",
+    "description": "Mobile app: relative time in hours"
+  },
+  "mobile.time.days_ago": {
+    "defaultMessage": "{n, plural, one {# day ago} other {# days ago}}",
+    "description": "Mobile app: relative time in days"
+  },
+  "mobile.time.in_minutes": {
+    "defaultMessage": "{n, plural, one {in # min} other {in # min}}",
+    "description": "Mobile app: time ahead in minutes"
+  },
+  "mobile.time.in_hours": {
+    "defaultMessage": "{n, plural, one {in # h} other {in # h}}",
+    "description": "Mobile app: time ahead in hours"
+  },
+  "mobile.time.in_days": {
+    "defaultMessage": "{n, plural, one {in # day} other {in # days}}",
+    "description": "Mobile app: time ahead in days"
+  },
+  "mobile.time.seconds": {
+    "defaultMessage": "{n} s",
+    "description": "Mobile app: a duration in seconds"
+  },
+  "mobile.time.minutes": {
+    "defaultMessage": "{n} min",
+    "description": "Mobile app: a duration in minutes"
+  },
+  "mobile.time.hours_minutes": {
+    "defaultMessage": "{h} h {m} min",
+    "description": "Mobile app: a duration in hours and minutes"
+  },
+  "mobile.players.view_online": {
+    "defaultMessage": "Online",
+    "description": "Mobile app: Players: list switch, players online now"
+  },
+  "mobile.players.view_banned": {
+    "defaultMessage": "Banned",
+    "description": "Mobile app: Players: list switch, banned players"
+  },
+  "mobile.players.view_operators": {
+    "defaultMessage": "Operators",
+    "description": "Mobile app: Players: list switch, the game operators"
+  },
+  "mobile.players.view_whitelist": {
+    "defaultMessage": "Whitelist",
+    "description": "Mobile app: Players: list switch, the players who may join"
+  },
+  "mobile.players.operators_count": {
+    "defaultMessage": "{n, plural, one {# operator} other {# operators}}",
+    "description": "Mobile app: Players: count above the operators list"
+  },
+  "mobile.players.operators_note": {
+    "defaultMessage": "Operators are set in the game (for example with \"op\" in the console). The app lists them.",
+    "description": "Mobile app: Players: note under the operators list"
+  },
+  "mobile.players.no_operators.title": {
+    "defaultMessage": "No operators",
+    "description": "Mobile app: Players: empty operators list"
+  },
+  "mobile.players.no_operators.body": {
+    "defaultMessage": "Nobody has operator rights in the game.",
+    "description": "Mobile app: Players: body of the empty operators list"
+  },
+  "mobile.players.whitelist_count": {
+    "defaultMessage": "{n, plural, one {# player may join} other {# players may join}}",
+    "description": "Mobile app: Players: count above the whitelist"
+  },
+  "mobile.players.whitelisted": {
+    "defaultMessage": "Whitelisted",
+    "description": "Mobile app: Players: second line of a whitelist row"
+  },
+  "mobile.players.whitelist_remove_label": {
+    "defaultMessage": "Remove {name} from the whitelist",
+    "description": "Mobile app: Players: screen reader label of the Remove button of a whitelist row"
+  },
+  "mobile.players.whitelist_add_placeholder": {
+    "defaultMessage": "Add player to whitelist…",
+    "description": "Mobile app: Players: placeholder of the field above the whitelist"
+  },
+  "mobile.players.whitelist_empty.title": {
+    "defaultMessage": "The whitelist is empty",
+    "description": "Mobile app: Players: empty whitelist"
+  },
+  "mobile.players.whitelist_empty.body": {
+    "defaultMessage": "Add the players who may join this server.",
+    "description": "Mobile app: Players: body of the empty whitelist"
+  },
+  "mobile.players.confirm_unwhitelist.title": {
+    "defaultMessage": "Remove {name} from the whitelist?",
+    "description": "Mobile app: Players: confirm sheet title"
+  },
+  "mobile.players.confirm_unwhitelist.body": {
+    "defaultMessage": "{name} cannot join {server} until someone adds them again.",
+    "description": "Mobile app: Players: confirm sheet body"
+  },
+  "mobile.players.toast_whitelisted": {
+    "defaultMessage": "{name} was added",
+    "description": "Mobile app: Players: toast after a player was added to the whitelist"
+  },
+  "mobile.players.toast_unwhitelisted": {
+    "defaultMessage": "{name} was removed from the whitelist",
+    "description": "Mobile app: Players: toast after a player was removed from the whitelist"
+  },
+  "mobile.players.not_supported.title": {
+    "defaultMessage": "Not supported for this game",
+    "description": "Mobile app: Players: a game without player lists or moderation"
+  },
+  "mobile.players.not_supported.body": {
+    "defaultMessage": "Player lists and moderation aren't available for this game.",
+    "description": "Mobile app: Players: body of the not-supported state"
+  },
+  "mobile.dashboard.item.themes": {
+    "defaultMessage": "Themes, theme sources and custom style sheets",
+    "description": "Mobile app: Done in the dashboard: themes stay in the dashboard"
+  },
+  "mobile.dashboard.item.share_page": {
+    "defaultMessage": "The page a share link opens for people without the app",
+    "description": "Mobile app: Done in the dashboard: the public share page"
+  },
+  "mobile.dashboard.item.module_form": {
+    "defaultMessage": "Building a module from a form (upload works in the app)",
+    "description": "Mobile app: Done in the dashboard: the module builder"
   }
 }

@@ -71,6 +71,49 @@ enum GpIcons {
   fileText,
   logOut,
   download,
+  home,
+  menu,
+  folder,
+  folderPlus,
+  file,
+  filePlus,
+  upload,
+  package,
+  puzzle,
+  calendar,
+  clock,
+  globe,
+  key,
+  user,
+  terminal,
+  link,
+  share,
+  pencil,
+  power,
+  history,
+  restore,
+  database,
+  hardDrive,
+  activity,
+  list,
+  sliders,
+  zap,
+  network,
+  mail,
+  bell,
+  transfer,
+  eraser,
+  cloud,
+  tag,
+  mapPin,
+  braces,
+  gauge,
+  arrowUp,
+  filter,
+  squareTerminal,
+  externalLink,
+  stop,
+  userPlus,
 }
 
 const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
@@ -232,6 +275,201 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
     _PathShape('M12 15V3'),
     _PathShape('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'),
     _PathShape('m7 10 5 5 5-5'),
+  ],
+  GpIcons.home: [
+    _PathShape('M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'),
+    _PathShape(
+      'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    ),
+  ],
+  GpIcons.menu: [_PathShape('M4 12h16M4 6h16M4 18h16')],
+  GpIcons.folder: [
+    _PathShape(
+      'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+    ),
+  ],
+  GpIcons.folderPlus: [
+    _PathShape('M12 10v6M9 13h6'),
+    _PathShape(
+      'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+    ),
+  ],
+  GpIcons.file: [
+    _PathShape('M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'),
+    _PathShape('M14 2v4a2 2 0 0 0 2 2h4'),
+  ],
+  GpIcons.filePlus: [
+    _PathShape('M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'),
+    _PathShape('M14 2v4a2 2 0 0 0 2 2h4'),
+    _PathShape('M9 15h6M12 18v-6'),
+  ],
+  GpIcons.upload: [
+    _PathShape('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'),
+    _PathShape('m17 8-5-5-5 5'),
+    _PathShape('M12 3v12'),
+  ],
+  GpIcons.package: [
+    _PathShape(
+      'M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z',
+    ),
+    _PathShape('M12 22V12'),
+    _PathShape('m3.3 7 8.7 5 8.7-5'),
+    _PathShape('m7.5 4.27 9 5.15'),
+  ],
+  GpIcons.puzzle: [
+    _PathShape(
+      'M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z',
+    ),
+  ],
+  GpIcons.calendar: [
+    _Rect(3, 4, 18, 18, 2),
+    _PathShape('M16 2v4M8 2v4M3 10h18'),
+  ],
+  GpIcons.clock: [_Circle(12, 12, 10), _PathShape('M12 6v6l4 2')],
+  GpIcons.globe: [
+    _Circle(12, 12, 10),
+    _PathShape('M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'),
+    _PathShape('M2 12h20'),
+  ],
+  GpIcons.key: [
+    _PathShape(
+      'm15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4',
+    ),
+    _PathShape('m21 2-9.6 9.6'),
+    _Circle(7.5, 15.5, 5.5),
+  ],
+  GpIcons.user: [
+    _PathShape('M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'),
+    _Circle(12, 7, 4),
+  ],
+  GpIcons.terminal: [_PathShape('m4 17 6-6-6-6'), _PathShape('M12 19h8')],
+  GpIcons.link: [
+    _PathShape('M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'),
+    _PathShape('M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'),
+  ],
+  GpIcons.share: [
+    _Circle(18, 5, 3),
+    _Circle(6, 12, 3),
+    _Circle(18, 19, 3),
+    _PathShape('M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98'),
+  ],
+  GpIcons.pencil: [
+    _PathShape(
+      'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z',
+    ),
+    _PathShape('m15 5 4 4'),
+  ],
+  GpIcons.power: [
+    _PathShape('M12 2v10'),
+    _PathShape('M18.4 6.6a9 9 0 1 1-12.77.04'),
+  ],
+  GpIcons.history: [
+    _PathShape('M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'),
+    _PathShape('M3 3v5h5'),
+    _PathShape('M12 7v5l4 2'),
+  ],
+  GpIcons.restore: [
+    _PathShape('M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'),
+    _PathShape('M3 3v5h5'),
+  ],
+  GpIcons.database: [
+    _PathShape('M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0'),
+    _PathShape('M3 5v14a9 3 0 0 0 18 0V5'),
+    _PathShape('M3 12a9 3 0 0 0 18 0'),
+  ],
+  GpIcons.hardDrive: [
+    _PathShape('M22 12H2'),
+    _PathShape(
+      'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z',
+    ),
+    _PathShape('M6 16h.01M10 16h.01'),
+  ],
+  GpIcons.activity: [
+    _PathShape(
+      'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2',
+    ),
+  ],
+  GpIcons.list: [
+    _PathShape('M3 12h.01M3 18h.01M3 6h.01M8 12h13M8 18h13M8 6h13'),
+  ],
+  GpIcons.sliders: [
+    _PathShape(
+      'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+    ),
+  ],
+  GpIcons.zap: [
+    _PathShape(
+      'M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z',
+    ),
+  ],
+  GpIcons.network: [
+    _Rect(16, 16, 6, 6, 1),
+    _Rect(2, 16, 6, 6, 1),
+    _Rect(9, 2, 6, 6, 1),
+    _PathShape('M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8'),
+  ],
+  GpIcons.mail: [
+    _Rect(2, 4, 20, 16, 2),
+    _PathShape('m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'),
+  ],
+  GpIcons.bell: [
+    _PathShape('M10.268 21a2 2 0 0 0 3.464 0'),
+    _PathShape(
+      'M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326',
+    ),
+  ],
+  GpIcons.transfer: [_PathShape('M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4')],
+  GpIcons.eraser: [
+    _PathShape(
+      'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21',
+    ),
+    _PathShape('M22 21H7'),
+    _PathShape('m5 11 9 9'),
+  ],
+  GpIcons.cloud: [
+    _PathShape('M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'),
+  ],
+  GpIcons.tag: [
+    _PathShape(
+      'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z',
+    ),
+    _Circle(7.5, 7.5, .5),
+  ],
+  GpIcons.mapPin: [
+    _PathShape(
+      'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0',
+    ),
+    _Circle(12, 10, 3),
+  ],
+  GpIcons.braces: [
+    _PathShape(
+      'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
+    ),
+  ],
+  GpIcons.gauge: [
+    _PathShape('m12 14 4-4'),
+    _PathShape('M3.34 19a10 10 0 1 1 17.32 0'),
+  ],
+  GpIcons.arrowUp: [_PathShape('m5 12 7-7 7 7'), _PathShape('M12 19V5')],
+  GpIcons.filter: [
+    _PathShape(
+      'M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z',
+    ),
+  ],
+  GpIcons.squareTerminal: [
+    _Rect(3, 3, 18, 18, 2),
+    _PathShape('m7 11 2-2-2-2M11 13h4'),
+  ],
+  GpIcons.externalLink: [
+    _PathShape(
+      'M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
+    ),
+  ],
+  GpIcons.stop: [_Rect(5, 5, 14, 14, 2)],
+  GpIcons.userPlus: [
+    _PathShape('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'),
+    _Circle(9, 7, 4),
+    _PathShape('M19 8v6M22 11h-6'),
   ],
 };
 

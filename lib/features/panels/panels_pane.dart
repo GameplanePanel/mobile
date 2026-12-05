@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
+import '../../ui/page.dart';
 import '../../ui/theme/theme.dart';
 import 'add_panel_screen.dart';
 import 'panels_controller.dart';
@@ -13,10 +14,13 @@ import 'panels_scope.dart';
 /// "Panels" tab (`Screen / Panels` in `mobile.fig`): the panels on this
 /// phone; switch, add and remove.
 class PanelsPane extends StatefulWidget {
-  const PanelsPane({this.closable = false, super.key});
+  const PanelsPane({this.closable = false, this.pushed = false, super.key});
 
   /// Shown as a pushed screen (from Sign in): a close button leads back.
   final bool closable;
+
+  /// Opened from More: a back button leads back.
+  final bool pushed;
 
   @override
   State<PanelsPane> createState() => _PanelsPaneState();
@@ -63,6 +67,13 @@ class _PanelsPaneState extends State<PanelsPane> {
             ? GpBarAction(
                 icon: GpIcons.close,
                 label: context.t('mobile.common.close'),
+                onPressed: () =>
+                    unawaited(Navigator.of(context).maybePop<void>()),
+              )
+            : widget.pushed && !PaneEmbed.of(context)
+            ? GpBarAction(
+                icon: GpIcons.back,
+                label: context.t('mobile.common.back'),
                 onPressed: () =>
                     unawaited(Navigator.of(context).maybePop<void>()),
               )

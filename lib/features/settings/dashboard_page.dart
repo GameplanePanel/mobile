@@ -51,11 +51,9 @@ class _DashboardPageState extends State<DashboardPage> {
         GpGroup(
           children: [
             for (final (icon, id) in const [
-              (GpIcons.server, 'mobile.dashboard.item.servers'),
-              (GpIcons.fileText, 'mobile.dashboard.item.files'),
-              (GpIcons.archive, 'mobile.dashboard.item.backups'),
-              (GpIcons.users, 'mobile.dashboard.item.users'),
-              (GpIcons.layers, 'mobile.dashboard.item.admin'),
+              (GpIcons.palette, 'mobile.dashboard.item.themes'),
+              (GpIcons.link, 'mobile.dashboard.item.share_page'),
+              (GpIcons.package, 'mobile.dashboard.item.module_form'),
             ])
               GpRow(icon: icon, title: context.t(id)),
           ],
