@@ -141,6 +141,7 @@ class _HomeShellState extends State<HomeShell> {
                               offline: _servers.offline,
                               fetchedAt: _servers.fetchedAt,
                               embedded: true,
+                              active: _tab == 0,
                             ),
                     ),
                   ],

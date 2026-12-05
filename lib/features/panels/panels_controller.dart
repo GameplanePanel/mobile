@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/client.dart';
+import '../../core/api/errors.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../core/storage/panel_store.dart';
 import '../../core/storage/token_store.dart';
@@ -153,16 +154,26 @@ class PanelsController extends ChangeNotifier {
     final entry = _panels.where((p) => p.id == panelId).firstOrNull;
     if (entry == null) return;
     final client = clientFor(entry.connection);
+    Object? wipeError;
+    StackTrace? wipeTrace;
     try {
       await client.signOut();
-    } on Object {
+    } on PanelException {
       // The panel ends the session at its 12 hour expiry.
+    } on Object catch (e, st) {
+      // The stored session could not be wiped: the caller is told.
+      wipeError = e;
+      wipeTrace = st;
     } finally {
       client.close();
     }
     _sessionEnded.remove(panelId);
     await _reload();
     _notify();
+    final failure = wipeError;
+    if (failure != null) {
+      Error.throwWithStackTrace(failure, wipeTrace ?? StackTrace.current);
+    }
   }
 
   /// Keeps the last known server list of [panelId] for offline display.

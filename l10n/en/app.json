@@ -479,6 +479,14 @@
     "defaultMessage": "This phone forgets your sign-in for this panel. The panel stays in your list, and your widgets for it show \"Sign in\".",
     "description": "Mobile app: Settings: body of the sign-out confirmation"
   },
+  "mobile.settings.sign_out_failed.title": {
+    "defaultMessage": "Could not sign out",
+    "description": "Mobile app: Settings: title of the banner when the session could not be removed from the phone"
+  },
+  "mobile.settings.sign_out_failed.body": {
+    "defaultMessage": "The session is still stored on this phone. Try again.",
+    "description": "Mobile app: Settings: body of the banner when the session could not be removed from the phone"
+  },
   "mobile.shell.no_server.title": {
     "defaultMessage": "Pick a server",
     "description": "Mobile app: wide screen: title of the empty right pane before a server is opened"

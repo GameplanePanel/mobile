@@ -389,7 +389,7 @@ class PanelClient {
   /// the dashboard's default.
   Future<ConsoleMode> consoleMode(ServerTarget target) async {
     try {
-      return _parse(
+      return _parse<ConsoleMode>(
         await _json(
           'GET',
           '${_serverPath(target)}/template',
@@ -456,15 +456,15 @@ class PanelClient {
     String channel, {
     Map<String, String> query = const <String, String>{},
   }) async {
-    final session = await readSession?.call();
-    if (session == null || session.sessionToken.isEmpty) {
-      throw const SignedOut();
-    }
-    final uri = _uri('/ws${_serverPath(target)}/$channel', <String, String>{
-      ...target.query,
-      ...query,
-    }).replace(scheme: 'wss');
     try {
+      final session = await readSession?.call();
+      if (session == null || session.sessionToken.isEmpty) {
+        throw const SignedOut();
+      }
+      final uri = _uri('/ws${_serverPath(target)}/$channel', <String, String>{
+        ...target.query,
+        ...query,
+      }).replace(scheme: 'wss');
       return await _openSocket(uri, <String, String>{
         'Cookie': 'gameplane_session=${session.sessionToken}',
         ..._serverHeaders(target),
@@ -486,6 +486,10 @@ class PanelClient {
       rethrow;
     } on Exception catch (e) {
       throw _mapTransportError(e);
+    } on Error {
+      // A broken handshake (for example a StateError from a duplicated
+      // header) is a panel that does not answer properly.
+      throw const PanelNotAnswering(status: 502);
     }
   }
 
@@ -499,16 +503,21 @@ class PanelClient {
     );
   }
 
-  /// `POST /servers/{name}/players/unban`.
+  /// `POST /servers/{name}/players/unban`. [target] is the opaque moderation
+  /// target of the banned entry, `targets['players.unban']`; when set it is
+  /// sent instead of [playerName].
   Future<void> unbanPlayer(
     ServerTarget server, {
     required String playerName,
+    String? target,
   }) async {
     await _json(
       'POST',
       '${_serverPath(server)}/players/unban',
       query: server.query,
-      body: <String, Object?>{'name': playerName},
+      body: <String, Object?>{
+        if (target != null) 'target': target else 'name': playerName,
+      },
       extraHeaders: _serverHeaders(server),
     );
   }

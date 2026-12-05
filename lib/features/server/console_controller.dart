@@ -19,6 +19,7 @@ enum CommandProblem {
 }
 
 final RegExp _controlCharacters = RegExp(r'[\x00-\x08\x0A-\x1F\x7F]');
+final RegExp _unfinishedEscape = RegExp(r'\x1B(?:\[[0-9;?]*[ -/]*)?$');
 final RegExp _ansiSequences = RegExp(
   r'\x1B\[[0-9;?]*[ -/]*[@-~]|\x1B[@-Z\\-_]',
 );
@@ -48,6 +49,14 @@ class ConsoleController extends ChangeNotifier {
   CommandProblem? _problem;
   String _partial = '';
 
+  /// One decoder per connection, so a character split between two frames
+  /// is not lost; [_decoded] collects what it produces.
+  ByteConversionSink? _decoder;
+  final StringBuffer _decoded = StringBuffer();
+
+  /// The start of an escape sequence that ended a frame.
+  String _escapeCarry = '';
+
   List<GpLogLine> get lines => _lines;
   LiveStatus get status => _status;
 
@@ -71,6 +80,13 @@ class ConsoleController extends ChangeNotifier {
   void setActive(bool active) {
     if (_active == active) return;
     _active = active;
+    if (!active && _status == LiveStatus.accessChanged) {
+      // The notice was shown; the next visit reads the access again.
+      _stream?.dispose();
+      _stream = null;
+      _status = LiveStatus.idle;
+      _notify();
+    }
     unawaited(_sync());
   }
 
@@ -98,14 +114,20 @@ class ConsoleController extends ChangeNotifier {
       try {
         _mode = await _client.consoleMode(_server.target);
       } on SignedOut {
+        await _server.signOut();
         return;
-      } on PanelException {
+      } on ApiError {
+        // The user may not read the template: RCON, as the dashboard does.
         _mode = ConsoleMode.rcon;
+      } on PanelException {
+        // Cannot reach the panel and the like: the mode stays unknown and
+        // is read again on the next change of the server.
       } finally {
         _loadingMode = false;
       }
       if (_disposed) return;
       _notify();
+      if (_mode == null) return;
       unawaited(_sync());
       return;
     }
@@ -128,8 +150,36 @@ class ConsoleController extends ChangeNotifier {
 
   void _setStatus(LiveStatus status) {
     if (_disposed || status == _status) return;
+    if (status == LiveStatus.connecting ||
+        status == LiveStatus.reconnecting ||
+        status == LiveStatus.idle) {
+      _resetDecoder();
+    }
     _status = status;
     _notify();
+  }
+
+  void _resetDecoder() {
+    _decoder?.close();
+    _decoder = null;
+    _decoded.clear();
+    _escapeCarry = '';
+  }
+
+  String _decodeChunk(List<int> bytes) {
+    final decoder = _decoder ??= const Utf8Decoder(allowMalformed: true)
+        .startChunkedConversion(_TextSink(_decoded.write));
+    decoder.add(bytes);
+    final text = '$_escapeCarry$_decoded';
+    _decoded.clear();
+    // An escape sequence cut by the frame border waits for the next frame.
+    final cut = _unfinishedEscape.firstMatch(text);
+    if (cut == null) {
+      _escapeCarry = '';
+      return text.replaceAll(_ansiSequences, '');
+    }
+    _escapeCarry = text.substring(cut.start);
+    return text.substring(0, cut.start).replaceAll(_ansiSequences, '');
   }
 
   void _frame(String frame) {
@@ -148,8 +198,7 @@ class ConsoleController extends ChangeNotifier {
         _addText(body, partial: false, error: false);
       case 'stdout':
         try {
-          final text = utf8.decode(base64Decode(body), allowMalformed: true);
-          _addText(text.replaceAll(_ansiSequences, ''), partial: true);
+          _addText(_decodeChunk(base64Decode(body)), partial: true);
         } on FormatException {
           return;
         }
@@ -161,7 +210,8 @@ class ConsoleController extends ChangeNotifier {
   void _addText(String text, {required bool partial, bool error = false}) {
     final normalized = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
     final pieces = (partial ? '$_partial$normalized' : normalized).split('\n');
-    _partial = partial ? pieces.removeLast() : '';
+    // A frame of whole lines (an error) leaves a pending terminal line alone.
+    if (partial) _partial = pieces.removeLast();
     if (!partial && pieces.isNotEmpty && pieces.last.isEmpty) {
       pieces.removeLast();
     }
@@ -217,6 +267,20 @@ class ConsoleController extends ChangeNotifier {
     _disposed = true;
     _server.removeListener(_sync);
     _stream?.dispose();
+    _resetDecoder();
     super.dispose();
   }
+}
+
+/// Collects the text a chunked decoder produces.
+class _TextSink implements Sink<String> {
+  _TextSink(this._onText);
+
+  final void Function(String text) _onText;
+
+  @override
+  void add(String data) => _onText(data);
+
+  @override
+  void close() {}
 }

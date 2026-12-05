@@ -56,15 +56,31 @@ class ServerEvent {
 
 /// One entry of `GET /servers/{name}/players/banned`.
 class BannedPlayer {
-  const BannedPlayer({required this.name, this.reason, this.source});
+  const BannedPlayer({
+    required this.name,
+    this.reason,
+    this.source,
+    this.targets = const <String, String>{},
+  });
 
   factory BannedPlayer.fromJson(JsonObject json) => BannedPlayer(
-    name: json.string('name'),
+    name:
+        json.optString('displayName') ??
+        json.optString('name') ??
+        json.optString('steamId') ??
+        json.optString('uuid') ??
+        '',
     reason: json.optString('reason'),
     source: json.optString('source'),
+    targets: json.stringMap('targets'),
   );
 
+  /// The name to show: the display name, else the name or an id.
   final String name;
+
+  /// Opaque moderation targets by action id (`players.unban`); empty when
+  /// the panel sent none.
+  final Map<String, String> targets;
   final String? reason;
   final String? source;
 }

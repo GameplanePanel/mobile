@@ -236,7 +236,10 @@ class PlayersTab extends StatelessWidget {
                       _moderate(
                         context,
                         ModerationAction.unban,
-                        OnlinePlayer(name: b.name),
+                        OnlinePlayer(
+                          name: b.name,
+                          entry: PlayerEntry(name: b.name, targets: b.targets),
+                        ),
                       ),
                     )
                   : null,

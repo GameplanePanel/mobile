@@ -55,6 +55,7 @@ class PlayersController extends ChangeNotifier {
   Object? _error;
   bool _loaded = false;
   bool _fetching = false;
+  bool _refreshAgain = false;
   bool _active = false;
   bool _disposed = false;
   bool _showBanned = false;
@@ -138,11 +139,19 @@ class PlayersController extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (_fetching || _disposed || !serverRunning) {
-      if (!serverRunning) _notify();
+    if (_disposed) return;
+    if (_fetching) {
+      // Honoured when the read in flight ends, so a refresh asked for after
+      // a moderation call is not lost.
+      _refreshAgain = true;
+      return;
+    }
+    if (!serverRunning) {
+      _notify();
       return;
     }
     _fetching = true;
+    _refreshAgain = false;
     try {
       if (canRoster || canCount) {
         _list = await _client.players(_server.target);
@@ -165,6 +174,10 @@ class PlayersController extends ChangeNotifier {
       _loaded = true;
       _fetching = false;
       _notify();
+      if (_refreshAgain && !_disposed) {
+        _refreshAgain = false;
+        unawaited(refresh());
+      }
     }
   }
 
@@ -192,7 +205,11 @@ class PlayersController extends ChangeNotifier {
             target: entry?.targets[ServerActions.playersBan],
           );
         case ModerationAction.unban:
-          await _client.unbanPlayer(target, playerName: player.name);
+          await _client.unbanPlayer(
+            target,
+            playerName: player.name,
+            target: entry?.targets[ServerActions.playersUnban],
+          );
       }
       unawaited(refresh());
       return ModerationOutcome(action: action, player: player.name);

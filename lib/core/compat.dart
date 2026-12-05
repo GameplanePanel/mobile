@@ -63,12 +63,12 @@ enum Compatibility { compatible, updateApp, updatePanel }
 /// of `GET /admin/installation`.
 ///
 /// [minPanel] is the first release with the spec 039 access routes the app
-/// needs (`/servers/{name}/access`). [belowPanel] is the first release the
-/// app has not been checked against; the panel is pre-1.0, so a 1.0 release
-/// stands for a possible breaking change and asks for an app update.
+/// needs (`/servers/{name}/access`). A newer panel is never refused: the
+/// panel API only changes additively (spec 047 FR-027), so the app keeps
+/// working; [Compatibility.updateApp] waits for a compatibility level the
+/// panel can report.
 abstract final class PanelCompat {
   static const PanelVersion minPanel = PanelVersion(0, 7, 0, 'beta.1');
-  static const PanelVersion belowPanel = PanelVersion(1, 0, 0);
 
   /// [version] is the text the panel reported. A development build or text
   /// that is not a release number gives [Compatibility.compatible]: the app
@@ -77,7 +77,6 @@ abstract final class PanelCompat {
     final v = PanelVersion.tryParse(version);
     if (v == null) return Compatibility.compatible;
     if (v.compareTo(minPanel) < 0) return Compatibility.updatePanel;
-    if (v.compareTo(belowPanel) >= 0) return Compatibility.updateApp;
     return Compatibility.compatible;
   }
 }

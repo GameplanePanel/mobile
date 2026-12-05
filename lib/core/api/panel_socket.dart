@@ -74,8 +74,17 @@ Future<PanelSocket> openWebSocket(
       ..set('Sec-WebSocket-Key', key)
       ..set('Sec-WebSocket-Version', '13');
     final response = await request.close().timeout(timeout);
-    final upgrade = response.headers.value(HttpHeaders.upgradeHeader) ?? '';
-    final accept = response.headers.value('sec-websocket-accept');
+    // `value` throws a StateError for a header sent twice: a broken
+    // handshake, refused like any other.
+    String upgrade;
+    String? accept;
+    try {
+      upgrade = response.headers.value(HttpHeaders.upgradeHeader) ?? '';
+      accept = response.headers.value('sec-websocket-accept');
+    } on Error {
+      upgrade = '';
+      accept = null;
+    }
     if (response.statusCode != HttpStatus.switchingProtocols ||
         upgrade.toLowerCase() != 'websocket' ||
         accept != _acceptFor(key)) {
@@ -96,10 +105,14 @@ Future<PanelSocket> openWebSocket(
         body: body,
       );
     }
-    final socket = await response.detachSocket();
-    final ws = WebSocket.fromUpgradedSocket(socket, serverSide: false)
-      ..pingInterval = const Duration(seconds: 30);
-    return _IoPanelSocket(ws, client);
+    // The upgraded socket is owned, and closed, by the returned object.
+    return _IoPanelSocket(
+      WebSocket.fromUpgradedSocket(
+        await response.detachSocket(),
+        serverSide: false,
+      )..pingInterval = const Duration(seconds: 30),
+      client,
+    );
   } on Object {
     client.close(force: true);
     rethrow;

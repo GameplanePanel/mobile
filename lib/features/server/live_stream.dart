@@ -51,6 +51,7 @@ class LiveStream {
 
   PanelSocket? _socket;
   Timer? _timer;
+  Timer? _reconnectedTimer;
   int _generation = 0;
   bool _running = false;
   bool _disposed = false;
@@ -78,6 +79,8 @@ class LiveStream {
     _generation++;
     _timer?.cancel();
     _timer = null;
+    _reconnectedTimer?.cancel();
+    _reconnectedTimer = null;
     final socket = _socket;
     _socket = null;
     if (socket != null) unawaited(socket.close());
@@ -142,14 +145,19 @@ class LiveStream {
         );
         await done.future;
         await subscription.cancel();
-        _socket = null;
+        _reconnectedTimer?.cancel();
+        _reconnectedTimer = null;
+        if (identical(_socket, socket)) _socket = null;
         unawaited(socket.close());
       } on SignedOut {
         _running = false;
         await onSignedOut?.call();
         return;
-      } on PanelException {
-        // Cannot reach the panel and the like: retry below.
+      } on Object {
+        // Cannot reach the panel, a broken handshake and the like: a drop,
+        // retry below.
+        _reconnectedTimer?.cancel();
+        _reconnectedTimer = null;
       }
       if (!_current(generation)) return;
       if (connectedAt != null &&
@@ -169,14 +177,23 @@ class LiveStream {
   }
 
   /// Returns false (after reporting access changed) when the user may no
-  /// longer use the stream.
+  /// longer use the stream. The revocation is reported even when the stream
+  /// was stopped meanwhile (the owner stops it as soon as the access is
+  /// read), so the view can say why it closed.
   Future<bool> _closeIfRevoked(int generation) async {
-    final allowed = await stillAllowed();
-    if (!_current(generation)) return false;
-    if (allowed) return true;
-    _running = false;
-    _emit(LiveStatus.accessChanged);
-    return false;
+    bool allowed;
+    try {
+      allowed = await stillAllowed();
+    } on Object {
+      allowed = true; // unknown: try again later
+    }
+    if (_disposed) return false;
+    if (!allowed) {
+      if (generation == _generation) _running = false;
+      _emit(LiveStatus.accessChanged);
+      return false;
+    }
+    return _current(generation);
   }
 
   void _announceConnected(bool reconnect) {
@@ -185,8 +202,8 @@ class LiveStream {
       return;
     }
     _emit(LiveStatus.reconnected);
-    _timer?.cancel();
-    _timer = Timer(_reconnectedShown, () {
+    _reconnectedTimer?.cancel();
+    _reconnectedTimer = Timer(_reconnectedShown, () {
       if (!_disposed && _socket != null) _emit(LiveStatus.live);
     });
   }
