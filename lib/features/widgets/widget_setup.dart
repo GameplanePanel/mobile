@@ -375,17 +375,20 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
     if (!_panels.any((p) => p.signedIn)) {
       return GpScreen(
         topBar: topBar,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: GpEmptyState(
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(24, 116, 24, 24),
+          children: [
+            GpEmptyState(
               icon: GpIcons.lock,
               title: context.t('mobile.widget.setup.signed_out.title'),
               body: context.t('mobile.widget.setup.signed_out.body'),
-              actionLabel: context.t('mobile.widget.setup.signed_out.open'),
-              onAction: () => unawaited(_openApp()),
             ),
-          ),
+            const SizedBox(height: 12),
+            GpButton(
+              label: context.t('mobile.widget.setup.signed_out.open'),
+              onPressed: () => unawaited(_openApp()),
+            ),
+          ],
         ),
       );
     }
@@ -416,7 +419,7 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
           GpSectionLabel(context.t('mobile.widget.setup.show')),
           GpGroup(
             children: [

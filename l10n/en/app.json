@@ -865,7 +865,7 @@
   },
   "mobile.logs.history_note": {
     "defaultMessage": "Pull down for newer lines",
-    "description": "Mobile app: Logs: note when the user may read history but not the live stream"
+    "description": "Mobile app: Logs: note in the status strip when the user may read history but not the live stream; pulling the list down reads the newest lines"
   },
   "mobile.logs.history_note_stopped": {
     "defaultMessage": "Server is not running",
@@ -893,7 +893,7 @@
   },
   "mobile.logs.no_matches.body": {
     "defaultMessage": "Nothing in the last {n} lines matches \"{query}\".",
-    "description": "Mobile app: Logs: body when the search finds nothing"
+    "description": "Mobile app: Logs: body when the search finds nothing; {n} is how many lines are shown, {query} the search text"
   },
   "mobile.players.online": {
     "defaultMessage": "Online",
@@ -1340,7 +1340,7 @@
     "description": "Mobile app: Update needed: title when the panel is too old for the app"
   },
   "mobile.update.panel.body": {
-    "defaultMessage": "This app is newer than this panel can work with. Ask the panel admin to update Gameplane.",
+    "defaultMessage": "This app is newer than this panel can work with. Ask the panel admin to update Gameplane. Nothing from the panel is shown until then.",
     "description": "Mobile app: Update needed: body when the panel is too old"
   },
   "mobile.update.panel_row": {
@@ -1480,7 +1480,7 @@
     "description": "Mobile app: widget setup: title when no panel is signed in"
   },
   "mobile.widget.setup.signed_out.body": {
-    "defaultMessage": "Sign in to a panel in Gameplane, then add the widget.",
+    "defaultMessage": "A widget needs a panel you are signed in to.",
     "description": "Mobile app: widget setup: body when no panel is signed in"
   },
   "mobile.widget.setup.signed_out.open": {

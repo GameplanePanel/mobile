@@ -67,7 +67,15 @@ class PlayersTab extends StatelessWidget {
         final text = reasonField?.text.trim() ?? '';
         why = text.isEmpty ? null : text;
       } finally {
-        reasonField?.dispose();
+        // The sheet still draws the field while it slides away.
+        if (reasonField != null) {
+          unawaited(
+            Future<void>.delayed(
+              const Duration(milliseconds: 500),
+              reasonField.dispose,
+            ),
+          );
+        }
       }
     }
     final outcome = await controller.moderate(action, player, reason: why);
