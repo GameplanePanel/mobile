@@ -93,7 +93,7 @@ class _PanelsPaneState extends State<PanelsPane> {
             context.t('mobile.panels.note'),
             style: GpText.small.copyWith(color: c.muted),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
           GpButton(
             label: context.t('mobile.panels.add'),
             kind: GpButtonKind.secondary,
