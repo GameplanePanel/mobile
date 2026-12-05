@@ -13,4 +13,5 @@ export 'players.dart';
 export 'server_access.dart';
 export 'server_actions.dart';
 export 'server_capabilities.dart';
+export 'server_extras.dart';
 export 'server_target.dart';

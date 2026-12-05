@@ -116,6 +116,103 @@ class GpColors {
     scrim: Color(0x662A0F1E),
   );
 
+  /// These colours with another accent: the accent token and the tokens
+  /// derived from it (text on it, the soft tints). The rest is unchanged.
+  /// The soft tints are the accent mixed into the background.
+  GpColors withAccent(Color chosen) {
+    final dark = brightness == Brightness.dark;
+    // A custom accent too close to the background (a light accent in light
+    // mode, a dark one in dark mode) is moved away from it until it reads at
+    // 3:1, the least for a control.
+    final accent = _readable(chosen, background, towards: dark ? _white : _ink);
+    // Text on the accent: whichever of white and dark text reads better.
+    final onAccent =
+        contrastRatio(_white, accent) >= contrastRatio(_ink, accent)
+        ? _white
+        : _ink;
+    final soft = Color.lerp(background, accent, dark ? 0.18 : 0.14)!;
+    final softText = Color.lerp(
+      accent,
+      dark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+      dark ? 0.35 : 0.25,
+    )!;
+    return GpColors(
+      brightness: brightness,
+      background: background,
+      foreground: foreground,
+      surface: surface,
+      surfaceSecondary: surfaceSecondary,
+      overlay: overlay,
+      accent: accent,
+      accentForeground: onAccent,
+      accentSoft: dark ? soft : accentSoft,
+      accentSoftForeground: softText,
+      // The neutral fill (the switch track, secondary buttons) follows the
+      // accent in light mode; dark mode keeps its neutral grey.
+      defaultFill: dark ? defaultFill : Color.lerp(background, accent, 0.2)!,
+      defaultForeground: defaultForeground,
+      defaultSoft: soft,
+      defaultSoftForeground: softText,
+      success: success,
+      successSoft: successSoft,
+      successSoftForeground: successSoftForeground,
+      warning: warning,
+      warningSoft: warningSoft,
+      warningSoftForeground: warningSoftForeground,
+      danger: danger,
+      dangerSoft: dangerSoft,
+      dangerSoftForeground: dangerSoftForeground,
+      sleep: sleep,
+      sleepSoft: sleepSoft,
+      muted: muted,
+      border: border,
+      separator: separator,
+      fieldBackground: fieldBackground,
+      fieldBorder: fieldBorder,
+      fieldPlaceholder: fieldPlaceholder,
+      fieldForeground: fieldForeground,
+      scrim: scrim,
+    );
+  }
+
+  static const Color _white = Color(0xFFFFFFFF);
+  static const Color _ink = Color(0xFF1A0A12);
+
+  /// WCAG 2 contrast ratio of two colours, 1 to 21.
+  static double contrastRatio(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    final hi = la > lb ? la : lb;
+    final lo = la > lb ? lb : la;
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  /// [colour] moved towards [towards] until it has a contrast of 3 against
+  /// [against] (unchanged when it already has).
+  static Color _readable(
+    Color colour,
+    Color against, {
+    required Color towards,
+  }) {
+    var result = colour;
+    for (var step = 1; step <= 20; step++) {
+      if (contrastRatio(result, against) >= 3) return result;
+      result = Color.lerp(colour, towards, step * 0.05)!;
+    }
+    return result;
+  }
+
+  /// Two sets are equal when they have the same mode and accent: the other
+  /// tokens follow from those two.
+  @override
+  bool operator ==(Object other) =>
+      other is GpColors &&
+      other.brightness == brightness &&
+      other.accent == accent;
+
+  @override
+  int get hashCode => Object.hash(brightness, accent);
+
   final Brightness brightness;
   final Color background;
   final Color foreground;

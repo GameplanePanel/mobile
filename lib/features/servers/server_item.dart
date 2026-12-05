@@ -84,6 +84,26 @@ class ServerItem {
   /// The full object when it came from the panel in this run.
   final GameServer? server;
 
+  /// CPU use of the container from 0 to 1; null when unknown (no limit, a
+  /// stale heartbeat or a last known list).
+  double? get cpuFraction {
+    final a = server?.agent;
+    if (a == null || a.stale || state == ServerState.unknown) return null;
+    return _fraction(a.cpuMillicores, a.cpuLimitMillicores);
+  }
+
+  /// Memory use from 0 to 1; null when unknown.
+  double? get memoryFraction {
+    final a = server?.agent;
+    if (a == null || a.stale || state == ServerState.unknown) return null;
+    return _fraction(a.memoryBytes, a.memoryLimitBytes);
+  }
+
+  static double? _fraction(int? used, int? limit) =>
+      used == null || limit == null || limit <= 0
+      ? null
+      : (used / limit).clamp(0.0, 1.0);
+
   String get name => target.name;
   String get cluster => target.cluster;
   String get initials => initialsOf(game, name);

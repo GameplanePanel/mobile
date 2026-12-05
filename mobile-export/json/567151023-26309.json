@@ -3,7 +3,7 @@
   "name": "Screen / Widget setup — App lock notice / Light",
   "type": "FRAME",
   "x": 1410,
-  "y": 28745,
+  "y": 65177,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],

@@ -6,6 +6,7 @@ import '../../core/storage/panel_connection.dart';
 import '../../ui/components/state_chip.dart';
 import '../panels/panels_controller.dart';
 import 'server_item.dart';
+import 'servers_filters.dart';
 
 /// The server list of one panel (`GET /fleet/servers`), across clusters.
 /// Starts from the last known list and keeps it when the panel cannot be
@@ -36,6 +37,7 @@ class ServersController extends ChangeNotifier {
   List<String> _unreachableClusters = const [];
   bool _partial = false;
   String _query = '';
+  ServerFilters _filters = const ServerFilters();
   bool _disposed = false;
 
   /// True until the first answer (or failure) after opening.
@@ -55,18 +57,30 @@ class ServersController extends ChangeNotifier {
   bool get partial => _partial;
   List<ServerItem> get items => _items;
   String get query => _query;
+  ServerFilters get filters => _filters;
 
-  /// [items] filtered by the search text on name and game.
-  List<ServerItem> get visible {
+  /// [items] narrowed by the filters and the search text on name and game.
+  List<ServerItem> get visible => [
+    for (final s in _items)
+      if (_filters.matches(s) && _matchesQuery(s)) s,
+  ];
+
+  /// Servers matching the filters and [query], with one filter replaced by
+  /// [filters]: what "Show N servers" of a filter sheet counts.
+  int countWith(ServerFilters filters) =>
+      _items.where((s) => filters.matches(s) && _matchesQuery(s)).length;
+
+  bool _matchesQuery(ServerItem s) {
     final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return _items;
-    return [
-      for (final s in _items)
-        if (s.name.toLowerCase().contains(q) ||
-            s.game.toLowerCase().contains(q) ||
-            (s.server?.templateName.toLowerCase().contains(q) ?? false))
-          s,
-    ];
+    if (q.isEmpty) return true;
+    return s.name.toLowerCase().contains(q) ||
+        s.game.toLowerCase().contains(q) ||
+        (s.server?.templateName.toLowerCase().contains(q) ?? false);
+  }
+
+  void setFilters(ServerFilters filters) {
+    _filters = filters;
+    _notify();
   }
 
   void search(String text) {

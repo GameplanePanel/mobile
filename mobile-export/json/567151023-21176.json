@@ -3,7 +3,7 @@
   "name": "Screen / Settings · Done in the dashboard / Dark",
   "type": "FRAME",
   "x": 8460,
-  "y": 22096,
+  "y": 57265,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -36,7 +36,7 @@
       "x": 24,
       "y": 111,
       "width": 342,
-      "height": 520,
+      "height": 454,
       "layout": {
         "mode": "VERTICAL",
         "gap": 14,
@@ -56,7 +56,7 @@
           "height": 66,
           "fills": [{"type": "SOLID", "color": "#9E98A6"}],
           "layoutAlignSelf": "STRETCH",
-          "text": "The app covers the everyday jobs. These are done in your panel in a browser, on this phone or a computer:",
+          "text": "Almost everything is in the app now. These stay in your panel in a browser, on this phone or a computer:",
           "font": ["Geist", 400, 15],
           "lineHeight": {"value": 22, "unit": "PIXELS"},
           "variables": {"fills/0/color": "muted"}
@@ -67,7 +67,7 @@
           "x": 0,
           "y": 80,
           "width": 342,
-          "height": 308,
+          "height": 242,
           "fills": [{"type": "SOLID", "color": "#1C1A20"}],
           "strokes": [{"type": "SOLID", "color": "#2C2932"}],
           "strokeWeight": 1,
@@ -90,7 +90,7 @@
               "x": 0,
               "y": 0,
               "width": 342,
-              "height": 56,
+              "height": 80,
               "component": "Trailing=None",
               "layout": {
                 "mode": "HORIZONTAL",
@@ -101,13 +101,13 @@
                 "sizing": ["FIXED", "HUG"]
               },
               "layoutAlignSelf": "STRETCH",
-              "texts": ["Create or delete a server"]
+              "texts": ["Themes, theme sources and custom style sheets"]
             },
             {
               "name": "Separator",
               "type": "FRAME",
               "x": 0,
-              "y": 56,
+              "y": 80,
               "width": 342,
               "height": 1,
               "layout": {
@@ -138,57 +138,7 @@
               "name": "Trailing=None",
               "type": "INSTANCE",
               "x": 0,
-              "y": 57,
-              "width": 342,
-              "height": 56,
-              "component": "Trailing=None",
-              "layout": {
-                "mode": "HORIZONTAL",
-                "gap": 12,
-                "padding": [16, 16, 16, 16],
-                "primary": "MIN",
-                "counter": "CENTER",
-                "sizing": ["FIXED", "HUG"]
-              },
-              "layoutAlignSelf": "STRETCH",
-              "texts": ["Files, mods and modpacks"]
-            },
-            {
-              "name": "Separator",
-              "type": "FRAME",
-              "x": 0,
-              "y": 113,
-              "width": 342,
-              "height": 1,
-              "layout": {
-                "mode": "HORIZONTAL",
-                "gap": 0,
-                "padding": [0, 0, 0, 16],
-                "primary": "MIN",
-                "counter": "MIN",
-                "sizing": ["FIXED", "HUG"]
-              },
-              "layoutAlignSelf": "STRETCH",
-              "clips": true,
-              "children": [
-                {
-                  "name": "Line",
-                  "type": "RECTANGLE",
-                  "x": 16,
-                  "y": 0,
-                  "width": 326,
-                  "height": 1,
-                  "fills": [{"type": "SOLID", "color": "#232227"}],
-                  "layoutGrow": 1,
-                  "variables": {"fills/0/color": "separator"}
-                }
-              ]
-            },
-            {
-              "name": "Trailing=None",
-              "type": "INSTANCE",
-              "x": 0,
-              "y": 114,
+              "y": 81,
               "width": 342,
               "height": 80,
               "component": "Trailing=None",
@@ -201,13 +151,13 @@
                 "sizing": ["FIXED", "HUG"]
               },
               "layoutAlignSelf": "STRETCH",
-              "texts": ["Restore a backup, backup schedules and destinations"]
+              "texts": ["The page a share link opens for people without the app"]
             },
             {
               "name": "Separator",
               "type": "FRAME",
               "x": 0,
-              "y": 194,
+              "y": 161,
               "width": 342,
               "height": 1,
               "layout": {
@@ -238,9 +188,9 @@
               "name": "Trailing=None",
               "type": "INSTANCE",
               "x": 0,
-              "y": 195,
+              "y": 162,
               "width": 342,
-              "height": 56,
+              "height": 80,
               "component": "Trailing=None",
               "layout": {
                 "mode": "HORIZONTAL",
@@ -251,57 +201,7 @@
                 "sizing": ["FIXED", "HUG"]
               },
               "layoutAlignSelf": "STRETCH",
-              "texts": ["Users, roles and clusters"]
-            },
-            {
-              "name": "Separator",
-              "type": "FRAME",
-              "x": 0,
-              "y": 251,
-              "width": 342,
-              "height": 1,
-              "layout": {
-                "mode": "HORIZONTAL",
-                "gap": 0,
-                "padding": [0, 0, 0, 16],
-                "primary": "MIN",
-                "counter": "MIN",
-                "sizing": ["FIXED", "HUG"]
-              },
-              "layoutAlignSelf": "STRETCH",
-              "clips": true,
-              "children": [
-                {
-                  "name": "Line",
-                  "type": "RECTANGLE",
-                  "x": 16,
-                  "y": 0,
-                  "width": 326,
-                  "height": 1,
-                  "fills": [{"type": "SOLID", "color": "#232227"}],
-                  "layoutGrow": 1,
-                  "variables": {"fills/0/color": "separator"}
-                }
-              ]
-            },
-            {
-              "name": "Trailing=None",
-              "type": "INSTANCE",
-              "x": 0,
-              "y": 252,
-              "width": 342,
-              "height": 56,
-              "component": "Trailing=None",
-              "layout": {
-                "mode": "HORIZONTAL",
-                "gap": 12,
-                "padding": [16, 16, 16, 16],
-                "primary": "MIN",
-                "counter": "CENTER",
-                "sizing": ["FIXED", "HUG"]
-              },
-              "layoutAlignSelf": "STRETCH",
-              "texts": ["Modules, themes and panel settings"]
+              "texts": ["Building a module from a form (upload works in the app)"]
             }
           ]
         },
@@ -309,7 +209,7 @@
           "name": "Copy field",
           "type": "INSTANCE",
           "x": 0,
-          "y": 402,
+          "y": 336,
           "width": 342,
           "height": 68,
           "component": "Copy field",
@@ -333,7 +233,7 @@
           "name": "Text",
           "type": "TEXT",
           "x": 0,
-          "y": 484,
+          "y": 418,
           "width": 342,
           "height": 36,
           "fills": [{"type": "SOLID", "color": "#9E98A6"}],

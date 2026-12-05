@@ -3,7 +3,7 @@
   "name": "Screen / Settings — Confirm sign out / Light",
   "type": "FRAME",
   "x": 1410,
-  "y": 22096,
+  "y": 57265,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -16,7 +16,7 @@
       "x": 0,
       "y": 0,
       "width": 390,
-      "height": 98,
+      "height": 146,
       "component": "Kind=Large",
       "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
       "layout": {
@@ -28,13 +28,13 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "background"},
-      "texts": ["9:41", "Settings"]
+      "texts": ["9:41", "App settings"]
     },
     {
       "name": "Content",
       "type": "FRAME",
       "x": 24,
-      "y": 110,
+      "y": 158,
       "width": 342,
       "height": 474,
       "layout": {
@@ -431,24 +431,13 @@
       ]
     },
     {
-      "name": "Tab=Settings",
+      "name": "Home indicator",
       "type": "INSTANCE",
       "x": 0,
-      "y": 746,
+      "y": 810,
       "width": 390,
-      "height": 98,
-      "component": "Tab=Settings",
-      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
-      "layout": {
-        "mode": "VERTICAL",
-        "gap": 0,
-        "padding": [0, 0, 0, 0],
-        "primary": "MIN",
-        "counter": "MIN",
-        "sizing": ["HUG", "FIXED"]
-      },
-      "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "height": 34,
+      "component": "Home indicator"
     },
     {
       "name": "Scrim",
