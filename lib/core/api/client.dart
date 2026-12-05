@@ -9,8 +9,10 @@ import '../storage/panel_store.dart';
 import '../storage/token_store.dart';
 import 'errors.dart';
 import 'models/models.dart';
+import 'panel_socket.dart';
 
 export 'models/models.dart';
+export 'panel_socket.dart' show PanelSocket;
 
 /// Reads the stored session of one panel, or null when none is stored.
 typedef SessionReader = Future<PanelSession?> Function();
@@ -175,7 +177,9 @@ class PanelClient {
     http.Client? httpClient,
     this.timeout = panelRequestTimeout,
     this.onSignedOut,
-  }) : _http = httpClient ?? http.Client();
+    SocketOpener? socketOpener,
+  }) : _http = httpClient ?? http.Client(),
+       _openSocket = socketOpener ?? openWebSocket;
 
   /// Client for a stored panel; the session is read from the secure store on
   /// each request, so a sign-out elsewhere takes effect at once.
@@ -184,7 +188,9 @@ class PanelClient {
     PanelConnection connection, {
     http.Client? httpClient,
     Duration timeout = panelRequestTimeout,
+    SocketOpener? socketOpener,
   }) => PanelClient(
+    socketOpener: socketOpener,
     baseUrl: parsePanelAddress(connection.address),
     readSession: () => store.session(connection.panelId),
     onSignedOut: () => store.signOut(connection.panelId),
@@ -201,6 +207,7 @@ class PanelClient {
   final Future<void> Function()? onSignedOut;
   final Duration timeout;
   final http.Client _http;
+  final SocketOpener _openSocket;
 
   void close() => _http.close();
 
@@ -376,6 +383,135 @@ class PanelClient {
     ),
     PlayerList.fromJson,
   );
+
+  /// `GET /servers/{name}/template`: the console mode of the server's
+  /// game. A panel that refuses or cannot answer gives [ConsoleMode.rcon],
+  /// the dashboard's default.
+  Future<ConsoleMode> consoleMode(ServerTarget target) async {
+    try {
+      return _parse(
+        await _json(
+          'GET',
+          '${_serverPath(target)}/template',
+          query: target.query,
+          extraHeaders: _serverHeaders(target),
+        ),
+        ConsoleMode.fromTemplate,
+      );
+    } on ApiError {
+      return ConsoleMode.rcon;
+    }
+  }
+
+  /// `GET /servers/{name}/events`: Kubernetes events about the server,
+  /// newest first (at most 50).
+  Future<List<ServerEvent>> serverEvents(ServerTarget target) async =>
+      _parseRootList(
+        await _json(
+          'GET',
+          '${_serverPath(target)}/events',
+          query: target.query,
+          extraHeaders: _serverHeaders(target),
+        ),
+        ServerEvent.fromJson,
+      );
+
+  /// `GET /servers/{name}/players/banned`.
+  Future<List<BannedPlayer>> bannedPlayers(ServerTarget target) async =>
+      _parseRootList(
+        await _json(
+          'GET',
+          '${_serverPath(target)}/players/banned',
+          query: target.query,
+          extraHeaders: _serverHeaders(target),
+        ),
+        BannedPlayer.fromJson,
+      );
+
+  /// `GET /servers/{name}/logs/history` (the game log) or
+  /// `/logs/pod/history` (the pod log, [pod] true): one page of older
+  /// lines. [before] is the cursor of the previous page; a `409` ApiError
+  /// means the log changed under the cursor.
+  Future<LogHistoryPage> logHistory(
+    ServerTarget target, {
+    required bool pod,
+    String? before,
+  }) async => _parse(
+    await _json(
+      'GET',
+      '${_serverPath(target)}/logs/${pod ? 'pod/' : ''}history',
+      query: <String, String>{...target.query, 'before': ?before},
+      extraHeaders: _serverHeaders(target),
+    ),
+    LogHistoryPage.fromJson,
+  );
+
+  /// Opens the live WebSocket `/ws/servers/{name}/{channel}` of a server
+  /// (`console`, `console-pty`, `logs`, `logs/pod`). The panel authorises it
+  /// with the session cookie like any request; `wss` only, no redirect.
+  /// Failures map like a request: `401` is [SignedOut], `403` and `404`
+  /// are [ApiError].
+  Future<PanelSocket> openStream(
+    ServerTarget target,
+    String channel, {
+    Map<String, String> query = const <String, String>{},
+  }) async {
+    final session = await readSession?.call();
+    if (session == null || session.sessionToken.isEmpty) {
+      throw const SignedOut();
+    }
+    final uri = _uri('/ws${_serverPath(target)}/$channel', <String, String>{
+      ...target.query,
+      ...query,
+    }).replace(scheme: 'wss');
+    try {
+      return await _openSocket(uri, <String, String>{
+        'Cookie': 'gameplane_session=${session.sessionToken}',
+        ..._serverHeaders(target),
+      }, timeout);
+    } on SocketRefused catch (e) {
+      if (e.status == 401) {
+        await onSignedOut?.call();
+        throw const SignedOut();
+      }
+      _throwForStatus(
+        http.Response.bytes(
+          e.body,
+          e.status,
+          headers: <String, String>{'content-type': e.contentType},
+        ),
+      );
+      throw PanelNotAnswering(status: e.status);
+    } on PanelException {
+      rethrow;
+    } on Exception catch (e) {
+      throw _mapTransportError(e);
+    }
+  }
+
+  /// `POST /servers/{name}:wake`.
+  Future<void> wakeServer(ServerTarget target) async {
+    await _json(
+      'POST',
+      '${_serverPath(target)}:wake',
+      query: target.query,
+      extraHeaders: _serverHeaders(target),
+    );
+  }
+
+  /// `POST /servers/{name}/players/unban`.
+  Future<void> unbanPlayer(
+    ServerTarget server, {
+    required String playerName,
+  }) async {
+    await _json(
+      'POST',
+      '${_serverPath(server)}/players/unban',
+      query: server.query,
+      body: <String, Object?>{'name': playerName},
+      extraHeaders: _serverHeaders(server),
+    );
+  }
 
   /// `GET /users/me`.
   Future<PanelUser> me() async =>
@@ -710,6 +846,21 @@ T _parse<T>(Object? body, T Function(JsonObject json) read) {
 List<T> _parseList<T>(Object? body, List<T> Function(Object? body) read) {
   try {
     return read(body);
+  } on FormatException {
+    throw const PanelNotAnswering(status: 200);
+  }
+}
+
+/// Reads a success body that is a JSON array of objects (or null: Go writes
+/// an empty slice as null).
+List<T> _parseRootList<T>(Object? body, T Function(JsonObject json) read) {
+  if (body == null) return const [];
+  if (body is! List<Object?>) throw const PanelNotAnswering(status: 200);
+  try {
+    return List<T>.unmodifiable([
+      for (var i = 0; i < body.length; i++)
+        read(JsonObject.of(body[i], '[$i]')),
+    ]);
   } on FormatException {
     throw const PanelNotAnswering(status: 200);
   }
