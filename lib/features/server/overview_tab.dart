@@ -234,6 +234,7 @@ class EventRow extends StatelessWidget {
     required this.detail,
     required this.dot,
     required this.last,
+    super.key,
   });
 
   final String title;

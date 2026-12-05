@@ -278,10 +278,12 @@ class _PullToRefreshState extends State<_PullToRefresh> {
 /// Data a screen reads from the panel: loads with [load], keeps the last
 /// good answer when a refresh fails, and hands a `401` to the session.
 class Loadable<T> extends ChangeNotifier {
-  Loadable(this._fetch, {PanelSession? session}) : _session = session;
+  Loadable(this._fetch, {this.session});
 
   final Future<T> Function() _fetch;
-  final PanelSession? _session;
+
+  /// Gets a `401` (and other panel failures) to handle; null for none.
+  final PanelSession? session;
   T? _data;
   Object? _error;
   bool _loading = false;
@@ -313,7 +315,7 @@ class Loadable<T> extends ChangeNotifier {
       _fetchedAt = DateTime.now();
     } on PanelException catch (e) {
       _error = e;
-      await _session?.handle(e);
+      await session?.handle(e);
     } finally {
       _loading = false;
       _notify();
@@ -377,7 +379,7 @@ class LoadView<T> extends StatelessWidget {
         );
       }
       return skeleton ??
-          GpListBody(children: const [GpListSkeleton()], top: 16);
+          GpListBody(top: 16, children: const [GpListSkeleton()]);
     },
   );
 }
@@ -508,10 +510,6 @@ class _GpFormSheetState<T> extends State<GpFormSheet<T>> {
       return GpScrollSheet(
         title: widget.title,
         body: widget.body,
-        children: [
-          ...widget.fields(context, () => setState(() {})),
-          if (error != null) GpErrorBanner(error: error),
-        ],
         actions: [
           GpButton(
             label: widget.submitLabel,
@@ -524,6 +522,10 @@ class _GpFormSheetState<T> extends State<GpFormSheet<T>> {
             kind: GpButtonKind.secondary,
             onPressed: _busy ? null : () => Navigator.of(context).pop<void>(),
           ),
+        ],
+        children: [
+          ...widget.fields(context, () => setState(() {})),
+          if (error != null) GpErrorBanner(error: error),
         ],
       );
     },
