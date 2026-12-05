@@ -1,0 +1,608 @@
+{
+  "file": "145871227-21048",
+  "name": "Screen / Files — Uploading / Dark",
+  "type": "FRAME",
+  "x": 11280,
+  "y": 25536,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+    },
+    {
+      "name": "Selected=Files",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Files",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "texts": [
+        "Overview",
+        "Console",
+        "Logs",
+        "Players",
+        "Files",
+        "Mods",
+        "Modpacks",
+        "Backups",
+        "Events",
+        "Settings"
+      ]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 248,
+      "width": 342,
+      "height": 566,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Path bar",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 44,
+          "component": "Path bar",
+          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 10,
+            "padding": [0, 14, 0, 14],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "texts": ["/data", "7 items"]
+        },
+        {
+          "name": "Group",
+          "type": "FRAME",
+          "x": 0,
+          "y": 56,
+          "width": 342,
+          "height": 510,
+          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["world", "Folder · changed today 18:39"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 72,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 73,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["plugins", "Folder · changed 2 Dec"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 145,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 146,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["logs", "Folder · changed today 18:42"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 218,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 219,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["server.properties", "1.2 KB · changed today 17:58"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 291,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 292,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["ops.json", "310 B · changed 28 Nov"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 364,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 365,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["whitelist.json", "522 B · changed 1 Dec"]
+            },
+            {
+              "name": "Separator",
+              "type": "FRAME",
+              "x": 0,
+              "y": 437,
+              "width": 342,
+              "height": 1,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 16],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "clips": true,
+              "children": [
+                {
+                  "name": "Line",
+                  "type": "RECTANGLE",
+                  "x": 16,
+                  "y": 0,
+                  "width": 326,
+                  "height": 1,
+                  "fills": [{"type": "SOLID", "color": "#232227"}],
+                  "layoutGrow": 1,
+                  "variables": {"fills/0/color": "separator"}
+                }
+              ]
+            },
+            {
+              "name": "Trailing=More",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 438,
+              "width": 342,
+              "height": 72,
+              "component": "Trailing=More",
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 12,
+                "padding": [12, 4, 12, 16],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "HUG"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "texts": ["paper-1.21.4.jar", "48 MB · changed 20 Nov"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    },
+    {
+      "name": "Upload tray",
+      "type": "FRAME",
+      "x": 16,
+      "y": 543,
+      "width": 358,
+      "height": 255,
+      "fills": [{"type": "SOLID", "color": "#201E24"}],
+      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+      "strokeWeight": 1,
+      "effects": [{"type": "DROP_SHADOW", "radius": 24, "visible": true}],
+      "cornerRadius": 18,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 4,
+        "padding": [14, 0, 6, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "overlay", "strokes/0/color": "border"},
+      "children": [
+        {
+          "name": "Head",
+          "type": "FRAME",
+          "x": 0,
+          "y": 14,
+          "width": 358,
+          "height": 20,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 8, 0, 16],
+            "primary": "SPACE_BETWEEN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 0,
+              "width": 257,
+              "height": 20,
+              "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+              "layoutGrow": 1,
+              "text": "Uploads · 3 files",
+              "font": ["Geist", 600, 15],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 273,
+              "y": 1,
+              "width": 67,
+              "height": 18,
+              "fills": [{"type": "SOLID", "color": "#FF8AC4"}],
+              "text": "Cancel all",
+              "font": ["Geist", 600, 14],
+              "variables": {"fills/0/color": "accent-soft-foreground"}
+            },
+            {"name": "Space", "type": "RECTANGLE", "x": 340, "y": 6, "width": 10, "height": 8}
+          ]
+        },
+        {
+          "name": "State=Uploading",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 38,
+          "width": 358,
+          "height": 73,
+          "component": "State=Uploading",
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [12, 4, 12, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["world-backup.zip", "24 MB of 96 MB · 25%"]
+        },
+        {
+          "name": "State=Waiting",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 115,
+          "width": 358,
+          "height": 65,
+          "component": "State=Waiting",
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [12, 16, 12, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["datapack-v2.zip", "Waiting"]
+        },
+        {
+          "name": "State=Done",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 184,
+          "width": 358,
+          "height": 65,
+          "component": "State=Done",
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [12, 16, 12, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["server-icon.png", "Done"]
+        }
+      ]
+    }
+  ]
+}

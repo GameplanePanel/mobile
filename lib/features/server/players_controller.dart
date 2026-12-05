@@ -9,6 +9,37 @@ import 'server_controller.dart';
 /// A moderation action on a player.
 enum ModerationAction { kick, ban, unban }
 
+/// The four lists of the Players tab.
+enum PlayersView {
+  online,
+  banned,
+  operators,
+  whitelist;
+
+  String get messageId => 'mobile.players.view_$name';
+}
+
+/// One player of the operators list or the whitelist.
+class ListedPlayer {
+  const ListedPlayer({
+    required this.name,
+    this.detail,
+    this.targets = const {},
+  });
+
+  factory ListedPlayer.fromJson(J json) => ListedPlayer(
+    name: json['displayName'].os ?? json['name'].s,
+    detail: json['uuid'].os,
+    targets: json['targets'].strMap,
+  );
+
+  final String name;
+  final String? detail;
+
+  /// Opaque moderation targets (`allowlist.remove`).
+  final Map<String, String> targets;
+}
+
 /// Result of a moderation call, for the toast.
 class ModerationOutcome {
   const ModerationOutcome({
@@ -38,7 +69,9 @@ class OnlinePlayer {
 }
 
 /// The Players tab of one server: the roster (`players.roster`), the count
-/// (`players.count`), the ban list (`players.bans`) and kick, ban and unban.
+/// (`players.count`), the ban list (`players.bans`), the operators
+/// (`players.operators`), the whitelist (`allowlist.view`, `.add`,
+/// `.remove`) and kick, ban and unban.
 class PlayersController extends ChangeNotifier {
   PlayersController({required this._client, required this._server}) {
     _server.addListener(_serverChanged);
@@ -51,6 +84,9 @@ class PlayersController extends ChangeNotifier {
 
   PlayerList? _list;
   List<BannedPlayer>? _banned;
+  List<ListedPlayer>? _operators;
+  List<ListedPlayer>? _whitelist;
+  PlayersView _view = PlayersView.online;
   DateTime? _fetchedAt;
   Object? _error;
   bool _loaded = false;
@@ -58,21 +94,59 @@ class PlayersController extends ChangeNotifier {
   bool _refreshAgain = false;
   bool _active = false;
   bool _disposed = false;
-  bool _showBanned = false;
   String? _busy;
   Timer? _timer;
 
   PlayerList? get list => _list;
   List<BannedPlayer>? get banned => _banned;
+  List<ListedPlayer>? get operators => _operators;
+  List<ListedPlayer>? get whitelist => _whitelist;
   DateTime? get fetchedAt => _fetchedAt;
   Object? get error => _error;
 
   /// True until the first answer.
   bool get loading => !_loaded;
 
-  /// The Banned segment is shown.
-  bool get showBanned =>
-      (_showBanned || (!canRoster && !canCount)) && canSeeBans;
+  /// The lists the user may open, in the order of the switch.
+  List<PlayersView> get views => [
+    if (canRoster || canCount) PlayersView.online,
+    if (canSeeBans) PlayersView.banned,
+    if (canOperators) PlayersView.operators,
+    if (canWhitelist) PlayersView.whitelist,
+  ];
+
+  /// The list on show.
+  PlayersView get view {
+    final all = views;
+    if (all.contains(_view)) return _view;
+    return all.isEmpty ? PlayersView.online : all.first;
+  }
+
+  /// The Banned list is shown.
+  bool get showBanned => view == PlayersView.banned;
+
+  bool get canOperators =>
+      _server.can(ServerActions.playersOperators) &&
+      (_list?.capabilities.operators ?? true);
+  bool get canWhitelist =>
+      _server.can(ServerActions.allowlistView) &&
+      (_list?.capabilities.whitelist ?? true);
+  bool get canWhitelistAdd => _server.can(ServerActions.allowlistAdd);
+  bool get canWhitelistRemove => _server.can(ServerActions.allowlistRemove);
+
+  /// The game has no player lists and no moderation at all.
+  bool get notSupported {
+    final list = _list;
+    if (list == null) return false;
+    final caps = list.capabilities;
+    return !list.onlineKnown &&
+        list.players.isEmpty &&
+        !caps.kick &&
+        !caps.ban &&
+        !caps.unban &&
+        !caps.whitelist &&
+        !caps.operators;
+  }
 
   /// The player a moderation call is running for.
   String? get busyPlayer => _busy;
@@ -126,9 +200,9 @@ class PlayersController extends ChangeNotifier {
     }
   }
 
-  void showSegment({required bool banned}) {
-    if (_showBanned == banned) return;
-    _showBanned = banned;
+  void select(PlayersView view) {
+    if (_view == view) return;
+    _view = view;
     _notify();
     unawaited(refresh());
   }
@@ -156,8 +230,29 @@ class PlayersController extends ChangeNotifier {
       if (canRoster || canCount) {
         _list = await _client.players(_server.target);
       }
-      if (showBanned) {
-        _banned = await _client.bannedPlayers(_server.target);
+      switch (view) {
+        case PlayersView.banned:
+          _banned = await _client.bannedPlayers(_server.target);
+        case PlayersView.operators:
+          final j = await _client.onServer(
+            _server.target,
+            'GET',
+            '/players/operators',
+          );
+          _operators = [for (final e in j.list) ListedPlayer.fromJson(e)];
+        case PlayersView.whitelist:
+          final j = await _client.onServer(
+            _server.target,
+            'GET',
+            '/players/whitelist',
+            query: const {'projection': 'entries'},
+          );
+          _whitelist = [
+            for (final e in j.list)
+              e.isMap ? ListedPlayer.fromJson(e) : ListedPlayer(name: e.s),
+          ];
+        case PlayersView.online:
+          break;
       }
       _fetchedAt = DateTime.now();
       _error = null;
@@ -184,8 +279,9 @@ class PlayersController extends ChangeNotifier {
   /// Runs [action] on [player]; the outcome is also returned for a toast.
   Future<ModerationOutcome> moderate(
     ModerationAction action,
-    OnlinePlayer player,
-  ) async {
+    OnlinePlayer player, {
+    String? reason,
+  }) async {
     _busy = player.name;
     _notify();
     try {
@@ -203,6 +299,7 @@ class PlayersController extends ChangeNotifier {
             target,
             playerName: player.name,
             target: entry?.targets[ServerActions.playersBan],
+            reason: reason,
           );
         case ModerationAction.unban:
           await _client.unbanPlayer(
@@ -221,6 +318,52 @@ class PlayersController extends ChangeNotifier {
         unawaited(_server.stillCan(ServerActions.playersRoster));
       }
       return ModerationOutcome(action: action, player: player.name, error: e);
+    } finally {
+      _busy = null;
+      _notify();
+    }
+  }
+
+  /// Adds [name] to the whitelist (`allowlist.add`); throws the panel's
+  /// refusal.
+  Future<void> addToWhitelist(String name) async {
+    _busy = name;
+    _notify();
+    try {
+      await _client.onServer(
+        _server.target,
+        'POST',
+        '/players/whitelist/add',
+        body: <String, Object?>{'name': name},
+      );
+      unawaited(refresh());
+    } on SignedOut {
+      await _server.signOut();
+      rethrow;
+    } finally {
+      _busy = null;
+      _notify();
+    }
+  }
+
+  /// Removes [player] from the whitelist (`allowlist.remove`).
+  Future<void> removeFromWhitelist(ListedPlayer player) async {
+    _busy = player.name;
+    _notify();
+    try {
+      final target = player.targets[ServerActions.allowlistRemove];
+      await _client.onServer(
+        _server.target,
+        'POST',
+        '/players/whitelist/remove',
+        body: <String, Object?>{
+          if (target != null) 'target': target else 'name': player.name,
+        },
+      );
+      unawaited(refresh());
+    } on SignedOut {
+      await _server.signOut();
+      rethrow;
     } finally {
       _busy = null;
       _notify();

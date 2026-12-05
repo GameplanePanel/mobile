@@ -3,7 +3,7 @@
   "name": "Screen / Players — Actions / Dark",
   "type": "FRAME",
   "x": 940,
-  "y": 18171,
+  "y": 24200,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -65,8 +65,20 @@
         "counter": "MIN",
         "sizing": ["HUG", "FIXED"]
       },
+      "clips": true,
       "variables": {"fills/0/color": "background"},
-      "texts": ["Overview", "Console", "Logs", "Players", "Backups"]
+      "texts": [
+        "Overview",
+        "Console",
+        "Logs",
+        "Players",
+        "Files",
+        "Mods",
+        "Modpacks",
+        "Backups",
+        "Events",
+        "Settings"
+      ]
     },
     {
       "name": "Content",
@@ -86,13 +98,13 @@
       "clips": true,
       "children": [
         {
-          "name": "Selected=First",
+          "name": "Options=4, Selected=1",
           "type": "INSTANCE",
           "x": 0,
           "y": 0,
           "width": 342,
           "height": 44,
-          "component": "Selected=First",
+          "component": "Options=4, Selected=1",
           "fills": [{"type": "SOLID", "color": "#232128"}],
           "cornerRadius": 12,
           "layout": {
@@ -105,7 +117,7 @@
           },
           "layoutAlignSelf": "STRETCH",
           "variables": {"fills/0/color": "default"},
-          "texts": ["Online", "Banned"]
+          "texts": ["Online", "Banned", "Operators", "Whitelist"]
         },
         {
           "name": "List meta",

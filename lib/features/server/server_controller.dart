@@ -49,10 +49,17 @@ class ServerController extends ChangeNotifier {
   bool _disposed = false;
   String? _restartKey;
   DateTime? _restartKeyAt;
+  PowerAction? _lastAction;
+  DateTime? _lastActionAt;
 
   /// Called when a power action ends: [error] is null on success. The
   /// screen shows a toast for it.
   void Function(PowerAction action, Object? error)? onOutcome;
+
+  /// The last power action the panel accepted, and when: the Overview
+  /// counts the seconds of "Starting…" from it.
+  PowerAction? get lastAction => _lastAction;
+  DateTime? get lastActionAt => _lastActionAt;
 
   ServerTarget get target => item.target;
   GameServer? get server => _server;
@@ -166,6 +173,8 @@ class ServerController extends ChangeNotifier {
           _restartKey = null;
       }
       _running = null;
+      _lastAction = action;
+      _lastActionAt = DateTime.now();
       onOutcome?.call(action, null);
       await refresh();
     } on SignedOut {

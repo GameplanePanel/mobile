@@ -3,7 +3,7 @@
   "name": "Screen / Servers — Empty / Light",
   "type": "FRAME",
   "x": 9870,
-  "y": 12764,
+  "y": 17415,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -36,7 +36,7 @@
       "x": 24,
       "y": 126,
       "width": 342,
-      "height": 500,
+      "height": 470,
       "layout": {
         "mode": "VERTICAL",
         "gap": 12,
@@ -181,34 +181,32 @@
           "texts": ["No servers yet", "Servers you can see on this panel show up here."]
         },
         {
-          "name": "Dashboard note",
+          "name": "Kind=Primary, State=Default",
           "type": "INSTANCE",
           "x": 0,
           "y": 354,
           "width": 342,
-          "height": 82,
-          "component": "Dashboard note",
-          "fills": [{"type": "SOLID", "color": "#F8DDE9"}],
-          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
-          "strokeWeight": 1,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DB2777"}],
           "cornerRadius": 14,
           "layout": {
             "mode": "HORIZONTAL",
-            "gap": 12,
-            "padding": [14, 14, 14, 14],
-            "primary": "MIN",
-            "counter": "MIN",
-            "sizing": ["FIXED", "HUG"]
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
           },
           "layoutAlignSelf": "STRETCH",
-          "variables": {"fills/0/color": "surface-secondary", "strokes/0/color": "border"},
-          "texts": ["Done in the dashboard", "Create a server in your panel in a browser. It then shows up here."]
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Create server"]
         },
         {
           "name": "Kind=Secondary, State=Default",
           "type": "INSTANCE",
           "x": 0,
-          "y": 448,
+          "y": 418,
           "width": 342,
           "height": 52,
           "component": "Kind=Secondary, State=Default",
@@ -248,7 +246,7 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "texts": ["Home", "Servers", "Backups", "More"]
     }
   ]
 }

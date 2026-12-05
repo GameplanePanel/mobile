@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts that Android reads before the app runs: the widget picker. Every
+     text inside a widget comes from the app's language packs (the app writes
+     it with the data, see specs.md "Widgets"). -->
+<resources>
+    <string name="widget_picker_description">Shows the state and players of one of your servers, or a short list of your servers. It only displays: nothing runs from it.</string>
+</resources>

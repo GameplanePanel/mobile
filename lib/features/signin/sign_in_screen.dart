@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../core/api/edge_trust.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
@@ -20,6 +21,7 @@ class SignInScreen extends StatefulWidget {
     required this.address,
     this.existing,
     this.sessionEnded = false,
+    this.trustedCertificate,
     super.key,
   });
 
@@ -32,6 +34,9 @@ class SignInScreen extends StatefulWidget {
   /// Shows "Your session ended. Sign in again."
   final bool sessionEnded;
 
+  /// Edge build only: the certificate trusted on Add panel.
+  final PinnedCertificate? trustedCertificate;
+
   @override
   State<SignInScreen> createState() => _SignInScreenState();
 }
@@ -41,6 +46,7 @@ class _SignInScreenState extends State<SignInScreen> {
     panels: PanelsScope.read(context),
     address: widget.address,
     existing: widget.existing,
+    trustedCertificate: widget.trustedCertificate,
   );
   late final TextEditingController _username = TextEditingController(
     text: widget.existing?.username ?? '',

@@ -3,7 +3,7 @@
   "name": "Screen / Servers — Loading / Light",
   "type": "FRAME",
   "x": 1410,
-  "y": 12764,
+  "y": 17415,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
@@ -316,7 +316,7 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "texts": ["Home", "Servers", "Backups", "More"]
     }
   ]
 }

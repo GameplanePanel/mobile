@@ -3,7 +3,7 @@
   "name": "Screen / Panels — Confirm remove / Dark",
   "type": "FRAME",
   "x": 940,
-  "y": 20802,
+  "y": 55971,
   "width": 390,
   "height": 844,
   "fills": [{"type": "SOLID", "color": "#121114"}],
@@ -16,7 +16,7 @@
       "x": 0,
       "y": 0,
       "width": 390,
-      "height": 118,
+      "height": 166,
       "component": "Kind=Large",
       "fills": [{"type": "SOLID", "color": "#121114"}],
       "layout": {
@@ -34,7 +34,7 @@
       "name": "Content",
       "type": "FRAME",
       "x": 24,
-      "y": 126,
+      "y": 174,
       "width": 342,
       "height": 366,
       "layout": {
@@ -160,24 +160,13 @@
       ]
     },
     {
-      "name": "Tab=Panels",
+      "name": "Home indicator",
       "type": "INSTANCE",
       "x": 0,
-      "y": 746,
+      "y": 810,
       "width": 390,
-      "height": 98,
-      "component": "Tab=Panels",
-      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
-      "layout": {
-        "mode": "VERTICAL",
-        "gap": 0,
-        "padding": [0, 0, 0, 0],
-        "primary": "MIN",
-        "counter": "MIN",
-        "sizing": ["HUG", "FIXED"]
-      },
-      "variables": {"fills/0/color": "surface"},
-      "texts": ["Servers", "Panels", "Settings"]
+      "height": 34,
+      "component": "Home indicator"
     },
     {
       "name": "Scrim",

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -26,10 +27,18 @@ enum RootView { loading, addPanel, signIn, servers }
 /// and decides the root screen: no panel gives Add panel, a panel without a
 /// token gives Sign in, else Servers.
 class PanelsController extends ChangeNotifier {
-  PanelsController({required this._store, required this._current});
+  PanelsController({
+    required this._store,
+    required this._current,
+    this.onServersSaved,
+  });
 
   final PanelStore _store;
   final CurrentPanelFile _current;
+
+  /// Called after the last known server list of a panel was kept (the home
+  /// screen widgets show it).
+  final VoidCallback? onServersSaved;
 
   bool _loaded = false;
   bool _disposed = false;
@@ -114,13 +123,18 @@ class PanelsController extends ChangeNotifier {
     required PanelSession session,
     String username = '',
     PanelConnection? existing,
+    PinnedCertificate? trustedCertificate,
   }) async {
+    // The edge build keeps the certificate the user chose to trust; release
+    // builds never store one.
+    final pin = edgeBuild ? trustedCertificate : null;
     final PanelConnection conn;
     if (existing != null) {
       conn = existing.copyWith(
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin ?? existing.trustedCertificate,
       );
       await _store.update(conn, session: session);
     } else {
@@ -130,6 +144,7 @@ class PanelsController extends ChangeNotifier {
         accountName: accountName,
         instanceName: instanceName,
         username: username,
+        trustedCertificate: pin,
       );
       await _store.add(conn, session: session);
     }
@@ -176,18 +191,46 @@ class PanelsController extends ChangeNotifier {
     }
   }
 
-  /// Keeps the last known server list of [panelId] for offline display.
-  Future<void> saveServers(
+  final Map<String, Future<void>> _updates = <String, Future<void>>{};
+
+  /// Changes the stored connection of [panelId] with [change], applied to the
+  /// newest stored connection. Updates of one panel run one after the other,
+  /// so a slow write never overwrites what a later one saved. [skip] says
+  /// the change is already there. Best effort: a removed panel or a disk
+  /// that refuses leave things as they are.
+  Future<void> _update(
     String panelId,
-    List<CachedServer> servers,
-    DateTime fetchedAt,
+    PanelConnection Function(PanelConnection) change, {
+    bool Function(PanelConnection)? skip,
+    bool notify = false,
+  }) async {
+    final previous = _updates[panelId];
+    final done = Completer<void>();
+    final tail = done.future;
+    _updates[panelId] = tail;
+    try {
+      // The queue entry never fails: it completes when the update ends.
+      if (previous != null) await previous;
+      await _updateNow(panelId, change, skip, notify);
+    } finally {
+      done.complete();
+      if (identical(_updates[panelId], tail)) {
+        // The removed entry is [tail], already complete.
+        unawaited(_updates.remove(panelId));
+      }
+    }
+  }
+
+  Future<void> _updateNow(
+    String panelId,
+    PanelConnection Function(PanelConnection) change,
+    bool Function(PanelConnection)? skip,
+    bool notify,
   ) async {
     final entry = _panels.where((p) => p.id == panelId).firstOrNull;
     if (entry == null) return;
-    final conn = entry.connection.copyWith(
-      servers: servers,
-      serversFetchedAt: fetchedAt,
-    );
+    if (skip != null && skip(entry.connection)) return;
+    final conn = change(entry.connection);
     try {
       await _store.update(conn);
     } on Object {
@@ -201,6 +244,57 @@ class PanelsController extends ChangeNotifier {
             ? PanelEntry(connection: conn, signedIn: p.signedIn)
             : p,
     ];
+    if (notify) _notify();
+  }
+
+  /// Keeps the last known server list of [panelId] for offline display.
+  Future<void> saveServers(
+    String panelId,
+    List<CachedServer> servers,
+    DateTime fetchedAt,
+  ) async {
+    await _update(
+      panelId,
+      (c) => c.copyWith(servers: servers, serversFetchedAt: fetchedAt),
+    );
+    onServersSaved?.call();
+  }
+
+  /// Reads the stored panels again (a background task may have kept a newer
+  /// server list) and tells the listeners.
+  Future<void> reloadFromStore() async {
+    await _reload();
+    _notify();
+  }
+
+  /// Keeps the accent colours of [panelId] (`[light, dark]` ARGB values, or
+  /// empty for the app's own colour) and redraws the app with them.
+  Future<void> saveAccent(String panelId, List<int> colors) => _update(
+    panelId,
+    (c) => c.copyWith(accentColors: colors),
+    skip: (c) {
+      final old = c.accentColors;
+      return old.length == colors.length &&
+          [for (var i = 0; i < old.length; i++) old[i] == colors[i]]
+              .every((e) => e);
+    },
+    notify: true,
+  );
+
+  /// Edge build only: trusts [certificate] for the stored panel [panelId]
+  /// (its certificate changed and the user chose to trust the new one on
+  /// Add panel). Does nothing in release builds.
+  Future<void> trustCertificate(
+    String panelId,
+    PinnedCertificate certificate,
+  ) async {
+    if (!edgeBuild) return;
+    await _update(
+      panelId,
+      (c) => c.copyWith(trustedCertificate: certificate),
+      skip: (c) => c.trustedCertificate == certificate,
+      notify: true,
+    );
   }
 
   /// Signs out on the panel (best effort), then wipes the panel from the

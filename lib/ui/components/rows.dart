@@ -82,10 +82,15 @@ class GpServerRow extends StatelessWidget {
   /// The row of the server open in the second pane: accent border.
   final bool selected;
 
+  /// Text at 130 % or more: the lines stack ("Server row (large text)").
+  static bool largeText(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(10) >= 13;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final meta = GpText.chip.copyWith(color: c.muted);
+    final large = largeText(context);
     return GpPressable(
       label: context.t('mobile.servers.row_label', {
         'name': name,
@@ -108,8 +113,21 @@ class GpServerRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _top(context, meta),
-            if (cpu != null || memory != null) ...[
+            _top(context, meta, large: large),
+            if ((cpu != null || memory != null) && large) ...[
+              const SizedBox(height: 12),
+              _Usage(
+                label: context.t('mobile.server.cpu'),
+                fraction: cpu,
+                barWidth: 64,
+              ),
+              const SizedBox(height: 6),
+              _Usage(
+                label: context.t('mobile.server.memory'),
+                fraction: memory,
+                barWidth: 64,
+              ),
+            ] else if (cpu != null || memory != null) ...[
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -135,7 +153,7 @@ class GpServerRow extends StatelessWidget {
     );
   }
 
-  Widget _top(BuildContext context, TextStyle meta) {
+  Widget _top(BuildContext context, TextStyle meta, {required bool large}) {
     final c = context.colors;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +166,7 @@ class GpServerRow extends StatelessWidget {
             children: [
               Text(
                 name,
-                maxLines: 1,
+                maxLines: large ? 2 : 1,
                 overflow: TextOverflow.ellipsis,
                 style: GpText.rowTitle.copyWith(color: c.foreground),
               ),
@@ -162,17 +180,26 @@ class GpServerRow extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 6),
-              Wrap(
-                spacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  GpIcon(GpIcons.users, color: c.muted, size: 14),
-                  Text(players, style: meta),
-                  Text('·', style: GpText.small.copyWith(color: c.muted)),
-                  GpIcon(GpIcons.server, color: c.muted, size: 14),
-                  Text(cluster, style: GpText.small.copyWith(color: c.muted)),
-                ],
-              ),
+              if (large) ...[
+                _MetaLine(icon: GpIcons.users, text: players, style: meta),
+                const SizedBox(height: 4),
+                _MetaLine(
+                  icon: GpIcons.server,
+                  text: cluster,
+                  style: GpText.small.copyWith(color: c.muted),
+                ),
+              ] else
+                Wrap(
+                  spacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    GpIcon(GpIcons.users, color: c.muted, size: 14),
+                    Text(players, style: meta),
+                    Text('·', style: GpText.small.copyWith(color: c.muted)),
+                    GpIcon(GpIcons.server, color: c.muted, size: 14),
+                    Text(cluster, style: GpText.small.copyWith(color: c.muted)),
+                  ],
+                ),
             ],
           ),
         ),
@@ -183,31 +210,69 @@ class GpServerRow extends StatelessWidget {
   }
 }
 
+class _MetaLine extends StatelessWidget {
+  const _MetaLine({
+    required this.icon,
+    required this.text,
+    required this.style,
+  });
+
+  final GpIcons icon;
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      GpIcon(icon, color: context.colors.muted, size: 14),
+      const SizedBox(width: 6),
+      Flexible(child: Text(text, style: style)),
+    ],
+  );
+}
+
 class _Usage extends StatelessWidget {
-  const _Usage({required this.label, required this.fraction});
+  const _Usage({required this.label, required this.fraction, this.barWidth});
 
   final String label;
   final double? fraction;
+
+  /// A fixed bar width (large text); the bar fills the room when null.
+  final double? barWidth;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final f = fraction;
+    final bar = f == null
+        ? Container(
+            height: 6,
+            decoration: BoxDecoration(
+              color: c.defaultFill,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          )
+        : GpGauge(fraction: f, color: gaugeColor(c, f));
+    final width = barWidth;
+    if (width != null) {
+      return Row(
+        children: [
+          Text(label, style: GpText.small.copyWith(color: c.muted)),
+          const SizedBox(width: 8),
+          SizedBox(width: width, child: bar),
+          const SizedBox(width: 8),
+          Text(
+            f == null ? '–' : '${(f * 100).round()}%',
+            style: GpText.chip.copyWith(color: c.foreground),
+          ),
+        ],
+      );
+    }
     return Row(
       children: [
         Text(label, style: GpText.small.copyWith(color: c.muted)),
         const SizedBox(width: 8),
-        Expanded(
-          child: f == null
-              ? Container(
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: c.defaultFill,
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                )
-              : GpGauge(fraction: f, color: gaugeColor(c, f)),
-        ),
+        Expanded(child: bar),
         const SizedBox(width: 8),
         SizedBox(
           width: 34,

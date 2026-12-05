@@ -155,6 +155,20 @@ class ConsoleController extends ChangeNotifier {
         status == LiveStatus.idle) {
       _resetDecoder();
     }
+    if (status == LiveStatus.reconnected && _lines.isNotEmpty) {
+      // One line marks where lines may be missing.
+      final now = DateTime.now();
+      String two(int v) => v.toString().padLeft(2, '0');
+      _lines.add(
+        GpLogLine(
+          '${two(now.hour)}:${two(now.minute)}:${two(now.second)}',
+          GpLineKind.gap,
+        ),
+      );
+      if (_lines.length > maxLines) {
+        _lines.removeRange(0, _lines.length - maxLines);
+      }
+    }
     _status = status;
     _notify();
   }

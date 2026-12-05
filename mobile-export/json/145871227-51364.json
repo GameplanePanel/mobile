@@ -1,0 +1,286 @@
+{
+  "file": "145871227-51364",
+  "name": "Screen / Server settings · Danger zone / Light",
+  "type": "FRAME",
+  "x": 470,
+  "y": 37539,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Danger zone"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 519,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Transfer ownership",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 165,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 10,
+            "padding": [16, 16, 16, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 16,
+              "width": 310,
+              "height": 21,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Transfer ownership",
+              "font": ["Geist", 600, 16],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 47,
+              "width": 310,
+              "height": 40,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Hand this server to another user. You keep access only if you stay a collaborator.",
+              "font": ["Geist", 400, 14],
+              "lineHeight": {"value": 20, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            },
+            {
+              "name": "Kind=Secondary, State=Default",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 97,
+              "width": 310,
+              "height": 52,
+              "component": "Kind=Secondary, State=Default",
+              "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "default", "strokes/0/color": "border"},
+              "texts": ["Transfer…"]
+            }
+          ]
+        },
+        {
+          "name": "Wipe world data",
+          "type": "FRAME",
+          "x": 0,
+          "y": 177,
+          "width": 342,
+          "height": 165,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 10,
+            "padding": [16, 16, 16, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 16,
+              "width": 310,
+              "height": 21,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Wipe world data",
+              "font": ["Geist", 600, 16],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 47,
+              "width": 310,
+              "height": 40,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Deletes everything on the data volume and restarts the server on a fresh world.",
+              "font": ["Geist", 400, 14],
+              "lineHeight": {"value": 20, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            },
+            {
+              "name": "Kind=Danger, State=Default",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 97,
+              "width": 310,
+              "height": 52,
+              "component": "Kind=Danger, State=Default",
+              "fills": [{"type": "SOLID", "color": "#DC2828"}],
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "danger"},
+              "texts": ["Wipe world…"]
+            }
+          ]
+        },
+        {
+          "name": "Delete server",
+          "type": "FRAME",
+          "x": 0,
+          "y": 354,
+          "width": 342,
+          "height": 165,
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 10,
+            "padding": [16, 16, 16, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 16,
+              "width": 310,
+              "height": 21,
+              "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Delete server",
+              "font": ["Geist", 600, 16],
+              "variables": {"fills/0/color": "foreground"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 16,
+              "y": 47,
+              "width": 310,
+              "height": 40,
+              "fills": [{"type": "SOLID", "color": "#6E5262"}],
+              "layoutAlignSelf": "STRETCH",
+              "text": "Removes the server and its data. This cannot be undone.",
+              "font": ["Geist", 400, 14],
+              "lineHeight": {"value": 20, "unit": "PIXELS"},
+              "variables": {"fills/0/color": "muted"}
+            },
+            {
+              "name": "Kind=Danger, State=Default",
+              "type": "INSTANCE",
+              "x": 16,
+              "y": 97,
+              "width": 310,
+              "height": 52,
+              "component": "Kind=Danger, State=Default",
+              "fills": [{"type": "SOLID", "color": "#DC2828"}],
+              "cornerRadius": 14,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 20, 0, 20],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "danger"},
+              "texts": ["Delete server…"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

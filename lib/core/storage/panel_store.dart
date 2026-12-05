@@ -17,8 +17,9 @@ class PanelStoreException implements Exception {
 }
 
 /// Panels known to this device. Each panel owns one folder in app-private
-/// storage (`panels/<panelId>/`) holding `connection.json`, `cache/` and
-/// `widgets/` (widget snapshots); its session is in the secure store.
+/// storage (`panels/<panelId>/`) holding `connection.json` and `cache/`; its
+/// session is in the secure store. The widget snapshots live in the widget
+/// storage, not here.
 ///
 /// Before [remove], a caller should run `PanelClient.signOut()` as a
 /// best-effort step (ignoring a `PanelException`), so the panel ends the
@@ -31,6 +32,8 @@ class PanelStore {
 
   static final RegExp _idPattern = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
   static const String _connectionFile = 'connection.json';
+
+  static int _writes = 0;
 
   final TokenStore _tokens;
   final Directory? _root;
@@ -130,7 +133,8 @@ class PanelStore {
     await _tokens.delete(panelId);
   }
 
-  /// Wipes session, connection file, cached data and widget snapshots.
+  /// Wipes session, connection file and cached data (not the widget storage,
+  /// see the class comment).
   Future<void> remove(String panelId) async {
     final dir = await _panelDir(panelId);
     Object? failure;
@@ -154,8 +158,19 @@ class PanelStore {
     final dir = await _panelDir(connection.panelId);
     if (create) await dir.create(recursive: true);
     final target = File(p.join(dir.path, _connectionFile));
-    final tmp = File('${target.path}.tmp');
-    await tmp.writeAsString(jsonEncode(connection.toJson()), flush: true);
-    await tmp.rename(target.path);
+    // A name of its own per write: two writes of one panel never share a
+    // temporary file.
+    final tmp = File('${target.path}.${_writes++}.tmp');
+    try {
+      await tmp.writeAsString(jsonEncode(connection.toJson()), flush: true);
+      await tmp.rename(target.path);
+    } on Object {
+      try {
+        if (await tmp.exists()) await tmp.delete();
+      } on Object {
+        // The write failure below is the one to report.
+      }
+      rethrow;
+    }
   }
 }
