@@ -134,6 +134,7 @@ class GpPage extends StatelessWidget {
     this.bottom,
     this.fab,
     this.onBack,
+    this.close = false,
     super.key,
   });
 
@@ -153,12 +154,17 @@ class GpPage extends StatelessWidget {
   /// Called instead of closing the screen (a draft asks first).
   final VoidCallback? onBack;
 
+  /// The leading button is an X (a flow that is closed, not left).
+  final bool close;
+
   @override
   Widget build(BuildContext context) {
     final leading = back && !PaneEmbed.of(context)
         ? GpBarAction(
-            icon: GpIcons.back,
-            label: context.t('mobile.common.back'),
+            icon: close ? GpIcons.close : GpIcons.back,
+            label: context.t(
+              close ? 'mobile.common.close' : 'mobile.common.back',
+            ),
             onPressed:
                 onBack ??
                 () => unawaited(Navigator.of(context).maybePop<void>()),

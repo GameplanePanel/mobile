@@ -10,6 +10,7 @@ import '../../ui/i18n_scope.dart';
 import '../../ui/theme/theme.dart';
 import '../panels/panels_scope.dart';
 import '../servers/server_item.dart';
+import '../session/session.dart';
 import 'backups_controller.dart';
 import 'backups_tab.dart';
 import 'console_controller.dart';
@@ -22,6 +23,7 @@ import 'players_controller.dart';
 import 'live_stream.dart';
 import 'players_tab.dart';
 import 'server_controller.dart';
+import 'server_menu.dart';
 import 'server_tabs.dart';
 
 /// "Server" (`Screen / Server` in `mobile.fig`): header, tabs Overview,
@@ -245,6 +247,31 @@ class _ServerScreenState extends State<ServerScreen> {
     await _controller.run(action);
   }
 
+  /// The entries of the ⋮ button; none until the access is known, and none
+  /// on a server that is gone or shown from the last known list.
+  List<ServerMenuItem> _menuItems(BuildContext context) {
+    final ctl = _controller;
+    if (!ctl.accessLoaded || ctl.gone || ctl.access == null) return const [];
+    return serverMenuItems(
+      session: SessionScope.of(context),
+      target: ctl.target,
+      can: ctl.can,
+    );
+  }
+
+  Future<void> _openMenu(List<ServerMenuItem> items) async {
+    final chosen = await showServerMenu(context, items);
+    if (chosen == null || !mounted) return;
+    switch (chosen) {
+      case ServerMenuItem.run:
+        await runServerAction(context, _controller.target);
+      case ServerMenuItem.clone:
+        await cloneServer(context, _controller.target);
+      case ServerMenuItem.share:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _controller,
@@ -261,6 +288,14 @@ class _ServerScreenState extends State<ServerScreen> {
       final tab = tabs.contains(_tab) ? _tab : ServerTab.overview;
       final wide = widget.embedded;
       final c = context.colors;
+      final menu = _menuItems(context);
+      final more = menu.isEmpty || ctl.offline
+          ? null
+          : GpBarAction(
+              icon: GpIcons.more,
+              label: context.t('mobile.server.menu.title'),
+              onPressed: () => unawaited(_openMenu(menu)),
+            );
       final top = wide
           ? SizedBox(height: MediaQuery.paddingOf(context).top + 8)
           : GpTopBar.compact(
@@ -270,6 +305,7 @@ class _ServerScreenState extends State<ServerScreen> {
                 onPressed: () =>
                     unawaited(Navigator.of(context).maybePop<void>()),
               ),
+              trailing: more,
             );
       if (ctl.gone) {
         return GpScreen(
@@ -310,6 +346,7 @@ class _ServerScreenState extends State<ServerScreen> {
                 item: widget.item,
                 controller: ctl,
                 actions: wide && buttons.isNotEmpty ? buttons : null,
+                more: wide ? more : null,
               ),
               const SizedBox(height: 12),
               if (tabs.length > 1)
@@ -424,11 +461,15 @@ class _Header extends StatelessWidget {
     required this.item,
     required this.controller,
     required this.actions,
+    this.more,
   });
 
   final ServerItem item;
   final ServerController controller;
   final List<Widget>? actions;
+
+  /// The ⋮ button, in the header on a wide screen.
+  final GpBarAction? more;
 
   @override
   Widget build(BuildContext context) {
@@ -486,6 +527,14 @@ class _Header extends StatelessWidget {
               const SizedBox(width: 12),
               SizedBox(width: 126, child: a),
             ],
+          if (more != null) ...[
+            const SizedBox(width: 8),
+            GpIconButton(
+              icon: more!.icon,
+              label: more!.label,
+              onPressed: more!.onPressed,
+            ),
+          ],
         ],
       ),
     );

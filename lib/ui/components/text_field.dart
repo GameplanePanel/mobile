@@ -24,11 +24,15 @@ class GpEditable extends StatefulWidget {
     this.enabled = true,
     this.maxLines = 1,
     this.minLines,
+    this.onChanged,
+    this.inputFormatters,
     super.key,
   });
 
   final TextEditingController controller;
   final FocusNode focusNode;
+  final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
   final TextStyle style;
   final String placeholder;
   final TextStyle placeholderStyle;
@@ -129,6 +133,8 @@ class _GpEditableState extends State<GpEditable>
             maxLines: widget.maxLines,
             minLines: widget.minLines,
             onSubmitted: widget.onSubmitted,
+            onChanged: widget.onChanged,
+            inputFormatters: widget.inputFormatters,
             rendererIgnoresPointer: true,
             contextMenuBuilder: (context, state) => _ContextMenu(state: state),
           ),
@@ -224,8 +230,13 @@ class GpTextField extends StatefulWidget {
     this.maxLines = 1,
     this.minLines,
     this.mono = false,
+    this.onChanged,
+    this.inputFormatters,
     super.key,
   });
+
+  final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   final String label;
   final TextEditingController controller;
@@ -327,6 +338,8 @@ class _GpTextFieldState extends State<GpTextField> {
                 enabled: widget.enabled,
                 maxLines: widget.maxLines,
                 minLines: widget.minLines,
+                onChanged: widget.onChanged,
+                inputFormatters: widget.inputFormatters,
                 style:
                     (widget.mono
                             ? GpText.mono.copyWith(fontSize: 14)

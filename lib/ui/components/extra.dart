@@ -1290,3 +1290,122 @@ class GpDot extends StatelessWidget {
     );
   }
 }
+
+/// A card with a title ("Needs attention", "Recent backups") above its
+/// rows; [trailing] sits at the end of the title line.
+class GpSectionCard extends StatelessWidget {
+  const GpSectionCard({
+    required this.title,
+    required this.children,
+    this.trailing,
+    super.key,
+  });
+
+  final String title;
+  final List<Widget> children;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final end = trailing;
+    return GpCard(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: GpText.rowTitle.copyWith(
+                      color: c.foreground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              ?end,
+            ],
+          ),
+          const SizedBox(height: 8),
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+/// One entry of a time line ("Recent activity"): a dot, a title and a
+/// muted line, joined to the next entry by a thin line.
+class GpTimelineRow extends StatelessWidget {
+  const GpTimelineRow({
+    required this.title,
+    required this.subtitle,
+    this.tone = GpTone.neutral,
+    this.last = false,
+    super.key,
+  });
+
+  final String title;
+  final String subtitle;
+  final GpTone tone;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      container: true,
+      label: '$title, $subtitle',
+      excludeSemantics: true,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 24,
+              child: Column(
+                children: [
+                  const SizedBox(height: 6),
+                  GpDot(tone: tone),
+                  if (!last)
+                    Expanded(
+                      child: Container(
+                        width: 1,
+                        margin: const EdgeInsets.only(top: 4),
+                        color: c.border,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: GpText.body.copyWith(color: c.foreground),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: GpText.caption.copyWith(color: c.muted),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

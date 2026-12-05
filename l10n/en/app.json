@@ -1499,14 +1499,6 @@
     "defaultMessage": "Open Gameplane",
     "description": "Mobile app: widget setup: button that opens the app when no panel is signed in"
   },
-  "mobile.servers.empty.dashboard.title": {
-    "defaultMessage": "Done in the dashboard",
-    "description": "Mobile app: Servers screen: title of the note under the empty state"
-  },
-  "mobile.servers.empty.dashboard.body": {
-    "defaultMessage": "Create a server in your panel in a browser. It then shows up here.",
-    "description": "Mobile app: Servers screen: body of the note under the empty state; servers are created in the dashboard"
-  },
   "mobile.servers.clear_search": {
     "defaultMessage": "Clear search",
     "description": "Mobile app: Servers: button of the no results state that empties the search field"
@@ -1842,5 +1834,573 @@
   "mobile.dashboard.item.module_form": {
     "defaultMessage": "Building a module from a form (upload works in the app)",
     "description": "Mobile app: Done in the dashboard: the module builder"
+  },
+  "mobile.audit.someone": {
+    "defaultMessage": "Someone",
+    "description": "Mobile app: activity sentence: the actor when the audit entry names none"
+  },
+  "mobile.audit.sentence.sign_in": {
+    "defaultMessage": "{actor} signed in",
+    "description": "Mobile app: activity: a successful sign-in"
+  },
+  "mobile.audit.sentence.sign_in_failed": {
+    "defaultMessage": "{actor} failed to sign in",
+    "description": "Mobile app: activity: a refused sign-in"
+  },
+  "mobile.audit.sentence.sign_out": {
+    "defaultMessage": "{actor} signed out",
+    "description": "Mobile app: activity: a sign-out"
+  },
+  "mobile.audit.sentence.start": {
+    "defaultMessage": "{actor} started {target}",
+    "description": "Mobile app: activity: a server was started; target is the server name"
+  },
+  "mobile.audit.sentence.stop": {
+    "defaultMessage": "{actor} stopped {target}",
+    "description": "Mobile app: activity: a server was stopped"
+  },
+  "mobile.audit.sentence.restart": {
+    "defaultMessage": "{actor} restarted {target}",
+    "description": "Mobile app: activity: a server was restarted"
+  },
+  "mobile.audit.sentence.wake": {
+    "defaultMessage": "{actor} woke {target}",
+    "description": "Mobile app: activity: a sleeping server was woken"
+  },
+  "mobile.audit.sentence.clone": {
+    "defaultMessage": "{actor} cloned {target}",
+    "description": "Mobile app: activity: a server was cloned"
+  },
+  "mobile.audit.sentence.transfer": {
+    "defaultMessage": "{actor} transferred {target}",
+    "description": "Mobile app: activity: a server was given to another owner"
+  },
+  "mobile.audit.sentence.wipe": {
+    "defaultMessage": "{actor} wiped the data of {target}",
+    "description": "Mobile app: activity: a server's data was wiped"
+  },
+  "mobile.audit.sentence.backup": {
+    "defaultMessage": "{actor} backed up {target}",
+    "description": "Mobile app: activity: a backup was started"
+  },
+  "mobile.audit.sentence.restore": {
+    "defaultMessage": "{actor} restored {target}",
+    "description": "Mobile app: activity: a restore was started"
+  },
+  "mobile.audit.sentence.create": {
+    "defaultMessage": "{actor} created {target}",
+    "description": "Mobile app: activity: something was created; target is its name"
+  },
+  "mobile.audit.sentence.update": {
+    "defaultMessage": "{actor} updated {target}",
+    "description": "Mobile app: activity: something was changed"
+  },
+  "mobile.audit.sentence.delete": {
+    "defaultMessage": "{actor} deleted {target}",
+    "description": "Mobile app: activity: something was deleted"
+  },
+  "mobile.audit.sentence.failed": {
+    "defaultMessage": "{actor}: {method} {path} was refused",
+    "description": "Mobile app: activity: a request that failed or was refused; method and path are technical"
+  },
+  "mobile.audit.sentence.other": {
+    "defaultMessage": "{actor}: {method} {path}",
+    "description": "Mobile app: activity: a request the app has no sentence for"
+  },
+  "mobile.backup.phase.done": {
+    "defaultMessage": "Done",
+    "description": "Mobile app: tag of a backup that finished"
+  },
+  "mobile.backup.phase.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: tag of a backup that failed"
+  },
+  "mobile.backup.phase.pending": {
+    "defaultMessage": "Waiting",
+    "description": "Mobile app: tag of a backup that has not started yet"
+  },
+  "mobile.backup.phase.running": {
+    "defaultMessage": "Running",
+    "description": "Mobile app: tag of a backup in progress"
+  },
+  "mobile.common.choose": {
+    "defaultMessage": "Choose",
+    "description": "Mobile app: placeholder of a select field with no value"
+  },
+  "mobile.common.off": {
+    "defaultMessage": "Off",
+    "description": "Mobile app: value of a setting that is switched off"
+  },
+  "mobile.home.all_healthy": {
+    "defaultMessage": "Everything is running as it should.",
+    "description": "Mobile app: Home: line shown instead of Needs attention when nothing needs attention"
+  },
+  "mobile.home.backups": {
+    "defaultMessage": "Backups",
+    "description": "Mobile app: Home: tile label, number of backups"
+  },
+  "mobile.home.cluster_resources": {
+    "defaultMessage": "Cluster resources",
+    "description": "Mobile app: Home: card title with CPU, memory and storage meters"
+  },
+  "mobile.home.cluster_unreachable": {
+    "defaultMessage": "The panel cannot reach this cluster",
+    "description": "Mobile app: Home: Needs attention row of a cluster that does not answer"
+  },
+  "mobile.home.clusters": {
+    "defaultMessage": "{n, plural, one {# cluster} other {# clusters}}",
+    "description": "Mobile app: Home: line under Nodes ready"
+  },
+  "mobile.home.cores_of": {
+    "defaultMessage": "{used} of {total} cores",
+    "description": "Mobile app: Home: CPU meter value"
+  },
+  "mobile.home.cpu": {
+    "defaultMessage": "CPU",
+    "description": "Mobile app: Home: meter label"
+  },
+  "mobile.home.last_backup": {
+    "defaultMessage": "last {when}",
+    "description": "Mobile app: Home: line under the backups count; when is like \"today 16:00\""
+  },
+  "mobile.home.memory": {
+    "defaultMessage": "Memory",
+    "description": "Mobile app: Home: meter label"
+  },
+  "mobile.home.needs_attention": {
+    "defaultMessage": "Needs attention",
+    "description": "Mobile app: Home: card title listing failed servers and nodes that are not ready"
+  },
+  "mobile.home.node_not_ready": {
+    "defaultMessage": "Node not ready",
+    "description": "Mobile app: Home: Needs attention line of a node"
+  },
+  "mobile.home.node_title": {
+    "defaultMessage": "{node} · {cluster}",
+    "description": "Mobile app: Home: Needs attention row title of a node: node name and its cluster"
+  },
+  "mobile.home.nodes_ready": {
+    "defaultMessage": "Nodes ready",
+    "description": "Mobile app: Home: tile label, ready nodes of all nodes"
+  },
+  "mobile.home.not_ready": {
+    "defaultMessage": "Not ready",
+    "description": "Mobile app: Home: tag of a node that is not ready"
+  },
+  "mobile.home.of": {
+    "defaultMessage": "{used} of {total}",
+    "description": "Mobile app: Home: meter value, like \"41 GB of 64 GB\""
+  },
+  "mobile.home.of_total": {
+    "defaultMessage": "of {n}",
+    "description": "Mobile app: Home: line under Servers running, the number of servers"
+  },
+  "mobile.home.of_total_failed": {
+    "defaultMessage": "of {n} · {failed} failed",
+    "description": "Mobile app: Home: line under Servers running with failed servers"
+  },
+  "mobile.home.offline.title": {
+    "defaultMessage": "You are offline",
+    "description": "Mobile app: Home: info banner when the panel cannot be reached"
+  },
+  "mobile.home.offline.body": {
+    "defaultMessage": "These are the last known numbers.",
+    "description": "Mobile app: Home: info banner text when offline"
+  },
+  "mobile.home.players_online": {
+    "defaultMessage": "Players online",
+    "description": "Mobile app: Home: tile label"
+  },
+  "mobile.home.recent_activity": {
+    "defaultMessage": "Recent activity",
+    "description": "Mobile app: Home: card title, latest audit log entries"
+  },
+  "mobile.home.recent_backups": {
+    "defaultMessage": "Recent backups",
+    "description": "Mobile app: Home: card title"
+  },
+  "mobile.home.servers_running": {
+    "defaultMessage": "Servers running",
+    "description": "Mobile app: Home: tile label"
+  },
+  "mobile.home.slots": {
+    "defaultMessage": "of {n} slots",
+    "description": "Mobile app: Home: line under Players online: total player slots"
+  },
+  "mobile.home.storage": {
+    "defaultMessage": "Storage",
+    "description": "Mobile app: Home: meter label"
+  },
+  "mobile.home.unreachable": {
+    "defaultMessage": "Unreachable",
+    "description": "Mobile app: Home: tag of a cluster the panel cannot reach"
+  },
+  "mobile.servers.new_server": {
+    "defaultMessage": "New server",
+    "description": "Mobile app: Servers: floating button that opens the create flow"
+  },
+  "mobile.servers.create_server": {
+    "defaultMessage": "Create server",
+    "description": "Mobile app: Servers: button of the empty state that opens the create flow"
+  },
+  "mobile.create.title": {
+    "defaultMessage": "New server",
+    "description": "Mobile app: title of the create server flow"
+  },
+  "mobile.create.step.template": {
+    "defaultMessage": "Template",
+    "description": "Mobile app: create server: name of step 1"
+  },
+  "mobile.create.step.version": {
+    "defaultMessage": "Version",
+    "description": "Mobile app: create server: name of step 2"
+  },
+  "mobile.create.step.configure": {
+    "defaultMessage": "Configure",
+    "description": "Mobile app: create server: name of step 3"
+  },
+  "mobile.create.step.network": {
+    "defaultMessage": "Network",
+    "description": "Mobile app: create server: name of step 4"
+  },
+  "mobile.create.step.review": {
+    "defaultMessage": "Review",
+    "description": "Mobile app: create server: name of step 5"
+  },
+  "mobile.create.continue": {
+    "defaultMessage": "Continue",
+    "description": "Mobile app: create server: button to the next step"
+  },
+  "mobile.create.create": {
+    "defaultMessage": "Create server",
+    "description": "Mobile app: create server: last button that creates the server"
+  },
+  "mobile.create.search": {
+    "defaultMessage": "Search templates",
+    "description": "Mobile app: create server: search field placeholder"
+  },
+  "mobile.create.all": {
+    "defaultMessage": "All",
+    "description": "Mobile app: create server: category chip that shows every template"
+  },
+  "mobile.create.no_match.title": {
+    "defaultMessage": "No template matches",
+    "description": "Mobile app: create server: empty search result title"
+  },
+  "mobile.create.no_match.body": {
+    "defaultMessage": "Try another name or category.",
+    "description": "Mobile app: create server: empty search result text"
+  },
+  "mobile.create.no_match.clear": {
+    "defaultMessage": "Clear search",
+    "description": "Mobile app: create server: button that clears search and category"
+  },
+  "mobile.create.no_place.title": {
+    "defaultMessage": "No cluster can take a new server",
+    "description": "Mobile app: create server: empty state when the user may create servers nowhere right now"
+  },
+  "mobile.create.no_place.body": {
+    "defaultMessage": "You may not create servers in any namespace right now, or no game template is available there. Ask an administrator.",
+    "description": "Mobile app: create server: empty state text"
+  },
+  "mobile.create.version_hint": {
+    "defaultMessage": "Versions and loaders that {template} offers.",
+    "description": "Mobile app: create server: text above the version list"
+  },
+  "mobile.create.name": {
+    "defaultMessage": "Server name",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.name_helper": {
+    "defaultMessage": "Lowercase letters, digits and dashes. Used in the address.",
+    "description": "Mobile app: create server: helper under the name field"
+  },
+  "mobile.create.name_rule_error": {
+    "defaultMessage": "Use lowercase letters, digits and dashes, at most 63 characters, starting and ending with a letter or digit.",
+    "description": "Mobile app: create server: name field error"
+  },
+  "mobile.create.name_taken": {
+    "defaultMessage": "A server with this name already exists.",
+    "description": "Mobile app: create server: name field error"
+  },
+  "mobile.create.description": {
+    "defaultMessage": "Description",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.description_placeholder": {
+    "defaultMessage": "Optional",
+    "description": "Mobile app: create server: description placeholder"
+  },
+  "mobile.create.place": {
+    "defaultMessage": "Cluster / namespace",
+    "description": "Mobile app: create server: select field label and sheet title"
+  },
+  "mobile.create.place_body": {
+    "defaultMessage": "Only places where you may create servers.",
+    "description": "Mobile app: create server: text of the cluster / namespace sheet"
+  },
+  "mobile.create.cpu": {
+    "defaultMessage": "CPU",
+    "description": "Mobile app: create server: field label and review row"
+  },
+  "mobile.create.memory": {
+    "defaultMessage": "Memory",
+    "description": "Mobile app: create server: field label and review row"
+  },
+  "mobile.create.storage": {
+    "defaultMessage": "Persistent storage",
+    "description": "Mobile app: create server: field label and review row"
+  },
+  "mobile.create.storage_helper": {
+    "defaultMessage": "GiB for the world and the server files.",
+    "description": "Mobile app: create server: helper under storage"
+  },
+  "mobile.create.cores": {
+    "defaultMessage": "Cores",
+    "description": "Mobile app: create server: helper under a CPU field"
+  },
+  "mobile.create.gib": {
+    "defaultMessage": "GiB",
+    "description": "Mobile app: create server: helper under a memory field"
+  },
+  "mobile.create.n_cores": {
+    "defaultMessage": "{n} cores",
+    "description": "Mobile app: create server: review value of CPU"
+  },
+  "mobile.create.reserve": {
+    "defaultMessage": "Reserve less than the limit",
+    "description": "Mobile app: create server: switch that sets requests below the limits"
+  },
+  "mobile.create.reserve_body": {
+    "defaultMessage": "Only the reserved amount counts when the server is placed.",
+    "description": "Mobile app: create server: switch text"
+  },
+  "mobile.create.cpu_request": {
+    "defaultMessage": "Reserved CPU",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.memory_request": {
+    "defaultMessage": "Reserved memory",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.template_config": {
+    "defaultMessage": "Template configuration",
+    "description": "Mobile app: create server: section label above the template settings"
+  },
+  "mobile.create.expose": {
+    "defaultMessage": "Expose",
+    "description": "Mobile app: create server: select field label for how the server is reachable"
+  },
+  "mobile.create.expose_helper": {
+    "defaultMessage": "How players reach the server.",
+    "description": "Mobile app: create server: helper under Expose"
+  },
+  "mobile.create.hostname": {
+    "defaultMessage": "Hostname",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.hostname_helper": {
+    "defaultMessage": "Optional. A DNS name that points to the server.",
+    "description": "Mobile app: create server: helper under hostname"
+  },
+  "mobile.create.allow_list": {
+    "defaultMessage": "IP allow-list",
+    "description": "Mobile app: create server: field label"
+  },
+  "mobile.create.allow_list_helper": {
+    "defaultMessage": "Optional. Addresses or ranges that may connect, separated by commas.",
+    "description": "Mobile app: create server: helper"
+  },
+  "mobile.create.tunnel": {
+    "defaultMessage": "Enable tunnel",
+    "description": "Mobile app: create server: switch"
+  },
+  "mobile.create.tunnel_body": {
+    "defaultMessage": "Reach the server through a relay, without opening ports.",
+    "description": "Mobile app: create server: switch text"
+  },
+  "mobile.create.discard.title": {
+    "defaultMessage": "Discard this server?",
+    "description": "Mobile app: create server: confirm sheet title when closing a started draft"
+  },
+  "mobile.create.discard.body": {
+    "defaultMessage": "What you entered is lost. Nothing was created.",
+    "description": "Mobile app: create server: confirm sheet text"
+  },
+  "mobile.create.discard.action": {
+    "defaultMessage": "Discard",
+    "description": "Mobile app: create server: confirm button"
+  },
+  "mobile.create.review.template": {
+    "defaultMessage": "Template",
+    "description": "Mobile app: create server: review row"
+  },
+  "mobile.create.review.version": {
+    "defaultMessage": "Version",
+    "description": "Mobile app: create server: review row"
+  },
+  "mobile.create.review.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: create server: review row"
+  },
+  "mobile.create.review.place": {
+    "defaultMessage": "Cluster",
+    "description": "Mobile app: create server: review row"
+  },
+  "mobile.create.review.tunnel": {
+    "defaultMessage": "Tunnel",
+    "description": "Mobile app: create server: review row"
+  },
+  "mobile.network.expose.loadbalancer": {
+    "defaultMessage": "LoadBalancer",
+    "description": "Mobile app: expose choice (Kubernetes term, keep)"
+  },
+  "mobile.network.expose.loadbalancer_body": {
+    "defaultMessage": "Its own address from the cluster's load balancer.",
+    "description": "Mobile app: expose choice text"
+  },
+  "mobile.network.expose.nodeport": {
+    "defaultMessage": "NodePort",
+    "description": "Mobile app: expose choice (Kubernetes term, keep)"
+  },
+  "mobile.network.expose.nodeport_body": {
+    "defaultMessage": "A high port on every node.",
+    "description": "Mobile app: expose choice text"
+  },
+  "mobile.network.expose.hostport": {
+    "defaultMessage": "Hostport",
+    "description": "Mobile app: expose choice (Kubernetes term, keep)"
+  },
+  "mobile.network.expose.hostport_body": {
+    "defaultMessage": "The game port on the node that runs the server.",
+    "description": "Mobile app: expose choice text"
+  },
+  "mobile.network.expose.clusterip": {
+    "defaultMessage": "ClusterIP",
+    "description": "Mobile app: expose choice (Kubernetes term, keep)"
+  },
+  "mobile.network.expose.clusterip_body": {
+    "defaultMessage": "Only inside the cluster (use a tunnel to reach it).",
+    "description": "Mobile app: expose choice text"
+  },
+  "mobile.tunnel.provider.frp": {
+    "defaultMessage": "frp",
+    "description": "Mobile app: tunnel provider name"
+  },
+  "mobile.tunnel.provider.playit": {
+    "defaultMessage": "playit.gg",
+    "description": "Mobile app: tunnel provider name"
+  },
+  "mobile.tunnel.provider.tailscale": {
+    "defaultMessage": "Tailscale",
+    "description": "Mobile app: tunnel provider name"
+  },
+  "mobile.tunnel.server_address": {
+    "defaultMessage": "Server address",
+    "description": "Mobile app: tunnel: frp relay address field"
+  },
+  "mobile.tunnel.server_port": {
+    "defaultMessage": "Server port",
+    "description": "Mobile app: tunnel: frp relay port field"
+  },
+  "mobile.tunnel.remote_port": {
+    "defaultMessage": "Remote port",
+    "description": "Mobile app: tunnel: port players use on the relay"
+  },
+  "mobile.tunnel.name_playit": {
+    "defaultMessage": "Tunnel name",
+    "description": "Mobile app: tunnel: playit tunnel name field"
+  },
+  "mobile.tunnel.name_tailscale": {
+    "defaultMessage": "Tailscale hostname",
+    "description": "Mobile app: tunnel: Tailscale machine name field"
+  },
+  "mobile.tunnel.secret_frp": {
+    "defaultMessage": "frp token",
+    "description": "Mobile app: tunnel: credential field"
+  },
+  "mobile.tunnel.secret_playit": {
+    "defaultMessage": "playit secret key",
+    "description": "Mobile app: tunnel: credential field"
+  },
+  "mobile.tunnel.secret_tailscale": {
+    "defaultMessage": "Tailscale auth key",
+    "description": "Mobile app: tunnel: credential field"
+  },
+  "mobile.tunnel.secret_helper": {
+    "defaultMessage": "Kept as a secret on the cluster. Never shown again.",
+    "description": "Mobile app: tunnel: helper under the credential field"
+  },
+  "mobile.server.menu.title": {
+    "defaultMessage": "More actions",
+    "description": "Mobile app: server: the ⋮ button label and its sheet title"
+  },
+  "mobile.server.menu.run": {
+    "defaultMessage": "Run an action",
+    "description": "Mobile app: server ⋮ sheet: row"
+  },
+  "mobile.server.menu.run_body": {
+    "defaultMessage": "Quick actions of the game module",
+    "description": "Mobile app: server ⋮ sheet: row text"
+  },
+  "mobile.server.menu.clone": {
+    "defaultMessage": "Clone server",
+    "description": "Mobile app: server ⋮ sheet: row"
+  },
+  "mobile.server.menu.clone_body": {
+    "defaultMessage": "A new server with the same settings",
+    "description": "Mobile app: server ⋮ sheet: row text"
+  },
+  "mobile.server.menu.share": {
+    "defaultMessage": "Share links",
+    "description": "Mobile app: server ⋮ sheet: row"
+  },
+  "mobile.server.menu.share_body": {
+    "defaultMessage": "Links that show this server to people without an account",
+    "description": "Mobile app: server ⋮ sheet: row text"
+  },
+  "mobile.server.run.title": {
+    "defaultMessage": "Run an action",
+    "description": "Mobile app: run action sheet title"
+  },
+  "mobile.server.run.body": {
+    "defaultMessage": "Actions come from the game module.",
+    "description": "Mobile app: run action sheet text"
+  },
+  "mobile.server.run.none": {
+    "defaultMessage": "This game has no quick actions.",
+    "description": "Mobile app: toast when the game module declares no action"
+  },
+  "mobile.server.run.run": {
+    "defaultMessage": "Run",
+    "description": "Mobile app: run action button"
+  },
+  "mobile.server.run.confirm": {
+    "defaultMessage": "Run {name}?",
+    "description": "Mobile app: confirm sheet title before an action"
+  },
+  "mobile.server.run.sent": {
+    "defaultMessage": "{name} sent",
+    "description": "Mobile app: toast after an action was sent"
+  },
+  "mobile.server.clone.title": {
+    "defaultMessage": "Clone {name}",
+    "description": "Mobile app: clone sheet title"
+  },
+  "mobile.server.clone.body": {
+    "defaultMessage": "The settings are copied; the world is not. The copy starts empty.",
+    "description": "Mobile app: clone sheet text"
+  },
+  "mobile.server.clone.name": {
+    "defaultMessage": "Name of the copy",
+    "description": "Mobile app: clone sheet field"
+  },
+  "mobile.server.clone.action": {
+    "defaultMessage": "Clone",
+    "description": "Mobile app: clone sheet button"
+  },
+  "mobile.server.clone.done": {
+    "defaultMessage": "Creating {name}",
+    "description": "Mobile app: toast after a clone was requested"
   }
 }
