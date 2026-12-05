@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -188,16 +189,21 @@ class PanelsController extends ChangeNotifier {
     PanelConnection Function(PanelConnection) change, {
     bool Function(PanelConnection)? skip,
     bool notify = false,
-  }) {
-    final previous = _updates[panelId] ?? Future<void>.value();
-    final run = previous.then((_) => _updateNow(panelId, change, skip, notify));
-    final tail = run.then((_) {}, onError: (Object _) {});
+  }) async {
+    final previous = _updates[panelId];
+    final done = Completer<void>();
+    final tail = done.future;
     _updates[panelId] = tail;
-    return run.whenComplete(() {
+    try {
+      // The queue entry never fails: it completes when the update ends.
+      if (previous != null) await previous;
+      await _updateNow(panelId, change, skip, notify);
+    } finally {
+      done.complete();
       if (identical(_updates[panelId], tail)) {
         _updates.remove(panelId);
       }
-    });
+    }
   }
 
   Future<void> _updateNow(
