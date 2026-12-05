@@ -810,6 +810,63 @@ class PanelClient {
     }
   }
 
+  /// Sends one file as `multipart/form-data` (field [field]) without
+  /// holding it in memory: the parts around the file are written before
+  /// and after [body]. Used by the routes that take a form upload (a mod
+  /// file, a module bundle).
+  Future<J> sendMultipart(
+    String path, {
+    required String filename,
+    required Stream<List<int>> body,
+    required int length,
+    String field = 'file',
+    Map<String, String> fields = const {},
+    Map<String, String>? query,
+    Map<String, String>? headers,
+    void Function(int sent)? onProgress,
+    Future<void>? cancel,
+  }) {
+    final boundary =
+        'gameplane-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}';
+    final safeName = filename
+        .replaceAll('"', '_')
+        .replaceAll('\r', '_')
+        .replaceAll('\n', '_');
+    final head = StringBuffer();
+    fields.forEach((k, v) {
+      head
+        ..write('--$boundary\r\n')
+        ..write('Content-Disposition: form-data; name="$k"\r\n\r\n')
+        ..write('$v\r\n');
+    });
+    head
+      ..write('--$boundary\r\n')
+      ..write(
+        'Content-Disposition: form-data; name="$field"; '
+        'filename="$safeName"\r\n',
+      )
+      ..write('Content-Type: application/octet-stream\r\n\r\n');
+    final before = utf8.encode(head.toString());
+    final after = utf8.encode('\r\n--$boundary--\r\n');
+    Stream<List<int>> all() async* {
+      yield before;
+      yield* body;
+      yield after;
+    }
+
+    return sendStream(
+      'POST',
+      path,
+      body: all(),
+      length: before.length + length + after.length,
+      query: query,
+      headers: headers,
+      contentType: 'multipart/form-data; boundary=$boundary',
+      onProgress: onProgress,
+      cancel: cancel,
+    );
+  }
+
   /// Streams the answer of [method] on [path] into [out] (a backup archive,
   /// a file, a capture). [onProgress] gets the bytes written and the total
   /// when the panel says it; completing [cancel] aborts. A failure removes
@@ -818,7 +875,7 @@ class PanelClient {
     String path,
     File out, {
     String method = 'GET',
-    Map<String, String>? query,
+    Map<String, Object>? query,
     Map<String, String>? headers,
     Object? body,
     void Function(int done, int? total)? onProgress,
@@ -943,7 +1000,9 @@ class PanelClient {
     }
   }
 
-  Uri _uri(String path, Map<String, String>? query) {
+  /// The address of [path]; a [query] value is a `String` or, for a key
+  /// that repeats (`path=a&path=b`), an `Iterable<String>`.
+  Uri _uri(String path, Map<String, Object>? query) {
     final base = baseUrl.path.endsWith('/')
         ? baseUrl.path.substring(0, baseUrl.path.length - 1)
         : baseUrl.path;

@@ -2402,5 +2402,709 @@
   "mobile.server.clone.done": {
     "defaultMessage": "Creating {name}",
     "description": "Mobile app: toast after a clone was requested"
+  },
+  "mobile.server.tab_files": {
+    "defaultMessage": "Files",
+    "description": "Mobile app: server tab"
+  },
+  "mobile.server.tab_mods": {
+    "defaultMessage": "Mods",
+    "description": "Mobile app: server tab"
+  },
+  "mobile.server.tab_modpacks": {
+    "defaultMessage": "Modpacks",
+    "description": "Mobile app: server tab"
+  },
+  "mobile.server.tab_events": {
+    "defaultMessage": "Events",
+    "description": "Mobile app: server tab"
+  },
+  "mobile.download.started": {
+    "defaultMessage": "Downloading {name}…",
+    "description": "Mobile app: toast when a download starts"
+  },
+  "mobile.download.saved": {
+    "defaultMessage": "Saved to {path}",
+    "description": "Mobile app: toast after a download; path is the file on the phone"
+  },
+  "mobile.download.failed": {
+    "defaultMessage": "Could not save the file: {reason}",
+    "description": "Mobile app: toast when the phone could not write the download"
+  },
+  "mobile.events.filter.all": {
+    "defaultMessage": "All",
+    "description": "Mobile app: Events tab: filter"
+  },
+  "mobile.events.filter.info": {
+    "defaultMessage": "Info",
+    "description": "Mobile app: Events tab: filter, normal events"
+  },
+  "mobile.events.filter.warnings": {
+    "defaultMessage": "Warnings",
+    "description": "Mobile app: Events tab: filter, warnings and errors"
+  },
+  "mobile.events.no_warnings.title": {
+    "defaultMessage": "No warnings",
+    "description": "Mobile app: Events tab: empty state of the Warnings filter"
+  },
+  "mobile.events.no_warnings.body": {
+    "defaultMessage": "Nothing went wrong recently.",
+    "description": "Mobile app: Events tab: empty state text"
+  },
+  "mobile.events.none.title": {
+    "defaultMessage": "No events yet",
+    "description": "Mobile app: Events tab: empty state"
+  },
+  "mobile.events.none.body": {
+    "defaultMessage": "Kubernetes reports what happens to the server here: scheduling, image pulls, starts and crashes.",
+    "description": "Mobile app: Events tab: empty state text"
+  },
+  "mobile.files.actions_for": {
+    "defaultMessage": "Actions for {name}",
+    "description": "Mobile app: Files: label of the ⋮ button of a row"
+  },
+  "mobile.files.add_title": {
+    "defaultMessage": "Add to {path}",
+    "description": "Mobile app: Files: title of the add sheet"
+  },
+  "mobile.files.cancel_all": {
+    "defaultMessage": "Cancel all",
+    "description": "Mobile app: Files: upload tray button"
+  },
+  "mobile.files.cannot_edit.title": {
+    "defaultMessage": "This file cannot be edited here",
+    "description": "Mobile app: Files editor: not text, or larger than 2 MiB"
+  },
+  "mobile.files.cannot_edit.body": {
+    "defaultMessage": "It is {size} and not plain text, or too large to open on the phone. Download it instead.",
+    "description": "Mobile app: Files editor: text"
+  },
+  "mobile.files.changed": {
+    "defaultMessage": "changed {when}",
+    "description": "Mobile app: Files: row detail, like \"changed today 18:39\""
+  },
+  "mobile.files.create": {
+    "defaultMessage": "Create",
+    "description": "Mobile app: Files: button of the new file and new folder sheets"
+  },
+  "mobile.files.delete": {
+    "defaultMessage": "Delete",
+    "description": "Mobile app: Files: action and confirm button"
+  },
+  "mobile.files.delete_file.body": {
+    "defaultMessage": "The file is deleted from the server. This cannot be undone.",
+    "description": "Mobile app: Files: confirm text"
+  },
+  "mobile.files.delete_folder.body": {
+    "defaultMessage": "Everything inside goes too. This cannot be undone.",
+    "description": "Mobile app: Files: confirm text for a folder"
+  },
+  "mobile.files.delete_many.title": {
+    "defaultMessage": "Delete {n, plural, one {# item} other {# items}}?",
+    "description": "Mobile app: Files: confirm title for a selection"
+  },
+  "mobile.files.delete_n": {
+    "defaultMessage": "Delete ({n})",
+    "description": "Mobile app: Files: selection bar button"
+  },
+  "mobile.files.delete_one.title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: Files: confirm title"
+  },
+  "mobile.files.deleted": {
+    "defaultMessage": "{name} deleted",
+    "description": "Mobile app: Files: toast"
+  },
+  "mobile.files.deleted_many": {
+    "defaultMessage": "{n, plural, one {# item} other {# items}} deleted",
+    "description": "Mobile app: Files: toast"
+  },
+  "mobile.files.did_not_open": {
+    "defaultMessage": "The files did not open",
+    "description": "Mobile app: Files: error state title; nothing was started or changed"
+  },
+  "mobile.files.download": {
+    "defaultMessage": "Download",
+    "description": "Mobile app: Files: action"
+  },
+  "mobile.files.download_zip": {
+    "defaultMessage": "ZIP ({n})",
+    "description": "Mobile app: Files: selection bar button that downloads the selection as one ZIP"
+  },
+  "mobile.files.editor.discard.title": {
+    "defaultMessage": "Discard your changes?",
+    "description": "Mobile app: Files editor: confirm when leaving with unsaved changes"
+  },
+  "mobile.files.editor.discard.body": {
+    "defaultMessage": "Your changes to {name} are not saved.",
+    "description": "Mobile app: Files editor: confirm text"
+  },
+  "mobile.files.editor.read_only": {
+    "defaultMessage": "Read only",
+    "description": "Mobile app: Files editor: status without write right"
+  },
+  "mobile.files.editor.saved": {
+    "defaultMessage": "Saved",
+    "description": "Mobile app: Files editor: status"
+  },
+  "mobile.files.editor.saved_toast": {
+    "defaultMessage": "{name} saved",
+    "description": "Mobile app: Files editor: toast"
+  },
+  "mobile.files.editor.saving": {
+    "defaultMessage": "Saving…",
+    "description": "Mobile app: Files editor: status"
+  },
+  "mobile.files.editor.unsaved": {
+    "defaultMessage": "Unsaved changes",
+    "description": "Mobile app: Files editor: status"
+  },
+  "mobile.files.empty.title": {
+    "defaultMessage": "No files yet",
+    "description": "Mobile app: Files: empty data folder"
+  },
+  "mobile.files.empty.body": {
+    "defaultMessage": "The server writes its files here when it first starts.",
+    "description": "Mobile app: Files: empty data folder text"
+  },
+  "mobile.files.empty_folder.title": {
+    "defaultMessage": "This folder is empty",
+    "description": "Mobile app: Files: empty folder"
+  },
+  "mobile.files.empty_folder.body": {
+    "defaultMessage": "Add a file or upload one with Add.",
+    "description": "Mobile app: Files: empty folder text"
+  },
+  "mobile.files.file_name": {
+    "defaultMessage": "File name",
+    "description": "Mobile app: Files: new file field"
+  },
+  "mobile.files.folder": {
+    "defaultMessage": "Folder",
+    "description": "Mobile app: Files: row detail of a folder"
+  },
+  "mobile.files.folder_name": {
+    "defaultMessage": "Folder name",
+    "description": "Mobile app: Files: new folder field"
+  },
+  "mobile.files.items": {
+    "defaultMessage": "{n, plural, one {# item} other {# items}}",
+    "description": "Mobile app: Files: count of the folder"
+  },
+  "mobile.files.name_not_allowed": {
+    "defaultMessage": "Names cannot contain \"/\" or be \".\" or \"..\".",
+    "description": "Mobile app: Files: name field error"
+  },
+  "mobile.files.new_file": {
+    "defaultMessage": "New file",
+    "description": "Mobile app: Files: add sheet row and sheet title"
+  },
+  "mobile.files.new_folder": {
+    "defaultMessage": "New folder",
+    "description": "Mobile app: Files: add sheet row and sheet title"
+  },
+  "mobile.files.new_name": {
+    "defaultMessage": "New name",
+    "description": "Mobile app: Files: rename field"
+  },
+  "mobile.files.open": {
+    "defaultMessage": "Open",
+    "description": "Mobile app: Files: action"
+  },
+  "mobile.files.read_only.title": {
+    "defaultMessage": "You can view these files",
+    "description": "Mobile app: Files: notice without change rights"
+  },
+  "mobile.files.read_only.body": {
+    "defaultMessage": "Changing them needs more rights on this server.",
+    "description": "Mobile app: Files: notice text"
+  },
+  "mobile.files.rename": {
+    "defaultMessage": "Rename",
+    "description": "Mobile app: Files: action and button"
+  },
+  "mobile.files.rename_title": {
+    "defaultMessage": "Rename {name}",
+    "description": "Mobile app: Files: rename sheet title"
+  },
+  "mobile.files.renamed": {
+    "defaultMessage": "{name} renamed",
+    "description": "Mobile app: Files: toast"
+  },
+  "mobile.files.select": {
+    "defaultMessage": "Select",
+    "description": "Mobile app: Files: action that starts a selection"
+  },
+  "mobile.files.up": {
+    "defaultMessage": "Up one folder",
+    "description": "Mobile app: Files: the \"..\" row and the path bar button"
+  },
+  "mobile.files.upload": {
+    "defaultMessage": "Upload files",
+    "description": "Mobile app: Files: add sheet row"
+  },
+  "mobile.files.upload_cancelled": {
+    "defaultMessage": "Cancelled",
+    "description": "Mobile app: Files: upload status"
+  },
+  "mobile.files.upload_done": {
+    "defaultMessage": "Done",
+    "description": "Mobile app: Files: upload status"
+  },
+  "mobile.files.upload_failed": {
+    "defaultMessage": "Upload failed",
+    "description": "Mobile app: Files: upload status"
+  },
+  "mobile.files.upload_progress": {
+    "defaultMessage": "{sent} of {total} · {percent}%",
+    "description": "Mobile app: Files: upload progress"
+  },
+  "mobile.files.upload_waiting": {
+    "defaultMessage": "Waiting",
+    "description": "Mobile app: Files: upload status"
+  },
+  "mobile.files.uploads": {
+    "defaultMessage": "Uploads · {n, plural, one {# file} other {# files}}",
+    "description": "Mobile app: Files: upload tray title"
+  },
+  "mobile.mods.title": {
+    "defaultMessage": "Mods",
+    "description": "Mobile app: Mods: file type label in the file picker"
+  },
+  "mobile.mods.actions_for": {
+    "defaultMessage": "Actions for {name}",
+    "description": "Mobile app: Mods: label of the ⋮ button of a row"
+  },
+  "mobile.mods.action.update": {
+    "defaultMessage": "Update",
+    "description": "Mobile app: Mods: action"
+  },
+  "mobile.mods.action.version": {
+    "defaultMessage": "Change version",
+    "description": "Mobile app: Mods: action"
+  },
+  "mobile.mods.action.remove": {
+    "defaultMessage": "Remove",
+    "description": "Mobile app: Mods: action"
+  },
+  "mobile.mods.add_id": {
+    "defaultMessage": "Add mod",
+    "description": "Mobile app: Mods (id list): button and sheet title"
+  },
+  "mobile.mods.browse": {
+    "defaultMessage": "Browse mods",
+    "description": "Mobile app: Mods: title of the registry screen"
+  },
+  "mobile.mods.browse_packs": {
+    "defaultMessage": "Browse modpacks",
+    "description": "Mobile app: Modpacks: title of the registry screen"
+  },
+  "mobile.mods.check_updates": {
+    "defaultMessage": "Check updates",
+    "description": "Mobile app: Mods: button"
+  },
+  "mobile.mods.checking": {
+    "defaultMessage": "Checking…",
+    "description": "Mobile app: Mods: button while checking"
+  },
+  "mobile.mods.could_not_load": {
+    "defaultMessage": "Could not load mods",
+    "description": "Mobile app: Mods: error state title"
+  },
+  "mobile.mods.downloads": {
+    "defaultMessage": "{n} downloads",
+    "description": "Mobile app: Mods: registry result detail"
+  },
+  "mobile.mods.empty.title": {
+    "defaultMessage": "No mods installed",
+    "description": "Mobile app: Mods: empty state"
+  },
+  "mobile.mods.empty.body": {
+    "defaultMessage": "Install mods from a registry, a URL or a file.",
+    "description": "Mobile app: Mods: empty state text"
+  },
+  "mobile.mods.empty_ids.body": {
+    "defaultMessage": "Add the id of a mod; the server downloads it when it starts.",
+    "description": "Mobile app: Mods (id list): empty state text"
+  },
+  "mobile.mods.file_name": {
+    "defaultMessage": "File name",
+    "description": "Mobile app: Mods: from URL field"
+  },
+  "mobile.mods.file_name_helper": {
+    "defaultMessage": "Optional. Taken from the URL when empty.",
+    "description": "Mobile app: Mods: helper"
+  },
+  "mobile.mods.file_name_placeholder": {
+    "defaultMessage": "sodium.jar",
+    "description": "Mobile app: Mods: placeholder"
+  },
+  "mobile.mods.id": {
+    "defaultMessage": "Mod id",
+    "description": "Mobile app: Mods (id list): field"
+  },
+  "mobile.mods.id_name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: Mods (id list): optional label field"
+  },
+  "mobile.mods.install": {
+    "defaultMessage": "Install",
+    "description": "Mobile app: Mods: button"
+  },
+  "mobile.mods.install_mod": {
+    "defaultMessage": "Install mod",
+    "description": "Mobile app: Mods: button and sheet title"
+  },
+  "mobile.mods.installed": {
+    "defaultMessage": "Installed {name}",
+    "description": "Mobile app: Mods: toast"
+  },
+  "mobile.mods.key_needed.title": {
+    "defaultMessage": "CurseForge needs an API key",
+    "description": "Mobile app: Mods: banner when the admin set no CurseForge key"
+  },
+  "mobile.mods.key_needed.body": {
+    "defaultMessage": "An administrator sets it in Panel settings › Integrations. The other registries still work.",
+    "description": "Mobile app: Mods: banner text"
+  },
+  "mobile.mods.no_results.title": {
+    "defaultMessage": "Nothing found",
+    "description": "Mobile app: Mods: registry empty search"
+  },
+  "mobile.mods.no_results.body": {
+    "defaultMessage": "Try another search or registry.",
+    "description": "Mobile app: Mods: registry empty search text"
+  },
+  "mobile.mods.no_versions": {
+    "defaultMessage": "No version fits this server.",
+    "description": "Mobile app: Mods: toast when a project has no fitting version"
+  },
+  "mobile.mods.pending.title": {
+    "defaultMessage": "Changes not saved",
+    "description": "Mobile app: Mods (id list): banner"
+  },
+  "mobile.mods.pending.body": {
+    "defaultMessage": "Saving the list restarts the server so it downloads the mods.",
+    "description": "Mobile app: Mods (id list): banner text"
+  },
+  "mobile.mods.read_only.title": {
+    "defaultMessage": "You can view the mods",
+    "description": "Mobile app: Mods: notice with content.view only"
+  },
+  "mobile.mods.read_only.body": {
+    "defaultMessage": "Installing and removing mods needs more rights on this server.",
+    "description": "Mobile app: Mods: notice text"
+  },
+  "mobile.mods.release.release": {
+    "defaultMessage": "Release",
+    "description": "Mobile app: Mods: release type"
+  },
+  "mobile.mods.release.beta": {
+    "defaultMessage": "Beta",
+    "description": "Mobile app: Mods: release type"
+  },
+  "mobile.mods.release.alpha": {
+    "defaultMessage": "Alpha",
+    "description": "Mobile app: Mods: release type"
+  },
+  "mobile.mods.remove.title": {
+    "defaultMessage": "Remove {name}?",
+    "description": "Mobile app: Mods: confirm title"
+  },
+  "mobile.mods.remove.body": {
+    "defaultMessage": "The file is deleted from the server. Worlds that use it may not load.",
+    "description": "Mobile app: Mods: confirm text"
+  },
+  "mobile.mods.removed": {
+    "defaultMessage": "Removed {name}",
+    "description": "Mobile app: Mods: toast"
+  },
+  "mobile.mods.restart.title": {
+    "defaultMessage": "Save and restart?",
+    "description": "Mobile app: Mods (id list): confirm title"
+  },
+  "mobile.mods.restart.body": {
+    "defaultMessage": "The server restarts to download the mods. Players are disconnected.",
+    "description": "Mobile app: Mods (id list): confirm text"
+  },
+  "mobile.mods.restart.action": {
+    "defaultMessage": "Save and restart",
+    "description": "Mobile app: Mods (id list): confirm button"
+  },
+  "mobile.mods.saved": {
+    "defaultMessage": "Mod list saved",
+    "description": "Mobile app: Mods (id list): toast"
+  },
+  "mobile.mods.search": {
+    "defaultMessage": "Search mods",
+    "description": "Mobile app: Mods: registry search placeholder"
+  },
+  "mobile.mods.search_packs": {
+    "defaultMessage": "Search modpacks",
+    "description": "Mobile app: Modpacks: registry search placeholder"
+  },
+  "mobile.mods.sort.relevance": {
+    "defaultMessage": "Relevance",
+    "description": "Mobile app: Mods: sort chip"
+  },
+  "mobile.mods.sort.downloads": {
+    "defaultMessage": "Downloads",
+    "description": "Mobile app: Mods: sort chip"
+  },
+  "mobile.mods.sort.updated": {
+    "defaultMessage": "Updated",
+    "description": "Mobile app: Mods: sort chip"
+  },
+  "mobile.mods.sort.newest": {
+    "defaultMessage": "Newest",
+    "description": "Mobile app: Mods: sort chip"
+  },
+  "mobile.mods.source.manual": {
+    "defaultMessage": "Added by hand",
+    "description": "Mobile app: Mods: source of a file not installed by the panel"
+  },
+  "mobile.mods.unsupported.title": {
+    "defaultMessage": "This game has no mods",
+    "description": "Mobile app: Mods: empty state when the module declares none"
+  },
+  "mobile.mods.unsupported.body": {
+    "defaultMessage": "The game module does not support mods or plugins.",
+    "description": "Mobile app: Mods: text"
+  },
+  "mobile.mods.up_to_date": {
+    "defaultMessage": "Checked {when}: all up to date",
+    "description": "Mobile app: Mods: line after an update check"
+  },
+  "mobile.mods.update": {
+    "defaultMessage": "Update",
+    "description": "Mobile app: Mods: chip of a mod with a newer version"
+  },
+  "mobile.mods.update_all": {
+    "defaultMessage": "Update all ({n})",
+    "description": "Mobile app: Mods: button"
+  },
+  "mobile.mods.updated": {
+    "defaultMessage": "Updated {name}",
+    "description": "Mobile app: Mods: toast"
+  },
+  "mobile.mods.updated_n": {
+    "defaultMessage": "{n, plural, one {# mod} other {# mods}} updated",
+    "description": "Mobile app: Mods: toast"
+  },
+  "mobile.mods.uploading": {
+    "defaultMessage": "Uploading {name}…",
+    "description": "Mobile app: Mods: toast"
+  },
+  "mobile.mods.url": {
+    "defaultMessage": "Download URL",
+    "description": "Mobile app: Mods: from URL field"
+  },
+  "mobile.mods.url_body": {
+    "defaultMessage": "An https link to the mod file.",
+    "description": "Mobile app: Mods: from URL sheet text"
+  },
+  "mobile.mods.url_hosts": {
+    "defaultMessage": "Allowed hosts: {hosts}",
+    "description": "Mobile app: Mods: from URL sheet text with the allowed hosts"
+  },
+  "mobile.mods.versions_body": {
+    "defaultMessage": "Versions that fit this server, newest first.",
+    "description": "Mobile app: Mods: versions sheet text"
+  },
+  "mobile.mods.versions_of": {
+    "defaultMessage": "Versions of {name}",
+    "description": "Mobile app: Mods: versions sheet title"
+  },
+  "mobile.mods.way.browse": {
+    "defaultMessage": "Browse a registry",
+    "description": "Mobile app: Mods: install sheet row"
+  },
+  "mobile.mods.way.browse_body": {
+    "defaultMessage": "Modrinth, CurseForge and others",
+    "description": "Mobile app: Mods: install sheet row text"
+  },
+  "mobile.mods.way.url": {
+    "defaultMessage": "From a URL",
+    "description": "Mobile app: Mods: install sheet row and sheet title"
+  },
+  "mobile.mods.way.url_body": {
+    "defaultMessage": "A direct download link",
+    "description": "Mobile app: Mods: install sheet row text"
+  },
+  "mobile.mods.way.upload": {
+    "defaultMessage": "Upload a file",
+    "description": "Mobile app: Mods: install sheet row"
+  },
+  "mobile.mods.way.upload_body": {
+    "defaultMessage": "A mod file from this phone",
+    "description": "Mobile app: Mods: install sheet row text"
+  },
+  "mobile.registry.modrinth": {
+    "defaultMessage": "Modrinth",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.curseforge": {
+    "defaultMessage": "CurseForge",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.ftb": {
+    "defaultMessage": "FTB",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.hangar": {
+    "defaultMessage": "Hangar",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.spigot": {
+    "defaultMessage": "Spigot",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.thunderstore": {
+    "defaultMessage": "Thunderstore",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.umod": {
+    "defaultMessage": "uMod",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.factorio": {
+    "defaultMessage": "Factorio Mod Portal",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.nexus": {
+    "defaultMessage": "Nexus Mods",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.github": {
+    "defaultMessage": "GitHub",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.steam": {
+    "defaultMessage": "Steam Workshop",
+    "description": "Mobile app: mod registry name"
+  },
+  "mobile.registry.upload": {
+    "defaultMessage": "Uploaded",
+    "description": "Mobile app: source of a mod uploaded as a file"
+  },
+  "mobile.modpacks.applying.title": {
+    "defaultMessage": "Installing the modpack",
+    "description": "Mobile app: Modpacks: banner"
+  },
+  "mobile.modpacks.applying.body": {
+    "defaultMessage": "The server restarts to install the pack.",
+    "description": "Mobile app: Modpacks: banner text"
+  },
+  "mobile.modpacks.backing_up.title": {
+    "defaultMessage": "Backing up first",
+    "description": "Mobile app: Modpacks: banner"
+  },
+  "mobile.modpacks.backing_up.body": {
+    "defaultMessage": "The change starts when the backup is done.",
+    "description": "Mobile app: Modpacks: banner text"
+  },
+  "mobile.modpacks.backup_failed.title": {
+    "defaultMessage": "The backup before the change failed",
+    "description": "Mobile app: Modpacks: banner"
+  },
+  "mobile.modpacks.backup_failed.body": {
+    "defaultMessage": "Nothing changed on the server.",
+    "description": "Mobile app: Modpacks: banner text"
+  },
+  "mobile.modpacks.backup_first": {
+    "defaultMessage": "Back up first",
+    "description": "Mobile app: Modpacks: switch"
+  },
+  "mobile.modpacks.backup_first_body": {
+    "defaultMessage": "A backup is taken before the mods change.",
+    "description": "Mobile app: Modpacks: switch text"
+  },
+  "mobile.modpacks.backup_first_to": {
+    "defaultMessage": "A backup to {name} is taken before the mods change.",
+    "description": "Mobile app: Modpacks: switch text with the destination"
+  },
+  "mobile.modpacks.backup_unavailable": {
+    "defaultMessage": "No backup destination is set up for this server.",
+    "description": "Mobile app: Modpacks: switch text when it cannot back up"
+  },
+  "mobile.modpacks.browse": {
+    "defaultMessage": "Browse modpacks",
+    "description": "Mobile app: Modpacks: button"
+  },
+  "mobile.modpacks.change_version": {
+    "defaultMessage": "Change version",
+    "description": "Mobile app: Modpacks: button"
+  },
+  "mobile.modpacks.downgrade.title": {
+    "defaultMessage": "Downgrade {name}?",
+    "description": "Mobile app: Modpacks: confirm title for an older version"
+  },
+  "mobile.modpacks.downgrade.body": {
+    "defaultMessage": "Worlds saved with a newer version may not load with an older one.",
+    "description": "Mobile app: Modpacks: downgrade warning"
+  },
+  "mobile.modpacks.downgrade.action": {
+    "defaultMessage": "Downgrade and restart",
+    "description": "Mobile app: Modpacks: confirm button"
+  },
+  "mobile.modpacks.install.title": {
+    "defaultMessage": "Install {name} {version}?",
+    "description": "Mobile app: Modpacks: confirm title"
+  },
+  "mobile.modpacks.install.body": {
+    "defaultMessage": "The server restarts. Mods the pack does not include are removed.",
+    "description": "Mobile app: Modpacks: confirm text"
+  },
+  "mobile.modpacks.install.action": {
+    "defaultMessage": "Install and restart",
+    "description": "Mobile app: Modpacks: confirm button"
+  },
+  "mobile.modpacks.missing.title": {
+    "defaultMessage": "{n, plural, one {# file needs} other {# files need}} a manual download",
+    "description": "Mobile app: Modpacks: banner for files the pack cannot download itself"
+  },
+  "mobile.modpacks.missing.body": {
+    "defaultMessage": "Download them from their pages and upload them to {path}.",
+    "description": "Mobile app: Modpacks: banner text"
+  },
+  "mobile.modpacks.none.title": {
+    "defaultMessage": "No modpack",
+    "description": "Mobile app: Modpacks: card title"
+  },
+  "mobile.modpacks.none.body": {
+    "defaultMessage": "A modpack installs a whole set of mods at once and keeps them at one version. Pick one to install.",
+    "description": "Mobile app: Modpacks: card text"
+  },
+  "mobile.modpacks.open_files": {
+    "defaultMessage": "Open Files",
+    "description": "Mobile app: Modpacks: button"
+  },
+  "mobile.modpacks.pinned": {
+    "defaultMessage": "Pinned",
+    "description": "Mobile app: Modpacks: tag of a pack kept at its version"
+  },
+  "mobile.modpacks.read_only.title": {
+    "defaultMessage": "You can view the modpack",
+    "description": "Mobile app: Modpacks: notice"
+  },
+  "mobile.modpacks.read_only.body": {
+    "defaultMessage": "Changing it needs more rights on this server.",
+    "description": "Mobile app: Modpacks: notice text"
+  },
+  "mobile.modpacks.remove": {
+    "defaultMessage": "Remove modpack",
+    "description": "Mobile app: Modpacks: button"
+  },
+  "mobile.modpacks.remove_confirm.title": {
+    "defaultMessage": "Remove the modpack?",
+    "description": "Mobile app: Modpacks: confirm title"
+  },
+  "mobile.modpacks.remove_confirm.body": {
+    "defaultMessage": "Its mods are deleted and the server restarts.",
+    "description": "Mobile app: Modpacks: confirm text"
+  },
+  "mobile.modpacks.server_version": {
+    "defaultMessage": "The server switches to {version} for this pack.",
+    "description": "Mobile app: Modpacks: note when the pack needs another server version"
   }
 }

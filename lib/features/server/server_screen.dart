@@ -16,8 +16,14 @@ import 'backups_tab.dart';
 import 'console_controller.dart';
 import 'console_tab.dart';
 import 'events_controller.dart';
+import 'events_tab.dart';
+import 'files/files_controller.dart';
+import 'files/files_tab.dart';
 import 'logs_controller.dart';
 import 'logs_tab.dart';
+import 'mods/modpacks_tab.dart';
+import 'mods/mods_controller.dart';
+import 'mods/mods_tab.dart';
 import 'overview_tab.dart';
 import 'players_controller.dart';
 import 'live_stream.dart';
@@ -66,6 +72,9 @@ class _ServerScreenState extends State<ServerScreen> {
   late final LogsController _logs;
   late final PlayersController _players;
   late final BackupsController _backups;
+  late final FilesController _files;
+  late final ModsController _mods;
+  late final ModpackController _modpack;
   late final AppLifecycleListener _lifecycle;
   final GpToastController _toast = GpToastController();
   ServerTab _tab = ServerTab.overview;
@@ -92,6 +101,13 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs = LogsController(client: client, server: _controller);
     _players = PlayersController(client: client, server: _controller);
     _backups = BackupsController(client: client, server: _controller);
+    _files = FilesController(client: client, server: _controller);
+    _mods = ModsController(client: client, server: _controller);
+    _modpack = ModpackController(
+      client: client,
+      server: _controller,
+      mods: _mods,
+    );
     _controller.addListener(_accessChanged);
     _console.addListener(_streamsChanged);
     _logs.addListener(_streamsChanged);
@@ -121,6 +137,9 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs.dispose();
     _players.dispose();
     _backups.dispose();
+    _files.dispose();
+    _modpack.dispose();
+    _mods.dispose();
     _events.dispose();
     _controller.dispose();
     _toast.dispose();
@@ -199,6 +218,9 @@ class _ServerScreenState extends State<ServerScreen> {
     _logs.setActive(_shown && _tab == ServerTab.logs);
     _players.setActive(_shown && _tab == ServerTab.players);
     _backups.setActive(_shown && _tab == ServerTab.backups);
+    _files.setActive(_shown && _tab == ServerTab.files);
+    _mods.setActive(_shown && _tab == ServerTab.mods);
+    _modpack.setActive(_shown && _tab == ServerTab.modpacks);
   }
 
   void _outcome(PowerAction action, Object? error) {
@@ -380,6 +402,16 @@ class _ServerScreenState extends State<ServerScreen> {
       toast: _toast,
       serverName: widget.item.name,
     ),
+    ServerTab.files => FilesTab(controller: _files),
+    ServerTab.mods => ModsTab(controller: _mods),
+    ServerTab.modpacks => ModpacksTab(
+      controller: _modpack,
+      onOpenFiles: (path) {
+        unawaited(_files.open(path.startsWith('/') ? path : '/$path'));
+        _select(ServerTab.files);
+      },
+    ),
+    ServerTab.events => EventsTab(controller: _events),
     ServerTab.backups => BackupsTab(
       controller: _backups,
       serverName: widget.item.name,
