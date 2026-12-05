@@ -187,10 +187,6 @@
     "defaultMessage": "{address} · {account}",
     "description": "Mobile app: Servers screen: line under the title; {address} is the panel host, {account} the signed-in username"
   },
-  "mobile.servers.panels_button": {
-    "defaultMessage": "Panels",
-    "description": "Mobile app: button label read by screen readers: opens the Panels screen"
-  },
   "mobile.servers.search_placeholder": {
     "defaultMessage": "Search servers",
     "description": "Mobile app: Servers screen: placeholder of the search field (filters on name and game)"
@@ -198,10 +194,6 @@
   "mobile.servers.pull_hint": {
     "defaultMessage": "Pull down to refresh",
     "description": "Mobile app: Servers screen: hint above the list before the first answer"
-  },
-  "mobile.servers.pull_hint_updated": {
-    "defaultMessage": "Pull down to refresh · {updated}",
-    "description": "Mobile app: Servers screen: hint above the list; {updated} is a text such as \"Updated just now\""
   },
   "mobile.servers.refresh": {
     "defaultMessage": "Refresh",
@@ -250,10 +242,6 @@
   "mobile.servers.empty.body": {
     "defaultMessage": "Servers you can see on this panel show up here. Create servers in the panel on the web.",
     "description": "Mobile app: Servers screen: empty state body"
-  },
-  "mobile.servers.no_match": {
-    "defaultMessage": "No servers match “{query}”",
-    "description": "Mobile app: Servers screen: shown when the search text matches no server"
   },
   "mobile.time.updated_just_now": {
     "defaultMessage": "Updated just now",
@@ -458,5 +446,665 @@
   "mobile.panels.confirm_remove.action": {
     "defaultMessage": "Remove panel",
     "description": "Mobile app: confirm sheet button that removes the panel from the phone"
+  },
+  "mobile.common.retry": {
+    "defaultMessage": "Retry",
+    "description": "Mobile app: button in a toast that repeats the action that failed"
+  },
+  "mobile.nav.servers": {
+    "defaultMessage": "Servers",
+    "description": "Mobile app: bottom bar and navigation rail: the servers tab"
+  },
+  "mobile.nav.panels": {
+    "defaultMessage": "Panels",
+    "description": "Mobile app: bottom bar and navigation rail: the panels tab"
+  },
+  "mobile.nav.settings": {
+    "defaultMessage": "Settings",
+    "description": "Mobile app: bottom bar and navigation rail: the settings tab"
+  },
+  "mobile.settings.title": {
+    "defaultMessage": "Settings",
+    "description": "Mobile app: title of the Settings screen"
+  },
+  "mobile.settings.subtitle": {
+    "defaultMessage": "This phone and your account",
+    "description": "Mobile app: subtitle of the Settings screen"
+  },
+  "mobile.settings.sign_out": {
+    "defaultMessage": "Sign out",
+    "description": "Mobile app: Settings: button that signs out of the current panel"
+  },
+  "mobile.settings.confirm_sign_out.title": {
+    "defaultMessage": "Sign out?",
+    "description": "Mobile app: Settings: title of the sheet that asks before signing out"
+  },
+  "mobile.settings.confirm_sign_out.body": {
+    "defaultMessage": "You are signed out of this panel on this phone. Your servers and account on the panel do not change.",
+    "description": "Mobile app: Settings: body of the sheet that asks before signing out"
+  },
+  "mobile.shell.no_server.title": {
+    "defaultMessage": "Pick a server",
+    "description": "Mobile app: wide screen: title of the empty right pane before a server is opened"
+  },
+  "mobile.shell.no_server.body": {
+    "defaultMessage": "Choose a server in the list to see it here.",
+    "description": "Mobile app: wide screen: body of the empty right pane before a server is opened"
+  },
+  "mobile.servers.count": {
+    "defaultMessage": "{n, plural, one {# server} other {# servers}}",
+    "description": "Mobile app: Servers: how many servers the list shows"
+  },
+  "mobile.servers.count_of": {
+    "defaultMessage": "{n} of {total, plural, one {# server} other {# servers}}",
+    "description": "Mobile app: Servers: how many of all servers match the filters, for example \"3 of 6 servers\""
+  },
+  "mobile.servers.loading": {
+    "defaultMessage": "Loading servers",
+    "description": "Mobile app: Servers: screen reader label of a loading placeholder row"
+  },
+  "mobile.servers.no_match.title": {
+    "defaultMessage": "No servers match",
+    "description": "Mobile app: Servers: title when the search and filters match nothing"
+  },
+  "mobile.servers.no_match.body_filters": {
+    "defaultMessage": "No server has this combination of filters.",
+    "description": "Mobile app: Servers: body when the filters match nothing"
+  },
+  "mobile.servers.no_match.body_query": {
+    "defaultMessage": "Nothing matches \"{query}\" with these filters.",
+    "description": "Mobile app: Servers: body when the search text and filters match nothing"
+  },
+  "mobile.servers.filter.state": {
+    "defaultMessage": "State",
+    "description": "Mobile app: Servers: name of the state filter chip and title of its sheet"
+  },
+  "mobile.servers.filter.cluster": {
+    "defaultMessage": "Cluster",
+    "description": "Mobile app: Servers: name of the cluster filter chip and title of its sheet"
+  },
+  "mobile.servers.filter.game": {
+    "defaultMessage": "Game",
+    "description": "Mobile app: Servers: name of the game filter chip and title of its sheet"
+  },
+  "mobile.servers.filter.all_states": {
+    "defaultMessage": "All states",
+    "description": "Mobile app: Servers: first choice of the state filter sheet"
+  },
+  "mobile.servers.filter.all_clusters": {
+    "defaultMessage": "All clusters",
+    "description": "Mobile app: Servers: first choice of the cluster filter sheet"
+  },
+  "mobile.servers.filter.all_games": {
+    "defaultMessage": "All games",
+    "description": "Mobile app: Servers: first choice of the game filter sheet"
+  },
+  "mobile.servers.filter.count": {
+    "defaultMessage": "{n, plural, one {# server} other {# servers}}",
+    "description": "Mobile app: Servers: second line of a choice in a filter sheet"
+  },
+  "mobile.servers.filter.show": {
+    "defaultMessage": "{n, plural, one {Show # server} other {Show # servers}}",
+    "description": "Mobile app: Servers: button of a filter sheet that applies the filter"
+  },
+  "mobile.servers.filter.clear": {
+    "defaultMessage": "Clear {name} filter",
+    "description": "Mobile app: Servers: screen reader label of the X on an active filter chip"
+  },
+  "mobile.servers.filter.clear_all": {
+    "defaultMessage": "Clear filters",
+    "description": "Mobile app: Servers: button of the no results state"
+  },
+  "mobile.server.tab_overview": {
+    "defaultMessage": "Overview",
+    "description": "Mobile app: Server screen: name of the overview tab"
+  },
+  "mobile.server.tab_console": {
+    "defaultMessage": "Console",
+    "description": "Mobile app: Server screen: name of the console tab"
+  },
+  "mobile.server.tab_logs": {
+    "defaultMessage": "Logs",
+    "description": "Mobile app: Server screen: name of the logs tab"
+  },
+  "mobile.server.tab_players": {
+    "defaultMessage": "Players",
+    "description": "Mobile app: Server screen: name of the players tab"
+  },
+  "mobile.server.tab_backups": {
+    "defaultMessage": "Backups",
+    "description": "Mobile app: Server screen: name of the backups tab"
+  },
+  "mobile.server.wake": {
+    "defaultMessage": "Wake",
+    "description": "Mobile app: Server: button that wakes a sleeping server"
+  },
+  "mobile.server.gone.title": {
+    "defaultMessage": "This server is not available",
+    "description": "Mobile app: Server: title when the server does not exist or the user may not see it any more"
+  },
+  "mobile.server.sleeping.title": {
+    "defaultMessage": "Sleeping to save resources",
+    "description": "Mobile app: Server: title of the note on a sleeping server"
+  },
+  "mobile.server.sleeping.body": {
+    "defaultMessage": "It wakes by itself when a player connects.",
+    "description": "Mobile app: Server: body of the sleeping note when the user may not wake it"
+  },
+  "mobile.server.sleeping.body_wake": {
+    "defaultMessage": "It wakes by itself when a player connects, or wake it now.",
+    "description": "Mobile app: Server: body of the sleeping note when the user may wake it"
+  },
+  "mobile.server.toast_start": {
+    "defaultMessage": "{name} is starting",
+    "description": "Mobile app: Server: toast after the panel accepted the start action"
+  },
+  "mobile.server.toast_start_failed": {
+    "defaultMessage": "Could not start {name}",
+    "description": "Mobile app: Server: toast when the start action failed"
+  },
+  "mobile.server.toast_stop": {
+    "defaultMessage": "{name} is stopping",
+    "description": "Mobile app: Server: toast after the panel accepted the stop action"
+  },
+  "mobile.server.toast_stop_failed": {
+    "defaultMessage": "Could not stop {name}",
+    "description": "Mobile app: Server: toast when the stop action failed"
+  },
+  "mobile.server.toast_restart": {
+    "defaultMessage": "{name} is restarting",
+    "description": "Mobile app: Server: toast after the panel accepted the restart action"
+  },
+  "mobile.server.toast_restart_failed": {
+    "defaultMessage": "Could not restart {name}",
+    "description": "Mobile app: Server: toast when the restart action failed"
+  },
+  "mobile.server.toast_wake": {
+    "defaultMessage": "{name} is waking up",
+    "description": "Mobile app: Server: toast after the panel accepted the wake action"
+  },
+  "mobile.server.toast_wake_failed": {
+    "defaultMessage": "Could not wake {name}",
+    "description": "Mobile app: Server: toast when the wake action failed"
+  },
+  "mobile.server.toast_not_allowed": {
+    "defaultMessage": "You are not allowed to do this any more",
+    "description": "Mobile app: Server: toast when the panel refused an action because access changed"
+  },
+  "mobile.events.title": {
+    "defaultMessage": "Recent events",
+    "description": "Mobile app: Server overview: title of the events card"
+  },
+  "mobile.events.empty": {
+    "defaultMessage": "No recent events.",
+    "description": "Mobile app: Server overview: events card when there are none"
+  },
+  "mobile.events.failed": {
+    "defaultMessage": "Events could not be loaded.",
+    "description": "Mobile app: Server overview: events card when the read failed"
+  },
+  "mobile.events.reason.Scheduled": {
+    "defaultMessage": "Scheduled",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Scheduled"
+  },
+  "mobile.events.reason.Pulling": {
+    "defaultMessage": "Pulling the image",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Pulling"
+  },
+  "mobile.events.reason.Pulled": {
+    "defaultMessage": "Image pulled",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Pulled"
+  },
+  "mobile.events.reason.Created": {
+    "defaultMessage": "Container created",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Created"
+  },
+  "mobile.events.reason.Started": {
+    "defaultMessage": "Container started",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Started"
+  },
+  "mobile.events.reason.Killing": {
+    "defaultMessage": "Stopping the container",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Killing"
+  },
+  "mobile.events.reason.BackOff": {
+    "defaultMessage": "Restarting after a crash",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason BackOff"
+  },
+  "mobile.events.reason.Unhealthy": {
+    "defaultMessage": "Health check failed",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Unhealthy"
+  },
+  "mobile.events.reason.FailedScheduling": {
+    "defaultMessage": "Could not be scheduled",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason FailedScheduling"
+  },
+  "mobile.events.reason.FailedMount": {
+    "defaultMessage": "Could not mount a volume",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason FailedMount"
+  },
+  "mobile.events.reason.Failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason Failed"
+  },
+  "mobile.events.reason.WorkloadEvent": {
+    "defaultMessage": "Workload event",
+    "description": "Mobile app: Server overview: events card: title of the Kubernetes event reason WorkloadEvent"
+  },
+  "mobile.time.today": {
+    "defaultMessage": "Today {time}",
+    "description": "Mobile app: a time today, for example \"Today 18:02\""
+  },
+  "mobile.time.yesterday": {
+    "defaultMessage": "Yesterday {time}",
+    "description": "Mobile app: a time yesterday, for example \"Yesterday 21:14\""
+  },
+  "mobile.time.date": {
+    "defaultMessage": "{day} {month} {time}",
+    "description": "Mobile app: a date and time, for example \"2 Dec 04:00\""
+  },
+  "mobile.time.month_1": {
+    "defaultMessage": "Jan",
+    "description": "Mobile app: short name of month 1 in a date"
+  },
+  "mobile.time.month_2": {
+    "defaultMessage": "Feb",
+    "description": "Mobile app: short name of month 2 in a date"
+  },
+  "mobile.time.month_3": {
+    "defaultMessage": "Mar",
+    "description": "Mobile app: short name of month 3 in a date"
+  },
+  "mobile.time.month_4": {
+    "defaultMessage": "Apr",
+    "description": "Mobile app: short name of month 4 in a date"
+  },
+  "mobile.time.month_5": {
+    "defaultMessage": "May",
+    "description": "Mobile app: short name of month 5 in a date"
+  },
+  "mobile.time.month_6": {
+    "defaultMessage": "Jun",
+    "description": "Mobile app: short name of month 6 in a date"
+  },
+  "mobile.time.month_7": {
+    "defaultMessage": "Jul",
+    "description": "Mobile app: short name of month 7 in a date"
+  },
+  "mobile.time.month_8": {
+    "defaultMessage": "Aug",
+    "description": "Mobile app: short name of month 8 in a date"
+  },
+  "mobile.time.month_9": {
+    "defaultMessage": "Sep",
+    "description": "Mobile app: short name of month 9 in a date"
+  },
+  "mobile.time.month_10": {
+    "defaultMessage": "Oct",
+    "description": "Mobile app: short name of month 10 in a date"
+  },
+  "mobile.time.month_11": {
+    "defaultMessage": "Nov",
+    "description": "Mobile app: short name of month 11 in a date"
+  },
+  "mobile.time.month_12": {
+    "defaultMessage": "Dec",
+    "description": "Mobile app: short name of month 12 in a date"
+  },
+  "mobile.stream.live": {
+    "defaultMessage": "Live",
+    "description": "Mobile app: live views: state of a connected stream"
+  },
+  "mobile.stream.connecting": {
+    "defaultMessage": "Connecting…",
+    "description": "Mobile app: live views: state while the stream connects"
+  },
+  "mobile.stream.reconnecting": {
+    "defaultMessage": "Reconnecting…",
+    "description": "Mobile app: live views: state after a drop while the app connects again"
+  },
+  "mobile.stream.reconnected": {
+    "defaultMessage": "Reconnected",
+    "description": "Mobile app: live views: state shown for a moment after the stream is back"
+  },
+  "mobile.stream.closed": {
+    "defaultMessage": "Closed",
+    "description": "Mobile app: live views: state of a stream the panel closed"
+  },
+  "mobile.stream.not_reconnecting": {
+    "defaultMessage": "Not reconnecting",
+    "description": "Mobile app: live views: note on a closed stream"
+  },
+  "mobile.stream.access_changed.title": {
+    "defaultMessage": "Your access changed",
+    "description": "Mobile app: live views: title of the banner when the panel closed the stream after a change of access"
+  },
+  "mobile.stream.access_changed.console": {
+    "defaultMessage": "The console closed because your rights on this server changed. It does not reconnect by itself.",
+    "description": "Mobile app: Console: body of the banner when the panel closed the stream after a change of access"
+  },
+  "mobile.stream.access_changed.logs": {
+    "defaultMessage": "The log view closed because your rights on this server changed. It does not reconnect by itself.",
+    "description": "Mobile app: Logs: body of the banner when the panel closed the stream after a change of access"
+  },
+  "mobile.console.last_lines": {
+    "defaultMessage": "Last {n} lines",
+    "description": "Mobile app: Console: note next to Live"
+  },
+  "mobile.console.placeholder": {
+    "defaultMessage": "Send a command",
+    "description": "Mobile app: Console: placeholder of the command field"
+  },
+  "mobile.console.send": {
+    "defaultMessage": "Send command",
+    "description": "Mobile app: Console: screen reader label of the send button"
+  },
+  "mobile.console.refused": {
+    "defaultMessage": "The panel refused this command. Remove line breaks and try again.",
+    "description": "Mobile app: Console: error under the command field when the command has a line break or control character"
+  },
+  "mobile.console.not_connected": {
+    "defaultMessage": "The console is not connected. Wait for it to reconnect.",
+    "description": "Mobile app: Console: error when a command is sent while the stream is down"
+  },
+  "mobile.console.not_running.title": {
+    "defaultMessage": "The server is not running",
+    "description": "Mobile app: Console: title when the server is stopped, sleeping or still starting"
+  },
+  "mobile.console.not_running.body": {
+    "defaultMessage": "Start the server to use the console.",
+    "description": "Mobile app: Console: body when the server is not running"
+  },
+  "mobile.console.none.title": {
+    "defaultMessage": "No console for this game",
+    "description": "Mobile app: Console: title when the game has no console"
+  },
+  "mobile.console.none.body": {
+    "defaultMessage": "This game does not offer a console.",
+    "description": "Mobile app: Console: body when the game has no console"
+  },
+  "mobile.logs.source_game": {
+    "defaultMessage": "Game",
+    "description": "Mobile app: Logs: segment that shows the game log"
+  },
+  "mobile.logs.source_pod": {
+    "defaultMessage": "Pod",
+    "description": "Mobile app: Logs: segment that shows the pod (container) log"
+  },
+  "mobile.logs.search_placeholder": {
+    "defaultMessage": "Search these logs",
+    "description": "Mobile app: Logs: placeholder of the search field"
+  },
+  "mobile.logs.pause": {
+    "defaultMessage": "Pause",
+    "description": "Mobile app: Logs: screen reader label of the button that freezes the view"
+  },
+  "mobile.logs.follow": {
+    "defaultMessage": "Follow",
+    "description": "Mobile app: Logs: screen reader label of the button that follows new lines again"
+  },
+  "mobile.logs.paused": {
+    "defaultMessage": "Paused",
+    "description": "Mobile app: Logs: state while the view is frozen"
+  },
+  "mobile.logs.paused_note": {
+    "defaultMessage": "Not following new lines",
+    "description": "Mobile app: Logs: note while the view is frozen"
+  },
+  "mobile.logs.following": {
+    "defaultMessage": "Following · last {n} lines",
+    "description": "Mobile app: Logs: note next to Live"
+  },
+  "mobile.logs.history_only": {
+    "defaultMessage": "History only",
+    "description": "Mobile app: Logs: state when only past lines are shown"
+  },
+  "mobile.logs.history_note": {
+    "defaultMessage": "Live view is not allowed",
+    "description": "Mobile app: Logs: note when the user may read history but not the live stream"
+  },
+  "mobile.logs.history_note_stopped": {
+    "defaultMessage": "Server is not running",
+    "description": "Mobile app: Logs: note when history is shown because the server is not running"
+  },
+  "mobile.logs.load_older": {
+    "defaultMessage": "Load older lines",
+    "description": "Mobile app: Logs: button that loads the previous page of history"
+  },
+  "mobile.logs.empty.title": {
+    "defaultMessage": "No log lines yet",
+    "description": "Mobile app: Logs: title when there are no lines"
+  },
+  "mobile.logs.empty.body_live": {
+    "defaultMessage": "New lines show up here as the server writes them.",
+    "description": "Mobile app: Logs: body of the empty state of a live view"
+  },
+  "mobile.logs.empty.body": {
+    "defaultMessage": "This log has no lines to show.",
+    "description": "Mobile app: Logs: body of the empty state of history"
+  },
+  "mobile.logs.no_matches.title": {
+    "defaultMessage": "No matches",
+    "description": "Mobile app: Logs: title when the search finds nothing"
+  },
+  "mobile.logs.no_matches.body": {
+    "defaultMessage": "No line contains \"{query}\".",
+    "description": "Mobile app: Logs: body when the search finds nothing"
+  },
+  "mobile.players.online": {
+    "defaultMessage": "Online",
+    "description": "Mobile app: Players: segment of the online list"
+  },
+  "mobile.players.banned": {
+    "defaultMessage": "Banned",
+    "description": "Mobile app: Players: segment of the ban list"
+  },
+  "mobile.players.count": {
+    "defaultMessage": "{n} online",
+    "description": "Mobile app: Players: how many players are online when the cap is unknown"
+  },
+  "mobile.players.count_of": {
+    "defaultMessage": "{n} of {max} online",
+    "description": "Mobile app: Players: how many of the cap are online"
+  },
+  "mobile.players.count_unknown": {
+    "defaultMessage": "Players online unknown",
+    "description": "Mobile app: Players: line when the game cannot tell how many are online"
+  },
+  "mobile.players.count_only.title": {
+    "defaultMessage": "Only the count is shown",
+    "description": "Mobile app: Players: title when the user may see how many players are online but not who"
+  },
+  "mobile.players.count_only.body": {
+    "defaultMessage": "You can see how many players are online, not who they are.",
+    "description": "Mobile app: Players: body when only the count is allowed"
+  },
+  "mobile.players.empty.title": {
+    "defaultMessage": "Nobody is online",
+    "description": "Mobile app: Players: title when no player is online"
+  },
+  "mobile.players.empty.body": {
+    "defaultMessage": "Players show up here when they join.",
+    "description": "Mobile app: Players: body when no player is online"
+  },
+  "mobile.players.not_running.title": {
+    "defaultMessage": "The server is not running",
+    "description": "Mobile app: Players: title when the server is not running"
+  },
+  "mobile.players.not_running.body": {
+    "defaultMessage": "Players can be seen once the server is running.",
+    "description": "Mobile app: Players: body when the server is not running"
+  },
+  "mobile.players.read_only": {
+    "defaultMessage": "You can see who is online but not moderate them.",
+    "description": "Mobile app: Players: note when the user may not kick or ban"
+  },
+  "mobile.players.actions_for": {
+    "defaultMessage": "Actions for {name}",
+    "description": "Mobile app: Players: screen reader label of the three dots button of a player"
+  },
+  "mobile.players.unban_player": {
+    "defaultMessage": "Unban {name}",
+    "description": "Mobile app: Players: screen reader label of the unban button of a banned player"
+  },
+  "mobile.players.kick": {
+    "defaultMessage": "Kick",
+    "description": "Mobile app: Players: action that disconnects a player"
+  },
+  "mobile.players.kick_hint": {
+    "defaultMessage": "Disconnects the player. They can join again.",
+    "description": "Mobile app: Players: explanation of Kick"
+  },
+  "mobile.players.ban": {
+    "defaultMessage": "Ban",
+    "description": "Mobile app: Players: action that bans a player"
+  },
+  "mobile.players.ban_hint": {
+    "defaultMessage": "Disconnects the player and keeps them out.",
+    "description": "Mobile app: Players: explanation of Ban"
+  },
+  "mobile.players.confirm_kick.title": {
+    "defaultMessage": "Kick {name}?",
+    "description": "Mobile app: Players: title of the sheet that asks before kick"
+  },
+  "mobile.players.confirm_kick.body": {
+    "defaultMessage": "They are disconnected and can join again.",
+    "description": "Mobile app: Players: body of the sheet that asks before kick"
+  },
+  "mobile.players.confirm_kick.action": {
+    "defaultMessage": "Kick",
+    "description": "Mobile app: Players: confirm button of the kick sheet"
+  },
+  "mobile.players.toast_kick": {
+    "defaultMessage": "{name} was kicked",
+    "description": "Mobile app: Players: toast after kick worked"
+  },
+  "mobile.players.toast_kick_failed": {
+    "defaultMessage": "Could not kick {name}",
+    "description": "Mobile app: Players: toast when kick failed"
+  },
+  "mobile.players.confirm_ban.title": {
+    "defaultMessage": "Ban {name}?",
+    "description": "Mobile app: Players: title of the sheet that asks before ban"
+  },
+  "mobile.players.confirm_ban.body": {
+    "defaultMessage": "They are disconnected and cannot join again until unbanned.",
+    "description": "Mobile app: Players: body of the sheet that asks before ban"
+  },
+  "mobile.players.confirm_ban.action": {
+    "defaultMessage": "Ban",
+    "description": "Mobile app: Players: confirm button of the ban sheet"
+  },
+  "mobile.players.toast_ban": {
+    "defaultMessage": "{name} was banned",
+    "description": "Mobile app: Players: toast after ban worked"
+  },
+  "mobile.players.toast_ban_failed": {
+    "defaultMessage": "Could not ban {name}",
+    "description": "Mobile app: Players: toast when ban failed"
+  },
+  "mobile.players.confirm_unban.title": {
+    "defaultMessage": "Unban {name}?",
+    "description": "Mobile app: Players: title of the sheet that asks before unban"
+  },
+  "mobile.players.confirm_unban.body": {
+    "defaultMessage": "They can join the server again.",
+    "description": "Mobile app: Players: body of the sheet that asks before unban"
+  },
+  "mobile.players.confirm_unban.action": {
+    "defaultMessage": "Unban",
+    "description": "Mobile app: Players: confirm button of the unban sheet"
+  },
+  "mobile.players.toast_unban": {
+    "defaultMessage": "{name} was unbanned",
+    "description": "Mobile app: Players: toast after unban worked"
+  },
+  "mobile.players.toast_unban_failed": {
+    "defaultMessage": "Could not unban {name}",
+    "description": "Mobile app: Players: toast when unban failed"
+  },
+  "mobile.players.nobody_banned.title": {
+    "defaultMessage": "Nobody is banned",
+    "description": "Mobile app: Players: title when the ban list is empty"
+  },
+  "mobile.players.nobody_banned.body": {
+    "defaultMessage": "Banned players show up here.",
+    "description": "Mobile app: Players: body when the ban list is empty"
+  },
+  "mobile.backups.back_up_now": {
+    "defaultMessage": "Back up now",
+    "description": "Mobile app: Backups: button that starts a manual backup"
+  },
+  "mobile.backups.running_button": {
+    "defaultMessage": "Backup running",
+    "description": "Mobile app: Backups: disabled button while a backup runs"
+  },
+  "mobile.backups.confirm.title": {
+    "defaultMessage": "Back up {name} now?",
+    "description": "Mobile app: Backups: title of the sheet that asks before a manual backup"
+  },
+  "mobile.backups.confirm.body": {
+    "defaultMessage": "A backup of the server is made to the same destination as before. Players can stay online.",
+    "description": "Mobile app: Backups: body of the sheet that asks before a manual backup"
+  },
+  "mobile.backups.confirm.action": {
+    "defaultMessage": "Back up now",
+    "description": "Mobile app: Backups: confirm button of the manual backup sheet"
+  },
+  "mobile.backups.toast_started": {
+    "defaultMessage": "Backup started",
+    "description": "Mobile app: Backups: toast after a manual backup was started"
+  },
+  "mobile.backups.toast_failed": {
+    "defaultMessage": "Could not start the backup",
+    "description": "Mobile app: Backups: toast when a manual backup could not be started"
+  },
+  "mobile.backups.status_usable": {
+    "defaultMessage": "Usable",
+    "description": "Mobile app: Backups: status of a finished backup"
+  },
+  "mobile.backups.status_failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: Backups: status of a failed backup"
+  },
+  "mobile.backups.status_running": {
+    "defaultMessage": "Backing up…",
+    "description": "Mobile app: Backups: status of a running backup"
+  },
+  "mobile.backups.kind_manual": {
+    "defaultMessage": "Manual",
+    "description": "Mobile app: Backups: a backup somebody started"
+  },
+  "mobile.backups.kind_scheduled": {
+    "defaultMessage": "Scheduled",
+    "description": "Mobile app: Backups: a backup a schedule made"
+  },
+  "mobile.backups.empty.title": {
+    "defaultMessage": "No backup yet",
+    "description": "Mobile app: Backups: title when the server has no backup"
+  },
+  "mobile.backups.empty.body": {
+    "defaultMessage": "This server has not been backed up.",
+    "description": "Mobile app: Backups: body when the server has no backup"
+  },
+  "mobile.backups.dashboard.title": {
+    "defaultMessage": "Done in the dashboard",
+    "description": "Mobile app: Backups: title of the note that restore and schedules are in the dashboard"
+  },
+  "mobile.backups.dashboard.body": {
+    "defaultMessage": "Restore a backup and set schedules in your panel in a browser.",
+    "description": "Mobile app: Backups: body of the note that restore and schedules are in the dashboard"
+  },
+  "mobile.backups.dashboard_destination.title": {
+    "defaultMessage": "Set up a destination in the dashboard",
+    "description": "Mobile app: Backups: title of the note when the server has no backup yet"
+  },
+  "mobile.backups.dashboard_destination.body": {
+    "defaultMessage": "Choose where backups go in your panel in a browser. After the first backup you can start one from here.",
+    "description": "Mobile app: Backups: body of the note when the server has no backup yet"
+  },
+  "mobile.servers.panels_button": {
+    "defaultMessage": "Panels",
+    "description": "Mobile app: button label read by screen readers: opens the Panels screen"
   }
 }

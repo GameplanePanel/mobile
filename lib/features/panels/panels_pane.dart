@@ -10,20 +10,22 @@ import 'add_panel_screen.dart';
 import 'panels_controller.dart';
 import 'panels_scope.dart';
 
-/// "Panels" (`Screen / Panels` in `mobile.fig`): the panels on this phone;
-/// switch, add and remove.
-class PanelsScreen extends StatefulWidget {
-  const PanelsScreen({super.key});
+/// "Panels" tab (`Screen / Panels` in `mobile.fig`): the panels on this
+/// phone; switch, add and remove.
+class PanelsPane extends StatefulWidget {
+  const PanelsPane({this.closable = false, super.key});
+
+  /// Shown as a pushed screen (from Sign in): a close button leads back.
+  final bool closable;
 
   @override
-  State<PanelsScreen> createState() => _PanelsScreenState();
+  State<PanelsPane> createState() => _PanelsPaneState();
 }
 
-class _PanelsScreenState extends State<PanelsScreen> {
+class _PanelsPaneState extends State<PanelsPane> {
   String? _removing;
 
   Future<void> _switch(PanelsController panels, PanelEntry entry) async {
-    Navigator.of(context).popUntil((r) => r.isFirst);
     await panels.select(entry.id);
   }
 
@@ -57,11 +59,14 @@ class _PanelsScreenState extends State<PanelsScreen> {
       topBar: GpTopBar.large(
         title: context.t('mobile.panels.title'),
         subtitle: context.t('mobile.panels.subtitle'),
-        leading: GpBarAction(
-          icon: GpIcons.close,
-          label: context.t('mobile.common.close'),
-          onPressed: () => unawaited(Navigator.of(context).maybePop<void>()),
-        ),
+        leading: widget.closable
+            ? GpBarAction(
+                icon: GpIcons.close,
+                label: context.t('mobile.common.close'),
+                onPressed: () =>
+                    unawaited(Navigator.of(context).maybePop<void>()),
+              )
+            : null,
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
@@ -88,12 +93,10 @@ class _PanelsScreenState extends State<PanelsScreen> {
             context.t('mobile.panels.note'),
             style: GpText.small.copyWith(color: c.muted),
           ),
-        ],
-      ),
-      bottomBar: GpActionBar(
-        children: [
+          const SizedBox(height: 24),
           GpButton(
             label: context.t('mobile.panels.add'),
+            kind: GpButtonKind.secondary,
             onPressed: () =>
                 unawaited(pushScreen<void>(context, const AddPanelScreen())),
           ),

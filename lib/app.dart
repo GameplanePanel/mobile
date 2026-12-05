@@ -8,7 +8,7 @@ import 'features/panels/add_panel_screen.dart';
 import 'features/panels/current_panel.dart';
 import 'features/panels/panels_controller.dart';
 import 'features/panels/panels_scope.dart';
-import 'features/servers/servers_screen.dart';
+import 'features/home/home_shell.dart';
 import 'features/signin/sign_in_screen.dart';
 import 'ui/i18n_scope.dart';
 import 'ui/navigation.dart';
@@ -131,7 +131,7 @@ class _Root extends StatelessWidget {
         existing: current.connection,
         sessionEnded: panels.sessionEnded(current.id),
       ),
-      RootView.servers => ServersScreen(
+      RootView.servers => HomeShell(
         key: ValueKey('servers:${current!.id}'),
         connection: current.connection,
       ),

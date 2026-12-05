@@ -52,6 +52,18 @@ enum GpIcons {
   arrowDown,
   shield,
   layers,
+  chevronDown,
+  more,
+  send,
+  pause,
+  play,
+  settings,
+  userX,
+  ban,
+  archive,
+  monitor,
+  xCircle,
+  moon,
 }
 
 const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
@@ -139,6 +151,43 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
     _PathShape('m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65'),
     _PathShape('m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65'),
   ],
+  GpIcons.chevronDown: [_PathShape('m6 9 6 6 6-6')],
+  GpIcons.more: [_Circle(12, 12, 1), _Circle(12, 5, 1), _Circle(12, 19, 1)],
+  GpIcons.send: [
+    _PathShape(
+      'M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z',
+    ),
+    _PathShape('m21.854 2.147-10.94 10.939'),
+  ],
+  GpIcons.pause: [_Rect(14, 4, 4, 16, 1), _Rect(6, 4, 4, 16, 1)],
+  GpIcons.play: [_PathShape('M6 3 20 12 6 21Z')],
+  GpIcons.settings: [
+    _PathShape(
+      'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 '
+      '0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 '
+      '1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 '
+      '0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 '
+      '0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 '
+      '0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 '
+      '0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 '
+      '2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 '
+      '2 0 0 0-2-2z',
+    ),
+    _Circle(12, 12, 3),
+  ],
+  GpIcons.userX: [
+    _PathShape('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'),
+    _Circle(9, 7, 4),
+    _PathShape('m17 8 5 5M22 8l-5 5'),
+  ],
+  GpIcons.ban: [_Circle(12, 12, 10), _PathShape('m4.9 4.9 14.2 14.2')],
+  GpIcons.archive: [
+    _Rect(2, 3, 20, 5, 1),
+    _PathShape('M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4'),
+  ],
+  GpIcons.monitor: [_Rect(2, 3, 20, 14, 2), _PathShape('M8 21h8M12 17v4')],
+  GpIcons.xCircle: [_Circle(12, 12, 10), _PathShape('m15 9-6 6M9 9l6 6')],
+  GpIcons.moon: [_PathShape('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')],
 };
 
 final Map<GpIcons, Path> _pathCache = <GpIcons, Path>{};

@@ -9,7 +9,7 @@ import '../panels/panels_controller.dart';
 import '../servers/server_item.dart';
 
 /// A power action of the Server screen.
-enum PowerAction { start, stop, restart }
+enum PowerAction { start, stop, restart, wake }
 
 /// One server: polls it every 10 seconds while the screen is visible, reads
 /// what the user may do, and runs start, stop and restart.
@@ -49,6 +49,10 @@ class ServerController extends ChangeNotifier {
   bool _disposed = false;
   String? _restartKey;
   DateTime? _restartKeyAt;
+
+  /// Called when a power action ends: [error] is null on success. The
+  /// screen shows a toast for it.
+  void Function(PowerAction action, Object? error)? onOutcome;
 
   ServerTarget get target => item.target;
   GameServer? get server => _server;
@@ -149,6 +153,8 @@ class ServerController extends ChangeNotifier {
     _notify();
     try {
       switch (action) {
+        case PowerAction.wake:
+          await _client.wakeServer(target);
         case PowerAction.start:
           await _client.startServer(target);
         case PowerAction.stop:
@@ -158,25 +164,60 @@ class ServerController extends ChangeNotifier {
           _restartKey = null;
       }
       _running = null;
+      onOutcome?.call(action, null);
       await refresh();
     } on SignedOut {
       await _panels.markSignedOut(panelId);
-    } on CannotReachPanel {
+    } on CannotReachPanel catch (e) {
       // The restart key is kept: a retry soon after is not a second
       // restart.
       _offline = true;
+      onOutcome?.call(action, e);
     } on ApiError catch (e) {
       _restartKey = null;
       if (e.isNotFoundOrHidden) {
         _gone = true;
       } else {
-        _error = e;
+        // A refused action is shown as a toast, not as a banner.
+        if (!e.isForbidden) _error = e;
+        onOutcome?.call(action, e);
       }
+      if (e.isForbidden) unawaited(refresh());
     } on PanelException catch (e) {
       _error = e;
+      onOutcome?.call(action, e);
     } finally {
       _running = null;
       _notify();
+    }
+  }
+
+  /// The panel ended this session (a `401` somewhere else than a refresh).
+  Future<void> signOut() => _panels.markSignedOut(panelId);
+
+  /// Reads the access again and tells whether [action] is still allowed;
+  /// a live view that the panel closed asks this before it reconnects.
+  /// An unreachable panel gives true (try again later).
+  Future<bool> stillCan(String action) async {
+    try {
+      final access = await _client.serverAccessOrNull(target);
+      if (_disposed) return false;
+      _access = access;
+      _accessLoaded = true;
+      _notify();
+      return access?.can(action) ?? false;
+    } on SignedOut {
+      await _panels.markSignedOut(panelId);
+      return false;
+    } on ApiError catch (e) {
+      if (e.isNotFoundOrHidden) {
+        _gone = true;
+        _notify();
+        return false;
+      }
+      return true;
+    } on PanelException {
+      return true;
     }
   }
 

@@ -147,6 +147,24 @@ class PanelsController extends ChangeNotifier {
     _notify();
   }
 
+  /// Signs out of [panelId] on the panel (best effort) and wipes its session;
+  /// the panel stays on the phone and shows its sign-in screen.
+  Future<void> signOut(String panelId) async {
+    final entry = _panels.where((p) => p.id == panelId).firstOrNull;
+    if (entry == null) return;
+    final client = clientFor(entry.connection);
+    try {
+      await client.signOut();
+    } on Object {
+      // The panel ends the session at its 12 hour expiry.
+    } finally {
+      client.close();
+    }
+    _sessionEnded.remove(panelId);
+    await _reload();
+    _notify();
+  }
+
   /// Keeps the last known server list of [panelId] for offline display.
   Future<void> saveServers(
     String panelId,

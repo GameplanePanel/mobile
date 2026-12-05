@@ -10,7 +10,7 @@ import '../../ui/messages.dart';
 import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
 import '../panels/panels_scope.dart';
-import '../panels/panels_screen.dart';
+import '../panels/panels_pane.dart';
 import 'sign_in_controller.dart';
 
 /// "Sign in" (`Screen / Sign in` in `mobile.fig`): the panel address with a
@@ -92,8 +92,9 @@ class _SignInScreenState extends State<SignInScreen> {
         ? GpBarAction(
             icon: GpIcons.layers,
             label: context.t('mobile.servers.panels_button'),
-            onPressed: () =>
-                unawaited(pushScreen<void>(context, const PanelsScreen())),
+            onPressed: () => unawaited(
+              pushScreen<void>(context, const PanelsPane(closable: true)),
+            ),
           )
         : null;
     final host = Uri.tryParse(widget.address)?.host ?? widget.address;
