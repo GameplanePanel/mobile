@@ -124,6 +124,7 @@ class GameServer {
     this.agent,
     this.ownerId,
     this.ownerName,
+    this.spec = const {},
   });
 
   /// [json] is the Kubernetes object: `metadata`, `spec` and `status`.
@@ -154,6 +155,7 @@ class GameServer {
         annotations?.optString('gameplane.local/owner-id') ?? '',
       ),
       ownerName: annotations?.optString('gameplane.local/owner'),
+      spec: spec?.raw ?? const {},
     );
   }
 
@@ -185,6 +187,9 @@ class GameServer {
   /// owner's.
   final int? ownerId;
   final String? ownerName;
+
+  /// The whole `spec` as decoded, for the values the Settings list shows.
+  final Map<String, Object?> spec;
 
   /// First address players connect to, or null when none is published yet.
   GameServerEndpoint? get joinEndpoint =>

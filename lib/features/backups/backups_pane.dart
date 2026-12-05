@@ -64,6 +64,21 @@ class _BackupsPaneState extends State<BackupsPane> {
   bool _twoPane = false;
   String? _openBackup;
 
+  /// The backup on show beside the list: the chosen one, else the newest
+  /// of the list as filtered.
+  String? get _shownBackup {
+    final server = _server;
+    final rows = [
+      for (final i in _current?.data?.items ?? const <J>[])
+        if (server == null || i.serverName == server) i,
+    ];
+    if (rows.any((i) => i.resource.at('metadata.uid').s == _openBackup)) {
+      return _openBackup;
+    }
+    rows.sort((a, b) => _time(b).compareTo(_time(a)));
+    return rows.firstOrNull?.resource.at('metadata.uid').s;
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -245,7 +260,7 @@ class _BackupsPaneState extends State<BackupsPane> {
     if (server == null || !mounted) return;
     await pushScreen<void>(
       context,
-      SchedulePage(target: _target(server), can: (_) => true),
+      SchedulePage(target: _target(server), can: (_) => true, createNew: true),
     );
     await _reload();
   }
@@ -302,6 +317,7 @@ class _BackupsPaneState extends State<BackupsPane> {
               uid: '',
             ),
             can: (a) => write || a == ServerActions.schedulesView,
+            scheduleName: name,
           ),
         );
         await _reload();
@@ -362,7 +378,7 @@ class _BackupsPaneState extends State<BackupsPane> {
       ].join(' · '),
       tag: GpTag(label: label, tone: tone),
       chevron: !_twoPane,
-      selected: _twoPane && _openBackup == b.at('metadata.uid').s,
+      selected: _twoPane && _shownBackup == b.at('metadata.uid').s,
       onPressed: () {
         if (_twoPane) {
           setState(() => _openBackup = b.at('metadata.uid').s);

@@ -11,18 +11,31 @@ import '../../../ui/page.dart';
 import '../../session/session.dart';
 import 'cron_text.dart';
 
-/// "Scheduled backups" of a server's Settings: the server's backup
-/// schedule (`GET /schedules`, the first whose `spec.serverRef.name` is the
-/// server), with on/off, destination (`GET /backup-destinations`), cron
+/// One backup schedule of a server (`GET /schedules`: the one named
+/// [SchedulePage.scheduleName], none with [SchedulePage.createNew], else the
+/// first whose `spec.serverRef.name` is the server), with on/off, destination (`GET /backup-destinations`), cron
 /// schedule with its meaning in words, how many to keep and pause. Save
 /// creates (`POST /schedules`), changes (`PUT /schedules/{name}` with the
 /// object read just before) or, when switched off, deletes it
 /// (`DELETE /schedules/{name}` with the uid and version read).
 class SchedulePage extends StatefulWidget {
-  const SchedulePage({required this.target, required this.can, super.key});
+  const SchedulePage({
+    required this.target,
+    required this.can,
+    this.scheduleName,
+    this.createNew = false,
+    super.key,
+  });
 
   final ServerTarget target;
   final bool Function(String action) can;
+
+  /// The schedule to edit (`metadata.name`).
+  final String? scheduleName;
+
+  /// A new schedule: the page starts switched on, and closes once it is
+  /// made.
+  final bool createNew;
 
   @override
   State<SchedulePage> createState() => _SchedulePageState();
@@ -87,9 +100,16 @@ class _SchedulePageState extends State<SchedulePage> {
       } on ApiError catch (e) {
         if (!e.isForbidden) rethrow;
       }
-      final mine = list.items
-          .where((s) => s.at('spec.serverRef.name').s == widget.target.name)
-          .firstOrNull;
+      final name = widget.scheduleName;
+      final mine = widget.createNew
+          ? null
+          : list.items
+                .where(
+                  (s) =>
+                      s.at('spec.serverRef.name').s == widget.target.name &&
+                      (name == null || s.at('metadata.name').s == name),
+                )
+                .firstOrNull;
       if (!mounted) return;
       setState(() {
         _loaded = true;
@@ -106,7 +126,7 @@ class _SchedulePageState extends State<SchedulePage> {
   /// Puts the form back to the schedule read.
   void _reset() {
     final s = _schedule;
-    _enabled = s != null;
+    _enabled = s != null || widget.createNew;
     _repo = s?.at('spec.repoRef.name').os ?? _destinations?.firstOrNull;
     _suspend = s?.at('spec.suspend').b ?? false;
     _cron.text = s?.at('spec.schedule').s ?? '0 3 * * *';
@@ -219,6 +239,14 @@ class _SchedulePageState extends State<SchedulePage> {
       }
       if (!mounted) return;
       showToast(context, t.text('mobile.settings.saved'));
+      // A schedule made or deleted from the list goes back to the list.
+      final closes =
+          (existing == null && widget.createNew) ||
+          (existing != null && !_enabled && widget.scheduleName != null);
+      if (closes && !PaneEmbed.of(context)) {
+        Navigator.of(context).pop<void>();
+        return;
+      }
       await _load();
     } on PanelException catch (e) {
       await _session.handle(e);

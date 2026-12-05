@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/api/client.dart';
 import '../../../core/api/errors.dart';
+import '../../../core/i18n/translator.dart';
 import '../../../ui/components/components.dart';
 import '../../../ui/i18n_scope.dart';
 import '../../../ui/navigation.dart';
@@ -14,8 +15,9 @@ import '../server_controller.dart';
 import 'access_page.dart';
 import 'capture_page.dart';
 import 'danger_page.dart';
-import 'schedule_page.dart';
+import 'schedules_page.dart';
 import 'section_page.dart';
+import 'server_object_pages.dart';
 import 'share_links_page.dart';
 import 'tunnel_credentials.dart';
 
@@ -137,10 +139,15 @@ class ServerRights {
 bool settingsEntryVisible(SettingsEntry entry, ServerRights rights) {
   final c = rights.controller;
   final section = entry.section;
+  if (entry == SettingsEntry.environment && c.access?.fullSettings == true) {
+    return true;
+  }
   if (section != null) return c.can(ServerActions.settingsView(section));
   return switch (entry) {
     SettingsEntry.schedules => c.can(ServerActions.schedulesView),
-    SettingsEntry.capture => rights.capture,
+    // Shown to everyone with the tab: without `captures:manage` it opens
+    // the "admins only" screen.
+    SettingsEntry.capture => true,
     SettingsEntry.access => c.can(ServerActions.membersView),
     SettingsEntry.shareLinks => rights.shareLinks,
     SettingsEntry.danger => rights.danger,
@@ -208,6 +215,7 @@ class _SettingsTabState extends State<SettingsTab> {
                     GpRow(
                       icon: e.icon,
                       title: t.text(e.messageId),
+                      value: _value(t, e),
                       chevron: !wide,
                       selected: e == open,
                       onPressed: () =>
@@ -239,6 +247,42 @@ class _SettingsTabState extends State<SettingsTab> {
         );
       },
     );
+  }
+
+  /// The value at the end of a row, from the server read last.
+  String? _value(Translator t, SettingsEntry e) {
+    final server = controller.server;
+    if (server == null) return null;
+    final spec = J(server.spec);
+    String? text(J v) => v.isNull ? null : (v.os ?? '${v.raw}');
+    final vars = spec['env'].list.length;
+    final limits = [
+      ?text(spec.at('resources.limits.cpu')),
+      ?text(spec.at('resources.limits.memory')),
+    ];
+    return switch (e) {
+      SettingsEntry.version => spec['version'].os,
+      SettingsEntry.resources => limits.isEmpty ? null : limits.join(' · '),
+      SettingsEntry.networking =>
+        spec.at('tunnel.enabled').b
+            ? t.text('mobile.settings.value.tunnel')
+            : spec.at('networking.expose').os,
+      SettingsEntry.lifecycle =>
+        server.suspended
+            ? t.text('mobile.state.stopped')
+            : spec.at('idle.enabled').b
+            ? t.text('mobile.settings.value.sleeps')
+            : t.text('mobile.settings.value.always_on'),
+      SettingsEntry.capture =>
+        spec.at('capture.enabled').b
+            ? t.text('mobile.settings.value.on')
+            : t.text('mobile.settings.value.off'),
+      SettingsEntry.environment =>
+        vars == 0
+            ? null
+            : t.text('mobile.settings.value.vars', args: {'n': vars}),
+      _ => null,
+    };
   }
 
   /// The version catalog of the server's module, for the Version section.
@@ -290,8 +334,19 @@ class _SettingsTabState extends State<SettingsTab> {
     final t = I18nScope.of(context);
     final target = controller.target;
     final section = e.section;
+    final full = controller.access?.fullSettings == true;
+    if (e == SettingsEntry.environment && full) {
+      return EnvironmentPage(
+        target: target,
+        title: t.text(e.messageId),
+        schemaSection: controller.can(
+          ServerActions.settingsView('environment'),
+        ),
+      );
+    }
     if (section != null) {
       return SettingsSectionPage(
+        fullSettings: full,
         target: target,
         section: section,
         title: t.text(e.messageId),
@@ -309,11 +364,12 @@ class _SettingsTabState extends State<SettingsTab> {
       );
     }
     return switch (e) {
-      SettingsEntry.schedules => SchedulePage(
+      SettingsEntry.schedules => SchedulesPage(
         target: target,
         can: controller.can,
       ),
-      SettingsEntry.capture => CapturePage(target: target),
+      SettingsEntry.capture =>
+        rights.capture ? CapturePage(target: target) : const _AdminsOnlyPage(),
       SettingsEntry.access => AccessPage(target: target, can: controller.can),
       SettingsEntry.shareLinks => ShareLinksPage(target: target),
       _ => DangerZonePage(
@@ -324,5 +380,29 @@ class _SettingsTabState extends State<SettingsTab> {
         canDelete: rights.delete,
       ),
     };
+  }
+}
+
+/// Network capture for a user without `captures:manage`: what it is, and
+/// that only an administrator of the cluster can use it.
+class _AdminsOnlyPage extends StatelessWidget {
+  const _AdminsOnlyPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = I18nScope.of(context);
+    return GpPage(
+      title: t.text('mobile.settings.section.capture'),
+      body: GpListBody(
+        top: 16,
+        children: [
+          GpEmptyState(
+            icon: GpIcons.lock,
+            title: t.text('mobile.capture.admins_only.title'),
+            body: t.text('mobile.capture.admins_only.body'),
+          ),
+        ],
+      ),
+    );
   }
 }

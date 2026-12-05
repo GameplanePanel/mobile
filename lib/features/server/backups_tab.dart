@@ -13,7 +13,7 @@ import '../backups/backup_details.dart';
 import '../backups/restore_upload.dart';
 import 'backups_controller.dart';
 import 'settings/cron_text.dart';
-import 'settings/schedule_page.dart';
+import 'settings/schedules_page.dart';
 
 /// The Backups tab: the schedule line (tap for Scheduled backups), this
 /// server's backups with status, size and time (tap for details: restore,
@@ -116,7 +116,7 @@ class BackupsTab extends StatelessWidget {
   Future<void> _openSchedule(BuildContext context) async {
     await pushScreen<void>(
       context,
-      SchedulePage(target: controller.target, can: controller.can),
+      SchedulesPage(target: controller.target, can: controller.can),
     );
     unawaited(controller.refresh());
   }

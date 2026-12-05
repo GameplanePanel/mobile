@@ -5378,5 +5378,241 @@
   "mobile.shared.no_sign_in": {
     "defaultMessage": "You are not signed in to see this; anyone with the link sees the same.",
     "description": "Mobile app: Shared server link: footnote"
+  },
+  "mobile.common.edit": {
+    "defaultMessage": "Edit",
+    "description": "Mobile app: action"
+  },
+  "mobile.capture.admins_only.title": {
+    "defaultMessage": "For administrators only",
+    "description": "Mobile app: Network capture: screen for a user without the right"
+  },
+  "mobile.capture.admins_only.body": {
+    "defaultMessage": "Recording network traffic needs the captures permission on the cluster. Ask an administrator.",
+    "description": "Mobile app: Network capture: admins only text"
+  },
+  "mobile.env.variables": {
+    "defaultMessage": "Variables",
+    "description": "Mobile app: Environment: section label"
+  },
+  "mobile.env.template_settings": {
+    "defaultMessage": "Template settings",
+    "description": "Mobile app: Environment: row to the template’s environment settings"
+  },
+  "mobile.env.add_variable": {
+    "defaultMessage": "Add variable",
+    "description": "Mobile app: Environment: row"
+  },
+  "mobile.env.add_from_secret": {
+    "defaultMessage": "Add from secret",
+    "description": "Mobile app: Environment: row"
+  },
+  "mobile.env.add_title": {
+    "defaultMessage": "Environment variable",
+    "description": "Mobile app: Environment: sheet title"
+  },
+  "mobile.env.add_secret_title": {
+    "defaultMessage": "Variable from a secret",
+    "description": "Mobile app: Environment: sheet title"
+  },
+  "mobile.env.add_secret_body": {
+    "defaultMessage": "The value is read from a Kubernetes Secret in the server’s namespace and is never shown here.",
+    "description": "Mobile app: Environment: sheet text"
+  },
+  "mobile.env.add": {
+    "defaultMessage": "Add",
+    "description": "Mobile app: Environment: sheet button"
+  },
+  "mobile.env.name": {
+    "defaultMessage": "Name",
+    "description": "Mobile app: Environment: field"
+  },
+  "mobile.env.value": {
+    "defaultMessage": "Value",
+    "description": "Mobile app: Environment: field"
+  },
+  "mobile.env.secret_name": {
+    "defaultMessage": "Secret name",
+    "description": "Mobile app: Environment: field"
+  },
+  "mobile.env.secret_key": {
+    "defaultMessage": "Key in the secret",
+    "description": "Mobile app: Environment: field"
+  },
+  "mobile.env.secret_helper": {
+    "defaultMessage": "The secret must belong to this server or be one you may use.",
+    "description": "Mobile app: Environment: field help"
+  },
+  "mobile.env.name_invalid": {
+    "defaultMessage": "Letters, digits and _ only, not starting with a digit",
+    "description": "Mobile app: Environment: field error"
+  },
+  "mobile.env.name_taken": {
+    "defaultMessage": "This variable is already set",
+    "description": "Mobile app: Environment: field error"
+  },
+  "mobile.env.from_secret": {
+    "defaultMessage": "from secret {name} · {key}",
+    "description": "Mobile app: Environment: row subtitle"
+  },
+  "mobile.env.empty_value": {
+    "defaultMessage": "(empty)",
+    "description": "Mobile app: Environment: empty value"
+  },
+  "mobile.health.title": {
+    "defaultMessage": "Health checks",
+    "description": "Mobile app: Lifecycle: row and page title"
+  },
+  "mobile.health.intro": {
+    "defaultMessage": "The game’s template sets these checks. Override one to change its timings for this server only; saving restarts the server.",
+    "description": "Mobile app: Health checks: text"
+  },
+  "mobile.health.override": {
+    "defaultMessage": "Override the template’s check",
+    "description": "Mobile app: Health checks: switch subtitle"
+  },
+  "mobile.health.none": {
+    "defaultMessage": "The template has no such check",
+    "description": "Mobile app: Health checks: switch subtitle"
+  },
+  "mobile.health.template_value": {
+    "defaultMessage": "Template: {n}",
+    "description": "Mobile app: Health checks: field help"
+  },
+  "mobile.health.kind.startup": {
+    "defaultMessage": "Startup check",
+    "description": "Mobile app: Health checks: switch"
+  },
+  "mobile.health.kind.readiness": {
+    "defaultMessage": "Readiness check",
+    "description": "Mobile app: Health checks: switch"
+  },
+  "mobile.health.kind.liveness": {
+    "defaultMessage": "Liveness check",
+    "description": "Mobile app: Health checks: switch"
+  },
+  "mobile.health.field.initialDelaySeconds": {
+    "defaultMessage": "Initial delay (seconds)",
+    "description": "Mobile app: Health checks: field"
+  },
+  "mobile.health.field.periodSeconds": {
+    "defaultMessage": "Period (seconds)",
+    "description": "Mobile app: Health checks: field"
+  },
+  "mobile.health.field.timeoutSeconds": {
+    "defaultMessage": "Timeout (seconds)",
+    "description": "Mobile app: Health checks: field"
+  },
+  "mobile.health.field.failureThreshold": {
+    "defaultMessage": "Failures before acting",
+    "description": "Mobile app: Health checks: field"
+  },
+  "mobile.health.field.successThreshold": {
+    "defaultMessage": "Successes to pass",
+    "description": "Mobile app: Health checks: field"
+  },
+  "mobile.lifecycle.add_wake_window": {
+    "defaultMessage": "Add wake window",
+    "description": "Mobile app: Lifecycle: row and sheet title"
+  },
+  "mobile.lifecycle.wake_window_body": {
+    "defaultMessage": "A cron expression (minute hour day month weekday) in the cluster’s time zone; the server wakes at each tick.",
+    "description": "Mobile app: Lifecycle: sheet text"
+  },
+  "mobile.schedule.none.title": {
+    "defaultMessage": "No scheduled backup",
+    "description": "Mobile app: Scheduled backups: empty state"
+  },
+  "mobile.schedule.none.body": {
+    "defaultMessage": "Back up this server on a schedule to a backup destination.",
+    "description": "Mobile app: Scheduled backups: empty state text"
+  },
+  "mobile.schedule.keeps": {
+    "defaultMessage": "keeps {n}",
+    "description": "Mobile app: Scheduled backups: retention"
+  },
+  "mobile.schedule.snapshot": {
+    "defaultMessage": "Volume snapshot",
+    "description": "Mobile app: Scheduled backups: snapshot schedule"
+  },
+  "mobile.settings.downgrade.title": {
+    "defaultMessage": "Go back to an older version?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.settings.downgrade.body": {
+    "defaultMessage": "Worlds saved by a newer version may not load in an older one. Take a backup first. Saving restarts the server.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.settings.downgrade.action": {
+    "defaultMessage": "Downgrade and restart",
+    "description": "Mobile app: confirm button"
+  },
+  "mobile.settings.remove_row.title": {
+    "defaultMessage": "Remove this entry?",
+    "description": "Mobile app: confirm"
+  },
+  "mobile.settings.remove_row.body": {
+    "defaultMessage": "It is removed when you save the changes.",
+    "description": "Mobile app: confirm text"
+  },
+  "mobile.settings.value.on": {
+    "defaultMessage": "On",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.settings.value.off": {
+    "defaultMessage": "Off",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.settings.value.sleeps": {
+    "defaultMessage": "Sleeps when idle",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.settings.value.always_on": {
+    "defaultMessage": "Always on",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.settings.value.tunnel": {
+    "defaultMessage": "Tunnel",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.settings.value.vars": {
+    "defaultMessage": "{n, plural, one {# variable} other {# variables}}",
+    "description": "Mobile app: Settings: row value"
+  },
+  "mobile.tunnel.add_mapping": {
+    "defaultMessage": "Add port mapping",
+    "description": "Mobile app: Networking: row and sheet title"
+  },
+  "mobile.tunnel.add_mapping_body": {
+    "defaultMessage": "Which of the game’s ports the relay opens, and on which port.",
+    "description": "Mobile app: Networking: sheet text"
+  },
+  "mobile.tunnel.port_name": {
+    "defaultMessage": "Port name",
+    "description": "Mobile app: Networking: field"
+  },
+  "mobile.tunnel.port_name_helper": {
+    "defaultMessage": "The name of the port in the game’s template, for example game.",
+    "description": "Mobile app: Networking: field help"
+  },
+  "mobile.tunnel.port_name_invalid": {
+    "defaultMessage": "Lowercase letters, digits and -",
+    "description": "Mobile app: Networking: field error"
+  },
+  "mobile.tunnel.port_name_taken": {
+    "defaultMessage": "This port is already mapped",
+    "description": "Mobile app: Networking: field error"
+  },
+  "mobile.tunnel.remote_port_label": {
+    "defaultMessage": "Remote port",
+    "description": "Mobile app: Networking: field"
+  },
+  "mobile.tunnel.port_taken": {
+    "defaultMessage": "This remote port is already used",
+    "description": "Mobile app: Networking: field error"
+  },
+  "mobile.tunnel.remote_port_value": {
+    "defaultMessage": "Remote port {port}",
+    "description": "Mobile app: Networking: port mapping row"
   }
 }

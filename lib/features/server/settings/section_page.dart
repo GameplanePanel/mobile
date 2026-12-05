@@ -12,7 +12,10 @@ import '../../../ui/i18n_scope.dart';
 import '../../../ui/messages.dart';
 import '../../../ui/page.dart';
 import '../../../ui/theme/theme.dart';
+import '../../../ui/navigation.dart';
 import '../../session/session.dart';
+import 'cron_text.dart';
+import 'server_object_pages.dart';
 import 'tunnel_credentials.dart';
 
 /// The order of the fields of each section (the panel sends a map).
@@ -68,6 +71,26 @@ const Set<String> _restarting = {
   'placement',
 };
 
+/// Fields edited as a list of rows with an Add sheet: wake windows (cron
+/// expressions) and the tunnel's port mappings (`{name, remotePort}`).
+const Set<String> _listFields = {'idle.wakeWindows', 'tunnel.frp.remotePorts'};
+
+/// The numbers of a version id or name ("1.21.4-paper" gives 1, 21, 4),
+/// to tell an older version from a newer one.
+List<int> _versionNumbers(String v) => [
+  for (final m in RegExp(r'\d+').allMatches(v)) int.parse(m.group(0)!),
+];
+
+/// True when [to] is older than [from] by their numbers.
+bool isDowngrade(String from, String to) {
+  final a = _versionNumbers(from);
+  final b = _versionNumbers(to);
+  for (var i = 0; i < a.length && i < b.length; i++) {
+    if (a[i] != b[i]) return b[i] < a[i];
+  }
+  return false;
+}
+
 /// The label of a field: the template's for game and environment fields,
 /// else `mobile.settings.field.<id>`.
 String settingsFieldLabel(Translator t, String id, J control) {
@@ -93,6 +116,7 @@ class SettingsSectionPage extends StatefulWidget {
     required this.title,
     this.versions = const [],
     this.tunnelCredentials,
+    this.fullSettings = false,
     super.key,
   });
 
@@ -106,6 +130,10 @@ class SettingsSectionPage extends StatefulWidget {
   /// Credential actions of the Networking section (null hides the row's
   /// actions).
   final TunnelCredentialRights? tunnelCredentials;
+
+  /// The user may change the whole server: Lifecycle then shows Health
+  /// checks.
+  final bool fullSettings;
 
   @override
   State<SettingsSectionPage> createState() => _SettingsSectionPageState();
@@ -191,7 +219,9 @@ class _SettingsSectionPageState extends State<SettingsSectionPage> {
   /// The field is edited as text (not a switch, a select or the
   /// credential row).
   bool _usesText(String id) =>
-      !const {'boolean', 'credentials'}.contains(_kind(id)) && !_isSelect(id);
+      !const {'boolean', 'credentials'}.contains(_kind(id)) &&
+      !_isSelect(id) &&
+      !_listFields.contains(id);
 
   bool _isSelect(String id) =>
       _choices(id).isNotEmpty ||
@@ -284,7 +314,23 @@ class _SettingsSectionPageState extends State<SettingsSectionPage> {
     final t = I18nScope.of(context);
     final changed = _dirty;
     if (changed.isEmpty || !_valid) return;
-    if (_restarting.contains(widget.section)) {
+    final from = _data?['fields']['version'].os;
+    final to = _values['version']?.toString();
+    final downgrade =
+        widget.section == 'version' &&
+        changed.contains('version') &&
+        from != null &&
+        to != null &&
+        isDowngrade(from, to);
+    if (downgrade) {
+      final ok = await showConfirmSheet(
+        context,
+        title: t.text('mobile.settings.downgrade.title'),
+        body: t.text('mobile.settings.downgrade.body'),
+        confirmLabel: t.text('mobile.settings.downgrade.action'),
+      );
+      if (!ok || !mounted) return;
+    } else if (_restarting.contains(widget.section)) {
       final ok = await showConfirmSheet(
         context,
         title: widget.section == 'security'
@@ -391,6 +437,22 @@ class _SettingsSectionPageState extends State<SettingsSectionPage> {
               style: GpText.caption.copyWith(color: context.colors.muted),
             ),
           ..._fields(context, ids),
+          if (widget.section == 'lifecycle' && widget.fullSettings)
+            GpGroup(
+              children: [
+                GpRow(
+                  icon: GpIcons.activity,
+                  title: t.text('mobile.health.title'),
+                  chevron: true,
+                  onPressed: () => unawaited(
+                    pushScreen<void>(
+                      context,
+                      HealthChecksPage(target: widget.target),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           if (!anyEditable)
             GpNoticeCard(
               icon: GpIcons.eye,
@@ -466,6 +528,10 @@ class _SettingsSectionPageState extends State<SettingsSectionPage> {
         continue;
       }
       flush();
+      if (_listFields.contains(id)) {
+        out.addAll(_listField(context, id, label, help, enabled));
+        continue;
+      }
       if (kind == 'credentials') {
         out.add(
           TunnelCredentialRow(
@@ -552,5 +618,177 @@ class _SettingsSectionPageState extends State<SettingsSectionPage> {
     }
     flush();
     return out;
+  }
+
+  List<Object?> _list(String id) {
+    final v = _values[id];
+    return v is List ? v : const [];
+  }
+
+  List<Widget> _listField(
+    BuildContext context,
+    String id,
+    String label,
+    String help,
+    bool enabled,
+  ) {
+    final t = I18nScope.of(context);
+    final rows = _list(id);
+    final wake = id == 'idle.wakeWindows';
+    return [
+      GpSectionLabel(label),
+      GpGroup(
+        children: [
+          for (final (i, row) in rows.indexed)
+            if (wake)
+              GpListRow(
+                leading: const GpLeadingTile(icon: GpIcons.clock),
+                title: describeCron(t, '$row') ?? '$row',
+                subtitle: '$row',
+                mono: true,
+                onMore: enabled ? () => unawaited(_removeRow(id, i)) : null,
+                moreLabel: '$row',
+              )
+            else
+              GpListRow(
+                leading: const GpLeadingTile(icon: GpIcons.network),
+                title: J(row)['name'].s,
+                subtitle: t.text(
+                  'mobile.tunnel.remote_port_value',
+                  args: {'port': J(row)['remotePort'].i ?? 0},
+                ),
+                onMore: enabled ? () => unawaited(_removeRow(id, i)) : null,
+                moreLabel: J(row)['name'].s,
+              ),
+          if (enabled)
+            GpRow(
+              icon: GpIcons.plus,
+              title: wake
+                  ? t.text('mobile.lifecycle.add_wake_window')
+                  : t.text('mobile.tunnel.add_mapping'),
+              onPressed: () =>
+                  unawaited(wake ? _addWakeWindow() : _addMapping()),
+            ),
+        ],
+      ),
+      if (help.isNotEmpty)
+        Text(help, style: GpText.caption.copyWith(color: context.colors.muted)),
+    ];
+  }
+
+  Future<void> _removeRow(String id, int index) async {
+    final t = I18nScope.of(context);
+    final ok = await showConfirmSheet(
+      context,
+      title: t.text('mobile.settings.remove_row.title'),
+      body: t.text('mobile.settings.remove_row.body'),
+      confirmLabel: t.text('mobile.common.remove'),
+    );
+    if (!ok || !mounted) return;
+    setState(() => _values[id] = [..._list(id)]..removeAt(index));
+  }
+
+  Future<void> _addWakeWindow() async {
+    final t = I18nScope.of(context);
+    final cron = TextEditingController();
+    final added = await showFormSheet<String>(
+      context,
+      title: t.text('mobile.lifecycle.add_wake_window'),
+      body: t.text('mobile.lifecycle.wake_window_body'),
+      submitLabel: t.text('mobile.common.add'),
+      listen: [cron],
+      canSubmit: () => validCron(cron.text),
+      fields: (context, refresh) => [
+        GpTextField(
+          label: t.text('mobile.schedule.cron'),
+          controller: cron,
+          placeholder: '0 18 * * 5',
+          mono: true,
+          error: cron.text.trim().isEmpty || validCron(cron.text)
+              ? null
+              : t.text('mobile.cron.invalid'),
+          helper:
+              describeCron(t, cron.text) ?? t.text('mobile.schedule.cron_help'),
+        ),
+      ],
+      onSubmit: () async => cron.text.trim(),
+    );
+    cron.dispose();
+    if (added == null || !mounted) return;
+    setState(
+      () => _values['idle.wakeWindows'] = [..._list('idle.wakeWindows'), added],
+    );
+  }
+
+  Future<void> _addMapping() async {
+    final t = I18nScope.of(context);
+    final name = TextEditingController();
+    final port = TextEditingController();
+    final rows = _list('tunnel.frp.remotePorts');
+    final names = {for (final r in rows) J(r)['name'].s};
+    final ports = {for (final r in rows) J(r)['remotePort'].i};
+    final label = RegExp(r'^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$');
+    String? nameError() {
+      final n = name.text.trim();
+      if (n.isEmpty) return null;
+      if (!label.hasMatch(n)) return t.text('mobile.tunnel.port_name_invalid');
+      if (names.contains(n)) return t.text('mobile.tunnel.port_name_taken');
+      return null;
+    }
+
+    String? portError() {
+      final text = port.text.trim();
+      if (text.isEmpty) return null;
+      final n = int.tryParse(text);
+      if (n == null || n < 1 || n > 65535) {
+        return t.text('mobile.settings.invalid_number');
+      }
+      if (ports.contains(n)) return t.text('mobile.tunnel.port_taken');
+      return null;
+    }
+
+    final added = await showFormSheet<Map<String, Object?>>(
+      context,
+      title: t.text('mobile.tunnel.add_mapping'),
+      body: t.text('mobile.tunnel.add_mapping_body'),
+      submitLabel: t.text('mobile.common.add'),
+      listen: [name, port],
+      canSubmit: () =>
+          name.text.trim().isNotEmpty &&
+          port.text.trim().isNotEmpty &&
+          nameError() == null &&
+          portError() == null,
+      fields: (context, refresh) => [
+        GpTextField(
+          label: t.text('mobile.tunnel.port_name'),
+          controller: name,
+          placeholder: 'game',
+          mono: true,
+          error: nameError(),
+          helper: t.text('mobile.tunnel.port_name_helper'),
+        ),
+        GpTextField(
+          label: t.text('mobile.tunnel.remote_port_label'),
+          controller: port,
+          placeholder: '25565',
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          error: portError(),
+        ),
+      ],
+      onSubmit: () async => {
+        'name': name.text.trim(),
+        'remotePort': int.parse(port.text.trim()),
+      },
+    );
+    name.dispose();
+    port.dispose();
+    if (added == null || !mounted) return;
+    setState(
+      () => _values['tunnel.frp.remotePorts'] = [
+        ..._list('tunnel.frp.remotePorts'),
+        added,
+      ],
+    );
   }
 }
