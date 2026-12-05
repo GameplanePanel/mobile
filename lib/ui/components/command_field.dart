@@ -33,32 +33,35 @@ class GpCommandField extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final bottom = MediaQuery.paddingOf(context).bottom;
-    final mono = GpLogView.style(context).copyWith(fontSize: 15);
+    final mono = GpLogView.style(context).copyWith(fontSize: 15, height: 1.3);
     return Container(
       color: c.background,
-      padding: EdgeInsets.fromLTRB(16, 8, 16, 8 + bottom),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, 8 + bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (error != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8, left: 4),
+              padding: const EdgeInsets.only(bottom: 6, left: 4, right: 4),
               child: Semantics(
                 liveRegion: true,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GpIcon(
-                      GpIcons.alert,
-                      color: c.dangerSoftForeground,
-                      size: 18,
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: GpIcon(
+                        GpIcons.alert,
+                        color: c.dangerSoftForeground,
+                        size: 16,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         error!,
-                        style: GpText.bodySmall.copyWith(
+                        style: GpText.small.copyWith(
                           color: c.dangerSoftForeground,
                         ),
                       ),
@@ -73,11 +76,11 @@ class GpCommandField extends StatelessWidget {
                 child: Opacity(
                   opacity: enabled ? 1 : 0.5,
                   child: Container(
-                    constraints: const BoxConstraints(minHeight: 52),
+                    constraints: const BoxConstraints(minHeight: 48),
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
                       color: c.fieldBackground,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(
                         color: error != null ? c.danger : c.fieldBorder,
                         width: error != null ? 2 : 1,
@@ -106,7 +109,7 @@ class GpCommandField extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               ListenableBuilder(
                 listenable: controller,
                 builder: (context, _) => GpRoundButton(

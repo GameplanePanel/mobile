@@ -51,6 +51,21 @@ class _OverviewTabState extends State<OverviewTab> {
     });
   }
 
+  ServerState? _progressState;
+  DateTime? _progressSince;
+
+  /// When the server entered [state] (starting or stopping): the time of
+  /// the action that led to it, else when this screen first saw it.
+  DateTime _since(ServerState state, ServerController ctl) {
+    if (_progressState != state || _progressSince == null) {
+      _progressState = state;
+      final at = ctl.lastActionAt;
+      final recent = at != null && DateTime.now().difference(at).inMinutes < 10;
+      _progressSince = recent ? at : DateTime.now();
+    }
+    return _progressSince!;
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([widget.controller, widget.events]),
@@ -63,6 +78,9 @@ class _OverviewTabState extends State<OverviewTab> {
       final failure = server?.failureReason;
       final join = server?.joinEndpoint;
       final error = ctl.error;
+      if (state != ServerState.starting && state != ServerState.stopping) {
+        _progressState = null;
+      }
       final children = <Widget>[
         if (ctl.offline)
           GpBanner(
@@ -85,9 +103,14 @@ class _OverviewTabState extends State<OverviewTab> {
               );
             },
           ),
+        if (state == ServerState.starting || state == ServerState.stopping)
+          _ProgressCard(
+            stopping: state == ServerState.stopping,
+            since: _since(state, ctl),
+          ),
         if (state == ServerState.sleeping)
-          GpNoticeCard(
-            icon: GpIcons.moon,
+          GpBanner(
+            kind: GpBannerKind.info,
             title: context.t('mobile.server.sleeping.title'),
             body: context.t(
               ctl.can(ServerActions.powerWake)
@@ -168,7 +191,7 @@ class _EventsCard extends StatelessWidget {
             )
           else
             for (var i = 0; i < list.length; i++)
-              _EventRow(
+              EventRow(
                 title: t.text(
                   'mobile.events.reason.${list[i].reason}',
                   fallback: list[i].reason,
@@ -176,7 +199,7 @@ class _EventsCard extends StatelessWidget {
                 detail: list[i].message.isEmpty
                     ? whenText(t, list[i].time)
                     : '${whenText(t, list[i].time)} · ${list[i].message}',
-                dot: list[i].warning ? c.warning : c.muted,
+                dot: eventTone(c, list[i]),
                 last: i == list.length - 1,
               ),
         ],
@@ -185,12 +208,33 @@ class _EventsCard extends StatelessWidget {
   }
 }
 
-class _EventRow extends StatelessWidget {
-  const _EventRow({
+/// Kubernetes event reasons that mean the server failed.
+const Set<String> _failureReasons = {
+  'BackOff',
+  'Failed',
+  'FailedMount',
+  'FailedScheduling',
+  'FailedCreate',
+  'OOMKilled',
+};
+
+/// Dot colour of an event: green when the server started, red for a
+/// failure, amber for another warning, grey otherwise.
+Color eventTone(GpColors c, ServerEvent event) {
+  if (event.warning) {
+    return _failureReasons.contains(event.reason) ? c.danger : c.warning;
+  }
+  if (event.reason == 'Started') return c.success;
+  return c.muted;
+}
+
+class EventRow extends StatelessWidget {
+  const EventRow({
     required this.title,
     required this.detail,
     required this.dot,
     required this.last,
+    super.key,
   });
 
   final String title;
@@ -250,6 +294,97 @@ class _EventRow extends StatelessWidget {
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Starting…" or "Stopping…" while the server changes state: the seconds
+/// since, a line on what happens and a moving bar.
+class _ProgressCard extends StatefulWidget {
+  const _ProgressCard({required this.stopping, required this.since});
+
+  final bool stopping;
+  final DateTime since;
+
+  @override
+  State<_ProgressCard> createState() => _ProgressCardState();
+}
+
+class _ProgressCardState extends State<_ProgressCard> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final seconds = DateTime.now().difference(widget.since).inSeconds;
+    final elapsed = seconds < 60
+        ? context.t('mobile.server.progress.seconds', {
+            'n': seconds < 0 ? 0 : seconds,
+          })
+        : context.t('mobile.server.progress.minutes', {'n': seconds ~/ 60});
+    final key = widget.stopping ? 'stopping' : 'starting';
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: c.warningSoft,
+          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
+          border: Border.all(color: c.warning),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                GpSpin(
+                  child: GpIcon(
+                    GpIcons.refresh,
+                    color: c.warningSoftForeground,
+                    size: 18,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    context.t('mobile.server.progress.$key'),
+                    style: GpText.bannerTitle.copyWith(
+                      color: c.warningSoftForeground,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  elapsed,
+                  style: GpText.small.copyWith(color: c.warningSoftForeground),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              context.t('mobile.server.progress.${key}_body'),
+              style: GpText.caption.copyWith(color: c.foreground),
+            ),
+            const SizedBox(height: 10),
+            GpProgressBar(color: c.warning),
           ],
         ),
       ),
@@ -390,50 +525,60 @@ class _Stats extends StatelessWidget {
     const gb = 1024 * 1024 * 1024;
 
     final c = context.colors;
+    final tiles = <Widget>[
+      _StatTile(
+        icon: GpIcons.users,
+        label: context.t('mobile.server.players'),
+        value: playersText(online, max),
+        sub: context.t('mobile.server.players_online'),
+      ),
+      _StatTile(
+        icon: GpIcons.cpu,
+        label: context.t('mobile.server.cpu'),
+        value: cpuPct == null ? '–' : '${(cpuPct * 100).round()}%',
+        sub: cpu == null || cpuLimit == null
+            ? '–'
+            : context.t('mobile.server.cpu_sub', {
+                'used': _decimal(cpu / 1000),
+                'total': _decimal(cpuLimit / 1000),
+              }),
+        fraction: cpuPct ?? 0,
+        barColor: gaugeColor(c, cpuPct ?? 0),
+      ),
+      _StatTile(
+        icon: GpIcons.memory,
+        label: context.t('mobile.server.memory'),
+        value: memPct == null ? '–' : '${(memPct * 100).round()}%',
+        sub: mem == null || memLimit == null
+            ? '–'
+            : context.t('mobile.server.memory_sub', {
+                'used': _decimal(mem / gb),
+                'total': _decimal(memLimit / gb),
+              }),
+        fraction: memPct ?? 0,
+        barColor: gaugeColor(c, memPct ?? 0),
+      ),
+    ];
+    // At 130 % text the tiles stack ("Server — Large text").
+    if (GpServerRow.largeText(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            tiles[i],
+          ],
+        ],
+      );
+    }
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.users,
-              label: context.t('mobile.server.players'),
-              value: playersText(online, max),
-              sub: context.t('mobile.server.players_online'),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.cpu,
-              label: context.t('mobile.server.cpu'),
-              value: cpuPct == null ? '–' : '${(cpuPct * 100).round()}%',
-              sub: cpu == null || cpuLimit == null
-                  ? '–'
-                  : context.t('mobile.server.cpu_sub', {
-                      'used': _decimal(cpu / 1000),
-                      'total': _decimal(cpuLimit / 1000),
-                    }),
-              fraction: cpuPct ?? 0,
-              barColor: c.accent,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: _StatTile(
-              icon: GpIcons.memory,
-              label: context.t('mobile.server.memory'),
-              value: memPct == null ? '–' : '${(memPct * 100).round()}%',
-              sub: mem == null || memLimit == null
-                  ? '–'
-                  : context.t('mobile.server.memory_sub', {
-                      'used': _decimal(mem / gb),
-                      'total': _decimal(memLimit / gb),
-                    }),
-              fraction: memPct ?? 0,
-              barColor: c.sleep,
-            ),
-          ),
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const SizedBox(width: 10),
+            Expanded(child: tiles[i]),
+          ],
         ],
       ),
     );

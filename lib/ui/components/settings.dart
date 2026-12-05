@@ -84,7 +84,7 @@ class GpRow extends StatelessWidget {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final row = Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: selected
           ? BoxDecoration(
               border: Border.all(color: c.accent, width: 2),
@@ -95,7 +95,7 @@ class GpRow extends StatelessWidget {
         children: [
           if (icon != null) ...[
             GpIcon(icon!, color: fg),
-            const SizedBox(width: 16),
+            const SizedBox(width: 12),
           ],
           Expanded(
             child: Column(
@@ -131,7 +131,7 @@ class GpRow extends StatelessWidget {
             const SizedBox(width: 12),
             Transform.flip(
               flipX: rtl,
-              child: GpIcon(GpIcons.chevronRight, color: c.muted, size: 22),
+              child: GpIcon(GpIcons.chevronRight, color: c.muted, size: 20),
             ),
           ],
         ],
@@ -155,12 +155,15 @@ class GpSectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+    padding: const EdgeInsets.fromLTRB(4, 8, 4, 14),
     child: Semantics(
       header: true,
       child: Text(
         text,
-        style: GpText.label.copyWith(color: context.colors.muted),
+        style: GpText.chip.copyWith(
+          color: context.colors.muted,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
   );

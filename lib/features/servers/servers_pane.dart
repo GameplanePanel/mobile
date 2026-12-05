@@ -7,7 +7,11 @@ import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/messages.dart';
+import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
+import '../create/create_server_flow.dart';
+import '../home/home_shell.dart';
+import '../session/session.dart';
 import 'filter_sheet.dart';
 import 'server_item.dart';
 import 'servers_controller.dart';
@@ -137,9 +141,40 @@ class _ServersPaneState extends State<ServersPane> {
     _FilterKind.game => filters.copyWith(game: value),
   };
 
+  /// The user may create servers somewhere (`servers:create` or
+  /// `servers:write`); New server then asks the panel where.
+  bool _canCreate(BuildContext context) {
+    final perms = SessionScope.of(context).perms;
+    return perms.any('servers:create') || perms.any('servers:write');
+  }
+
+  void _create() {
+    final shell = ShellScope.maybeOf(context);
+    unawaited(
+      pushScreen<void>(
+        context,
+        CreateServerFlow(
+          existing: _ctl.items,
+          onCreated: (item) {
+            unawaited(_ctl.refresh());
+            shell?.openServer(item);
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final host = Uri.tryParse(widget.connection.address)?.host ?? '';
+    final canCreate = _canCreate(context);
+    final list = ListenableBuilder(
+      listenable: _ctl,
+      builder: (context, _) => NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: _list(context, canCreate),
+      ),
+    );
     return GpScreen(
       topBar: GpTopBar.large(
         title: context.t('mobile.servers.title'),
@@ -148,13 +183,26 @@ class _ServersPaneState extends State<ServersPane> {
           'account': widget.connection.accountName,
         }),
       ),
-      body: ListenableBuilder(
-        listenable: _ctl,
-        builder: (context, _) => NotificationListener<ScrollNotification>(
-          onNotification: _onScroll,
-          child: _list(context),
-        ),
-      ),
+      body: canCreate
+          ? Stack(
+              children: [
+                Positioned.fill(child: list),
+                PositionedDirectional(
+                  end: 24,
+                  bottom: 24,
+                  child: ListenableBuilder(
+                    listenable: _ctl,
+                    builder: (context, _) => _ctl.items.isEmpty && !_ctl.loading
+                        ? const SizedBox.shrink()
+                        : GpFab(
+                            label: context.t('mobile.servers.new_server'),
+                            onPressed: _ctl.offline ? null : _create,
+                          ),
+                  ),
+                ),
+              ],
+            )
+          : list,
     );
   }
 
@@ -181,22 +229,12 @@ class _ServersPaneState extends State<ServersPane> {
     );
   }
 
-  Widget _list(BuildContext context) {
-    final t = I18nScope.of(context);
-    final ctl = _ctl;
-    final visible = ctl.visible;
-    final error = ctl.error;
-    final skeleton = ctl.loading && ctl.items.isEmpty;
-    final empty =
-        !ctl.loading && ctl.items.isEmpty && !ctl.offline && error == null;
-    final children = <Widget>[
-      GpSearchField(
-        controller: _search,
-        focusNode: _searchFocus,
-        placeholder: context.t('mobile.servers.search_placeholder'),
-      ),
-      if (!empty && !skeleton)
-        SingleChildScrollView(
+  Widget _filters(BuildContext context, {required bool enabled}) {
+    final row = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
@@ -208,6 +246,30 @@ class _ServersPaneState extends State<ServersPane> {
             ],
           ),
         ),
+      ),
+    );
+    if (enabled) return row;
+    // While the first list loads the chips show at half strength and do
+    // nothing yet.
+    return Opacity(opacity: 0.5, child: IgnorePointer(child: row));
+  }
+
+  Widget _list(BuildContext context, bool canCreate) {
+    final t = I18nScope.of(context);
+    final ctl = _ctl;
+    final visible = ctl.visible;
+    final error = ctl.error;
+    final skeleton = ctl.loading && ctl.items.isEmpty;
+    final empty =
+        !ctl.loading && ctl.items.isEmpty && !ctl.offline && error == null;
+    final query = ctl.query.trim();
+    final children = <Widget>[
+      GpSearchField(
+        controller: _search,
+        focusNode: _searchFocus,
+        placeholder: context.t('mobile.servers.search_placeholder'),
+      ),
+      _filters(context, enabled: !skeleton),
       for (final cluster in ctl.unreachableClusters)
         GpBanner(
           kind: GpBannerKind.warning,
@@ -243,18 +305,62 @@ class _ServersPaneState extends State<ServersPane> {
           },
         ),
       if (skeleton)
-        for (var i = 0; i < 4; i++) const _SkeletonRow()
-      else if (empty)
-        _EmptyState(onRefresh: () => unawaited(ctl.refresh()))
-      else ...[
-        _CountLine(
-          shown: visible.length,
-          total: ctl.items.length,
-          refreshing: ctl.refreshing,
-          offline: ctl.offline,
-          updated: ctl.fetchedAt == null ? null : updatedAgo(t, ctl.fetchedAt!),
-          onRefresh: () => unawaited(ctl.refresh()),
+        for (var i = 0; i < 5; i++) const _SkeletonRow()
+      else if (empty) ...[
+        const SizedBox(height: 56),
+        GpEmptyState(
+          icon: GpIcons.server,
+          title: context.t('mobile.servers.empty.title'),
+          body: context.t('mobile.servers.empty.body'),
         ),
+        if (canCreate)
+          GpButton(
+            label: context.t('mobile.servers.create_server'),
+            onPressed: ctl.offline ? null : _create,
+          ),
+        GpButton(
+          label: context.t('mobile.servers.refresh'),
+          kind: GpButtonKind.secondary,
+          onPressed: () => unawaited(ctl.refresh()),
+        ),
+      ] else if (visible.isEmpty) ...[
+        const SizedBox(height: 56),
+        GpEmptyState(
+          icon: GpIcons.search,
+          title: context.t('mobile.servers.no_match.title'),
+          body: query.isEmpty
+              ? context.t('mobile.servers.no_match.body_filters')
+              : context.t('mobile.servers.no_match.body_query', {
+                  'query': query,
+                }),
+        ),
+        if (query.isNotEmpty)
+          GpButton(
+            label: context.t('mobile.servers.clear_search'),
+            kind: GpButtonKind.secondary,
+            onPressed: _search.clear,
+          )
+        else if (ctl.filters.isActive)
+          GpButton(
+            label: context.t('mobile.servers.filter.clear_all'),
+            kind: GpButtonKind.secondary,
+            onPressed: () => ctl.setFilters(const ServerFilters()),
+          ),
+      ] else ...[
+        if (ctl.refreshing)
+          const _RefreshSpinner()
+        else
+          _CountLine(
+            shown: visible.length,
+            total: ctl.items.length,
+            searching: query.isNotEmpty,
+            partial: ctl.partial,
+            offline: ctl.offline,
+            updated: ctl.fetchedAt == null
+                ? null
+                : updatedAgo(t, ctl.fetchedAt!),
+            onRefresh: () => unawaited(ctl.refresh()),
+          ),
         for (final item in visible)
           GpServerRow(
             name: item.name,
@@ -273,23 +379,6 @@ class _ServersPaneState extends State<ServersPane> {
               widget.onOpen(item);
             },
           ),
-        if (visible.isEmpty && ctl.items.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 48, 16, 0),
-            child: GpEmptyState(
-              icon: GpIcons.search,
-              title: context.t('mobile.servers.no_match.title'),
-              body: ctl.query.trim().isEmpty
-                  ? context.t('mobile.servers.no_match.body_filters')
-                  : context.t('mobile.servers.no_match.body_query', {
-                      'query': ctl.query.trim(),
-                    }),
-              actionLabel: ctl.filters.isActive
-                  ? context.t('mobile.servers.filter.clear_all')
-                  : null,
-              onAction: () => ctl.setFilters(const ServerFilters()),
-            ),
-          ),
       ],
     ];
     final bottom = MediaQuery.paddingOf(context).bottom;
@@ -300,7 +389,12 @@ class _ServersPaneState extends State<ServersPane> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(24, 8, 24, 24 + bottom),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            8,
+            24,
+            24 + bottom + (canCreate ? 72 : 0),
+          ),
           sliver: SliverList.separated(
             itemCount: children.length,
             itemBuilder: (context, i) => children[i],
@@ -312,15 +406,45 @@ class _ServersPaneState extends State<ServersPane> {
   }
 }
 
+/// The spinner above the list while it refreshes ("Servers — Refreshing").
+class _RefreshSpinner extends StatelessWidget {
+  const _RefreshSpinner();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      liveRegion: true,
+      label: context.t('mobile.servers.refreshing'),
+      child: Center(
+        child: Container(
+          width: 36,
+          height: 36,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: c.surface,
+            shape: BoxShape.circle,
+            border: Border.all(color: c.border),
+          ),
+          child: GpSpin(
+            child: GpIcon(GpIcons.refresh, color: c.accent, size: 18),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 enum _FilterKind { state, cluster, game }
 
-/// "6 servers" / "3 of 6 servers" and "Updated just now", one button that
-/// refreshes.
+/// "6 servers", "3 of 6 servers", "2 results" or "3 servers shown", and
+/// "Updated just now": one button that refreshes.
 class _CountLine extends StatelessWidget {
   const _CountLine({
     required this.shown,
     required this.total,
-    required this.refreshing,
+    required this.searching,
+    required this.partial,
     required this.offline,
     required this.updated,
     required this.onRefresh,
@@ -328,7 +452,8 @@ class _CountLine extends StatelessWidget {
 
   final int shown;
   final int total;
-  final bool refreshing;
+  final bool searching;
+  final bool partial;
   final bool offline;
   final String? updated;
   final VoidCallback onRefresh;
@@ -336,34 +461,35 @@ class _CountLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final count = shown == total
+    final count = searching
+        ? context.t('mobile.servers.results', {'n': shown})
+        : partial && shown == total
+        ? context.t('mobile.servers.count_shown', {'n': total})
+        : shown == total
         ? context.t('mobile.servers.count', {'n': total})
         : context.t('mobile.servers.count_of', {'n': shown, 'total': total});
-    final status = refreshing
-        ? context.t('mobile.servers.refreshing')
-        : updated ?? context.t('mobile.servers.pull_hint');
+    final status = updated ?? context.t('mobile.servers.pull_hint');
     return GpPressable(
       label: context.t('mobile.servers.refresh_label', {
         'status': '$count. $status',
       }),
       onPressed: onRefresh,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Row(
           children: [
-            Text(count, style: GpText.caption.copyWith(color: c.muted)),
+            Text(count, style: GpText.chip.copyWith(color: c.muted)),
             const Spacer(),
-            if (refreshing)
-              GpSpin(child: GpIcon(GpIcons.refresh, color: c.accent, size: 14))
-            else if (offline)
+            if (offline) ...[
               GpIcon(GpIcons.offline, color: c.muted, size: 14),
-            const SizedBox(width: 6),
+              const SizedBox(width: 6),
+            ],
             Flexible(
               child: Text(
                 status,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GpText.caption.copyWith(color: c.muted),
+                style: GpText.small.copyWith(color: c.muted),
               ),
             ),
           ],
@@ -388,45 +514,41 @@ class _SkeletonRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(GpSpace.cardRadius),
           border: Border.all(color: c.border),
         ),
-        child: const Row(
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            GpSkeleton(height: 44, width: 44, radius: 12),
-            SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GpSkeleton(height: 16, width: 140),
-                  SizedBox(height: 8),
-                  GpSkeleton(height: 12, width: 90),
-                  SizedBox(height: 10),
-                  GpSkeleton(height: 12, width: 120),
-                ],
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                GpSkeleton(height: 44, width: 44, radius: 12),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GpSkeleton(height: 14, width: 140),
+                      SizedBox(height: 8),
+                      GpSkeleton(height: 10, width: 90),
+                      SizedBox(height: 8),
+                      GpSkeleton(height: 10, width: 120),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 12),
+                GpSkeleton(height: 28, width: 80, radius: 14),
+              ],
             ),
-            SizedBox(width: 12),
-            GpSkeleton(height: 28, width: 80, radius: 14),
+            SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(child: GpSkeleton(height: 6, radius: 3)),
+                SizedBox(width: 48),
+                Expanded(child: GpSkeleton(height: 6, radius: 3)),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.onRefresh});
-
-  final VoidCallback onRefresh;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 72, 16, 0),
-    child: GpEmptyState(
-      icon: GpIcons.server,
-      title: context.t('mobile.servers.empty.title'),
-      body: context.t('mobile.servers.empty.body'),
-      actionLabel: context.t('mobile.servers.refresh'),
-      onAction: onRefresh,
-    ),
-  );
 }

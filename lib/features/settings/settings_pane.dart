@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
+import '../../ui/page.dart';
 import '../../ui/theme/theme.dart';
 import '../lock/app_lock_controller.dart';
 import '../panels/panels_scope.dart';
@@ -28,7 +29,10 @@ enum _Page { appLock, language, appearance, dashboard, about }
 /// dashboard", About and Sign out. On a phone a row pushes its page; in a
 /// wide pane the page opens beside the list.
 class SettingsPane extends StatefulWidget {
-  const SettingsPane({super.key});
+  const SettingsPane({this.pushed = false, super.key});
+
+  /// Opened from More as "App settings": a back button leads back.
+  final bool pushed;
 
   @override
   State<SettingsPane> createState() => _SettingsPaneState();
@@ -128,7 +132,7 @@ class _SettingsPaneState extends State<SettingsPane> {
       onPressed: () => _show(page, wide: wide),
     );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
       children: [
         if (connection != null) ...[
           Semantics(
@@ -149,7 +153,7 @@ class _SettingsPaneState extends State<SettingsPane> {
                           : connection.accountName,
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,15 +164,14 @@ class _SettingsPaneState extends State<SettingsPane> {
                               : connection.accountName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GpText.sheetTitle.copyWith(
-                            color: c.foreground,
-                          ),
+                          style: GpText.navTitle.copyWith(color: c.foreground),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           host,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GpText.body.copyWith(color: c.muted),
+                          style: GpText.caption.copyWith(color: c.muted),
                         ),
                       ],
                     ),
@@ -177,7 +180,7 @@ class _SettingsPaneState extends State<SettingsPane> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
         ],
         GpGroup(
           children: [
@@ -191,7 +194,7 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             row(
@@ -208,7 +211,7 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GpGroup(
           children: [
             row(
@@ -224,14 +227,14 @@ class _SettingsPaneState extends State<SettingsPane> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         if (_failed) ...[
           GpBanner(
             kind: GpBannerKind.error,
             title: context.t('mobile.settings.sign_out_failed.title'),
             body: context.t('mobile.settings.sign_out_failed.body'),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
         ],
         GpGroup(
           children: [
@@ -252,7 +255,21 @@ class _SettingsPaneState extends State<SettingsPane> {
     builder: (context, constraints) {
       final wide = constraints.maxWidth >= _twoPaneWidth;
       final list = GpScreen(
-        topBar: GpTopBar.large(title: context.t('mobile.settings.title')),
+        topBar: GpTopBar.large(
+          title: context.t(
+            widget.pushed
+                ? 'mobile.more.app_settings'
+                : 'mobile.settings.title',
+          ),
+          leading: widget.pushed && !PaneEmbed.of(context)
+              ? GpBarAction(
+                  icon: GpIcons.back,
+                  label: context.t('mobile.common.back'),
+                  onPressed: () =>
+                      unawaited(Navigator.of(context).maybePop<void>()),
+                )
+              : null,
+        ),
         body: _list(context, wide: wide),
       );
       if (!wide) return list;

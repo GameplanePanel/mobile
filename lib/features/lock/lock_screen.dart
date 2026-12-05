@@ -57,7 +57,7 @@ class _LockScreenState extends State<LockScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const GpAppMark(),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 34),
                       Semantics(
                         header: true,
                         child: Text(
@@ -68,7 +68,7 @@ class _LockScreenState extends State<LockScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
                       Text(
                         controller.notRecognised
                             ? context.t('mobile.lock.not_recognised')
@@ -86,7 +86,7 @@ class _LockScreenState extends State<LockScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(24, 12, 24, 12 + bottom),
               child: GpButton(
                 label: context.t('mobile.lock.unlock'),
                 busy: controller.authenticating,
