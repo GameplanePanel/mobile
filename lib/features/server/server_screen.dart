@@ -7,6 +7,7 @@ import '../../core/api/errors.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
+import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
 import '../panels/panels_scope.dart';
 import '../servers/server_item.dart';
@@ -31,6 +32,8 @@ import 'players_tab.dart';
 import 'server_controller.dart';
 import 'server_menu.dart';
 import 'server_tabs.dart';
+import 'settings/settings_tab.dart';
+import 'settings/share_links_page.dart';
 
 /// "Server" (`Screen / Server` in `mobile.fig`): header, tabs Overview,
 /// Console, Logs, Players and Backups (each shown only when the panel
@@ -274,10 +277,12 @@ class _ServerScreenState extends State<ServerScreen> {
   List<ServerMenuItem> _menuItems(BuildContext context) {
     final ctl = _controller;
     if (!ctl.accessLoaded || ctl.gone || ctl.access == null) return const [];
+    final session = SessionScope.of(context);
     return serverMenuItems(
-      session: SessionScope.of(context),
+      session: session,
       target: ctl.target,
       can: ctl.can,
+      canShare: ServerRights(session, ctl).shareLinks,
     );
   }
 
@@ -290,7 +295,10 @@ class _ServerScreenState extends State<ServerScreen> {
       case ServerMenuItem.clone:
         await cloneServer(context, _controller.target);
       case ServerMenuItem.share:
-        break;
+        await pushScreen<void>(
+          context,
+          ShareLinksPage(target: _controller.target),
+        );
     }
   }
 
@@ -412,6 +420,7 @@ class _ServerScreenState extends State<ServerScreen> {
       },
     ),
     ServerTab.events => EventsTab(controller: _events),
+    ServerTab.settings => SettingsTab(controller: _controller),
     ServerTab.backups => BackupsTab(
       controller: _backups,
       serverName: widget.item.name,

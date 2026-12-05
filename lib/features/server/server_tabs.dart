@@ -11,7 +11,8 @@ enum ServerTab {
   mods,
   modpacks,
   backups,
-  events;
+  events,
+  settings;
 
   String get messageId => 'mobile.server.tab_$name';
 
@@ -28,6 +29,12 @@ enum ServerTab {
     mods || modpacks => c.can(ServerActions.contentView),
     backups => c.can(ServerActions.backupsView),
     events => c.can(ServerActions.eventsView),
+    settings =>
+      ServerActions.settingsSections.any(
+            (s) => c.can(ServerActions.settingsView(s)),
+          ) ||
+          c.can(ServerActions.schedulesView) ||
+          c.can(ServerActions.membersView),
   };
 }
 

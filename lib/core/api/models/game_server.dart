@@ -122,6 +122,8 @@ class GameServer {
     required this.conditions,
     this.createdAt,
     this.agent,
+    this.ownerId,
+    this.ownerName,
   });
 
   /// [json] is the Kubernetes object: `metadata`, `spec` and `status`.
@@ -131,6 +133,7 @@ class GameServer {
     final meta = json.object('metadata');
     final spec = json.optObject('spec');
     final status = json.optObject('status');
+    final annotations = meta.optObject('annotations');
     return GameServer(
       name: meta.string('name'),
       namespace: meta.optString('namespace') ?? '',
@@ -147,6 +150,10 @@ class GameServer {
           status?.list('endpoints', GameServerEndpoint.fromJson) ?? const [],
       conditions:
           status?.list('conditions', GameServerCondition.fromJson) ?? const [],
+      ownerId: int.tryParse(
+        annotations?.optString('gameplane.local/owner-id') ?? '',
+      ),
+      ownerName: annotations?.optString('gameplane.local/owner'),
     );
   }
 
@@ -172,6 +179,12 @@ class GameServer {
   final GameServerAgent? agent;
   final List<GameServerEndpoint> endpoints;
   final List<GameServerCondition> conditions;
+
+  /// The owner's user id and name (annotations `gameplane.local/owner-id`
+  /// and `gameplane.local/owner`): share links, transfer and wipe are the
+  /// owner's.
+  final int? ownerId;
+  final String? ownerName;
 
   /// First address players connect to, or null when none is published yet.
   GameServerEndpoint? get joinEndpoint =>

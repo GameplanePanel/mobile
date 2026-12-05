@@ -3106,5 +3106,853 @@
   "mobile.modpacks.server_version": {
     "defaultMessage": "The server switches to {version} for this pack.",
     "description": "Mobile app: Modpacks: note when the pack needs another server version"
+  },
+  "mobile.server.tab_settings": {
+    "defaultMessage": "Settings",
+    "description": "Mobile app: server tab"
+  },
+  "mobile.common.delete": {
+    "defaultMessage": "Delete",
+    "description": "Mobile app: button"
+  },
+  "mobile.common.download": {
+    "defaultMessage": "Download",
+    "description": "Mobile app: button"
+  },
+  "mobile.settings.section.general": {
+    "defaultMessage": "General",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.version": {
+    "defaultMessage": "Version",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.game": {
+    "defaultMessage": "Game configuration",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.resources": {
+    "defaultMessage": "Resources",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.networking": {
+    "defaultMessage": "Networking",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.environment": {
+    "defaultMessage": "Environment",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.lifecycle": {
+    "defaultMessage": "Lifecycle",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.schedules": {
+    "defaultMessage": "Scheduled backups",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.capture": {
+    "defaultMessage": "Network capture",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.placement": {
+    "defaultMessage": "Placement",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.security": {
+    "defaultMessage": "Security",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.access": {
+    "defaultMessage": "Access",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.shareLinks": {
+    "defaultMessage": "Share links",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.section.danger": {
+    "defaultMessage": "Danger zone",
+    "description": "Mobile app: server Settings: section"
+  },
+  "mobile.settings.none.title": {
+    "defaultMessage": "No settings to show",
+    "description": "Mobile app: server Settings: the user may see no section"
+  },
+  "mobile.settings.none.body": {
+    "defaultMessage": "Your access to this server does not include its settings.",
+    "description": "Mobile app: server Settings: empty state text"
+  },
+  "mobile.settings.saved": {
+    "defaultMessage": "Saved",
+    "description": "Mobile app: toast after saving settings"
+  },
+  "mobile.settings.reload": {
+    "defaultMessage": "Reload",
+    "description": "Mobile app: server Settings: button after a conflict"
+  },
+  "mobile.settings.changed_elsewhere.title": {
+    "defaultMessage": "Changed elsewhere",
+    "description": "Mobile app: server Settings: banner when someone else changed the server meanwhile"
+  },
+  "mobile.settings.changed_elsewhere.body": {
+    "defaultMessage": "Someone changed this server while you were editing. Reload to see the current values; your edits are lost.",
+    "description": "Mobile app: server Settings: banner text"
+  },
+  "mobile.settings.rejected": {
+    "defaultMessage": "The panel refused the change",
+    "description": "Mobile app: server Settings: banner when a save failed"
+  },
+  "mobile.settings.read_only.title": {
+    "defaultMessage": "View only",
+    "description": "Mobile app: server Settings: notice instead of the Save bar"
+  },
+  "mobile.settings.read_only.body": {
+    "defaultMessage": "You may see these settings but not change them.",
+    "description": "Mobile app: server Settings: notice text"
+  },
+  "mobile.settings.restarts": {
+    "defaultMessage": "Saving these settings restarts the server.",
+    "description": "Mobile app: server Settings: hint above restarting sections"
+  },
+  "mobile.settings.restart_confirm.title": {
+    "defaultMessage": "Restart to apply?",
+    "description": "Mobile app: server Settings: confirm before a save that restarts"
+  },
+  "mobile.settings.restart_confirm.body": {
+    "defaultMessage": "The server restarts to apply the change. Players online are disconnected.",
+    "description": "Mobile app: server Settings: confirm text"
+  },
+  "mobile.settings.restart_confirm.action": {
+    "defaultMessage": "Save and restart",
+    "description": "Mobile app: server Settings: confirm button"
+  },
+  "mobile.settings.security_confirm.title": {
+    "defaultMessage": "Change who the game runs as?",
+    "description": "Mobile app: server Settings: confirm before saving Security"
+  },
+  "mobile.settings.security_confirm.body": {
+    "defaultMessage": "The server restarts, and the files of its data may get a new owner. A wrong value can stop the game from reading its world.",
+    "description": "Mobile app: server Settings: Security confirm text"
+  },
+  "mobile.settings.discard.title": {
+    "defaultMessage": "Discard changes?",
+    "description": "Mobile app: server Settings: confirm when leaving with unsaved changes"
+  },
+  "mobile.settings.discard.body": {
+    "defaultMessage": "Your edits on this screen are not saved.",
+    "description": "Mobile app: server Settings: confirm text"
+  },
+  "mobile.settings.invalid_json": {
+    "defaultMessage": "Not valid JSON",
+    "description": "Mobile app: server Settings: field error"
+  },
+  "mobile.settings.invalid_number": {
+    "defaultMessage": "Enter a number",
+    "description": "Mobile app: server Settings: field error"
+  },
+  "mobile.settings.password_unchanged": {
+    "defaultMessage": "Unchanged",
+    "description": "Mobile app: server Settings: placeholder of a stored secret field"
+  },
+  "mobile.settings.field.description": {
+    "defaultMessage": "Description",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.version": {
+    "defaultMessage": "Game version",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.requests_cpu": {
+    "defaultMessage": "Reserved CPU",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.requests_memory": {
+    "defaultMessage": "Reserved memory",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.limits_cpu": {
+    "defaultMessage": "CPU limit",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.limits_memory": {
+    "defaultMessage": "Memory limit",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.storage_size": {
+    "defaultMessage": "Storage size",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.storage_storageClassName": {
+    "defaultMessage": "Storage class",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.hostname": {
+    "defaultMessage": "Hostname",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.expose": {
+    "defaultMessage": "Expose mode",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.portOverrides": {
+    "defaultMessage": "Port overrides",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.sourceRanges": {
+    "defaultMessage": "IP allow-list",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.addressPool": {
+    "defaultMessage": "Address pool",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.address": {
+    "defaultMessage": "Requested address",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.dns_publish": {
+    "defaultMessage": "Publish DNS name",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.dns_publicMappings": {
+    "defaultMessage": "Public DNS mappings",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_enabled": {
+    "defaultMessage": "Tunnel",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_provider": {
+    "defaultMessage": "Tunnel provider",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_credentials": {
+    "defaultMessage": "Tunnel credential",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_frp_serverAddr": {
+    "defaultMessage": "Relay address",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_frp_serverPort": {
+    "defaultMessage": "Relay port",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_frp_remotePorts": {
+    "defaultMessage": "Port mappings",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_tailscale_hostname": {
+    "defaultMessage": "Tailscale hostname",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_tailscale_tags": {
+    "defaultMessage": "Tailscale tags",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tunnel_playit_tunnelName": {
+    "defaultMessage": "playit tunnel name",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.suspend": {
+    "defaultMessage": "Stopped",
+    "description": "Mobile app: server Settings field: the server is kept stopped"
+  },
+  "mobile.settings.field.stopGracePeriodSeconds": {
+    "defaultMessage": "Stop timeout (seconds)",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.idle_enabled": {
+    "defaultMessage": "Sleep when idle",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.idle_afterMinutes": {
+    "defaultMessage": "Sleep after (minutes)",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.idle_wakeOnConnect": {
+    "defaultMessage": "Wake on connect",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.idle_wakeWindows": {
+    "defaultMessage": "Wake windows",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.nodeSelector": {
+    "defaultMessage": "Node selector",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.affinity": {
+    "defaultMessage": "Affinity",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.tolerations": {
+    "defaultMessage": "Tolerations",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.runAsUser": {
+    "defaultMessage": "Run as user",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.runAsGroup": {
+    "defaultMessage": "Run as group",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.fsGroup": {
+    "defaultMessage": "Filesystem group",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.field.volumeOwnershipCheck": {
+    "defaultMessage": "Check volume ownership",
+    "description": "Mobile app: server Settings field"
+  },
+  "mobile.settings.help.idle_wakeWindows": {
+    "defaultMessage": "A JSON list of five-field cron expressions when the server stays awake.",
+    "description": "Mobile app: server Settings: field help"
+  },
+  "mobile.settings.help.sourceRanges": {
+    "defaultMessage": "Addresses allowed to connect, in CIDR form; empty allows everyone.",
+    "description": "Mobile app: server Settings: field help"
+  },
+  "mobile.settings.help.affinity": {
+    "defaultMessage": "Kubernetes node affinity, as JSON.",
+    "description": "Mobile app: server Settings: field help"
+  },
+  "mobile.settings.help.tolerations": {
+    "defaultMessage": "Kubernetes tolerations, as a JSON list.",
+    "description": "Mobile app: server Settings: field help"
+  },
+  "mobile.tunnel.credential": {
+    "defaultMessage": "Tunnel credential",
+    "description": "Mobile app: Networking: credential row"
+  },
+  "mobile.tunnel.credential_set": {
+    "defaultMessage": "Stored · never shown",
+    "description": "Mobile app: Networking: credential row subtitle"
+  },
+  "mobile.tunnel.credential_missing": {
+    "defaultMessage": "Not set",
+    "description": "Mobile app: Networking: credential row subtitle"
+  },
+  "mobile.tunnel.replace": {
+    "defaultMessage": "Replace",
+    "description": "Mobile app: Networking: credential action"
+  },
+  "mobile.tunnel.replace_title": {
+    "defaultMessage": "Replace tunnel credential",
+    "description": "Mobile app: Networking: sheet title"
+  },
+  "mobile.tunnel.replace_body": {
+    "defaultMessage": "The new value is saved at once, apart from the other settings.",
+    "description": "Mobile app: Networking: sheet text"
+  },
+  "mobile.tunnel.saved": {
+    "defaultMessage": "Credential saved",
+    "description": "Mobile app: toast"
+  },
+  "mobile.tunnel.remove_title": {
+    "defaultMessage": "Remove tunnel credentials?",
+    "description": "Mobile app: Networking: confirm title"
+  },
+  "mobile.tunnel.remove_body": {
+    "defaultMessage": "The tunnel stops working until a new credential is stored.",
+    "description": "Mobile app: Networking: confirm text"
+  },
+  "mobile.tunnel.removed": {
+    "defaultMessage": "Credential removed",
+    "description": "Mobile app: toast"
+  },
+  "mobile.cron.invalid": {
+    "defaultMessage": "Use five fields: minute hour day month weekday",
+    "description": "Mobile app: field error of a cron schedule"
+  },
+  "mobile.cron.every_minutes": {
+    "defaultMessage": "{n, plural, one {Every minute} other {Every # minutes}}",
+    "description": "Mobile app: meaning of a cron schedule"
+  },
+  "mobile.cron.every_hours": {
+    "defaultMessage": "{n, plural, one {Every hour} other {Every # hours}}",
+    "description": "Mobile app: meaning of a cron schedule"
+  },
+  "mobile.cron.hourly": {
+    "defaultMessage": "Every hour at minute {minute}",
+    "description": "Mobile app: meaning of a cron schedule"
+  },
+  "mobile.cron.daily": {
+    "defaultMessage": "Every day at {time}",
+    "description": "Mobile app: meaning of a cron schedule"
+  },
+  "mobile.cron.weekly": {
+    "defaultMessage": "Every {day} at {time}",
+    "description": "Mobile app: meaning of a cron schedule"
+  },
+  "mobile.cron.day_0": {
+    "defaultMessage": "Sunday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_1": {
+    "defaultMessage": "Monday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_2": {
+    "defaultMessage": "Tuesday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_3": {
+    "defaultMessage": "Wednesday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_4": {
+    "defaultMessage": "Thursday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_5": {
+    "defaultMessage": "Friday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.cron.day_6": {
+    "defaultMessage": "Saturday",
+    "description": "Mobile app: weekday"
+  },
+  "mobile.schedule.enabled": {
+    "defaultMessage": "Back up on a schedule",
+    "description": "Mobile app: Scheduled backups: switch"
+  },
+  "mobile.schedule.enabled_body": {
+    "defaultMessage": "The panel backs the server up by itself.",
+    "description": "Mobile app: Scheduled backups: switch text"
+  },
+  "mobile.schedule.destination": {
+    "defaultMessage": "Destination",
+    "description": "Mobile app: Scheduled backups: field"
+  },
+  "mobile.schedule.destination_choose": {
+    "defaultMessage": "Choose a destination",
+    "description": "Mobile app: Scheduled backups: placeholder"
+  },
+  "mobile.schedule.cron": {
+    "defaultMessage": "Schedule",
+    "description": "Mobile app: Scheduled backups: field (cron)"
+  },
+  "mobile.schedule.cron_help": {
+    "defaultMessage": "Five fields: minute hour day month weekday.",
+    "description": "Mobile app: Scheduled backups: field help"
+  },
+  "mobile.schedule.keep_last": {
+    "defaultMessage": "Keep the last",
+    "description": "Mobile app: Scheduled backups: field"
+  },
+  "mobile.schedule.keep_last_help": {
+    "defaultMessage": "Older backups are deleted.",
+    "description": "Mobile app: Scheduled backups: field help"
+  },
+  "mobile.schedule.paused": {
+    "defaultMessage": "Paused",
+    "description": "Mobile app: Scheduled backups: switch"
+  },
+  "mobile.schedule.paused_body": {
+    "defaultMessage": "Keep the schedule but take no backups for now.",
+    "description": "Mobile app: Scheduled backups: switch text"
+  },
+  "mobile.schedule.no_destination.title": {
+    "defaultMessage": "No backup destination yet",
+    "description": "Mobile app: Scheduled backups: warning banner"
+  },
+  "mobile.schedule.no_destination.body": {
+    "defaultMessage": "An administrator adds one in Panel settings. Until then backups cannot be scheduled.",
+    "description": "Mobile app: Scheduled backups: banner text"
+  },
+  "mobile.schedule.delete_title": {
+    "defaultMessage": "Stop scheduled backups?",
+    "description": "Mobile app: Scheduled backups: confirm when switched off"
+  },
+  "mobile.schedule.delete_body": {
+    "defaultMessage": "The schedule is deleted. Backups already taken stay.",
+    "description": "Mobile app: Scheduled backups: confirm text"
+  },
+  "mobile.schedule.delete_action": {
+    "defaultMessage": "Stop and save",
+    "description": "Mobile app: Scheduled backups: confirm button"
+  },
+  "mobile.capture.enabled": {
+    "defaultMessage": "Network capture",
+    "description": "Mobile app: Network capture: switch"
+  },
+  "mobile.capture.enabled_body": {
+    "defaultMessage": "Adds a capture helper to the server so packets can be recorded.",
+    "description": "Mobile app: Network capture: switch text"
+  },
+  "mobile.capture.off.title": {
+    "defaultMessage": "Capture is off",
+    "description": "Mobile app: Network capture: notice"
+  },
+  "mobile.capture.off.body": {
+    "defaultMessage": "Turning it on restarts the server with a helper that records its network traffic on demand. Captures are kept for a day, then deleted.",
+    "description": "Mobile app: Network capture: what it does"
+  },
+  "mobile.capture.off_title": {
+    "defaultMessage": "Turn capture off?",
+    "description": "Mobile app: Network capture: confirm while a capture runs"
+  },
+  "mobile.capture.off_body": {
+    "defaultMessage": "The running capture stops and the server restarts without the helper.",
+    "description": "Mobile app: Network capture: confirm text"
+  },
+  "mobile.capture.off_action": {
+    "defaultMessage": "Turn off",
+    "description": "Mobile app: Network capture: confirm button"
+  },
+  "mobile.capture.preparing": {
+    "defaultMessage": "Getting the capture helper ready…",
+    "description": "Mobile app: Network capture: banner"
+  },
+  "mobile.capture.start": {
+    "defaultMessage": "Start capture",
+    "description": "Mobile app: Network capture: button"
+  },
+  "mobile.capture.start_title": {
+    "defaultMessage": "Start a capture",
+    "description": "Mobile app: Network capture: sheet title"
+  },
+  "mobile.capture.start_body": {
+    "defaultMessage": "It stops by itself at the longest duration or the largest size.",
+    "description": "Mobile app: Network capture: sheet text"
+  },
+  "mobile.capture.filter": {
+    "defaultMessage": "Packet filter",
+    "description": "Mobile app: Network capture: field"
+  },
+  "mobile.capture.filter_help": {
+    "defaultMessage": "A tcpdump filter; empty records everything.",
+    "description": "Mobile app: Network capture: field help"
+  },
+  "mobile.capture.duration": {
+    "defaultMessage": "Longest duration (seconds)",
+    "description": "Mobile app: Network capture: field"
+  },
+  "mobile.capture.size": {
+    "defaultMessage": "Largest size (MB)",
+    "description": "Mobile app: Network capture: field"
+  },
+  "mobile.capture.started": {
+    "defaultMessage": "Capture started",
+    "description": "Mobile app: toast"
+  },
+  "mobile.capture.capture": {
+    "defaultMessage": "Capture",
+    "description": "Mobile app: Network capture: sheet title of one capture"
+  },
+  "mobile.capture.stop": {
+    "defaultMessage": "Stop capture",
+    "description": "Mobile app: Network capture: action"
+  },
+  "mobile.capture.list": {
+    "defaultMessage": "Captures",
+    "description": "Mobile app: Network capture: list label"
+  },
+  "mobile.capture.empty": {
+    "defaultMessage": "No captures yet",
+    "description": "Mobile app: Network capture: empty list"
+  },
+  "mobile.capture.stats": {
+    "defaultMessage": "{packets} packets · {size}",
+    "description": "Mobile app: Network capture: row line"
+  },
+  "mobile.capture.delete_title": {
+    "defaultMessage": "Delete this capture?",
+    "description": "Mobile app: Network capture: confirm"
+  },
+  "mobile.capture.delete_body": {
+    "defaultMessage": "The file is deleted from the panel.",
+    "description": "Mobile app: Network capture: confirm text"
+  },
+  "mobile.capture.deleted": {
+    "defaultMessage": "Capture deleted",
+    "description": "Mobile app: toast"
+  },
+  "mobile.capture.unavailable.title": {
+    "defaultMessage": "Capture is not available",
+    "description": "Mobile app: Network capture: the cluster has no capture support"
+  },
+  "mobile.capture.unavailable.body": {
+    "defaultMessage": "This cluster has no network capture support installed.",
+    "description": "Mobile app: Network capture: text"
+  },
+  "mobile.capture.phase.pending": {
+    "defaultMessage": "Pending",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.capture.phase.running": {
+    "defaultMessage": "Capturing",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.capture.phase.stopping": {
+    "defaultMessage": "Stopping",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.capture.phase.succeeded": {
+    "defaultMessage": "Done",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.capture.phase.completed": {
+    "defaultMessage": "Done",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.capture.phase.failed": {
+    "defaultMessage": "Failed",
+    "description": "Mobile app: capture phase"
+  },
+  "mobile.access.owner": {
+    "defaultMessage": "Owner",
+    "description": "Mobile app: Access: label"
+  },
+  "mobile.access.members": {
+    "defaultMessage": "Members",
+    "description": "Mobile app: Access: label"
+  },
+  "mobile.access.inherited": {
+    "defaultMessage": "Access from roles elsewhere",
+    "description": "Mobile app: Access: label of users with access through a wider role"
+  },
+  "mobile.access.empty": {
+    "defaultMessage": "No members yet",
+    "description": "Mobile app: Access: empty list"
+  },
+  "mobile.access.add_label": {
+    "defaultMessage": "Add a member",
+    "description": "Mobile app: Access: field label"
+  },
+  "mobile.access.add_placeholder": {
+    "defaultMessage": "Username",
+    "description": "Mobile app: Access: field placeholder"
+  },
+  "mobile.access.add": {
+    "defaultMessage": "Add",
+    "description": "Mobile app: Access: button"
+  },
+  "mobile.access.added": {
+    "defaultMessage": "{name} was added",
+    "description": "Mobile app: toast"
+  },
+  "mobile.access.role": {
+    "defaultMessage": "Choose a role",
+    "description": "Mobile app: Access: role sheet title"
+  },
+  "mobile.access.change_role": {
+    "defaultMessage": "Change role",
+    "description": "Mobile app: Access: member action"
+  },
+  "mobile.access.custom_grants": {
+    "defaultMessage": "Custom access",
+    "description": "Mobile app: Access: a member with grants and no role"
+  },
+  "mobile.access.remove_title": {
+    "defaultMessage": "Remove {name}?",
+    "description": "Mobile app: Access: confirm title"
+  },
+  "mobile.access.remove_body": {
+    "defaultMessage": "They lose the access this server gives them.",
+    "description": "Mobile app: Access: confirm text"
+  },
+  "mobile.access.removed": {
+    "defaultMessage": "{name} was removed",
+    "description": "Mobile app: toast"
+  },
+  "mobile.access.read_only": {
+    "defaultMessage": "You may see who has access but not change it.",
+    "description": "Mobile app: Access: read-only notice"
+  },
+  "mobile.share.link": {
+    "defaultMessage": "Share link",
+    "description": "Mobile app: Share links: sheet title"
+  },
+  "mobile.share.create": {
+    "defaultMessage": "New link",
+    "description": "Mobile app: Share links: button"
+  },
+  "mobile.share.create_title": {
+    "defaultMessage": "New share link",
+    "description": "Mobile app: Share links: sheet title"
+  },
+  "mobile.share.create_body": {
+    "defaultMessage": "Anyone with the link sees the address and state of the server, without signing in.",
+    "description": "Mobile app: Share links: sheet text"
+  },
+  "mobile.share.days": {
+    "defaultMessage": "{n} days",
+    "description": "Mobile app: Share links: expiry choice"
+  },
+  "mobile.share.never": {
+    "defaultMessage": "Never expires",
+    "description": "Mobile app: Share links: expiry"
+  },
+  "mobile.share.can_start": {
+    "defaultMessage": "Allow starting the server",
+    "description": "Mobile app: Share links: switch"
+  },
+  "mobile.share.can_start_body": {
+    "defaultMessage": "People with the link may wake or start it.",
+    "description": "Mobile app: Share links: switch text"
+  },
+  "mobile.share.created_title": {
+    "defaultMessage": "Link created",
+    "description": "Mobile app: Share links: sheet title after create"
+  },
+  "mobile.share.created_body": {
+    "defaultMessage": "Copy it now: it is shown only once.",
+    "description": "Mobile app: Share links: sheet text"
+  },
+  "mobile.share.copy": {
+    "defaultMessage": "Copy link",
+    "description": "Mobile app: Share links: button"
+  },
+  "mobile.share.copied": {
+    "defaultMessage": "Link copied",
+    "description": "Mobile app: toast"
+  },
+  "mobile.share.created": {
+    "defaultMessage": "Created {date}",
+    "description": "Mobile app: Share links: row title"
+  },
+  "mobile.share.expires": {
+    "defaultMessage": "Expires {date}",
+    "description": "Mobile app: Share links: row line"
+  },
+  "mobile.share.may_start": {
+    "defaultMessage": "May start",
+    "description": "Mobile app: Share links: row line"
+  },
+  "mobile.share.state.active": {
+    "defaultMessage": "Active",
+    "description": "Mobile app: Share links: state"
+  },
+  "mobile.share.state.expired": {
+    "defaultMessage": "Expired",
+    "description": "Mobile app: Share links: state"
+  },
+  "mobile.share.state.revoked": {
+    "defaultMessage": "Revoked",
+    "description": "Mobile app: Share links: state"
+  },
+  "mobile.share.allow_start": {
+    "defaultMessage": "Allow starting",
+    "description": "Mobile app: Share links: action"
+  },
+  "mobile.share.stop_start": {
+    "defaultMessage": "Stop allowing starts",
+    "description": "Mobile app: Share links: action"
+  },
+  "mobile.share.revoke": {
+    "defaultMessage": "Revoke",
+    "description": "Mobile app: Share links: action"
+  },
+  "mobile.share.revoke_title": {
+    "defaultMessage": "Revoke this share link?",
+    "description": "Mobile app: Share links: confirm"
+  },
+  "mobile.share.revoke_body": {
+    "defaultMessage": "It stops working at once.",
+    "description": "Mobile app: Share links: confirm text"
+  },
+  "mobile.share.revoked": {
+    "defaultMessage": "Link revoked",
+    "description": "Mobile app: toast"
+  },
+  "mobile.share.empty.title": {
+    "defaultMessage": "No share links yet",
+    "description": "Mobile app: Share links: empty state"
+  },
+  "mobile.share.empty.body": {
+    "defaultMessage": "Share the address and state of this server with friends who have no account.",
+    "description": "Mobile app: Share links: empty state text"
+  },
+  "mobile.danger.transfer.title": {
+    "defaultMessage": "Transfer ownership",
+    "description": "Mobile app: Danger zone: card"
+  },
+  "mobile.danger.transfer.body": {
+    "defaultMessage": "Give {name} to another user. You may lose your access to it.",
+    "description": "Mobile app: Danger zone: card text"
+  },
+  "mobile.danger.transfer.action": {
+    "defaultMessage": "Transfer",
+    "description": "Mobile app: Danger zone: button"
+  },
+  "mobile.danger.transfer.needs_users": {
+    "defaultMessage": "Choosing the new owner needs the right to see users.",
+    "description": "Mobile app: Danger zone: why Transfer is disabled"
+  },
+  "mobile.danger.transfer.choose": {
+    "defaultMessage": "New owner",
+    "description": "Mobile app: Danger zone: user list title"
+  },
+  "mobile.danger.transfer.current": {
+    "defaultMessage": "Owned by {name} now.",
+    "description": "Mobile app: Danger zone: user list text"
+  },
+  "mobile.danger.transfer.confirm_title": {
+    "defaultMessage": "Give the server to {name}?",
+    "description": "Mobile app: Danger zone: confirm"
+  },
+  "mobile.danger.transfer.confirm_body": {
+    "defaultMessage": "Share links of the current owner stop working.",
+    "description": "Mobile app: Danger zone: confirm text"
+  },
+  "mobile.danger.transfer.done": {
+    "defaultMessage": "{name} owns the server now",
+    "description": "Mobile app: toast"
+  },
+  "mobile.danger.wipe.title": {
+    "defaultMessage": "Wipe world data",
+    "description": "Mobile app: Danger zone: card"
+  },
+  "mobile.danger.wipe.body": {
+    "defaultMessage": "Stop {name} and empty its data volume. Settings stay.",
+    "description": "Mobile app: Danger zone: card text"
+  },
+  "mobile.danger.wipe.action": {
+    "defaultMessage": "Wipe world",
+    "description": "Mobile app: Danger zone: button"
+  },
+  "mobile.danger.wipe.confirm_title": {
+    "defaultMessage": "Wipe world data?",
+    "description": "Mobile app: Danger zone: sheet title"
+  },
+  "mobile.danger.wipe.confirm_body": {
+    "defaultMessage": "Every file of {name} is deleted. This cannot be undone; take a backup first.",
+    "description": "Mobile app: Danger zone: sheet text"
+  },
+  "mobile.danger.wipe.tick": {
+    "defaultMessage": "I understand the world is gone for good",
+    "description": "Mobile app: Danger zone: tick box"
+  },
+  "mobile.danger.wipe.done": {
+    "defaultMessage": "The server is being wiped",
+    "description": "Mobile app: toast"
+  },
+  "mobile.danger.delete.title": {
+    "defaultMessage": "Delete server",
+    "description": "Mobile app: Danger zone: card"
+  },
+  "mobile.danger.delete.body": {
+    "defaultMessage": "Delete {name} with its data. Backups stay.",
+    "description": "Mobile app: Danger zone: card text"
+  },
+  "mobile.danger.delete.action": {
+    "defaultMessage": "Delete server",
+    "description": "Mobile app: Danger zone: button"
+  },
+  "mobile.danger.delete.confirm_title": {
+    "defaultMessage": "Delete {name}?",
+    "description": "Mobile app: Danger zone: confirm"
+  },
+  "mobile.danger.delete.confirm_body": {
+    "defaultMessage": "The server and its data volume are deleted. This cannot be undone.",
+    "description": "Mobile app: Danger zone: confirm text"
+  },
+  "mobile.danger.delete.done": {
+    "defaultMessage": "{name} was deleted",
+    "description": "Mobile app: toast after deleting a server"
   }
 }
