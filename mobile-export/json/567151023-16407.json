@@ -1,0 +1,142 @@
+{
+  "file": "567151023-16407",
+  "name": "Screen / Players — Nobody banned / Light",
+  "type": "FRAME",
+  "x": 7990,
+  "y": 18171,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+    },
+    {
+      "name": "Selected=Players",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Players",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["Overview", "Console", "Logs", "Players", "Backups"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 252,
+      "width": 342,
+      "height": 278,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Selected=Second",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 44,
+          "component": "Selected=Second",
+          "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [4, 4, 4, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "default"},
+          "texts": ["Online", "Banned"]
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 0, "y": 56, "width": 10, "height": 56},
+        {
+          "name": "Empty state",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 124,
+          "width": 342,
+          "height": 154,
+          "component": "Empty state",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Nobody is banned", "Players you ban show up here, and you can unban them."]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

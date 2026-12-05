@@ -1,0 +1,254 @@
+{
+  "file": "567151023-6657",
+  "name": "Screen / Servers — Empty / Dark",
+  "type": "FRAME",
+  "x": 9400,
+  "y": 12764,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Large",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 118,
+      "component": "Kind=Large",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 8, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Servers", "homelab.example.net · admin"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 126,
+      "width": 342,
+      "height": 500,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Search field",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 48,
+          "component": "Search field",
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 10,
+            "padding": [0, 14, 0, 14],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+          "texts": ["Search servers"]
+        },
+        {
+          "name": "Filters",
+          "type": "FRAME",
+          "x": 0,
+          "y": 60,
+          "width": 342,
+          "height": 48,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 6,
+              "width": 82,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["State"]
+            },
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 90,
+              "y": 6,
+              "width": 94,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Cluster"]
+            },
+            {
+              "name": "Selected=No",
+              "type": "INSTANCE",
+              "x": 192,
+              "y": 6,
+              "width": 85,
+              "height": 36,
+              "component": "Selected=No",
+              "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+              "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+              "strokeWeight": 1,
+              "cornerRadius": 18,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 6,
+                "padding": [0, 10, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "FIXED"]
+              },
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Game"]
+            }
+          ]
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 0, "y": 120, "width": 10, "height": 56},
+        {
+          "name": "Empty state",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 188,
+          "width": 342,
+          "height": 154,
+          "component": "Empty state",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["No servers yet", "Servers you can see on this panel show up here."]
+        },
+        {
+          "name": "Dashboard note",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 354,
+          "width": 342,
+          "height": 82,
+          "component": "Dashboard note",
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [14, 14, 14, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface-secondary", "strokes/0/color": "border"},
+          "texts": ["Done in the dashboard", "Create a server in your panel in a browser. It then shows up here."]
+        },
+        {
+          "name": "Kind=Secondary, State=Default",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 448,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Secondary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#232128"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "default", "strokes/0/color": "border"},
+          "texts": ["Refresh"]
+        }
+      ]
+    },
+    {
+      "name": "Tab=Servers",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 746,
+      "width": 390,
+      "height": 98,
+      "component": "Tab=Servers",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Servers", "Panels", "Settings"]
+    }
+  ]
+}

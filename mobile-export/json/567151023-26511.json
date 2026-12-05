@@ -1,0 +1,104 @@
+{
+  "file": "567151023-26511",
+  "name": "Screen / Widget setup — Signed out / Light",
+  "type": "FRAME",
+  "x": 2350,
+  "y": 28745,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Server widget"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 306,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {"name": "Space", "type": "RECTANGLE", "x": 0, "y": 0, "width": 10, "height": 96},
+        {
+          "name": "Empty state",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 108,
+          "width": 342,
+          "height": 134,
+          "component": "Empty state",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["Sign in first", "A widget needs a panel you are signed in to."]
+        },
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 254,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DB2777"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Open Gameplane"]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

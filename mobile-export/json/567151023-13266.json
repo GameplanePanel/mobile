@@ -1,0 +1,254 @@
+{
+  "file": "567151023-13266",
+  "name": "Screen / Logs — Empty / Light",
+  "type": "FRAME",
+  "x": 4230,
+  "y": 16856,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["MC", "mc-survival", "Running", "Minecraft Java · homelab"]
+    },
+    {
+      "name": "Selected=Logs",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Logs",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["Overview", "Console", "Logs", "Players", "Backups"]
+    },
+    {
+      "name": "Log tools",
+      "type": "FRAME",
+      "x": 0,
+      "y": 236,
+      "width": 390,
+      "height": 126,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 10,
+        "padding": [12, 24, 12, 24],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "children": [
+        {
+          "name": "Selected=First",
+          "type": "INSTANCE",
+          "x": 24,
+          "y": 12,
+          "width": 342,
+          "height": 44,
+          "component": "Selected=First",
+          "fills": [{"type": "SOLID", "color": "#F6DCE7"}],
+          "cornerRadius": 12,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [4, 4, 4, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "default"},
+          "texts": ["Game", "Pod"]
+        },
+        {
+          "name": "Search row",
+          "type": "FRAME",
+          "x": 24,
+          "y": 66,
+          "width": 342,
+          "height": 48,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 4,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Search field",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 290,
+              "height": 48,
+              "component": "Search field",
+              "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 12,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 10,
+                "padding": [0, 14, 0, 14],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "variables": {"fills/0/color": "field-background", "strokes/0/color": "field-border"},
+              "texts": ["Search these logs"]
+            },
+            {
+              "name": "Icon=Pause",
+              "type": "INSTANCE",
+              "x": 294,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "component": "Icon=Pause",
+              "cornerRadius": 24,
+              "layout": {
+                "mode": "HORIZONTAL",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "primary": "CENTER",
+                "counter": "CENTER",
+                "sizing": ["FIXED", "FIXED"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "State=Live",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 362,
+      "width": 390,
+      "height": 32,
+      "component": "State=Live",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [0, 16, 0, 16],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "variables": {"fills/0/color": "surface"},
+      "texts": ["Live", "Following · last 500 lines"]
+    },
+    {
+      "name": "Output",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 394,
+      "width": 390,
+      "height": 450,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "variables": {"fills/0/color": "field-background"}
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 466,
+      "width": 342,
+      "height": 154,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Empty state",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 154,
+          "component": "Empty state",
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [0, 16, 0, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "texts": ["No logs yet", "Lines show up here as soon as the server writes some."]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

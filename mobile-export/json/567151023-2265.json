@@ -1,0 +1,383 @@
+{
+  "file": "567151023-2265",
+  "name": "Screen / App lock — Unlock prompt / Dark",
+  "type": "FRAME",
+  "x": 940,
+  "y": 11449,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 47,
+      "component": "Status bar",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [14, 28, 0, 36],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 236,
+      "width": 342,
+      "height": 224,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Size=Large",
+          "type": "INSTANCE",
+          "x": 123,
+          "y": 0,
+          "width": 96,
+          "height": 96,
+          "component": "Size=Large"
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 166, "y": 110, "width": 10, "height": 6},
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 130,
+          "width": 342,
+          "height": 32,
+          "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Gameplane is locked",
+          "font": ["Geist", 700, 26],
+          "lineHeight": {"value": 32, "unit": "PIXELS"},
+          "align": "CENTER",
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 176,
+          "width": 342,
+          "height": 48,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Unlock with your fingerprint, face or phone code.",
+          "font": ["Geist", 400, 16],
+          "lineHeight": {"value": 24, "unit": "PIXELS"},
+          "align": "CENTER",
+          "variables": {"fills/0/color": "muted"}
+        }
+      ]
+    },
+    {
+      "name": "Actions",
+      "type": "FRAME",
+      "x": 0,
+      "y": 734,
+      "width": 390,
+      "height": 76,
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 12,
+        "padding": [12, 24, 12, 24],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "children": [
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 24,
+          "y": 12,
+          "width": 342,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutGrow": 1,
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Unlock"]
+        }
+      ]
+    },
+    {
+      "name": "Bottom",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "variables": {"fills/0/color": "background"}
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    },
+    {
+      "name": "Scrim",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fills": [{"type": "SOLID", "color": "#000000", "opacity": 0.6}],
+      "variables": {"fills/0/color": "scrim"}
+    },
+    {
+      "name": "System unlock sheet (drawn by the phone)",
+      "type": "FRAME",
+      "x": 0,
+      "y": 509,
+      "width": 390,
+      "height": 335,
+      "fills": [{"type": "SOLID", "color": "#201E24"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 14,
+        "padding": [28, 24, 54, 24],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "overlay"},
+      "children": [
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 24,
+          "y": 28,
+          "width": 342,
+          "height": 26,
+          "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Unlock Gameplane",
+          "font": ["Geist", 600, 20],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "foreground"}
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 24,
+          "y": 68,
+          "width": 342,
+          "height": 20,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Confirm it is you to open the app",
+          "font": ["Geist", 400, 15],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "muted"}
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 190, "y": 102, "width": 10, "height": 6},
+        {
+          "name": "Sensor",
+          "type": "FRAME",
+          "x": 159,
+          "y": 122,
+          "width": 72,
+          "height": 72,
+          "fills": [{"type": "SOLID", "color": "#331525"}],
+          "cornerRadius": 36,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 0, 0, 0],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "clips": true,
+          "variables": {"fills/0/color": "default-soft"},
+          "children": [
+            {
+              "name": "Icon / fingerprint",
+              "type": "FRAME",
+              "x": 18,
+              "y": 18,
+              "width": 36,
+              "height": 36,
+              "clips": true,
+              "children": [
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 14.61,
+                  "y": 15,
+                  "width": 3.39,
+                  "height": 9,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 19.5,
+                  "y": 19.68,
+                  "width": 1.5,
+                  "height": 13.32,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 25.93,
+                  "y": 27,
+                  "width": 0.75,
+                  "height": 4.53,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 3,
+                  "y": 3,
+                  "width": 27,
+                  "height": 15,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 3,
+                  "y": 24,
+                  "width": 0.01,
+                  "height": 0,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 32.7,
+                  "y": 15,
+                  "width": 0.19,
+                  "height": 9,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 7.5,
+                  "y": 15,
+                  "width": 2.01,
+                  "height": 14.25,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 12.98,
+                  "y": 30,
+                  "width": 0.86,
+                  "height": 3,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                },
+                {
+                  "name": "Vector",
+                  "type": "VECTOR",
+                  "x": 13.5,
+                  "y": 9,
+                  "width": 13.5,
+                  "height": 12,
+                  "strokes": [{"type": "SOLID", "color": "#FF8AC4"}],
+                  "strokeWeight": 3,
+                  "variables": {"strokes/0/color": "default-soft-foreground"}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 24,
+          "y": 208,
+          "width": 342,
+          "height": 18,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Touch the fingerprint sensor",
+          "font": ["Geist", 400, 14],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "muted"}
+        },
+        {"name": "Space", "type": "RECTANGLE", "x": 190, "y": 240, "width": 10, "height": 6},
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 24,
+          "y": 260,
+          "width": 342,
+          "height": 21,
+          "fills": [{"type": "SOLID", "color": "#FF8AC4"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "Use phone code",
+          "font": ["Geist", 600, 16],
+          "align": "CENTER",
+          "variables": {"fills/0/color": "accent-soft-foreground"}
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

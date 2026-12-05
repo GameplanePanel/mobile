@@ -1,0 +1,360 @@
+{
+  "file": "567151023-7880",
+  "name": "Screen / Server — Sleeping / Light",
+  "type": "FRAME",
+  "x": 3290,
+  "y": 14142,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Server header",
+      "type": "INSTANCE",
+      "x": 24,
+      "y": 107,
+      "width": 342,
+      "height": 68,
+      "component": "Server header",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "texts": ["VH", "valheim-friends", "Sleeping", "Valheim · homelab"]
+    },
+    {
+      "name": "Selected=Overview",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 187,
+      "width": 390,
+      "height": 49,
+      "component": "Selected=Overview",
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["Overview", "Console", "Logs", "Players", "Backups"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 252,
+      "width": 342,
+      "height": 527,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Kind=Info",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 0,
+          "width": 342,
+          "height": 86,
+          "component": "Kind=Info",
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [14, 16, 14, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "texts": ["Sleeping to save resources", "It wakes by itself when a player connects, or wake it now."]
+        },
+        {
+          "name": "Copy field",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 102,
+          "width": 342,
+          "height": 68,
+          "component": "Copy field",
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [10, 4, 10, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "texts": ["Join address", "valheim.example.net:2456"]
+        },
+        {
+          "name": "Stats",
+          "type": "FRAME",
+          "x": 0,
+          "y": 186,
+          "width": 342,
+          "height": 114,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 10,
+            "padding": [0, 0, 0, 0],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Kind=Players",
+              "type": "INSTANCE",
+              "x": 0,
+              "y": 0,
+              "width": 107.33,
+              "height": 114,
+              "component": "Kind=Players",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 6,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Players", "0/10", "online"]
+            },
+            {
+              "name": "Kind=CPU",
+              "type": "INSTANCE",
+              "x": 117.33,
+              "y": 0,
+              "width": 107.33,
+              "height": 114,
+              "component": "Kind=CPU",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 6,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["CPU", "0%", "0 of 4 cores"]
+            },
+            {
+              "name": "Kind=Memory",
+              "type": "INSTANCE",
+              "x": 234.67,
+              "y": 0,
+              "width": 107.33,
+              "height": 114,
+              "component": "Kind=Memory",
+              "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+              "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+              "strokeWeight": 1,
+              "cornerRadius": 16,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 6,
+                "padding": [14, 14, 14, 14],
+                "primary": "MIN",
+                "counter": "MIN",
+                "sizing": ["FIXED", "FIXED"]
+              },
+              "layoutGrow": 1,
+              "layoutAlignSelf": "STRETCH",
+              "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+              "texts": ["Memory", "0%", "0 of 8 GB"]
+            }
+          ]
+        },
+        {
+          "name": "Events card",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 316,
+          "width": 342,
+          "height": 211,
+          "component": "Events card",
+          "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+          "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 12,
+            "padding": [16, 16, 4, 16],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "FIXED"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "texts": [
+            "Recent events",
+            "Went to sleep",
+            "Today 14:30 · nobody online for 30 min",
+            "Backup finished",
+            "Today 04:00 · 640 MB",
+            "Woke up",
+            "Yesterday 19:02 · a player connected"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Actions",
+      "type": "FRAME",
+      "x": 0,
+      "y": 734,
+      "width": 390,
+      "height": 76,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 12,
+        "padding": [12, 24, 12, 24],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "HUG"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "background"},
+      "children": [
+        {
+          "name": "Kind=Primary, State=Default",
+          "type": "INSTANCE",
+          "x": 24,
+          "y": 12,
+          "width": 165,
+          "height": 52,
+          "component": "Kind=Primary, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DB2777"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutGrow": 1,
+          "variables": {"fills/0/color": "accent"},
+          "texts": ["Wake"]
+        },
+        {
+          "name": "Kind=Danger, State=Default",
+          "type": "INSTANCE",
+          "x": 201,
+          "y": 12,
+          "width": 165,
+          "height": 52,
+          "component": "Kind=Danger, State=Default",
+          "fills": [{"type": "SOLID", "color": "#DC2828"}],
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 0,
+            "padding": [0, 20, 0, 20],
+            "primary": "CENTER",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "FIXED"]
+          },
+          "layoutGrow": 1,
+          "variables": {"fills/0/color": "danger"},
+          "texts": ["Stop"]
+        }
+      ]
+    },
+    {
+      "name": "Separator",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 734,
+      "width": 390,
+      "height": 1,
+      "fills": [{"type": "SOLID", "color": "#EFC3D6"}],
+      "variables": {"fills/0/color": "separator"}
+    },
+    {
+      "name": "Bottom",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+      "variables": {"fills/0/color": "background"}
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "file": "567151023-24731",
+  "name": "Screen / Widgets Android — Large / Light",
+  "type": "FRAME",
+  "x": 2350,
+  "y": 26094,
+  "width": 390,
+  "height": 844,
+  "fills": [
+    {
+      "type": "GRADIENT_LINEAR",
+      "color": "#000000",
+      "stops": [[0, "#F9D3E4"], [0.55, "#E6DAFB"], [1, "#FFFFFF"]]
+    }
+  ],
+  "clips": true,
+  "children": [
+    {
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 47,
+      "component": "Status bar",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [14, 28, 0, 36],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Platform=Android, State=OK",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 72,
+      "width": 358,
+      "height": 372,
+      "component": "Platform=Android, State=OK",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+      "strokeWeight": 1,
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 6,
+        "padding": [16, 16, 16, 16],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+      "texts": [
+        "My servers",
+        "homelab.example.net",
+        "18:42",
+        "mc-survival",
+        "14/20",
+        "Running",
+        "valheim-friends",
+        "0/10",
+        "Sleeping",
+        "palworld",
+        "0/32",
+        "Starting",
+        "ark-island",
+        "0/70",
+        "Failed",
+        "factorio-mp",
+        "2/8",
+        "Running",
+        "terraria-world",
+        "0/8",
+        "Stopped",
+        "satisfactory",
+        "3/4",
+        "Running",
+        "rust-main",
+        "41/100",
+        "Running",
+        "8 of 11 servers · open the app for the rest"
+      ]
+    },
+    {
+      "name": "Platform=Android, State=OK",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 460,
+      "width": 358,
+      "height": 172,
+      "component": "Platform=Android, State=OK",
+      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+      "strokeWeight": 1,
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [16, 16, 16, 16],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+      "texts": [
+        "MC",
+        "mc-survival",
+        "Minecraft Java · homelab.example.net",
+        "Running",
+        "14/20 players",
+        "Updated 18:42"
+      ]
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 20,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.1}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 118,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.1}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 216,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.1}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 314,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.1}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Search pill",
+      "type": "RECTANGLE",
+      "x": 16,
+      "y": 766,
+      "width": 358,
+      "height": 48,
+      "fills": [{"type": "SOLID", "color": "#2A0F1E", "opacity": 0.08}],
+      "cornerRadius": 24
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

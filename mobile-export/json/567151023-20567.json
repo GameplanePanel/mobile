@@ -1,0 +1,472 @@
+{
+  "file": "567151023-20567",
+  "name": "Screen / Settings · Appearance / Dark",
+  "type": "FRAME",
+  "x": 5640,
+  "y": 22096,
+  "width": 390,
+  "height": 844,
+  "fills": [{"type": "SOLID", "color": "#121114"}],
+  "clips": true,
+  "variables": {"fills/0/color": "background"},
+  "children": [
+    {
+      "name": "Kind=Compact",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 99,
+      "component": "Kind=Compact",
+      "fills": [{"type": "SOLID", "color": "#121114"}],
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [0, 0, 4, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "variables": {"fills/0/color": "background"},
+      "texts": ["9:41", "Appearance"]
+    },
+    {
+      "name": "Content",
+      "type": "FRAME",
+      "x": 24,
+      "y": 111,
+      "width": 342,
+      "height": 474,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 14,
+        "padding": [0, 0, 0, 0],
+        "primary": "MIN",
+        "counter": "MIN",
+        "sizing": ["HUG", "FIXED"]
+      },
+      "clips": true,
+      "children": [
+        {
+          "name": "Section label",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 25,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [8, 4, 0, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "HUG"]
+          },
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 4,
+              "y": 8,
+              "width": 80,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "text": "Light or dark",
+              "font": ["Geist", 600, 13],
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Previews",
+          "type": "FRAME",
+          "x": 0,
+          "y": 39,
+          "width": 342,
+          "height": 138,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 16,
+            "padding": [4, 0, 4, 0],
+            "primary": "CENTER",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "children": [
+            {
+              "name": "Preview / Light",
+              "type": "FRAME",
+              "x": 13,
+              "y": 4,
+              "width": 150,
+              "height": 130,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "HUG"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Card",
+                  "type": "FRAME",
+                  "x": 0,
+                  "y": 0,
+                  "width": 150,
+                  "height": 104,
+                  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+                  "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                  "strokeWeight": 1,
+                  "cornerRadius": 14,
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 8,
+                    "padding": [12, 12, 12, 12],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "clips": true,
+                  "variables": {"strokes/0/color": "border"},
+                  "children": [
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 12,
+                      "width": 64,
+                      "height": 10,
+                      "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+                      "cornerRadius": 5
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 30,
+                      "width": 126,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+                      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 60,
+                      "width": 126,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+                      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 90,
+                      "width": 52,
+                      "height": 12,
+                      "fills": [{"type": "SOLID", "color": "#DB2777"}],
+                      "cornerRadius": 6
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 58.5,
+                  "y": 112,
+                  "width": 33,
+                  "height": 18,
+                  "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+                  "text": "Light",
+                  "font": ["Geist", 500, 14],
+                  "variables": {"fills/0/color": "muted"}
+                }
+              ]
+            },
+            {
+              "name": "Preview / Dark",
+              "type": "FRAME",
+              "x": 179,
+              "y": 4,
+              "width": 150,
+              "height": 130,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "HUG"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Card",
+                  "type": "FRAME",
+                  "x": 0,
+                  "y": 0,
+                  "width": 150,
+                  "height": 104,
+                  "fills": [{"type": "SOLID", "color": "#121114"}],
+                  "strokes": [{"type": "SOLID", "color": "#FF4FA3"}],
+                  "strokeWeight": 2,
+                  "cornerRadius": 14,
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 8,
+                    "padding": [12, 12, 12, 12],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "clips": true,
+                  "variables": {"strokes/0/color": "accent"},
+                  "children": [
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 12,
+                      "width": 64,
+                      "height": 10,
+                      "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+                      "cornerRadius": 5
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 30,
+                      "width": 126,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+                      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 60,
+                      "width": 126,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+                      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 90,
+                      "width": 52,
+                      "height": 12,
+                      "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+                      "cornerRadius": 6
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 58.5,
+                  "y": 112,
+                  "width": 33,
+                  "height": 18,
+                  "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+                  "text": "Dark",
+                  "font": ["Geist", 600, 14],
+                  "variables": {"fills/0/color": "foreground"}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Text",
+          "type": "TEXT",
+          "x": 0,
+          "y": 191,
+          "width": 342,
+          "height": 40,
+          "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+          "layoutAlignSelf": "STRETCH",
+          "text": "The app follows your phone. Change it in the phone's display settings.",
+          "font": ["Geist", 400, 14],
+          "lineHeight": {"value": 20, "unit": "PIXELS"},
+          "variables": {"fills/0/color": "muted"}
+        },
+        {
+          "name": "Section label",
+          "type": "FRAME",
+          "x": 0,
+          "y": 245,
+          "width": 102,
+          "height": 25,
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 0,
+            "padding": [8, 4, 0, 4],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["HUG", "HUG"]
+          },
+          "clips": true,
+          "children": [
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 4,
+              "y": 8,
+              "width": 94,
+              "height": 17,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "text": "Accent colours",
+              "font": ["Geist", 600, 13],
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Accent colours",
+          "type": "FRAME",
+          "x": 0,
+          "y": 284,
+          "width": 342,
+          "height": 60,
+          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 16,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [16, 16, 16, 16],
+            "primary": "MIN",
+            "counter": "CENTER",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "clips": true,
+          "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+          "children": [
+            {
+              "name": "Swatch / accent",
+              "type": "ELLIPSE",
+              "x": 16,
+              "y": 16,
+              "width": 28,
+              "height": 28,
+              "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+              "variables": {"fills/0/color": "accent"}
+            },
+            {
+              "name": "Swatch / sleep",
+              "type": "ELLIPSE",
+              "x": 56,
+              "y": 16,
+              "width": 28,
+              "height": 28,
+              "fills": [{"type": "SOLID", "color": "#A78BFA"}],
+              "variables": {"fills/0/color": "sleep"}
+            },
+            {
+              "name": "Swatch / success",
+              "type": "ELLIPSE",
+              "x": 96,
+              "y": 16,
+              "width": 28,
+              "height": 28,
+              "fills": [{"type": "SOLID", "color": "#21C45D"}],
+              "variables": {"fills/0/color": "success"}
+            },
+            {
+              "name": "Swatch / warning",
+              "type": "ELLIPSE",
+              "x": 136,
+              "y": 16,
+              "width": 28,
+              "height": 28,
+              "fills": [{"type": "SOLID", "color": "#F59F0A"}],
+              "variables": {"fills/0/color": "warning"}
+            },
+            {
+              "name": "Swatch / danger",
+              "type": "ELLIPSE",
+              "x": 176,
+              "y": 16,
+              "width": 28,
+              "height": 28,
+              "fills": [{"type": "SOLID", "color": "#E0304F"}],
+              "variables": {"fills/0/color": "danger"}
+            },
+            {
+              "name": "Text",
+              "type": "TEXT",
+              "x": 216,
+              "y": 21,
+              "width": 110,
+              "height": 18,
+              "fills": [{"type": "SOLID", "color": "#9E98A6"}],
+              "layoutGrow": 1,
+              "text": "From your panel",
+              "font": ["Geist", 400, 14],
+              "align": "RIGHT",
+              "variables": {"fills/0/color": "muted"}
+            }
+          ]
+        },
+        {
+          "name": "Dashboard note",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 358,
+          "width": 342,
+          "height": 116,
+          "component": "Dashboard note",
+          "fills": [{"type": "SOLID", "color": "#17151A"}],
+          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+          "strokeWeight": 1,
+          "cornerRadius": 14,
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 12,
+            "padding": [14, 14, 14, 14],
+            "primary": "MIN",
+            "counter": "MIN",
+            "sizing": ["FIXED", "HUG"]
+          },
+          "layoutAlignSelf": "STRETCH",
+          "variables": {"fills/0/color": "surface-secondary", "strokes/0/color": "border"},
+          "texts": [
+            "Done in the dashboard",
+            "Change your accent colours in your panel preferences. The app picks them up the next time it opens. Custom style sheets and marketplace themes do not apply to the app."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}

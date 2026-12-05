@@ -1,0 +1,176 @@
+{
+  "file": "567151023-24874",
+  "name": "Screen / Widgets Android — Medium states / Dark",
+  "type": "FRAME",
+  "x": 2820,
+  "y": 26094,
+  "width": 390,
+  "height": 844,
+  "fills": [
+    {
+      "type": "GRADIENT_LINEAR",
+      "color": "#000000",
+      "stops": [[0, "#231433"], [0.55, "#3B1638"], [1, "#121114"]]
+    }
+  ],
+  "clips": true,
+  "children": [
+    {
+      "name": "Status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 47,
+      "component": "Status bar",
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [14, 28, 0, 36],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "texts": ["9:41"]
+    },
+    {
+      "name": "Platform=Android, State=Stale",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 72,
+      "width": 358,
+      "height": 172,
+      "component": "Platform=Android, State=Stale",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+      "strokeWeight": 1,
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [16, 16, 16, 16],
+        "primary": "SPACE_BETWEEN",
+        "counter": "MIN",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+      "texts": [
+        "MC",
+        "mc-survival",
+        "Minecraft Java · homelab.example.net",
+        "Running",
+        "14/20 players",
+        "Data from 16:05",
+        "· Cannot reach the panel"
+      ]
+    },
+    {
+      "name": "Platform=Android, State=Sign in",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 260,
+      "width": 358,
+      "height": 172,
+      "component": "Platform=Android, State=Sign in",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+      "strokeWeight": 1,
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 6,
+        "padding": [16, 16, 16, 16],
+        "primary": "CENTER",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+      "texts": ["Sign in", "Open Gameplane to sign in"]
+    },
+    {
+      "name": "Platform=Android, State=Sign in",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 448,
+      "width": 358,
+      "height": 172,
+      "component": "Platform=Android, State=Sign in",
+      "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+      "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+      "strokeWeight": 1,
+      "cornerRadius": 28,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 6,
+        "padding": [16, 16, 16, 16],
+        "primary": "CENTER",
+        "counter": "CENTER",
+        "sizing": ["FIXED", "FIXED"]
+      },
+      "clips": true,
+      "variables": {"fills/0/color": "surface", "strokes/0/color": "border"},
+      "texts": ["Sign in", "Open Gameplane to sign in"]
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 20,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 118,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 216,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Other app",
+      "type": "RECTANGLE",
+      "x": 314,
+      "y": 694,
+      "width": 56,
+      "height": 56,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.14}],
+      "cornerRadius": 28
+    },
+    {
+      "name": "Search pill",
+      "type": "RECTANGLE",
+      "x": 16,
+      "y": 766,
+      "width": 358,
+      "height": 48,
+      "fills": [{"type": "SOLID", "color": "#FFFFFF", "opacity": 0.12}],
+      "cornerRadius": 24
+    },
+    {
+      "name": "Home indicator",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 810,
+      "width": 390,
+      "height": 34,
+      "component": "Home indicator"
+    }
+  ]
+}
