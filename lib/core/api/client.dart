@@ -1134,11 +1134,48 @@ void _throwForStatus(http.Response response) {
       );
     }
   }
-  if (status >= 500 || status >= 300 && status < 400) {
+  if (status >= 500) {
+    // The panel's own plain-text error (Go's http.Error), such as a 502
+    // "player query unavailable" from a server's agent, is shown as is. A
+    // proxy's error page is HTML: the panel itself is not answering.
+    final detail = _plainTextError(response);
+    if (detail != null) {
+      throw ApiError(
+        id: 'server.generic.$status',
+        status: status,
+        detail: detail,
+      );
+    }
+    throw PanelNotAnswering(status: status);
+  }
+  if (status >= 300 && status < 400) {
     throw PanelNotAnswering(status: status);
   }
   throw ApiError(id: 'server.generic.$status', status: status);
 }
+
+/// The short one-line body of a `text/plain` error, or null.
+String? _plainTextError(http.Response response) {
+  final type = response.headers['content-type'] ?? '';
+  if (!type.startsWith('text/plain')) return null;
+  final String body;
+  try {
+    body = utf8.decode(response.bodyBytes).trim();
+  } on FormatException {
+    return null;
+  }
+  if (body.isEmpty || body.length > 200 || body.contains('\n')) return null;
+  if (body.startsWith('<') || _proxyStatusText.hasMatch(body)) return null;
+  return body;
+}
+
+/// A bare status line, as a reverse proxy (Traefik, Caddy, …) sends when
+/// the panel behind it does not answer.
+final RegExp _proxyStatusText = RegExp(
+  r'^(\d{3}\s+)?(bad gateway|service unavailable|gateway time-?out|'
+  r'internal server error)$',
+  caseSensitive: false,
+);
 
 /// Reads a Gameplane error document: JSON with a `messageId` (`id` is
 /// accepted as a spelling of it), the status, the `args` and the English

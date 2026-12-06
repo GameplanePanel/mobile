@@ -522,10 +522,13 @@ class _IconPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.shortestSide / 24;
+    // Build the path before touching the canvas, so a bad path can never
+    // leave the canvas scaled for the widgets painted after this one.
+    final path = _iconPath(icon);
     canvas.save();
     canvas.scale(scale);
     canvas.drawPath(
-      _iconPath(icon),
+      path,
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
@@ -542,8 +545,8 @@ class _IconPainter extends CustomPainter {
       oldDelegate.icon != icon || oldDelegate.color != color;
 }
 
-/// Reads the SVG path data commands Lucide uses (M L H V C Q A Z, absolute
-/// and relative) into a [Path].
+/// Reads the SVG path data commands Lucide uses (M L H V C S Q T A Z,
+/// absolute and relative) into a [Path].
 class _SvgPathParser {
   _SvgPathParser(this._d, this._path);
 
@@ -554,6 +557,11 @@ class _SvgPathParser {
   double _y = 0;
   double _startX = 0;
   double _startY = 0;
+
+  // Last control point of the previous C/S (or Q/T) segment, for the
+  // reflected first control point of S (or T); null after any other command.
+  Offset? _lastCubic;
+  Offset? _lastQuad;
 
   static final RegExp _number = RegExp(
     r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?',
@@ -581,7 +589,14 @@ class _SvgPathParser {
     final rel = command.toLowerCase() == command;
     final ox = rel ? _x : 0.0;
     final oy = rel ? _y : 0.0;
-    switch (command.toUpperCase()) {
+    final upper = command.toUpperCase();
+    // Only a C/S (Q/T) segment sets these again below, so S (T) reflects
+    // a control point only right after another cubic (quadratic).
+    final prevCubic = _lastCubic;
+    final prevQuad = _lastQuad;
+    _lastCubic = null;
+    _lastQuad = null;
+    switch (upper) {
       case 'M':
         _x = ox + _num();
         _y = oy + _num();
@@ -605,11 +620,28 @@ class _SvgPathParser {
         _x = ox + _num();
         _y = oy + _num();
         _path.cubicTo(x1, y1, x2, y2, _x, _y);
+        _lastCubic = Offset(x2, y2);
+      case 'S':
+        final x1 = prevCubic == null ? _x : 2 * _x - prevCubic.dx;
+        final y1 = prevCubic == null ? _y : 2 * _y - prevCubic.dy;
+        final x2 = ox + _num(), y2 = oy + _num();
+        _x = ox + _num();
+        _y = oy + _num();
+        _path.cubicTo(x1, y1, x2, y2, _x, _y);
+        _lastCubic = Offset(x2, y2);
       case 'Q':
         final x1 = ox + _num(), y1 = oy + _num();
         _x = ox + _num();
         _y = oy + _num();
         _path.quadraticBezierTo(x1, y1, _x, _y);
+        _lastQuad = Offset(x1, y1);
+      case 'T':
+        final x1 = prevQuad == null ? _x : 2 * _x - prevQuad.dx;
+        final y1 = prevQuad == null ? _y : 2 * _y - prevQuad.dy;
+        _x = ox + _num();
+        _y = oy + _num();
+        _path.quadraticBezierTo(x1, y1, _x, _y);
+        _lastQuad = Offset(x1, y1);
       case 'A':
         final rx = _num(), ry = _num(), rotation = _num();
         final largeArc = _flag();

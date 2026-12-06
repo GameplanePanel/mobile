@@ -117,6 +117,18 @@ class FilesController extends ServerTabController {
   bool get canChange =>
       canCreate || canUpload || canMkdir || canRename || canDelete;
 
+  /// [error] is the panel's 404 for a server that is still listed but not
+  /// running (failed or stopped): its files pod could not be reached. The
+  /// panel uses 404 for a missing server too, so this needs the server to
+  /// still be on show.
+  bool serverDown(Object error) {
+    final s = server.server;
+    return error is ApiError &&
+        error.isNotFoundOrHidden &&
+        s != null &&
+        s.phase != 'Running';
+  }
+
   Future<void> open(String folder) async {
     if (folder != _path) {
       _path = folder;
