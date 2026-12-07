@@ -2507,6 +2507,10 @@
     "defaultMessage": "The files did not open",
     "description": "Mobile app: Files: error state title; nothing was started or changed"
   },
+  "mobile.files.server_down.body": {
+    "defaultMessage": "The panel could not reach this server's files because the server is not running. Start it, or fix why it failed, then try again.",
+    "description": "Mobile app: Files: error state body when the panel answers 404 for a server that is still listed but stopped or failed"
+  },
   "mobile.files.download": {
     "defaultMessage": "Download",
     "description": "Mobile app: Files: action"

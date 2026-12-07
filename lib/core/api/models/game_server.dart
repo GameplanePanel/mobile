@@ -9,6 +9,8 @@ class GameServerEndpoint {
     required this.port,
     this.protocol,
     this.private = false,
+    this.serviceAddress,
+    this.tunnelProvider,
   });
 
   factory GameServerEndpoint.fromJson(JsonObject json) => GameServerEndpoint(
@@ -17,6 +19,8 @@ class GameServerEndpoint {
     port: json.integer('port'),
     protocol: json.optString('protocol'),
     private: json.boolean('private'),
+    serviceAddress: json.optString('serviceAddress'),
+    tunnelProvider: json.optString('tunnelProvider'),
   );
 
   final String name;
@@ -28,8 +32,42 @@ class GameServerEndpoint {
   /// internet.
   final bool private;
 
-  /// `host:port`, the text a player types into the game.
-  String get address => '$host:$port';
+  /// The Service's own (cluster) address, when the operator reports it.
+  final String? serviceAddress;
+
+  /// Set on an address published through a tunnel (frp, Tailscale, playit).
+  final String? tunnelProvider;
+
+  /// `host:port`, the text a player types into the game (an IPv6 host in
+  /// brackets).
+  String get address {
+    final literal = host.contains(':') && !host.startsWith('[')
+        ? '[$host]'
+        : host;
+    return '$literal:$port';
+  }
+
+  /// The address is one a player can use: the web dashboard's rule
+  /// (`connectionAddress` in `web/src/lib/connectionAddress.ts`). No host
+  /// yet, or a NodePort paired with the cluster-internal address before
+  /// the operator reports a distinct player host, is not.
+  bool usable({String? expose}) {
+    if (host.isEmpty ||
+        host == 'None' ||
+        RegExp(r'[\s/?#@\\]').hasMatch(host)) {
+      return false;
+    }
+    if (port < 1 || port > 65535) return false;
+    final provider = tunnelProvider;
+    final tunnel = provider != null && provider.isNotEmpty;
+    final service = serviceAddress;
+    if (expose == 'NodePort' &&
+        !tunnel &&
+        (service == null || service.isEmpty || host == service)) {
+      return false;
+    }
+    return true;
+  }
 }
 
 /// One entry of `status.conditions` (a Kubernetes condition). Only the parts
@@ -191,9 +229,19 @@ class GameServer {
   /// The whole `spec` as decoded, for the values the Settings list shows.
   final Map<String, Object?> spec;
 
-  /// First address players connect to, or null when none is published yet.
-  GameServerEndpoint? get joinEndpoint =>
-      endpoints.isEmpty ? null : endpoints.first;
+  /// First address players connect to, or null when none is published yet
+  /// or it is not one a player can use (see [GameServerEndpoint.usable]).
+  GameServerEndpoint? get joinEndpoint {
+    final first = endpoints.firstOrNull;
+    if (first == null) return null;
+    final networking = spec['networking'];
+    final expose = networking is Map<Object?, Object?>
+        ? networking['expose']
+        : null;
+    return first.usable(expose: expose is String ? expose : null)
+        ? first
+        : null;
+  }
 
   /// Why the server failed: the message (or reason) of the `Ready` condition
   /// when it is `False`. Null unless [phase] is `Failed` or the volume failed

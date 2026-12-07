@@ -125,6 +125,12 @@ class _HomePaneState extends State<HomePane> {
       final name = cluster['cluster'].s;
       for (final node in cluster.at('view.nodes').list) {
         nodesTotal++;
+        // CPU and memory live on each node ({used?, capacity?}); the
+        // cluster's `stats` only carries storage.
+        cpuUsed += node.at('cpu.used').d ?? 0;
+        cpuCap += node.at('cpu.capacity').d ?? 0;
+        memUsed += node.at('memory.used').d ?? 0;
+        memCap += node.at('memory.capacity').d ?? 0;
         if (node['status'].s == 'Ready') {
           nodesReady++;
         } else {
@@ -132,10 +138,6 @@ class _HomePaneState extends State<HomePane> {
         }
       }
       final stats = cluster['stats'];
-      cpuUsed += stats.at('usage.cpu.used').d ?? 0;
-      cpuCap += stats.at('usage.cpu.capacity').d ?? 0;
-      memUsed += stats.at('usage.memory.used').d ?? 0;
-      memCap += stats.at('usage.memory.capacity').d ?? 0;
       diskUsed += stats['usedStorageBytes'].d ?? 0;
       diskCap += stats['totalStorageBytes'].d ?? 0;
     }

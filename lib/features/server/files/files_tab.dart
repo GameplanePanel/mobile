@@ -50,6 +50,20 @@ class _FilesBody extends StatelessWidget {
     final List<Widget> rows;
     if (entries == null) {
       if (error != null && !ctl.loading) {
+        if (ctl.serverDown(error)) {
+          return GpListBody(
+            top: 88,
+            children: [
+              GpEmptyState(
+                icon: GpIcons.alert,
+                title: t.text('mobile.files.did_not_open'),
+                body: t.text('mobile.files.server_down.body'),
+                actionLabel: t.text('mobile.common.try_again'),
+                onAction: () => unawaited(ctl.refresh()),
+              ),
+            ],
+          );
+        }
         return GpErrorState(
           error: error,
           title: t.text('mobile.files.did_not_open'),
