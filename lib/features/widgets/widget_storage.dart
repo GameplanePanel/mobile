@@ -26,9 +26,11 @@ abstract final class WidgetKeys {
   static String config(int appWidgetId) =>
       'gameplane_widget_config_$appWidgetId';
 
-  /// Class of the Android widget provider.
-  static const String androidProvider =
-      'io.gameplane.gameplane.GameplaneWidgetProvider';
+  /// Classes of the Android widget providers: one server, and My servers.
+  static const List<String> androidProviders = <String>[
+    'io.gameplane.gameplane.GameplaneWidgetProvider',
+    'io.gameplane.gameplane.GameplaneListWidgetProvider',
+  ];
 
   /// WidgetKit kinds of the iOS widgets.
   static const List<String> iosKinds = <String>[
@@ -85,9 +87,9 @@ class HomeWidgetStorage implements WidgetStorage {
   Future<void> reload() async {
     await _init();
     if (Platform.isAndroid) {
-      await HomeWidget.updateWidget(
-        qualifiedAndroidName: WidgetKeys.androidProvider,
-      );
+      for (final provider in WidgetKeys.androidProviders) {
+        await HomeWidget.updateWidget(qualifiedAndroidName: provider);
+      }
     } else if (Platform.isIOS) {
       for (final kind in WidgetKeys.iosKinds) {
         await HomeWidget.updateWidget(iOSName: kind);

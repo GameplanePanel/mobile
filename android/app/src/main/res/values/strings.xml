@@ -3,5 +3,8 @@
      text inside a widget comes from the app's language packs (the app writes
      it with the data, see specs.md "Widgets"). -->
 <resources>
-    <string name="widget_picker_description">Shows the state and players of one of your servers, or a short list of your servers. It only displays: nothing runs from it.</string>
+    <string name="widget_server_label">Server</string>
+    <string name="widget_picker_description">Shows the state and players of one of your servers. It only displays: nothing runs from it.</string>
+    <string name="widget_list_label">My servers</string>
+    <string name="widget_list_picker_description">A short list of your servers with their state and players. It only displays: nothing runs from it.</string>
 </resources>

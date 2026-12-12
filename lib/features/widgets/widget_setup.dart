@@ -162,6 +162,12 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
   String? _panelId;
   _Pick? _pick;
 
+  /// Which widget is being set up: "server" (one server), "servers" (My
+  /// servers), or null when the system does not say (both are offered).
+  String? _kind;
+  bool get _serversOnly => _kind == 'servers';
+  bool get _serverOnly => _kind == 'server';
+
   /// Servers read from the panel in this screen, with the time of the read.
   final Map<String, (List<CachedServer>, DateTime)> _fresh = {};
   final Set<String> _loading = <String>{};
@@ -174,6 +180,14 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
   }
 
   Future<void> _load() async {
+    try {
+      _kind = await _channel.invokeMethod<String>('widgetKind', {
+        'appWidgetId': widget.appWidgetId,
+      });
+    } on Object {
+      // An older host or a test: both choices are offered.
+      _kind = null;
+    }
     var lockOn = false;
     try {
       lockOn = (await AppSettingsStore().read()).appLock;
@@ -269,10 +283,17 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
     if (_panelId == id) _defaultPick();
   }
 
-  /// The first server is chosen until the user picks something else.
+  /// My servers is chosen for that widget; otherwise the first server is
+  /// chosen until the user picks something else (the Server widget has no
+  /// choice until a server is listed).
   void _defaultPick() {
     if (_pick != null || !mounted) return;
+    if (_serversOnly) {
+      setState(() => _pick = const _Pick.list());
+      return;
+    }
     final first = _servers.firstOrNull;
+    if (first == null && _serverOnly) return;
     setState(
       () => _pick = first == null
           ? const _Pick.list()
@@ -345,7 +366,11 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final topBar = GpTopBar.compact(
-      title: context.t('mobile.widget.setup.title'),
+      title: context.t(
+        _serversOnly
+            ? 'mobile.widget.setup.title_servers'
+            : 'mobile.widget.setup.title',
+      ),
       leading: GpBarAction(
         icon: GpIcons.close,
         label: context.t('mobile.common.close'),
@@ -419,42 +444,46 @@ class _WidgetSetupScreenState extends State<WidgetSetupScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
-          GpSectionLabel(context.t('mobile.widget.setup.show')),
-          GpGroup(
-            children: [
-              GpRow(
-                icon: GpIcons.layers,
-                title: context.t('mobile.widget.setup.my_servers'),
-                subtitle: context.t('mobile.widget.setup.my_servers_body'),
-                checked: _pick?.isList ?? false,
-                onPressed: () => setState(() => _pick = const _Pick.list()),
-              ),
-              for (final s in servers)
-                GpRow(
-                  icon: GpIcons.server,
-                  title: s.name,
-                  subtitle: gameLabel(s.game ?? ''),
-                  checked: _pick?.matches(s) ?? false,
-                  onPressed: () => setState(
-                    () => _pick = _Pick.server(s.cluster, s.namespace, s.name),
+          if (!_serversOnly) ...[
+            const SizedBox(height: 12),
+            GpSectionLabel(context.t('mobile.widget.setup.show')),
+            GpGroup(
+              children: [
+                if (!_serverOnly)
+                  GpRow(
+                    icon: GpIcons.layers,
+                    title: context.t('mobile.widget.setup.my_servers'),
+                    subtitle: context.t('mobile.widget.setup.my_servers_body'),
+                    checked: _pick?.isList ?? false,
+                    onPressed: () => setState(() => _pick = const _Pick.list()),
                   ),
-                ),
+                for (final s in servers)
+                  GpRow(
+                    icon: GpIcons.server,
+                    title: s.name,
+                    subtitle: gameLabel(s.game ?? ''),
+                    checked: _pick?.matches(s) ?? false,
+                    onPressed: () => setState(
+                      () =>
+                          _pick = _Pick.server(s.cluster, s.namespace, s.name),
+                    ),
+                  ),
+              ],
+            ),
+            if (loading && servers.isEmpty) ...[
+              const SizedBox(height: 12),
+              Semantics(
+                label: context.t('mobile.widget.setup.loading'),
+                child: const GpSkeleton(height: 56, radius: 12),
+              ),
             ],
-          ),
-          if (loading && servers.isEmpty) ...[
-            const SizedBox(height: 12),
-            Semantics(
-              label: context.t('mobile.widget.setup.loading'),
-              child: const GpSkeleton(height: 56, radius: 12),
-            ),
-          ],
-          if (id != null && _failed.contains(id) && servers.isEmpty) ...[
-            const SizedBox(height: 12),
-            Text(
-              context.t('mobile.widget.setup.cannot_load'),
-              style: GpText.bodySmall.copyWith(color: context.colors.muted),
-            ),
+            if (id != null && _failed.contains(id) && servers.isEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                context.t('mobile.widget.setup.cannot_load'),
+                style: GpText.bodySmall.copyWith(color: context.colors.muted),
+              ),
+            ],
           ],
         ],
       ),

@@ -90,6 +90,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic1"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -147,6 +148,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic2"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -204,6 +206,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic3"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -261,6 +264,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic4"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -318,6 +322,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic5"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -375,6 +380,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic6"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -432,6 +438,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic7"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
@@ -489,6 +496,7 @@
                 android:textSize="15sp" />
 
             <ImageView
+                android:id="@+id/pic8"
                 android:layout_width="13dp"
                 android:layout_height="13dp"
                 android:importantForAccessibility="no"
