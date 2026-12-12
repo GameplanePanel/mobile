@@ -17,6 +17,9 @@ enum LockDelay {
   final Duration duration;
 }
 
+/// Light or dark: follow the phone, or always one of them.
+enum ThemeChoice { phone, light, dark }
+
 /// Settings of this app on this phone (not of a panel).
 class AppSettings {
   const AppSettings({
@@ -24,12 +27,14 @@ class AppSettings {
     this.lockAfter = LockDelay.immediately,
     this.language,
     this.panelDefaultLanguage,
+    this.theme = ThemeChoice.phone,
   });
 
   factory AppSettings.fromJson(Map<String, Object?> json) {
     final delay = json['lockAfter'];
     final language = json['language'];
     final panelDefault = json['panelDefaultLanguage'];
+    final theme = json['theme'];
     return AppSettings(
       appLock: json['appLock'] == true,
       lockAfter: LockDelay.values.firstWhere(
@@ -40,6 +45,10 @@ class AppSettings {
       panelDefaultLanguage: panelDefault is String && panelDefault.isNotEmpty
           ? panelDefault
           : null,
+      theme: ThemeChoice.values.firstWhere(
+        (t) => t.name == theme,
+        orElse: () => ThemeChoice.phone,
+      ),
     );
   }
 
@@ -53,6 +62,9 @@ class AppSettings {
   /// The language the last signed-in panel named as its default.
   final String? panelDefaultLanguage;
 
+  /// Light or dark; follows the phone unless one was chosen.
+  final ThemeChoice theme;
+
   static const Object _keep = Object();
 
   AppSettings copyWith({
@@ -60,6 +72,7 @@ class AppSettings {
     LockDelay? lockAfter,
     Object? language = _keep,
     Object? panelDefaultLanguage = _keep,
+    ThemeChoice? theme,
   }) => AppSettings(
     appLock: appLock ?? this.appLock,
     lockAfter: lockAfter ?? this.lockAfter,
@@ -67,6 +80,7 @@ class AppSettings {
     panelDefaultLanguage: identical(panelDefaultLanguage, _keep)
         ? this.panelDefaultLanguage
         : panelDefaultLanguage as String?,
+    theme: theme ?? this.theme,
   );
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -74,6 +88,7 @@ class AppSettings {
     'lockAfter': lockAfter.name,
     'language': language,
     'panelDefaultLanguage': panelDefaultLanguage,
+    'theme': theme.name,
   };
 }
 

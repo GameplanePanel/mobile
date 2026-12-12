@@ -1149,7 +1149,7 @@
   },
   "mobile.settings.appearance.value": {
     "defaultMessage": "Follows the phone",
-    "description": "Mobile app: Settings: value of the Appearance row; the app follows the phone light or dark setting"
+    "description": "Mobile app: Settings: value of the Appearance row when the app follows the phone light or dark setting"
   },
   "mobile.settings.dashboard.title": {
     "defaultMessage": "Done in the dashboard",
@@ -1229,19 +1229,23 @@
   },
   "mobile.appearance.mode.title": {
     "defaultMessage": "Light or dark",
-    "description": "Mobile app: Appearance: heading above the light and dark samples"
+    "description": "Mobile app: Appearance: heading above the Follow phone, Light and Dark choices"
+  },
+  "mobile.appearance.mode.phone": {
+    "defaultMessage": "Follow phone",
+    "description": "Mobile app: Appearance: label of the half light, half dark sample; the app follows the phone's light or dark setting"
   },
   "mobile.appearance.mode.light": {
     "defaultMessage": "Light",
-    "description": "Mobile app: Appearance: light sample label"
+    "description": "Mobile app: Appearance: light sample label (a choice); also the Appearance row value when Light is chosen"
   },
   "mobile.appearance.mode.dark": {
     "defaultMessage": "Dark",
-    "description": "Mobile app: Appearance: dark sample label"
+    "description": "Mobile app: Appearance: dark sample label (a choice); also the Appearance row value when Dark is chosen"
   },
   "mobile.appearance.mode.note": {
-    "defaultMessage": "The app follows your phone. Change it in the phone's display settings.",
-    "description": "Mobile app: Appearance: note under the samples"
+    "defaultMessage": "Follow phone matches your phone's display setting. Your choice is kept on this phone.",
+    "description": "Mobile app: Appearance: note under the Follow phone, Light and Dark choices"
   },
   "mobile.appearance.accent.title": {
     "defaultMessage": "Accent colours",

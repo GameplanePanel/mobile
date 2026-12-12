@@ -60,6 +60,17 @@ class AppSettingsController extends ChangeNotifier {
   Future<void> setLanguage(String? tag) =>
       _save(_settings.copyWith(language: tag));
 
+  /// Light or dark, kept on this phone.
+  Future<void> setTheme(ThemeChoice theme) =>
+      _save(_settings.copyWith(theme: theme));
+
+  /// The brightness the app draws in, given the phone's [phone] brightness.
+  Brightness brightnessFor(Brightness phone) => switch (_settings.theme) {
+    ThemeChoice.phone => phone,
+    ThemeChoice.light => Brightness.light,
+    ThemeChoice.dark => Brightness.dark,
+  };
+
   Future<void> setPanelDefaultLanguage(String? tag) async {
     if (tag == _settings.panelDefaultLanguage) return;
     await _save(_settings.copyWith(panelDefaultLanguage: tag));

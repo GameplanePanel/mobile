@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
 
@@ -38,7 +39,8 @@ import 'ui/theme/theme.dart';
 const String productName = 'Gameplane';
 
 /// Root of the Gameplane app. Built on the widgets library only (no
-/// Material or Cupertino); colours follow the system brightness.
+/// Material or Cupertino); light or dark follows the phone unless a mode
+/// was chosen in Appearance.
 ///
 /// Routing: no stored panel shows Add panel; a panel without a session
 /// shows Sign in; else Servers. Screens pushed above the root are closed
@@ -287,9 +289,11 @@ class _GameplaneAppState extends State<GameplaneApp>
         GpPageRoute<T>(builder: builder, settings: settings),
     home: const _Root(),
     builder: (context, navigator) => ListenableBuilder(
-      listenable: Listenable.merge([_panels, _lock]),
+      listenable: Listenable.merge([_panels, _lock, _settings]),
       builder: (context, _) {
-        final brightness = MediaQuery.platformBrightnessOf(context);
+        final brightness = _settings.brightnessFor(
+          MediaQuery.platformBrightnessOf(context),
+        );
         var colors = GpColors.of(brightness);
         final accent = accentForBrightness(
           _panels.current?.connection.accentColors ?? const <int>[],
@@ -357,11 +361,17 @@ class _GameplaneAppState extends State<GameplaneApp>
                   ),
                 ),
               );
-        return GpTheme(
-          colors: colors,
-          child: DefaultTextStyle(
-            style: GpText.body.copyWith(color: colors.foreground),
-            child: ColoredBox(color: colors.background, child: child),
+        // Status bar icons follow the mode in use, not the phone's.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: GpTheme(
+            colors: colors,
+            child: DefaultTextStyle(
+              style: GpText.body.copyWith(color: colors.foreground),
+              child: ColoredBox(color: colors.background, child: child),
+            ),
           ),
         );
       },
