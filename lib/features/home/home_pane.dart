@@ -157,6 +157,8 @@ class _HomePaneState extends State<HomePane> {
           leading: GpLeadingTile(initials: s.initials, tone: GpTone.danger),
           title: s.name,
           subtitle: _failedLine(t, s),
+          // The full reason is on the server's Overview, one tap away.
+          subtitleMaxLines: 2,
           tag: GpTag(label: t.text('mobile.state.failed'), tone: GpTone.danger),
           chevron: true,
           onPressed: shell == null ? null : () => shell.openServer(s),

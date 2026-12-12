@@ -1431,6 +1431,10 @@
     "defaultMessage": "Server widget",
     "description": "Mobile app: widget setup: title of the screen"
   },
+  "mobile.widget.setup.title_servers": {
+    "defaultMessage": "My servers widget",
+    "description": "Mobile app: widget setup: title of the screen when the My servers widget is being added (it asks only for the panel)"
+  },
   "mobile.widget.setup.panel": {
     "defaultMessage": "Panel",
     "description": "Mobile app: widget setup: label of the group that chooses the panel"

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One widget, chosen at setup: a single server (small, medium) or the
-     user's list of servers (medium, large). The system draws no update by
-     itself (updatePeriodMillis 0): the app's refresh redraws it. -->
+<!-- Server widget: one server, small (2x2) or medium (wider). A widget added
+     before the list became its own widget may still be set to the list: the
+     renderer follows its stored setting. The system draws no update by itself
+     (updatePeriodMillis 0): the app's refresh redraws it. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="110dp"
     android:minHeight="110dp"
@@ -12,6 +13,7 @@
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_message"
+    android:previewImage="@drawable/widget_preview_server"
     android:configure="io.gameplane.gameplane.WidgetConfigureActivity"
     android:widgetCategory="home_screen"
     android:widgetFeatures="reconfigurable"

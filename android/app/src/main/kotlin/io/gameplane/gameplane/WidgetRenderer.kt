@@ -19,6 +19,14 @@ internal object WidgetRenderer {
     /** Width (dp) from which the server widget uses its medium layout. */
     private const val MEDIUM_WIDTH_DP = 220
 
+    /**
+     * Widths (dp) under which the list widget drops a column so the server
+     * names keep their room: first the players, then the state text (the
+     * coloured dot still shows the state).
+     */
+    private const val LIST_PLAYERS_WIDTH_DP = 250
+    private const val LIST_STATE_WIDTH_DP = 170
+
     /** Height (dp) of the list widget's header, padding and the rows' height. */
     private const val LIST_FIXED_DP = 56
     private const val LIST_ROW_DP = 28
@@ -41,6 +49,11 @@ internal object WidgetRenderer {
         intArrayOf(
             R.id.name1, R.id.name2, R.id.name3, R.id.name4,
             R.id.name5, R.id.name6, R.id.name7, R.id.name8,
+        )
+    private val PICS =
+        intArrayOf(
+            R.id.pic1, R.id.pic2, R.id.pic3, R.id.pic4,
+            R.id.pic5, R.id.pic6, R.id.pic7, R.id.pic8,
         )
     private val PLAYERS =
         intArrayOf(
@@ -252,6 +265,20 @@ internal object WidgetRenderer {
                 110,
             )
         val capacity = ((heightDp - LIST_FIXED_DP) / LIST_ROW_DP).coerceIn(1, MAX_ROWS + 1)
+        // The launcher reports the width in portrait as the minimum.
+        val widthDp =
+            manager.getAppWidgetOptions(appWidgetId).getInt(
+                if (portrait) {
+                    AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
+                } else {
+                    AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
+                },
+                LIST_PLAYERS_WIDTH_DP,
+            )
+        val showPlayers = widthDp >= LIST_PLAYERS_WIDTH_DP
+        val showState = widthDp >= LIST_STATE_WIDTH_DP
+        val players = if (showPlayers) android.view.View.VISIBLE else android.view.View.GONE
+        val state = if (showState) android.view.View.VISIBLE else android.view.View.GONE
         val total = snapshot.servers.size
         val fits = minOf(capacity, MAX_ROWS)
         val shown = if (total <= fits) total else minOf(capacity - 1, MAX_ROWS).coerceAtLeast(1)
@@ -284,7 +311,10 @@ internal object WidgetRenderer {
                 views.setInt(DOTS[i], "setColorFilter", look.dot)
                 views.setTextViewText(NAMES[i], entry.name)
                 views.setTextViewText(PLAYERS[i], entry.playersShort)
+                views.setViewVisibility(PICS[i], players)
+                views.setViewVisibility(PLAYERS[i], players)
                 views.setTextViewText(STATES[i], entry.stateLabel)
+                views.setViewVisibility(STATES[i], state)
                 views.setTextColor(STATES[i], look.text)
                 spoken.append(". ").append(entry.description)
             } else {

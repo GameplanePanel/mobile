@@ -824,6 +824,7 @@ class GpListRow extends StatelessWidget {
   const GpListRow({
     required this.title,
     this.subtitle,
+    this.subtitleMaxLines,
     this.detail,
     this.leading,
     this.tag,
@@ -839,6 +840,9 @@ class GpListRow extends StatelessWidget {
 
   final String title;
   final String? subtitle;
+
+  /// Lines of [subtitle] shown before it ends with "…"; null shows all.
+  final int? subtitleMaxLines;
 
   /// A third line.
   final String? detail;
@@ -893,6 +897,10 @@ class GpListRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle!,
+                    maxLines: subtitleMaxLines,
+                    overflow: subtitleMaxLines == null
+                        ? null
+                        : TextOverflow.ellipsis,
                     style: GpText.caption.copyWith(color: c.muted),
                   ),
                 ],
