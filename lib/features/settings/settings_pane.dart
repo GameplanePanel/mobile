@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../../core/storage/app_settings.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/navigation.dart';
@@ -207,7 +208,11 @@ class _SettingsPaneState extends State<SettingsPane> {
               _Page.appearance,
               icon: GpIcons.palette,
               title: context.t('mobile.settings.appearance.title'),
-              value: context.t('mobile.settings.appearance.value'),
+              value: context.t(switch (settings.settings.theme) {
+                ThemeChoice.phone => 'mobile.settings.appearance.value',
+                ThemeChoice.light => 'mobile.appearance.mode.light',
+                ThemeChoice.dark => 'mobile.appearance.mode.dark',
+              }),
             ),
           ],
         ),

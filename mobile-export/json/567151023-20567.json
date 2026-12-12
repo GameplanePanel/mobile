@@ -97,11 +97,11 @@
           "clips": true,
           "children": [
             {
-              "name": "Preview / Light",
+              "name": "Preview / Phone",
               "type": "FRAME",
-              "x": 13,
+              "x": 2,
               "y": 4,
-              "width": 150,
+              "width": 102,
               "height": 130,
               "layout": {
                 "mode": "VERTICAL",
@@ -118,7 +118,162 @@
                   "type": "FRAME",
                   "x": 0,
                   "y": 0,
-                  "width": 150,
+                  "width": 102,
+                  "height": 104,
+                  "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
+                  "strokes": [{"type": "SOLID", "color": "#FF4FA3"}],
+                  "strokeWeight": 2,
+                  "cornerRadius": 14,
+                  "layout": {
+                    "mode": "VERTICAL",
+                    "gap": 8,
+                    "padding": [12, 12, 12, 12],
+                    "primary": "MIN",
+                    "counter": "MIN",
+                    "sizing": ["FIXED", "FIXED"]
+                  },
+                  "clips": true,
+                  "variables": {"strokes/0/color": "accent"},
+                  "children": [
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 12,
+                      "width": 64,
+                      "height": 10,
+                      "fills": [{"type": "SOLID", "color": "#2A0F1E"}],
+                      "cornerRadius": 5
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 30,
+                      "width": 78,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+                      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 60,
+                      "width": 78,
+                      "height": 22,
+                      "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
+                      "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
+                      "strokeWeight": 1,
+                      "cornerRadius": 7
+                    },
+                    {
+                      "name": "Rectangle",
+                      "type": "RECTANGLE",
+                      "x": 12,
+                      "y": 90,
+                      "width": 52,
+                      "height": 12,
+                      "fills": [{"type": "SOLID", "color": "#DB2777"}],
+                      "cornerRadius": 6
+                    },
+                    {
+                      "name": "Dark half",
+                      "type": "FRAME",
+                      "x": 51,
+                      "y": 2,
+                      "width": 49,
+                      "height": 100,
+                      "fills": [{"type": "SOLID", "color": "#121114"}],
+                      "absolute": true,
+                      "clips": true,
+                      "children": [
+                        {
+                          "name": "Rectangle",
+                          "type": "RECTANGLE",
+                          "x": -39,
+                          "y": 10,
+                          "width": 64,
+                          "height": 10,
+                          "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+                          "cornerRadius": 5
+                        },
+                        {
+                          "name": "Rectangle",
+                          "type": "RECTANGLE",
+                          "x": -39,
+                          "y": 28,
+                          "width": 78,
+                          "height": 22,
+                          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+                          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                          "strokeWeight": 1,
+                          "cornerRadius": 7
+                        },
+                        {
+                          "name": "Rectangle",
+                          "type": "RECTANGLE",
+                          "x": -39,
+                          "y": 58,
+                          "width": 78,
+                          "height": 22,
+                          "fills": [{"type": "SOLID", "color": "#1C1A20"}],
+                          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                          "strokeWeight": 1,
+                          "cornerRadius": 7
+                        },
+                        {
+                          "name": "Rectangle",
+                          "type": "RECTANGLE",
+                          "x": -39,
+                          "y": 88,
+                          "width": 52,
+                          "height": 12,
+                          "fills": [{"type": "SOLID", "color": "#FF4FA3"}],
+                          "cornerRadius": 6
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "type": "TEXT",
+                  "x": 6,
+                  "y": 112,
+                  "width": 90,
+                  "height": 18,
+                  "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+                  "text": "Follow phone",
+                  "font": ["Geist", 600, 14]
+                }
+              ]
+            },
+            {
+              "name": "Preview / Light",
+              "type": "FRAME",
+              "x": 120,
+              "y": 4,
+              "width": 102,
+              "height": 130,
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [0, 0, 0, 0],
+                "primary": "MIN",
+                "counter": "CENTER",
+                "sizing": ["HUG", "HUG"]
+              },
+              "clips": true,
+              "children": [
+                {
+                  "name": "Card",
+                  "type": "FRAME",
+                  "x": 0,
+                  "y": 0,
+                  "width": 102,
                   "height": 104,
                   "fills": [{"type": "SOLID", "color": "#FFFFFF"}],
                   "strokes": [{"type": "SOLID", "color": "#2C2932"}],
@@ -150,7 +305,7 @@
                       "type": "RECTANGLE",
                       "x": 12,
                       "y": 30,
-                      "width": 126,
+                      "width": 78,
                       "height": 22,
                       "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
                       "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
@@ -162,7 +317,7 @@
                       "type": "RECTANGLE",
                       "x": 12,
                       "y": 60,
-                      "width": 126,
+                      "width": 78,
                       "height": 22,
                       "fills": [{"type": "SOLID", "color": "#FFF7FB"}],
                       "strokes": [{"type": "SOLID", "color": "#EFC3D6"}],
@@ -184,23 +339,22 @@
                 {
                   "name": "Text",
                   "type": "TEXT",
-                  "x": 58.5,
+                  "x": 34.5,
                   "y": 112,
                   "width": 33,
                   "height": 18,
                   "fills": [{"type": "SOLID", "color": "#9E98A6"}],
                   "text": "Light",
-                  "font": ["Geist", 500, 14],
-                  "variables": {"fills/0/color": "muted"}
+                  "font": ["Geist", 500, 14]
                 }
               ]
             },
             {
               "name": "Preview / Dark",
               "type": "FRAME",
-              "x": 179,
+              "x": 238,
               "y": 4,
-              "width": 150,
+              "width": 102,
               "height": 130,
               "layout": {
                 "mode": "VERTICAL",
@@ -217,11 +371,11 @@
                   "type": "FRAME",
                   "x": 0,
                   "y": 0,
-                  "width": 150,
+                  "width": 102,
                   "height": 104,
                   "fills": [{"type": "SOLID", "color": "#121114"}],
-                  "strokes": [{"type": "SOLID", "color": "#FF4FA3"}],
-                  "strokeWeight": 2,
+                  "strokes": [{"type": "SOLID", "color": "#2C2932"}],
+                  "strokeWeight": 1,
                   "cornerRadius": 14,
                   "layout": {
                     "mode": "VERTICAL",
@@ -232,7 +386,7 @@
                     "sizing": ["FIXED", "FIXED"]
                   },
                   "clips": true,
-                  "variables": {"strokes/0/color": "accent"},
+                  "variables": {"strokes/0/color": "border"},
                   "children": [
                     {
                       "name": "Rectangle",
@@ -249,7 +403,7 @@
                       "type": "RECTANGLE",
                       "x": 12,
                       "y": 30,
-                      "width": 126,
+                      "width": 78,
                       "height": 22,
                       "fills": [{"type": "SOLID", "color": "#1C1A20"}],
                       "strokes": [{"type": "SOLID", "color": "#2C2932"}],
@@ -261,7 +415,7 @@
                       "type": "RECTANGLE",
                       "x": 12,
                       "y": 60,
-                      "width": 126,
+                      "width": 78,
                       "height": 22,
                       "fills": [{"type": "SOLID", "color": "#1C1A20"}],
                       "strokes": [{"type": "SOLID", "color": "#2C2932"}],
@@ -283,14 +437,13 @@
                 {
                   "name": "Text",
                   "type": "TEXT",
-                  "x": 58.5,
+                  "x": 35,
                   "y": 112,
-                  "width": 33,
+                  "width": 32,
                   "height": 18,
-                  "fills": [{"type": "SOLID", "color": "#F5F3F7"}],
+                  "fills": [{"type": "SOLID", "color": "#9E98A6"}],
                   "text": "Dark",
-                  "font": ["Geist", 600, 14],
-                  "variables": {"fills/0/color": "foreground"}
+                  "font": ["Geist", 500, 14]
                 }
               ]
             }
@@ -305,7 +458,7 @@
           "height": 40,
           "fills": [{"type": "SOLID", "color": "#9E98A6"}],
           "layoutAlignSelf": "STRETCH",
-          "text": "The app follows your phone. Change it in the phone's display settings.",
+          "text": "Follow phone matches your phone's display setting. Your choice is kept on this phone.",
           "font": ["Geist", 400, 14],
           "lineHeight": {"value": 20, "unit": "PIXELS"},
           "variables": {"fills/0/color": "muted"}
