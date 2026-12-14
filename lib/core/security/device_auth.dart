@@ -69,7 +69,9 @@ class LocalDeviceAuth implements DeviceAuth {
             signInHint: prompt.hint,
             cancelButton: prompt.cancel,
           ),
-          IOSAuthMessages(cancelButton: prompt.cancel),
+          // iOS draws its own cancel button: local_auth_darwin 2.1.0
+          // deprecated cancelButton because the plugin never used it.
+          const IOSAuthMessages(),
         ],
       );
       return ok ? AuthOutcome.success : AuthOutcome.failed;
