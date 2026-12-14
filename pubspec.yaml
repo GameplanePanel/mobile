@@ -33,10 +33,10 @@ dependencies:
     sdk: flutter
   flutter_secure_storage: ^11.2.0
   home_widget: ^0.10.0
-  http: ^1.6.0
-  local_auth: ^3.0.2
-  local_auth_android: ^2.3.1
-  local_auth_darwin: ^2.0.5
+  http: ^1.7.0
+  local_auth: ^3.0.3
+  local_auth_android: ^2.3.2
+  local_auth_darwin: ^2.1.0
   package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
