@@ -167,8 +167,6 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
         if (phase == 'Failed') {
           _step = _Step.refused;
           _refusal = r.at('status.message').os;
-        } else if (phase == 'AwaitingConfirmation') {
-          _step = _step == _Step.checking ? _Step.checking : _step;
         }
       });
       // Waiting for the user, or finished (Succeeded, Failed): no more

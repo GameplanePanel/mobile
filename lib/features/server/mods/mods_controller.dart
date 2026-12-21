@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:file_selector/file_selector.dart';
 
 import '../../../core/api/client.dart';
@@ -67,14 +65,6 @@ class ModsController extends ServerTabController {
   List<J> get providers => [
     for (final p in _providers ?? const <J>[])
       if (p['modsBrowse'].ob != false) p,
-  ];
-
-  /// Registries that offer modpacks.
-  List<J> get packProviders => [
-    for (final p in _providers ?? const <J>[])
-      if (p['modpacks'].b &&
-          p['modpacksBlockedReason'].os != 'curseforge_key_not_shared')
-        p,
   ];
 
   List<J> get allProviders => _providers ?? const [];

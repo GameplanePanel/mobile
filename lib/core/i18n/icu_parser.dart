@@ -74,37 +74,6 @@ List<IcuNode> parseIcu(String source) {
   return message;
 }
 
-/// Names of every argument in [message], including plural and select names
-/// and names used inside branches and tags.
-Set<String> icuArguments(List<IcuNode> message) {
-  final names = <String>{};
-  void walk(List<IcuNode> nodes) {
-    for (final node in nodes) {
-      switch (node) {
-        case IcuArgument():
-          names.add(node.name);
-        case IcuPlural():
-          names.add(node.name);
-          for (final option in node.options) {
-            walk(option.value);
-          }
-        case IcuSelect():
-          names.add(node.name);
-          for (final option in node.options) {
-            walk(option.value);
-          }
-        case IcuTag():
-          walk(node.children);
-        case IcuLiteral():
-        case IcuPound():
-      }
-    }
-  }
-
-  walk(message);
-  return names;
-}
-
 class _Ctx {
   const _Ctx({this.plural = false, this.option = false, this.tag = ''});
 

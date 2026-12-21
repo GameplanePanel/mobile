@@ -122,9 +122,6 @@ class PlayersController extends ChangeNotifier {
     return all.isEmpty ? PlayersView.online : all.first;
   }
 
-  /// The Banned list is shown.
-  bool get showBanned => view == PlayersView.banned;
-
   bool get canOperators =>
       _server.can(ServerActions.playersOperators) &&
       (_list?.capabilities.operators ?? true);

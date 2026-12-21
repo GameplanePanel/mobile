@@ -147,17 +147,3 @@ String formatAgo(Translator t, DateTime? when, {DateTime? now}) {
     args: {'n': n},
   );
 }
-
-/// "45 s", "12 min", "3 h 20 min".
-String formatDuration(Translator t, Duration d) {
-  if (d.inMinutes < 1) {
-    return t.text('mobile.time.seconds', args: {'n': d.inSeconds});
-  }
-  if (d.inHours < 1) {
-    return t.text('mobile.time.minutes', args: {'n': d.inMinutes});
-  }
-  return t.text(
-    'mobile.time.hours_minutes',
-    args: {'h': d.inHours, 'm': d.inMinutes % 60},
-  );
-}
