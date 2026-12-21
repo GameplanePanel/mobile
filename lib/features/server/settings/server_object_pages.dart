@@ -14,6 +14,7 @@ import '../../../ui/page.dart';
 import '../../../ui/theme/theme.dart';
 import '../../session/session.dart';
 import 'section_page.dart';
+import 'settings_shared.dart';
 
 /// Reads the whole server object and saves a change to it with
 /// `PUT /servers/{name}` (the user's `fullSettings`): the object is read
@@ -101,31 +102,14 @@ mixin _ServerObjectEditor<W extends StatefulWidget> on State<W> {
 
   Future<void> leave(bool dirty) async {
     if (dirty) {
-      final t = I18nScope.of(context);
-      final ok = await showConfirmSheet(
-        context,
-        title: t.text('mobile.settings.discard.title'),
-        body: t.text('mobile.settings.discard.body'),
-        confirmLabel: t.text('mobile.common.discard'),
-      );
+      final ok = await confirmDiscardSettings(context);
       if (!ok || !mounted) return;
     }
     Navigator.of(context).pop<void>();
   }
 
   List<Widget> conflictBanner(Translator t) => [
-    if (conflict) ...[
-      GpBanner(
-        kind: GpBannerKind.warning,
-        title: t.text('mobile.settings.changed_elsewhere.title'),
-        body: t.text('mobile.settings.changed_elsewhere.body'),
-      ),
-      GpButton(
-        label: t.text('mobile.settings.reload'),
-        kind: GpButtonKind.secondary,
-        onPressed: () => unawaited(loadObject()),
-      ),
-    ],
+    if (conflict) ...changedElsewhereBanner(t, loadObject),
   ];
 
   Widget page({

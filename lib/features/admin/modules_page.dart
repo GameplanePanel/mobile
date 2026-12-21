@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
 import '../../core/api/errors.dart';
+import '../../core/validation/names.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
@@ -325,9 +326,7 @@ class ModulePage extends StatelessWidget {
         title: t.text('mobile.modules.install_title'),
         submitLabel: t.text('mobile.modules.install'),
         listen: [name],
-        canSubmit: () =>
-            source.isNotEmpty &&
-            RegExp(r'^[a-z0-9]([-a-z0-9]*[a-z0-9])?$').hasMatch(name.text),
+        canSubmit: () => source.isNotEmpty && isDnsLabel(name.text),
         fields: (context, refresh) => [
           GpSelectField(
             label: t.text('mobile.modules.source'),

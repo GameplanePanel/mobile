@@ -36,8 +36,9 @@ import 'settings/settings_tab.dart';
 import 'settings/share_links_page.dart';
 
 /// "Server" (`Screen / Server` in `mobile.fig`): header, tabs Overview,
-/// Console, Logs, Players and Backups (each shown only when the panel
-/// allows it), and start, wake, restart and stop on the Overview. On a
+/// Console, Logs, Players, Files, Mods, Modpacks, Backups, Events and
+/// Settings (each but Overview shown only when the panel allows it), and
+/// start, wake, restart and stop on the Overview. On a
 /// wide screen it is the second pane ([embedded]): no back button, and
 /// the power buttons sit in the header.
 class ServerScreen extends StatefulWidget {

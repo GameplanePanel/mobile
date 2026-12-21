@@ -10,6 +10,7 @@ import '../../../ui/i18n_scope.dart';
 import '../../../ui/page.dart';
 import '../../session/session.dart';
 import 'cron_text.dart';
+import 'settings_shared.dart';
 
 /// One backup schedule of a server (`GET /schedules`: the one named
 /// [SchedulePage.scheduleName], none with [SchedulePage.createNew], else the
@@ -263,13 +264,7 @@ class _SchedulePageState extends State<SchedulePage> {
 
   Future<void> _leave() async {
     if (_dirty) {
-      final t = I18nScope.of(context);
-      final ok = await showConfirmSheet(
-        context,
-        title: t.text('mobile.settings.discard.title'),
-        body: t.text('mobile.settings.discard.body'),
-        confirmLabel: t.text('mobile.common.discard'),
-      );
+      final ok = await confirmDiscardSettings(context);
       if (!ok || !mounted) return;
     }
     Navigator.of(context).pop<void>();
@@ -329,18 +324,7 @@ class _SchedulePageState extends State<SchedulePage> {
       final meaning = describeCron(t, _cron.text);
       body = GpListBody(
         children: [
-          if (_conflict) ...[
-            GpBanner(
-              kind: GpBannerKind.warning,
-              title: t.text('mobile.settings.changed_elsewhere.title'),
-              body: t.text('mobile.settings.changed_elsewhere.body'),
-            ),
-            GpButton(
-              label: t.text('mobile.settings.reload'),
-              kind: GpButtonKind.secondary,
-              onPressed: () => unawaited(_load()),
-            ),
-          ],
+          if (_conflict) ...changedElsewhereBanner(t, _load),
           if (noDestination && fresh)
             GpBanner(
               kind: GpBannerKind.warning,
@@ -401,12 +385,7 @@ class _SchedulePageState extends State<SchedulePage> {
               ],
             ),
           ],
-          if (!anyEditable)
-            GpNoticeCard(
-              icon: GpIcons.eye,
-              title: t.text('mobile.settings.read_only.title'),
-              body: t.text('mobile.settings.read_only.body'),
-            ),
+          if (!anyEditable) const ReadOnlyNotice(),
         ],
       );
     }

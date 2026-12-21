@@ -12,6 +12,8 @@ import '../../ui/theme/theme.dart';
 import '../servers/server_item.dart';
 import 'events_controller.dart';
 import 'server_controller.dart';
+import 'stat_card.dart';
+import 'panel_error_banner.dart';
 
 /// The Overview tab: why it failed, the sleeping note, the join address,
 /// players, CPU and memory, and the recent events (`events.view`).
@@ -92,17 +94,7 @@ class _OverviewTabState extends State<OverviewTab> {
                     'updated': updatedAgo(t, ctl.fetchedAt!),
                   }),
           ),
-        if (error != null)
-          Builder(
-            builder: (context) {
-              final text = panelErrorText(t, error);
-              return GpBanner(
-                kind: GpBannerKind.error,
-                title: text.title,
-                body: text.body,
-              );
-            },
-          ),
+        if (error != null) PanelErrorBanner(error: error),
         if (state == ServerState.starting || state == ServerState.stopping)
           _ProgressCard(
             stopping: state == ServerState.stopping,
@@ -608,65 +600,53 @@ class _StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final f = fraction;
-    return Semantics(
-      container: true,
-      label: context.t('mobile.server.stat_label', {
-        'label': label,
-        'value': value,
-        'sub': sub,
-      }),
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(GpSpace.cardRadius),
-          border: Border.all(color: c.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                GpIcon(icon, color: c.muted, size: 16),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GpText.chip.copyWith(color: c.muted),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(value, style: GpText.statValue.copyWith(color: c.foreground)),
-            const SizedBox(height: 6),
-            Text(sub, style: GpText.tiny.copyWith(color: c.muted)),
-            if (f != null) ...[
-              const SizedBox(height: 6),
-              Container(
-                height: 6,
-                decoration: BoxDecoration(
-                  color: c.defaultFill,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-                alignment: AlignmentDirectional.centerStart,
-                child: FractionallySizedBox(
-                  widthFactor: f < 0.03 ? 0.03 : f,
-                  child: Container(
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: barColor,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
+    return StatCard(
+      label: label,
+      value: value,
+      sub: sub,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              GpIcon(icon, color: c.muted, size: 16),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GpText.chip.copyWith(color: c.muted),
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 6),
+          Text(value, style: GpText.statValue.copyWith(color: c.foreground)),
+          const SizedBox(height: 6),
+          Text(sub, style: GpText.tiny.copyWith(color: c.muted)),
+          if (f != null) ...[
+            const SizedBox(height: 6),
+            Container(
+              height: 6,
+              decoration: BoxDecoration(
+                color: c.defaultFill,
+                borderRadius: BorderRadius.circular(3),
+              ),
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: f < 0.03 ? 0.03 : f,
+                child: Container(
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: barColor,
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+              ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

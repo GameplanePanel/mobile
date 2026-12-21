@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart' show sha1;
 
 import 'edge_trust.dart';
 
@@ -155,79 +156,6 @@ class _IoPanelSocket implements PanelSocket {
   }
 }
 
+/// The `Sec-WebSocket-Accept` value of [key] (RFC 6455 asks for SHA-1).
 String _acceptFor(String key) =>
-    base64Encode(_sha1(utf8.encode('$key$_handshakeGuid')));
-
-/// SHA-1 (RFC 3174), used only for the WebSocket handshake check.
-List<int> _sha1(List<int> message) {
-  int rotl(int v, int n) => ((v << n) | (v >> (32 - n))) & 0xFFFFFFFF;
-  final length = message.length;
-  final padded = <int>[...message, 0x80];
-  while (padded.length % 64 != 56) {
-    padded.add(0);
-  }
-  final bits = length * 8;
-  for (var i = 7; i >= 0; i--) {
-    padded.add((bits >> (i * 8)) & 0xFF);
-  }
-  var h0 = 0x67452301;
-  var h1 = 0xEFCDAB89;
-  var h2 = 0x98BADCFE;
-  var h3 = 0x10325476;
-  var h4 = 0xC3D2E1F0;
-  final w = List<int>.filled(80, 0);
-  for (var chunk = 0; chunk < padded.length; chunk += 64) {
-    for (var i = 0; i < 16; i++) {
-      final o = chunk + i * 4;
-      w[i] =
-          (padded[o] << 24) |
-          (padded[o + 1] << 16) |
-          (padded[o + 2] << 8) |
-          padded[o + 3];
-    }
-    for (var i = 16; i < 80; i++) {
-      w[i] = rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
-    }
-    var a = h0;
-    var b = h1;
-    var c = h2;
-    var d = h3;
-    var e = h4;
-    for (var i = 0; i < 80; i++) {
-      final int f;
-      final int k;
-      if (i < 20) {
-        f = (b & c) | ((~b & 0xFFFFFFFF) & d);
-        k = 0x5A827999;
-      } else if (i < 40) {
-        f = b ^ c ^ d;
-        k = 0x6ED9EBA1;
-      } else if (i < 60) {
-        f = (b & c) | (b & d) | (c & d);
-        k = 0x8F1BBCDC;
-      } else {
-        f = b ^ c ^ d;
-        k = 0xCA62C1D6;
-      }
-      final temp = (rotl(a, 5) + f + e + k + w[i]) & 0xFFFFFFFF;
-      e = d;
-      d = c;
-      c = rotl(b, 30);
-      b = a;
-      a = temp;
-    }
-    h0 = (h0 + a) & 0xFFFFFFFF;
-    h1 = (h1 + b) & 0xFFFFFFFF;
-    h2 = (h2 + c) & 0xFFFFFFFF;
-    h3 = (h3 + d) & 0xFFFFFFFF;
-    h4 = (h4 + e) & 0xFFFFFFFF;
-  }
-  final out = Uint8List(20);
-  ByteData.view(out.buffer)
-    ..setUint32(0, h0)
-    ..setUint32(4, h1)
-    ..setUint32(8, h2)
-    ..setUint32(12, h3)
-    ..setUint32(16, h4);
-  return out;
-}
+    base64Encode(sha1.convert(utf8.encode('$key$_handshakeGuid')).bytes);

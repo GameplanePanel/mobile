@@ -60,7 +60,6 @@ class PanelConnection {
     this.username = '',
     this.servers = const <CachedServer>[],
     this.serversFetchedAt,
-    this.language,
     this.accentColors = const <int>[],
     this.trustedCertificate,
   });
@@ -80,7 +79,6 @@ class PanelConnection {
           CachedServer.fromJson((s! as Map<Object?, Object?>).cast()),
       ],
       serversFetchedAt: fetched == null ? null : DateTime.parse(fetched),
-      language: json['language'] as String?,
       accentColors: <int>[for (final c in accents) c! as int],
       trustedCertificate: PinnedCertificate.tryParse(
         sha256: json['trustedCertificate'] as String?,
@@ -104,9 +102,6 @@ class PanelConnection {
   final List<CachedServer> servers;
   final DateTime? serversFetchedAt;
 
-  /// Chosen language code, or null to follow the system.
-  final String? language;
-
   /// Chosen accent colours as ARGB integers (the panel's, or the user's own).
   final List<int> accentColors;
 
@@ -119,15 +114,14 @@ class PanelConnection {
   static const Object _keep = Object();
 
   /// Copy with changes. The address cannot change: a new address is a new
-  /// panel. Pass `null` for [language], [serversFetchedAt] or
-  /// [trustedCertificate] to clear them; leave them out to keep them.
+  /// panel. Pass `null` for [serversFetchedAt] or [trustedCertificate] to
+  /// clear them; leave them out to keep them.
   PanelConnection copyWith({
     String? accountName,
     String? instanceName,
     String? username,
     List<CachedServer>? servers,
     Object? serversFetchedAt = _keep,
-    Object? language = _keep,
     List<int>? accentColors,
     Object? trustedCertificate = _keep,
   }) => PanelConnection(
@@ -140,7 +134,6 @@ class PanelConnection {
     serversFetchedAt: identical(serversFetchedAt, _keep)
         ? this.serversFetchedAt
         : serversFetchedAt as DateTime?,
-    language: identical(language, _keep) ? this.language : language as String?,
     accentColors: accentColors ?? this.accentColors,
     trustedCertificate: identical(trustedCertificate, _keep)
         ? this.trustedCertificate
@@ -155,7 +148,6 @@ class PanelConnection {
     'username': username,
     'servers': <Object?>[for (final s in servers) s.toJson()],
     'serversFetchedAt': serversFetchedAt?.toUtc().toIso8601String(),
-    'language': language,
     'accentColors': accentColors,
     'trustedCertificate': ?trustedCertificate?.sha256,
     'trustedCertificateDer': ?trustedCertificate?.derBase64,

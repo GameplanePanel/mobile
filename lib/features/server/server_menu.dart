@@ -1,13 +1,12 @@
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
 import '../../core/api/errors.dart';
+import '../../core/validation/names.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/page.dart';
-import '../create/create_server_flow.dart';
+import '../create/config_fields.dart';
 import '../session/session.dart';
 
 /// What the ⋮ button of a server holds.
@@ -184,7 +183,6 @@ Future<String?> cloneServer(BuildContext context, ServerTarget target) async {
   final session = SessionScope.read(context);
   final t = I18nScope.of(context);
   final name = TextEditingController(text: '${target.name}-copy');
-  final rule = RegExp(r'^[a-z0-9]([-a-z0-9]*[a-z0-9])?$');
   try {
     final created = await showFormSheet<String>(
       context,
@@ -196,7 +194,7 @@ Future<String?> cloneServer(BuildContext context, ServerTarget target) async {
         final n = name.text.trim();
         return n.isNotEmpty &&
             n.length <= 63 &&
-            rule.hasMatch(n) &&
+            isDnsLabel(n) &&
             n != target.name;
       },
       fields: (context, refresh) => [

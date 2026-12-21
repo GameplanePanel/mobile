@@ -172,16 +172,10 @@ class WidgetSync {
       );
     } on SignedOut {
       return of(WidgetStatus.signIn);
-    } on ApiError catch (e) {
-      if (e.isForbidden) {
+    } on PanelException catch (e) {
+      if (e is ApiError && e.isForbidden) {
         return of(WidgetStatus.noAccess, fetchedAt: DateTime.now());
       }
-      return of(
-        WidgetStatus.unreachable,
-        servers: conn.servers,
-        fetchedAt: conn.serversFetchedAt,
-      );
-    } on PanelException {
       return of(
         WidgetStatus.unreachable,
         servers: conn.servers,

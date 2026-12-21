@@ -34,7 +34,6 @@ class _CompatGateState extends State<CompatGate> {
   late final PanelClient _client;
   Compatibility _compat = Compatibility.compatible;
   bool _checking = true;
-  bool _disposed = false;
 
   @override
   void initState() {
@@ -46,38 +45,32 @@ class _CompatGateState extends State<CompatGate> {
 
   @override
   void dispose() {
-    _disposed = true;
     _client.close();
     super.dispose();
   }
 
   Future<void> _check() async {
-    if (_disposed) return;
+    if (!mounted) return;
     final panels = PanelsScope.read(context);
     final settings = AppSettingsScope.read(context);
     final panelInfo = PanelInfoScope.read(context);
     panelInfo.version = null;
     try {
       final info = await _client.installation();
-      if (_disposed) return;
+      if (!mounted) return;
       panelInfo.version = info.version.isEmpty ? null : info.version;
       setState(() => _compat = PanelCompat.check(info.version));
     } on SignedOut {
-      if (!_disposed) await panels.markSignedOut(widget.connection.panelId);
+      if (mounted) await panels.markSignedOut(widget.connection.panelId);
       return;
-    } on PanelException {
-      // Cannot judge now (offline, an answer the app does not know): open.
-      if (!_disposed) panelInfo.version = null;
-    } on FormatException {
-      // An answer in a shape the app does not know: open.
-      if (!_disposed) panelInfo.version = null;
     } on Object {
-      // Anything else cannot decide either: open as usual.
-      if (!_disposed) panelInfo.version = null;
+      // Cannot judge now (offline, an answer in a shape the app does not
+      // know, anything else): open as usual.
+      if (mounted) panelInfo.version = null;
     } finally {
-      if (!_disposed) setState(() => _checking = false);
+      if (mounted) setState(() => _checking = false);
     }
-    if (_disposed || _compat != Compatibility.compatible) return;
+    if (!mounted || _compat != Compatibility.compatible) return;
     await _readPreferences(panels, settings);
   }
 
@@ -87,14 +80,14 @@ class _CompatGateState extends State<CompatGate> {
   ) async {
     try {
       final tag = await _client.defaultLanguage();
-      if (_disposed) return;
+      if (!mounted) return;
       await settings.setPanelDefaultLanguage(tag);
     } on Object {
       // The default language is only a fallback.
     }
     try {
       final prefs = await _client.accentPreferences();
-      if (_disposed) return;
+      if (!mounted) return;
       await panels.saveAccent(
         widget.connection.panelId,
         accentColorsFor(prefs),

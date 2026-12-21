@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'privacy_channel.dart';
+
 /// Keeps the content of the app out of the phone's app switcher and screen
 /// captures while app lock is on.
 abstract class ScreenPrivacy {
@@ -13,9 +15,7 @@ abstract class ScreenPrivacy {
 class PlatformScreenPrivacy implements ScreenPrivacy {
   const PlatformScreenPrivacy();
 
-  static const MethodChannel _channel = MethodChannel(
-    'io.gameplane.gameplane/privacy',
-  );
+  static const MethodChannel _channel = MethodChannel(privacyChannelName);
 
   @override
   Future<void> setSecure({required bool secure}) async {

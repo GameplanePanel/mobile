@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+part 'svg_path.dart';
+
 /// One shape of a Lucide icon on its 24 × 24 grid.
 sealed class _Shape {
   const _Shape();
@@ -64,7 +66,6 @@ enum GpIcons {
   monitor,
   xCircle,
   checkCircle,
-  moon,
   chevronRight,
   languages,
   palette,
@@ -99,19 +100,13 @@ enum GpIcons {
   sliders,
   zap,
   network,
-  mail,
   bell,
   transfer,
-  eraser,
-  cloud,
   tag,
   mapPin,
   braces,
-  gauge,
   arrowUp,
   filter,
-  squareTerminal,
-  externalLink,
   stop,
   userPlus,
 }
@@ -238,7 +233,6 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
   GpIcons.monitor: [_Rect(2, 3, 20, 14, 2), _PathShape('M8 21h8M12 17v4')],
   GpIcons.xCircle: [_Circle(12, 12, 10), _PathShape('m15 9-6 6M9 9l6 6')],
   GpIcons.checkCircle: [_Circle(12, 12, 10), _PathShape('m9 12 2 2 4-4')],
-  GpIcons.moon: [_PathShape('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')],
   GpIcons.chevronRight: [_PathShape('m9 18 6-6-6-6')],
   GpIcons.languages: [
     _PathShape('m5 8 6 6'),
@@ -408,10 +402,6 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
     _Rect(9, 2, 6, 6, 1),
     _PathShape('M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8'),
   ],
-  GpIcons.mail: [
-    _Rect(2, 4, 20, 16, 2),
-    _PathShape('m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7'),
-  ],
   GpIcons.bell: [
     _PathShape('M10.268 21a2 2 0 0 0 3.464 0'),
     _PathShape(
@@ -419,16 +409,6 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
     ),
   ],
   GpIcons.transfer: [_PathShape('M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4')],
-  GpIcons.eraser: [
-    _PathShape(
-      'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21',
-    ),
-    _PathShape('M22 21H7'),
-    _PathShape('m5 11 9 9'),
-  ],
-  GpIcons.cloud: [
-    _PathShape('M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'),
-  ],
   GpIcons.tag: [
     _PathShape(
       'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z',
@@ -446,23 +426,10 @@ const Map<GpIcons, List<_Shape>> _iconShapes = <GpIcons, List<_Shape>>{
       'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
     ),
   ],
-  GpIcons.gauge: [
-    _PathShape('m12 14 4-4'),
-    _PathShape('M3.34 19a10 10 0 1 1 17.32 0'),
-  ],
   GpIcons.arrowUp: [_PathShape('m5 12 7-7 7 7'), _PathShape('M12 19V5')],
   GpIcons.filter: [
     _PathShape(
       'M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z',
-    ),
-  ],
-  GpIcons.squareTerminal: [
-    _Rect(3, 3, 18, 18, 2),
-    _PathShape('m7 11 2-2-2-2M11 13h4'),
-  ],
-  GpIcons.externalLink: [
-    _PathShape(
-      'M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6',
     ),
   ],
   GpIcons.stop: [_Rect(5, 5, 14, 14, 2)],
@@ -543,148 +510,6 @@ class _IconPainter extends CustomPainter {
   @override
   bool shouldRepaint(_IconPainter oldDelegate) =>
       oldDelegate.icon != icon || oldDelegate.color != color;
-}
-
-/// Reads the SVG path data commands Lucide uses (M L H V C S Q T A Z,
-/// absolute and relative) into a [Path].
-class _SvgPathParser {
-  _SvgPathParser(this._d, this._path);
-
-  final String _d;
-  final Path _path;
-  int _i = 0;
-  double _x = 0;
-  double _y = 0;
-  double _startX = 0;
-  double _startY = 0;
-
-  // Last control point of the previous C/S (or Q/T) segment, for the
-  // reflected first control point of S (or T); null after any other command.
-  Offset? _lastCubic;
-  Offset? _lastQuad;
-
-  static final RegExp _number = RegExp(
-    r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?',
-  );
-
-  void parse() {
-    String? command;
-    while (true) {
-      _skipSeparators();
-      if (_i >= _d.length) return;
-      final c = _d[_i];
-      if (RegExp('[A-Za-z]').hasMatch(c)) {
-        command = c;
-        _i++;
-      } else if (command == null) {
-        throw FormatException('path data must start with a command', _d, _i);
-      }
-      command = _run(command);
-    }
-  }
-
-  /// Runs one segment of [command]; returns the command implied for numbers
-  /// that follow without a letter.
-  String _run(String command) {
-    final rel = command.toLowerCase() == command;
-    final ox = rel ? _x : 0.0;
-    final oy = rel ? _y : 0.0;
-    final upper = command.toUpperCase();
-    // Only a C/S (Q/T) segment sets these again below, so S (T) reflects
-    // a control point only right after another cubic (quadratic).
-    final prevCubic = _lastCubic;
-    final prevQuad = _lastQuad;
-    _lastCubic = null;
-    _lastQuad = null;
-    switch (upper) {
-      case 'M':
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.moveTo(_x, _y);
-        _startX = _x;
-        _startY = _y;
-        return rel ? 'l' : 'L';
-      case 'L':
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.lineTo(_x, _y);
-      case 'H':
-        _x = ox + _num();
-        _path.lineTo(_x, _y);
-      case 'V':
-        _y = oy + _num();
-        _path.lineTo(_x, _y);
-      case 'C':
-        final x1 = ox + _num(), y1 = oy + _num();
-        final x2 = ox + _num(), y2 = oy + _num();
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.cubicTo(x1, y1, x2, y2, _x, _y);
-        _lastCubic = Offset(x2, y2);
-      case 'S':
-        final x1 = prevCubic == null ? _x : 2 * _x - prevCubic.dx;
-        final y1 = prevCubic == null ? _y : 2 * _y - prevCubic.dy;
-        final x2 = ox + _num(), y2 = oy + _num();
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.cubicTo(x1, y1, x2, y2, _x, _y);
-        _lastCubic = Offset(x2, y2);
-      case 'Q':
-        final x1 = ox + _num(), y1 = oy + _num();
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.quadraticBezierTo(x1, y1, _x, _y);
-        _lastQuad = Offset(x1, y1);
-      case 'T':
-        final x1 = prevQuad == null ? _x : 2 * _x - prevQuad.dx;
-        final y1 = prevQuad == null ? _y : 2 * _y - prevQuad.dy;
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.quadraticBezierTo(x1, y1, _x, _y);
-        _lastQuad = Offset(x1, y1);
-      case 'A':
-        final rx = _num(), ry = _num(), rotation = _num();
-        final largeArc = _flag();
-        final sweep = _flag();
-        _x = ox + _num();
-        _y = oy + _num();
-        _path.arcToPoint(
-          Offset(_x, _y),
-          radius: Radius.elliptical(rx, ry),
-          rotation: rotation,
-          largeArc: largeArc,
-          clockwise: sweep,
-        );
-      case 'Z':
-        _path.close();
-        _x = _startX;
-        _y = _startY;
-      default:
-        throw FormatException('unsupported path command $command', _d, _i);
-    }
-    return command;
-  }
-
-  void _skipSeparators() {
-    while (_i < _d.length && (_d[_i] == ' ' || _d[_i] == ',')) {
-      _i++;
-    }
-  }
-
-  double _num() {
-    _skipSeparators();
-    final match = _number.matchAsPrefix(_d, _i);
-    if (match == null) throw FormatException('expected a number', _d, _i);
-    _i = match.end;
-    return double.parse(match[0]!);
-  }
-
-  bool _flag() {
-    _skipSeparators();
-    final c = _d[_i];
-    _i++;
-    return c == '1';
-  }
 }
 
 /// Spins its child while [spinning] (the refresh indicator).

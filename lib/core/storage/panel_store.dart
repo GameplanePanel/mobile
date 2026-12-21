@@ -17,9 +17,9 @@ class PanelStoreException implements Exception {
 }
 
 /// Panels known to this device. Each panel owns one folder in app-private
-/// storage (`panels/<panelId>/`) holding `connection.json` and `cache/`; its
-/// session is in the secure store. The widget snapshots live in the widget
-/// storage, not here.
+/// storage (`panels/<panelId>/`) holding `connection.json`; its session is in
+/// the secure store. The widget snapshots live in the widget storage, not
+/// here.
 ///
 /// Before [remove], a caller should run `PanelClient.signOut()` as a
 /// best-effort step (ignoring a `PanelException`), so the panel ends the
@@ -55,14 +55,6 @@ class PanelStore {
     }
     return Directory(p.join((await _panelsDir()).path, panelId));
   }
-
-  /// Folder for cached data of [panelId].
-  Future<Directory> cacheDir(String panelId) async =>
-      Directory(p.join((await _panelDir(panelId)).path, 'cache'));
-
-  /// Folder for widget snapshot files of [panelId].
-  Future<Directory> widgetsDir(String panelId) async =>
-      Directory(p.join((await _panelDir(panelId)).path, 'widgets'));
 
   Future<List<PanelConnection>> list() async {
     final panels = await _panelsDir();
@@ -118,11 +110,11 @@ class PanelStore {
   }) async {
     final existing = await get(connection.panelId);
     if (existing == null) throw PanelStoreException('unknown panel');
-    // A panel removed meanwhile must not get its folder back.
     if (existing.address != connection.address && session == null) {
       throw PanelStoreException('address changed: sign in again');
     }
     if (session != null) await _tokens.write(connection.panelId, session);
+    // A panel removed meanwhile must not get its folder back.
     await _write(connection, create: false);
   }
 

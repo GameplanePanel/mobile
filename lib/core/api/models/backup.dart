@@ -42,10 +42,6 @@ class Backup {
     );
   }
 
-  /// Reads the `items` of a `GET /backups` answer (a Kubernetes list).
-  static List<Backup> listFromJson(Object? decoded) =>
-      JsonObject.of(decoded).list('items', Backup.fromJson);
-
   final String name;
   final String namespace;
   final DateTime? createdAt;

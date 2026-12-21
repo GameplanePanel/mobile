@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
-import '../../core/i18n/translator.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
@@ -139,7 +138,14 @@ class McpTokensPage extends StatelessWidget {
         ),
       },
       onMore: state == _TokenState.active
-          ? () => unawaited(_revoke(context, tok, reload))
+          ? () => unawaited(
+              revokeMcpToken(
+                context,
+                tok,
+                path: '/users/me/mcp-tokens/${tok['id'].i ?? 0}',
+                reload: reload,
+              ),
+            )
           : null,
       moreLabel: tok['name'].s,
     );
@@ -245,37 +251,10 @@ class McpTokensPage extends StatelessWidget {
             text: config,
             sensitive: token != null,
             copyLabel: t.text('mobile.common.copy'),
-            onCopied: () => showToast(context, _copied(t)),
+            onCopied: () => showToast(context, t.text('mobile.common.copied')),
           ),
         ],
       ),
     );
-  }
-
-  static String _copied(Translator t) => t.text('mobile.common.copied');
-
-  Future<void> _revoke(
-    BuildContext context,
-    J tok,
-    Future<void> Function() reload,
-  ) async {
-    final t = I18nScope.of(context);
-    final session = SessionScope.read(context);
-    final ok = await showConfirmSheet(
-      context,
-      title: t.text('mobile.mcp.revoke_title', args: {'name': tok['name'].s}),
-      body: t.text('mobile.mcp.revoke_body'),
-      confirmLabel: t.text('mobile.share.revoke'),
-    );
-    if (!ok || !context.mounted) return;
-    final done = await runCall(
-      context,
-      () => session.client.call(
-        'DELETE',
-        '/users/me/mcp-tokens/${tok['id'].i ?? 0}',
-      ),
-      success: t.text('mobile.mcp.revoked', args: {'name': tok['name'].s}),
-    );
-    if (done) await reload();
   }
 }

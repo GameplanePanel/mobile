@@ -9,6 +9,13 @@ import '../../../ui/i18n_scope.dart';
 import '../../../ui/page.dart';
 import '../../session/session.dart';
 
+/// The name under which `:tunnel-credentials` takes [provider]'s secret.
+String tunnelSecretKey(String provider) => switch (provider) {
+  'tailscale' => 'authKey',
+  'playit' => 'secretKey',
+  _ => 'token',
+};
+
 /// What the user may do with the tunnel credential
 /// (`tunnelCredentials.replace`, `tunnelCredentials.remove`).
 class TunnelCredentialRights {
@@ -113,11 +120,7 @@ class _TunnelCredentialRowState extends State<TunnelCredentialRow> {
               ),
             ],
             onSubmit: () async {
-              final key = switch (_provider) {
-                'tailscale' => 'authKey',
-                'playit' => 'secretKey',
-                _ => 'token',
-              };
+              final key = tunnelSecretKey(_provider);
               await session.client.onServer(
                 widget.target,
                 'PUT',

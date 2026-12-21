@@ -26,14 +26,11 @@ const double _twoPaneWidth = 760;
 
 enum _Page { appLock, language, appearance, dashboard, about }
 
-/// "Settings" tab: the account, App lock, Language, Appearance, "Done in the
-/// dashboard", About and Sign out. On a phone a row pushes its page; in a
-/// wide pane the page opens beside the list.
+/// "App settings" (opened from More): the account, App lock, Language,
+/// Appearance, "Done in the dashboard", About and Sign out. On a phone a row
+/// pushes its page; in a wide pane the page opens beside the list.
 class SettingsPane extends StatefulWidget {
-  const SettingsPane({this.pushed = false, super.key});
-
-  /// Opened from More as "App settings": a back button leads back.
-  final bool pushed;
+  const SettingsPane({super.key});
 
   @override
   State<SettingsPane> createState() => _SettingsPaneState();
@@ -261,19 +258,15 @@ class _SettingsPaneState extends State<SettingsPane> {
       final wide = constraints.maxWidth >= _twoPaneWidth;
       final list = GpScreen(
         topBar: GpTopBar.large(
-          title: context.t(
-            widget.pushed
-                ? 'mobile.more.app_settings'
-                : 'mobile.settings.title',
-          ),
-          leading: widget.pushed && !PaneEmbed.of(context)
-              ? GpBarAction(
+          title: context.t('mobile.more.app_settings'),
+          leading: PaneEmbed.of(context)
+              ? null
+              : GpBarAction(
                   icon: GpIcons.back,
                   label: context.t('mobile.common.back'),
                   onPressed: () =>
                       unawaited(Navigator.of(context).maybePop<void>()),
-                )
-              : null,
+                ),
         ),
         body: _list(context, wide: wide),
       );

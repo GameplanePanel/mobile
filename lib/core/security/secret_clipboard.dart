@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'privacy_channel.dart';
+
 /// Copies secrets (a password, a token, a join command): on Android the
 /// clip is marked sensitive (`ClipDescription.EXTRA_IS_SENSITIVE`, through
 /// the privacy channel of `MainActivity`), so the system hides it in its
 /// copy preview; everywhere the clipboard is cleared after [clearAfter] if
 /// it still holds that secret.
 abstract final class SecretClipboard {
-  static const MethodChannel _channel = MethodChannel(
-    'io.gameplane.gameplane/privacy',
-  );
+  static const MethodChannel _channel = MethodChannel(privacyChannelName);
 
   /// How long a copied secret stays on the clipboard.
   static const Duration clearAfter = Duration(seconds: 60);
