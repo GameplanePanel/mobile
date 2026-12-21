@@ -19,10 +19,6 @@ concurrency:
   group: edge
   cancel-in-progress: true
 
-env:
-  FLUTTER_VERSION: 3.50.1
-  FLUTTER_LINUX_SHA256: 4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
-
 jobs:
   apk:
     name: edge APK
@@ -35,14 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: install Flutter
-        run: |
-          archive="flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
-          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive"
-          echo "${FLUTTER_LINUX_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
-          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - run: flutter --disable-analytics
+      - uses: ./.github/actions/flutter
       - name: project signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.GAMEPLANE_ANDROID_KEYSTORE_BASE64 }}
