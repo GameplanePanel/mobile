@@ -13,7 +13,11 @@ abstract class _PanelTransport {
   }) : _trust = trust,
        _http =
            httpClient ??
-           (trust == null ? http.Client() : IOClient(trust.httpClient())),
+           // The abort of a request only works once it is connected, so
+           // connecting has its own limit.
+           IOClient(
+             (trust?.httpClient() ?? HttpClient())..connectionTimeout = timeout,
+           ),
        _openSocket =
            socketOpener ??
            (trust == null
@@ -191,11 +195,12 @@ abstract class _PanelTransport {
   }) async {
     PanelSession? session;
     if (authenticated) session = await _requireSession();
+    final abort = Completer<void>();
     final request =
         http.AbortableRequest(
             method,
             _uri(path, query),
-            abortTrigger: Future<void>.delayed(timeout),
+            abortTrigger: abort.future,
           )
           // A redirect would resend the cookie to another place; none is followed.
           ..followRedirects = false
@@ -223,6 +228,7 @@ abstract class _PanelTransport {
     }
     // Edge build: a certificate refused by an earlier request is not shown.
     _trust?.beginAttempt();
+    final limit = Timer(timeout, abort.complete);
     try {
       final streamed = await _http.send(request);
       return await http.Response.fromStream(streamed);
@@ -230,6 +236,8 @@ abstract class _PanelTransport {
       rethrow;
     } on Exception catch (e) {
       throw _mapTransportError(e, _trust?.lastRefused);
+    } finally {
+      limit.cancel();
     }
   }
 }
