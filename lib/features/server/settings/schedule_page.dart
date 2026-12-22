@@ -166,6 +166,8 @@ class _SchedulePageState extends State<SchedulePage> {
       (!_enabled || _snapshot || _repo != null);
 
   Future<void> _save() async {
+    // A toast's Retry can outlive the page.
+    if (!mounted) return;
     final t = I18nScope.of(context);
     final client = _session.client;
     final target = widget.target;

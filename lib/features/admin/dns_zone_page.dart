@@ -330,6 +330,7 @@ class _DnsZonePageState extends State<DnsZonePage> {
         ),
       ],
     );
+    if (!mounted) return;
     if (picked == 'edit') await _editRecord(r);
     if (picked == 'delete') await _deleteRecord(r);
   }

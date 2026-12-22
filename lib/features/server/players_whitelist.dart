@@ -33,6 +33,8 @@ class _WhitelistAddState extends State<_WhitelistAdd> {
   }
 
   Future<void> _add() async {
+    // A toast's Retry can outlive the field.
+    if (!mounted) return;
     final name = _name.text.trim();
     if (name.isEmpty) return;
     setState(() => _busy = true);

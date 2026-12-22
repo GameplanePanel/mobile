@@ -59,18 +59,19 @@ class _AuditPageState extends State<AuditPage> {
 
   Future<void> _load({bool reset = false}) async {
     if (_loading) return;
+    final session = _session;
     setState(() => _loading = true);
     try {
       final before = reset || _events.isEmpty ? 0 : (_events.last['id'].i ?? 0);
-      final page = await _session.client.call(
+      final page = await session.client.call(
         'GET',
         '/admin/audit',
         query: {'limit': '$_page', if (before > 0) 'before': '$before'},
       );
+      if (!mounted) return;
       if (reset) {
         unawaited(_loadVerify());
       }
-      if (!mounted) return;
       setState(() {
         if (reset) _events.clear();
         final rows = page.isList ? page.list : page['items'].list;
@@ -79,7 +80,7 @@ class _AuditPageState extends State<AuditPage> {
         _error = null;
       });
     } on PanelException catch (e) {
-      await _session.handle(e);
+      await session.handle(e);
       if (mounted) setState(() => _error = e);
     } finally {
       if (mounted) setState(() => _loading = false);

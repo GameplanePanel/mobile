@@ -33,12 +33,14 @@ abstract final class SecretClipboard {
     }
     if (!done) await Clipboard.setData(ClipboardData(text: text));
     _timer?.cancel();
-    _timer = Timer(clearAfter, () => unawaited(_clear(text)));
+    _timer = Timer(clearAfter, () => unawaited(_clear(text, protected: done)));
   }
 
-  static Future<void> _clear(String text) async {
+  /// [protected]: the clip was made by `copySensitive`, so the channel can
+  /// clear it; its `clearSensitive` succeeds without clearing any other.
+  static Future<void> _clear(String text, {required bool protected}) async {
     _timer = null;
-    if (_android) {
+    if (protected) {
       try {
         await _channel.invokeMethod<void>('clearSensitive');
         return;

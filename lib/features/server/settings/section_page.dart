@@ -316,6 +316,8 @@ class _SettingsSectionPageState extends State<SettingsSectionPage>
   bool get _valid => _dirty.every((id) => _parsed(id).$2 == null);
 
   Future<void> _save() async {
+    // A toast's Retry can outlive the page.
+    if (!mounted) return;
     final t = I18nScope.of(context);
     final changed = _dirty;
     if (changed.isEmpty || !_valid) return;
