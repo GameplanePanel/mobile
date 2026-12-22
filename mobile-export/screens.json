@@ -6462,5 +6462,133 @@
     "width": 1194,
     "height": 834,
     "hash": "0e85f1013c5751fd22ddccf6716a6d0f23195c9a6a9ab77593e5b4f55e6fa75c"
+  },
+  {
+    "file": "1213578951-1",
+    "figId": "1213578951:1",
+    "name": "Screen / Server settings · Network capture — Refresh failed / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "c184d3e4a62196f3f4f5456bb5cd535d8d2bab41d6df36f39d8e370fcb27bd41"
+  },
+  {
+    "file": "1213578951-133",
+    "figId": "1213578951:133",
+    "name": "Screen / All backups — Refresh failed / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "293b1a0a4981dc291405a83d95cc8d0e3cc0886107fc5b6b69cb1533f98b3220"
+  },
+  {
+    "file": "1213578951-315",
+    "figId": "1213578951:315",
+    "name": "Screen / Server settings · Scheduled backups — Refresh failed / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "0414b66367749995a4b89c68efd46cfc801edd648b52d2816244407b666a3df4"
+  },
+  {
+    "file": "1213578951-453",
+    "figId": "1213578951:453",
+    "name": "Screen / Tablet — Server settings, discard changes / Dark",
+    "width": 1194,
+    "height": 834,
+    "hash": "73883d2c7ecf07068a4c8eeeecda499a481f89880c16012e133f06727969bf9e"
+  },
+  {
+    "file": "1213578951-882",
+    "figId": "1213578951:882",
+    "name": "Screen / Mods — Browse registry, loading / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "eecaecd5729c343a03cb1e536be5d594e2e77ce7d4ece22d0786ff3491f96167"
+  },
+  {
+    "file": "1213578951-1051",
+    "figId": "1213578951:1051",
+    "name": "Screen / Backups — Start failed, with reason / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "e3fba02f65019f3be052f2fd0250206612853cad2a1f6255289757f6150d9eca"
+  },
+  {
+    "file": "1213578951-1213",
+    "figId": "1213578951:1213",
+    "name": "Screen / Audit log — Refresh failed / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "eb2eb9e33a14f3e25a4bedc65dc031c3bc84c78232ad1642669acbba9e664ff5"
+  },
+  {
+    "file": "1213578951-1360",
+    "figId": "1213578951:1360",
+    "name": "Screen / Roles — Permissions could not load / Dark",
+    "width": 390,
+    "height": 844,
+    "hash": "1869ee242fe28711d50bb7d822152f596b8834fe9c822ffcde169e131e000d1b"
+  },
+  {
+    "file": "1213578951-1523",
+    "figId": "1213578951:1523",
+    "name": "Screen / Server settings · Network capture — Refresh failed / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "9cef9c3886b88ac4ecab984b96ee66c61d66ef01b466d5b0f77940faa50b05c1"
+  },
+  {
+    "file": "1213578951-1655",
+    "figId": "1213578951:1655",
+    "name": "Screen / All backups — Refresh failed / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "a1ca5e84aad59c1d98d3539c462c72957c07abbca31214dc8a4bb95d0b6a2ba3"
+  },
+  {
+    "file": "1213578951-1837",
+    "figId": "1213578951:1837",
+    "name": "Screen / Server settings · Scheduled backups — Refresh failed / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "bbafa4b699597a51f7f3b468327624a6b500b35229f3f37c7577c6350027b3ee"
+  },
+  {
+    "file": "1213578951-1975",
+    "figId": "1213578951:1975",
+    "name": "Screen / Tablet — Server settings, discard changes / Light",
+    "width": 1194,
+    "height": 834,
+    "hash": "c860df1f30281d391824db7aa05f4667214f10df4de339fe7f5bbbc22ded6bdf"
+  },
+  {
+    "file": "1213578951-2404",
+    "figId": "1213578951:2404",
+    "name": "Screen / Mods — Browse registry, loading / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "e632a108ea45c35e9385aa0ab4bf549844bab0c9a9d1370b699f39cef46b6f56"
+  },
+  {
+    "file": "1213578951-2573",
+    "figId": "1213578951:2573",
+    "name": "Screen / Backups — Start failed, with reason / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "7384e5ee6cd0904e25976b25ffcc6f3408f45b9864482e6c55891979da4605ac"
+  },
+  {
+    "file": "1213578951-2735",
+    "figId": "1213578951:2735",
+    "name": "Screen / Audit log — Refresh failed / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "05c4ad952403c2cf0c56f7b5dc4886940e106049073c215f4ab66f2874ff8c15"
+  },
+  {
+    "file": "1213578951-2882",
+    "figId": "1213578951:2882",
+    "name": "Screen / Roles — Permissions could not load / Light",
+    "width": 390,
+    "height": 844,
+    "hash": "09ab3d95fd973c70702af2210820d839f224d1fc0800fb270e24bed31ac035cd"
   }
 ]
