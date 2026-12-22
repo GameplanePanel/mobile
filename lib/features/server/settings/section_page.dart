@@ -443,7 +443,7 @@ class _SettingsSectionPageState extends State<SettingsSectionPage>
                 ),
               ],
             ),
-          if (!anyEditable) const ReadOnlyNotice(),
+          if (!anyEditable) const SettingsReadOnlyNotice(),
         ],
       );
     }

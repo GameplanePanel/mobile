@@ -35,8 +35,8 @@ List<Widget> changedElsewhereBanner(
 ];
 
 /// The notice under a settings page the user may only read.
-class ReadOnlyNotice extends StatelessWidget {
-  const ReadOnlyNotice({super.key});
+class SettingsReadOnlyNotice extends StatelessWidget {
+  const SettingsReadOnlyNotice({super.key});
 
   @override
   Widget build(BuildContext context) {

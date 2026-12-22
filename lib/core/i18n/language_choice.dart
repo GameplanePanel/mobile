@@ -2,9 +2,9 @@
 /// when the app carries it, else the panel default, else `en`.
 ///
 /// [phoneLanguages] is the phone's preferred languages in order (BCP 47 tags
-/// such as `fr-CA`), [panelLanguages] the bundled languages and [panelDefault] the
-/// panel's default language. The result is one of the listed tags,
-/// or [referenceLanguage].
+/// such as `fr-CA`), [panelLanguages] the bundled languages and
+/// [panelDefault] the panel's default language. The result is one of the
+/// listed tags, or [referenceLanguage].
 String chooseLanguage({
   required List<String> phoneLanguages,
   required List<String> panelLanguages,

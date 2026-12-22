@@ -385,7 +385,7 @@ class _SchedulePageState extends State<SchedulePage> {
               ],
             ),
           ],
-          if (!anyEditable) const ReadOnlyNotice(),
+          if (!anyEditable) const SettingsReadOnlyNotice(),
         ],
       );
     }

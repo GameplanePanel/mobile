@@ -44,7 +44,8 @@ const String productName = 'Gameplane';
 ///
 /// Routing: no stored panel shows Add panel; a panel without a session
 /// shows Sign in; else the shell (Home first, then Servers, Backups and
-/// More). Screens pushed above the root are closed when the root changes (signed in, signed out, panel switched or removed).
+/// More). Screens pushed above the root are closed when the root changes
+/// (signed in, signed out, panel switched or removed).
 class GameplaneApp extends StatefulWidget {
   const GameplaneApp({super.key});
 
