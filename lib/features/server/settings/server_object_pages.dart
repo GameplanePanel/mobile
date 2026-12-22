@@ -120,6 +120,7 @@ mixin _ServerObjectEditor<W extends StatefulWidget> on State<W> {
     required VoidCallback onSave,
     required List<Widget> Function() children,
   }) {
+    SettingsDraftScope.report(context, dirty: dirty);
     final error = loadError;
     final Widget body = object == null
         ? error != null

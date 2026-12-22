@@ -53,6 +53,10 @@ class BackupsController extends ChangeNotifier {
   bool get loading => !_loaded;
   bool get starting => _starting;
 
+  /// Why the last [backUpNow] failed, when the panel was asked.
+  PanelException? get startError => _startError;
+  PanelException? _startError;
+
   bool get canCreate => _server.can(ServerActions.backupsCreate);
 
   /// A backup of this server is pending or running.
@@ -173,6 +177,7 @@ class BackupsController extends ChangeNotifier {
   Future<BackupStart> backUpNow(String? to) async {
     final target = to ?? destination;
     if (target == null) return BackupStart.noDestination;
+    _startError = null;
     if (_starting) return BackupStart.failed;
     _starting = true;
     _notify();
@@ -185,6 +190,7 @@ class BackupsController extends ChangeNotifier {
       await _server.signOut();
       return BackupStart.failed;
     } on PanelException catch (e) {
+      _startError = e;
       _error = null;
       if (e is ApiError && (e.isForbidden || e.isNotFoundOrHidden)) {
         unawaited(_server.stillCan(ServerActions.backupsCreate));

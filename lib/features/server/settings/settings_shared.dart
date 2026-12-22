@@ -6,6 +6,31 @@ import '../../../core/i18n/translator.dart';
 import '../../../ui/components/components.dart';
 import '../../../ui/i18n_scope.dart';
 
+/// Whether the settings page beside the list (tablet) has unsaved changes.
+class SettingsDraft {
+  bool dirty = false;
+}
+
+/// Gives the page beside the list the [draft] to report to. A page pushed
+/// on its own has none.
+class SettingsDraftScope extends InheritedWidget {
+  const SettingsDraftScope({
+    required this.draft,
+    required super.child,
+    super.key,
+  });
+
+  final SettingsDraft draft;
+
+  static void report(BuildContext context, {required bool dirty}) =>
+      context.getInheritedWidgetOfExactType<SettingsDraftScope>()?.draft.dirty =
+          dirty;
+
+  @override
+  bool updateShouldNotify(SettingsDraftScope oldWidget) =>
+      oldWidget.draft != draft;
+}
+
 /// Asks before leaving a settings page with unsaved changes.
 Future<bool> confirmDiscardSettings(BuildContext context) {
   final t = I18nScope.of(context);

@@ -14,17 +14,6 @@ import '../session/session.dart';
 /// The lifetimes the panel accepts for an MCP token, in days.
 const _lifetimes = [7, 30, 90, 365];
 
-enum _TokenState { active, expired, revoked }
-
-_TokenState _stateOf(J token) {
-  if (!token['revokedAt'].isNull) return _TokenState.revoked;
-  final expires = token['expiresAt'].time;
-  if (expires != null && expires.isBefore(DateTime.now())) {
-    return _TokenState.expired;
-  }
-  return _TokenState.active;
-}
-
 /// The MCP client configuration for [token] on the panel at [panelUrl],
 /// the same snippet the dashboard gives.
 String mcpClientConfig(String token, String panelUrl) =>
@@ -110,7 +99,7 @@ class McpTokensPage extends StatelessWidget {
 
   Widget _row(BuildContext context, J tok, Future<void> Function() reload) {
     final t = I18nScope.of(context);
-    final state = _stateOf(tok);
+    final state = mcpTokenState(tok);
     final used = tok['lastUsedAt'].time;
     final expires = tok['expiresAt'].time;
     return GpListRow(
@@ -121,23 +110,23 @@ class McpTokensPage extends StatelessWidget {
         used == null
             ? t.text('mobile.mcp.never_used')
             : t.text('mobile.mcp.used', args: {'when': whenText(t, used)}),
-        if (expires != null && state == _TokenState.active)
+        if (expires != null && state == McpTokenState.active)
           t.text('mobile.mcp.expires', args: {'date': formatDate(expires)}),
       ].join(' · '),
       tag: switch (state) {
-        _TokenState.active => GpTag(
+        McpTokenState.active => GpTag(
           label: t.text('mobile.share.state.active'),
           tone: GpTone.success,
         ),
-        _TokenState.expired => GpTag(
+        McpTokenState.expired => GpTag(
           label: t.text('mobile.share.state.expired'),
           tone: GpTone.warning,
         ),
-        _TokenState.revoked => GpTag(
+        McpTokenState.revoked => GpTag(
           label: t.text('mobile.share.state.revoked'),
         ),
       },
-      onMore: state == _TokenState.active
+      onMore: state == McpTokenState.active
           ? () => unawaited(
               revokeMcpToken(
                 context,

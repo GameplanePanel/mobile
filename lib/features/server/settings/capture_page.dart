@@ -65,7 +65,8 @@ class _CapturePageState extends State<CapturePage> {
   }.contains(c['phase'].s);
 
   Future<void> _load() async {
-    final client = _session.client;
+    final session = _session;
+    final client = session.client;
     try {
       final server = await client.onServer(_t, 'GET', '');
       var captures = const <J>[];
@@ -91,15 +92,24 @@ class _CapturePageState extends State<CapturePage> {
       });
       _schedulePoll();
     } on PanelException catch (e) {
-      await _session.handle(e);
-      if (mounted) setState(() => _loadError = e);
+      await session.handle(e);
+      if (!mounted) return;
+      setState(() => _loadError = e);
+      // Read again, more slowly, until it works; signed out, a refusal or a
+      // removed server ends it.
+      if (e is SignedOut ||
+          (e is ApiError && (e.isForbidden || e.status == 404))) {
+        _poll?.cancel();
+      } else if (_loaded) {
+        _schedulePoll(retry: true);
+      }
     }
   }
 
-  void _schedulePoll() {
+  void _schedulePoll({bool retry = false}) {
     _poll?.cancel();
-    if (_captures.any(_running) || (_enabled && !_ready)) {
-      _poll = Timer(const Duration(seconds: 3), () {
+    if (retry || _captures.any(_running) || (_enabled && !_ready)) {
+      _poll = Timer(Duration(seconds: retry ? 15 : 3), () {
         if (mounted) unawaited(_load());
       });
     }
@@ -326,6 +336,7 @@ class _CapturePageState extends State<CapturePage> {
       body = GpListBody(
         top: 16,
         children: [
+          if (loadError != null) GpErrorBanner(error: loadError),
           GpEmptyState(
             icon: GpIcons.activity,
             title: t.text('mobile.capture.unavailable.title'),
@@ -338,6 +349,7 @@ class _CapturePageState extends State<CapturePage> {
       body = GpListBody(
         onRefresh: _load,
         children: [
+          if (loadError != null) GpErrorBanner(error: loadError),
           GpGroup(
             children: [
               GpSwitchRow(

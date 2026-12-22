@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/api/client.dart';
 import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
+import '../../ui/messages.dart';
 import '../../ui/navigation.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
@@ -552,7 +553,7 @@ class _RoleEditPageState extends State<RoleEditPage> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _description = TextEditingController();
   late Set<String> _perms;
-  List<J>? _groups;
+  Loadable<List<J>>? _catalog;
   bool _saving = false;
 
   bool get _editable => widget.manage && !(widget.role?['builtin'].b ?? false);
@@ -565,25 +566,33 @@ class _RoleEditPageState extends State<RoleEditPage> {
     _description.text = r?['description'].s ?? '';
     _perms = {...?r?['permissions'].strings};
     _name.addListener(_changed);
-    unawaited(_load());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_catalog == null) {
+      final session = SessionScope.read(context);
+      _catalog = Loadable<List<J>>(
+        () async => (await session.client.call(
+          'GET',
+          '/roles/permissions',
+        ))['groups'].list,
+        session: session,
+      );
+      // Listen after the first notification, which comes before the build.
+      unawaited(_catalog!.load());
+      _catalog!.addListener(_changed);
+    }
   }
 
   void _changed() {
     if (mounted) setState(() {});
   }
 
-  Future<void> _load() async {
-    final session = SessionScope.read(context);
-    try {
-      final c = await session.client.call('GET', '/roles/permissions');
-      if (mounted) setState(() => _groups = c['groups'].list);
-    } on Exception catch (e) {
-      if (mounted) showErrorToast(context, e);
-    }
-  }
-
   @override
   void dispose() {
+    _catalog?.dispose();
     _name.dispose();
     _description.dispose();
     super.dispose();
@@ -617,7 +626,9 @@ class _RoleEditPageState extends State<RoleEditPage> {
   @override
   Widget build(BuildContext context) {
     final t = I18nScope.of(context);
-    final groups = _groups;
+    final catalog = _catalog!;
+    final groups = catalog.data;
+    final error = catalog.loading ? null : catalog.error;
     final fresh = widget.role == null;
     return GpPage(
       title: fresh ? t.text('mobile.roles.new') : widget.role!['name'].s,
@@ -630,6 +641,7 @@ class _RoleEditPageState extends State<RoleEditPage> {
                   busy: _saving,
                   onPressed:
                       _saving ||
+                          groups == null ||
                           _perms.isEmpty ||
                           (fresh && _name.text.trim().isEmpty)
                       ? null
@@ -653,7 +665,18 @@ class _RoleEditPageState extends State<RoleEditPage> {
             placeholder: '',
             enabled: _editable,
           ),
-          if (groups == null)
+          if (groups == null && error != null) ...[
+            const SizedBox(height: 56),
+            GpEmptyState(
+              icon: GpIcons.alert,
+              title: t.text('mobile.roles.permissions_failed'),
+              body:
+                  panelErrorText(t, error).body ??
+                  panelErrorText(t, error).title,
+              actionLabel: t.text('mobile.common.retry'),
+              onAction: () => unawaited(catalog.load()),
+            ),
+          ] else if (groups == null)
             const GpListSkeleton()
           else
             for (final g in groups) ...[

@@ -404,6 +404,7 @@ class _SettingsSectionPageState extends State<SettingsSectionPage>
     final data = _data;
     final loadError = _loadError;
     final dirty = _dirty.isNotEmpty;
+    SettingsDraftScope.report(context, dirty: dirty);
     final ids = _ids;
     final anyEditable = ids.any(_editable);
     Widget body;

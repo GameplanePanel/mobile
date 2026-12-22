@@ -568,6 +568,8 @@ class _BackupsPaneState extends State<BackupsPane> {
           Expanded(
             child: LoadView<J>(
               loadable: loadable,
+              // [_body] puts it under the filter.
+              banner: false,
               builder: (context, data) => _body(context, list, data, canWrite),
             ),
           ),
@@ -629,6 +631,7 @@ class _BackupsPaneState extends State<BackupsPane> {
                 ),
             ],
           ),
+        if (_current?.error case final error?) GpErrorBanner(error: error),
         if (shown.isEmpty)
           GpEmptyState(
             icon: list == _List.schedules ? GpIcons.calendar : GpIcons.archive,

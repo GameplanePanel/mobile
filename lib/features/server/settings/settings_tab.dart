@@ -18,6 +18,7 @@ import 'danger_page.dart';
 import 'schedules_page.dart';
 import 'section_page.dart';
 import 'server_object_pages.dart';
+import 'settings_shared.dart';
 import 'share_links_page.dart';
 import 'tunnel_credentials.dart';
 
@@ -173,6 +174,11 @@ class _SettingsTabState extends State<SettingsTab> {
   SettingsEntry? _open;
   List<J> _versions = const [];
 
+  /// The unsaved changes of the section beside the list, and which section
+  /// that is. Another section shown there starts with a new draft.
+  SettingsDraft _draft = SettingsDraft();
+  SettingsEntry? _draftEntry;
+
   ServerController get controller => widget.controller;
 
   @override
@@ -205,6 +211,10 @@ class _SettingsTabState extends State<SettingsTab> {
         final open = wide
             ? (visible.contains(_open) ? _open : visible.first)
             : null;
+        if (open != _draftEntry) {
+          _draftEntry = open;
+          _draft = SettingsDraft();
+        }
         final list = GpListBody(
           top: 16,
           children: [
@@ -234,11 +244,14 @@ class _SettingsTabState extends State<SettingsTab> {
               child: PaneEmbed(
                 child: KeyedSubtree(
                   key: ValueKey(open),
-                  child: _page(
-                    context,
-                    open,
-                    rights,
-                    open == SettingsEntry.version ? _versions : const [],
+                  child: SettingsDraftScope(
+                    draft: _draft,
+                    child: _page(
+                      context,
+                      open,
+                      rights,
+                      open == SettingsEntry.version ? _versions : const [],
+                    ),
                   ),
                 ),
               ),
@@ -316,6 +329,12 @@ class _SettingsTabState extends State<SettingsTab> {
       versions = loaded;
     }
     if (wide) {
+      // Another section replaces the open one and its edits. Asked after
+      // the load, so what was typed meanwhile counts.
+      if (e != _draftEntry && _draft.dirty) {
+        final ok = await confirmDiscardSettings(context);
+        if (!ok || !context.mounted) return;
+      }
       setState(() {
         _open = e;
         _versions = versions;

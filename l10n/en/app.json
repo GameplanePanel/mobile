@@ -4679,6 +4679,10 @@
     "defaultMessage": "Role {name} was deleted",
     "description": "Mobile app: toast"
   },
+  "mobile.roles.permissions_failed": {
+    "defaultMessage": "Couldn't load permissions",
+    "description": "Mobile app: title of the error state of the role page"
+  },
   "mobile.audit.title": {
     "defaultMessage": "Audit log",
     "description": "Mobile app: More: page"
