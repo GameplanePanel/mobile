@@ -237,16 +237,24 @@ class FilesController extends ServerTabController {
 
   /// Deletes [paths]; folders with everything inside.
   Future<void> delete(List<FileEntry> items) async {
-    await guard(() async {
-      for (final e in items) {
-        await request(
-          'DELETE',
-          '/files/delete',
-          query: {'path': e.path, if (e.dir) 'recursive': 'true'},
-        );
-      }
-    }, ServerActions.filesDelete);
-    endSelection();
+    var deleted = false;
+    try {
+      await guard(() async {
+        for (final e in items) {
+          await request(
+            'DELETE',
+            '/files/delete',
+            query: {'path': e.path, if (e.dir) 'recursive': 'true'},
+          );
+        }
+      }, ServerActions.filesDelete);
+      deleted = true;
+    } finally {
+      // Some may be gone even when a later one failed. The error does not
+      // wait for the list.
+      endSelection();
+      if (!deleted) unawaited(refresh());
+    }
     await refresh();
   }
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/client.dart';
@@ -18,7 +20,19 @@ class ServersController extends ChangeNotifier {
     required this.connection,
   }) : _items = [for (final s in connection.servers) ServerItem.fromCache(s)],
        _fetchedAt = connection.serversFetchedAt,
-       _cache = connection.servers;
+       _cache = connection.servers {
+    _open.add(this);
+  }
+
+  static final Set<ServersController> _open = {};
+
+  /// Reads every list on show again. For screens pushed above the shell,
+  /// which cannot reach the list's controller through the widget tree.
+  static void reloadOpen() {
+    for (final controller in _open) {
+      unawaited(controller.refresh());
+    }
+  }
 
   final PanelsController _panels;
   final PanelClient _client;
@@ -32,6 +46,7 @@ class ServersController extends ChangeNotifier {
   DateTime? _fetchedAt;
   bool _loadedOnce = false;
   bool _refreshing = false;
+  bool _refreshAgain = false;
   bool _offline = false;
   Object? _error;
   List<String> _unreachableClusters = const [];
@@ -90,7 +105,13 @@ class ServersController extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (_refreshing) return;
+    if (_disposed) return;
+    if (_refreshing) {
+      // Honoured when the read in flight ends.
+      _refreshAgain = true;
+      return;
+    }
+    _refreshAgain = false;
     _refreshing = true;
     _notify();
     try {
@@ -161,6 +182,10 @@ class ServersController extends ChangeNotifier {
       _loadedOnce = true;
       _refreshing = false;
       _notify();
+      if (_refreshAgain && !_disposed) {
+        _refreshAgain = false;
+        unawaited(refresh());
+      }
     }
   }
 
@@ -184,6 +209,7 @@ class ServersController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _open.remove(this);
     _client.close();
     super.dispose();
   }

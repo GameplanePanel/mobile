@@ -824,7 +824,12 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
           GpOption(value: p, title: p.label, selected: p == _place),
       ],
     );
-    if (chosen != null && mounted) setState(() => _place = chosen);
+    if (chosen == null || !mounted) return;
+    setState(() {
+      // A name is taken in one place only.
+      if (chosen != _place) _nameError = null;
+      _place = chosen;
+    });
   }
 
   Widget _networkStep(BuildContext context) {

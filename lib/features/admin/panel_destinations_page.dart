@@ -89,13 +89,24 @@ class DestinationsPage extends StatelessWidget {
     final creds = <(TextEditingController, TextEditingController)>[
       (TextEditingController(), TextEditingController()),
     ];
+    final listen = <Listenable>[
+      name,
+      url,
+      password,
+      creds.first.$1,
+      creds.first.$2,
+    ];
+    // A pair with only one side filled would be dropped.
+    bool halfFilled((TextEditingController, TextEditingController) pair) =>
+        pair.$1.text.trim().isEmpty != pair.$2.text.isEmpty;
     try {
       final ok = await showFormSheet<bool>(
         context,
         title: t.text('mobile.destinations.add'),
         submitLabel: t.text('mobile.destinations.add'),
-        listen: [name, url, password],
+        listen: listen,
         canSubmit: () =>
+            !creds.any(halfFilled) &&
             isDnsLabel(name.text) &&
             url.text.trim().isNotEmpty &&
             password.text.isNotEmpty,
@@ -143,7 +154,9 @@ class DestinationsPage extends StatelessWidget {
             label: t.text('mobile.destinations.cred_add'),
             kind: GpButtonKind.secondary,
             onPressed: () {
-              creds.add((TextEditingController(), TextEditingController()));
+              final pair = (TextEditingController(), TextEditingController());
+              creds.add(pair);
+              listen.addAll([pair.$1, pair.$2]);
               refresh();
             },
           ),
