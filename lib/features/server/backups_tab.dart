@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
+import '../../core/api/errors.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
+import '../../ui/messages.dart';
 import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
 import '../backups/backup_details.dart';
@@ -76,13 +78,29 @@ class BackupsTab extends StatelessWidget {
       case BackupStart.noDestination:
         break;
       case BackupStart.failed:
+        final error = controller.startError;
+        final forbidden = error is ApiError && error.isForbidden;
+        String? reason;
+        if (error != null) {
+          final text = panelErrorText(I18nScope.of(context), error);
+          reason = forbidden ? text.title : (text.body ?? text.title);
+        }
         toast.show(
           GpToastData(
-            message: context.t('mobile.backups.toast_failed'),
+            message: [
+              context.t('mobile.backups.toast_failed'),
+              ?reason,
+            ].join('\n'),
             error: true,
-            actionLabel: context.t('mobile.common.retry'),
-            onAction: () =>
-                unawaited(_backUp(context, confirm: false, to: destination)),
+            actionLabel: forbidden ? null : context.t('mobile.common.retry'),
+            onAction: forbidden
+                ? null
+                : () {
+                    if (!context.mounted) return;
+                    unawaited(
+                      _backUp(context, confirm: false, to: destination),
+                    );
+                  },
           ),
         );
     }

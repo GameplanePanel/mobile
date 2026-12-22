@@ -100,11 +100,16 @@ class _RegistryBrowseScreenState extends State<RegistryBrowseScreen> {
 
   Future<void> _search() async {
     final provider = _provider;
+    // Counted first: an answer still on its way is for an older search.
+    final seq = ++_seq;
     if (provider == null || _blocked) {
-      setState(() => _results = const []);
+      setState(() {
+        _results = const [];
+        _error = null;
+        _loading = false;
+      });
       return;
     }
-    final seq = ++_seq;
     setState(() {
       _loading = true;
       _error = null;
@@ -163,7 +168,14 @@ class _RegistryBrowseScreenState extends State<RegistryBrowseScreen> {
                 (p) => p['provider'].os == _provider,
               ),
               onSelected: (i) {
-                setState(() => _provider = _providers[i]['provider'].os);
+                final next = _providers[i]['provider'].os;
+                if (next == _provider) return;
+                // The old results belong to the other registry: Install
+                // would send their ids with the new one.
+                setState(() {
+                  _provider = next;
+                  _results = null;
+                });
                 unawaited(_search());
               },
             ),
@@ -199,7 +211,7 @@ class _RegistryBrowseScreenState extends State<RegistryBrowseScreen> {
           else if (error != null)
             GpErrorBanner(error: error)
           else if (results == null || (_loading && results.isEmpty))
-            const GpListSkeleton()
+            const GpListSkeleton(rows: 6)
           else if (results.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 40),
