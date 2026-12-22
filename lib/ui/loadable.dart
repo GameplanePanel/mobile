@@ -87,6 +87,7 @@ class LoadView<T> extends StatelessWidget {
     required this.builder,
     this.skeleton,
     this.errorTitle,
+    this.banner = true,
     super.key,
   });
 
@@ -98,13 +99,32 @@ class LoadView<T> extends StatelessWidget {
   /// when null.
   final String? errorTitle;
 
+  /// Draws the banner of a failed refresh above the content; false when
+  /// [builder] places it itself.
+  final bool banner;
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: loadable,
     builder: (context, _) {
       final data = loadable.data;
-      if (data != null) return builder(context, data);
       final error = loadable.error;
+      if (data != null) {
+        if (!banner) return builder(context, data);
+        // Always a column, so the content keeps its state (scroll, typed
+        // text) when the banner comes and goes.
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (error != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+                child: GpErrorBanner(error: error),
+              ),
+            Expanded(child: builder(context, data)),
+          ],
+        );
+      }
       if (error != null && !loadable.loading) {
         return GpErrorState(
           error: error,

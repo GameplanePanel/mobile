@@ -124,11 +124,18 @@ class _Toast extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                data.message,
-                style: GpText.bodySmall.copyWith(
-                  color: c.foreground,
-                  fontWeight: FontWeight.w500,
+              // With an action the outer padding is small (the button is
+              // 48 high), so a longer message brings its own.
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: action == null ? 0 : 10,
+                ),
+                child: Text(
+                  data.message,
+                  style: GpText.bodySmall.copyWith(
+                    color: c.foreground,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),
