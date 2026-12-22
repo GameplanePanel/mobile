@@ -6493,7 +6493,7 @@
     "name": "Screen / Tablet — Server settings, discard changes / Dark",
     "width": 1194,
     "height": 834,
-    "hash": "73883d2c7ecf07068a4c8eeeecda499a481f89880c16012e133f06727969bf9e"
+    "hash": "3d15e440b4acbaf77fc8b895f5d8ebdf7ee0f89fb95f4a78208f7316a85a9f6a"
   },
   {
     "file": "1213578951-882",
@@ -6517,7 +6517,7 @@
     "name": "Screen / Audit log — Refresh failed / Dark",
     "width": 390,
     "height": 844,
-    "hash": "eb2eb9e33a14f3e25a4bedc65dc031c3bc84c78232ad1642669acbba9e664ff5"
+    "hash": "1af1193e7a473cb0073080b6208d7244c725518844e157c43e6df56a471fe074"
   },
   {
     "file": "1213578951-1360",
@@ -6525,7 +6525,7 @@
     "name": "Screen / Roles — Permissions could not load / Dark",
     "width": 390,
     "height": 844,
-    "hash": "1869ee242fe28711d50bb7d822152f596b8834fe9c822ffcde169e131e000d1b"
+    "hash": "9e3ad0148a23fe0fbd0b7671eeb91c2599664a1c432370142bb547da793aca5b"
   },
   {
     "file": "1213578951-1523",
@@ -6533,7 +6533,7 @@
     "name": "Screen / Server settings · Network capture — Refresh failed / Light",
     "width": 390,
     "height": 844,
-    "hash": "9cef9c3886b88ac4ecab984b96ee66c61d66ef01b466d5b0f77940faa50b05c1"
+    "hash": "de26bf8e6c3ec24df8031d967bde542c49dcf5aed6cda35b80b704ef95943c1d"
   },
   {
     "file": "1213578951-1655",
@@ -6541,7 +6541,7 @@
     "name": "Screen / All backups — Refresh failed / Light",
     "width": 390,
     "height": 844,
-    "hash": "a1ca5e84aad59c1d98d3539c462c72957c07abbca31214dc8a4bb95d0b6a2ba3"
+    "hash": "4e36a948f4d5b53a28fc89ba106175eaa6c88622eb2acc5272cfbe9a82cf0bcb"
   },
   {
     "file": "1213578951-1837",
@@ -6549,7 +6549,7 @@
     "name": "Screen / Server settings · Scheduled backups — Refresh failed / Light",
     "width": 390,
     "height": 844,
-    "hash": "bbafa4b699597a51f7f3b468327624a6b500b35229f3f37c7577c6350027b3ee"
+    "hash": "08ddaf71829bbd81af31259cbe7ebfb5cd7adf1719562f5e9c5d9e7a8e88b723"
   },
   {
     "file": "1213578951-1975",
@@ -6557,7 +6557,7 @@
     "name": "Screen / Tablet — Server settings, discard changes / Light",
     "width": 1194,
     "height": 834,
-    "hash": "c860df1f30281d391824db7aa05f4667214f10df4de339fe7f5bbbc22ded6bdf"
+    "hash": "6144d13001c928f9e588e048bbe30130f44b2ffb54336c19cf0e6374d0439d25"
   },
   {
     "file": "1213578951-2404",
@@ -6565,7 +6565,7 @@
     "name": "Screen / Mods — Browse registry, loading / Light",
     "width": 390,
     "height": 844,
-    "hash": "e632a108ea45c35e9385aa0ab4bf549844bab0c9a9d1370b699f39cef46b6f56"
+    "hash": "5f47fd6b158f7b08dd91bb6fd075f279acedced91542dca086e1843ab6dab33b"
   },
   {
     "file": "1213578951-2573",
@@ -6573,7 +6573,7 @@
     "name": "Screen / Backups — Start failed, with reason / Light",
     "width": 390,
     "height": 844,
-    "hash": "7384e5ee6cd0904e25976b25ffcc6f3408f45b9864482e6c55891979da4605ac"
+    "hash": "7623e63c75f15914626f82f51370ddb817c277b0b6fb64f48c9b4b53bd5e69df"
   },
   {
     "file": "1213578951-2735",
@@ -6581,7 +6581,7 @@
     "name": "Screen / Audit log — Refresh failed / Light",
     "width": 390,
     "height": 844,
-    "hash": "05c4ad952403c2cf0c56f7b5dc4886940e106049073c215f4ab66f2874ff8c15"
+    "hash": "ffe2056df6f10d2843bba59727aa663b5880c2a590fe7bf277560168e7a88ce3"
   },
   {
     "file": "1213578951-2882",
@@ -6589,6 +6589,6 @@
     "name": "Screen / Roles — Permissions could not load / Light",
     "width": 390,
     "height": 844,
-    "hash": "09ab3d95fd973c70702af2210820d839f224d1fc0800fb270e24bed31ac035cd"
+    "hash": "b4c234c3d4b6ad46316249043521db0759096a9c3c715bdc9a4d472a7ad43235"
   }
 ]

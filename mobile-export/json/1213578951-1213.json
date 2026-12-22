@@ -36,7 +36,7 @@
       "x": 24,
       "y": 111,
       "width": 342,
-      "height": 665,
+      "height": 601,
       "layout": {
         "mode": "VERTICAL",
         "gap": 12,
@@ -485,30 +485,6 @@
               "texts": ["kai tried to delete ark-island", "Today 11:02 · 10.0.0.44", "403"]
             }
           ]
-        },
-        {
-          "name": "Kind=Secondary, State=Default",
-          "type": "INSTANCE",
-          "x": 0,
-          "y": 613,
-          "width": 342,
-          "height": 52,
-          "component": "Kind=Secondary, State=Default",
-          "fills": [{"type": "SOLID", "color": "#232128"}],
-          "strokes": [{"type": "SOLID", "color": "#2C2932"}],
-          "strokeWeight": 1,
-          "cornerRadius": 14,
-          "layout": {
-            "mode": "HORIZONTAL",
-            "gap": 0,
-            "padding": [0, 20, 0, 20],
-            "primary": "CENTER",
-            "counter": "CENTER",
-            "sizing": ["FIXED", "FIXED"]
-          },
-          "layoutAlignSelf": "STRETCH",
-          "variables": {"fills/0/color": "default", "strokes/0/color": "border"},
-          "texts": ["Load more"]
         }
       ]
     },

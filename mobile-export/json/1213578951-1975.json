@@ -1099,7 +1099,7 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "overlay"},
-      "texts": ["Discard your changes?", "The changes to General are not saved yet.", "Discard", "Keep editing"]
+      "texts": ["Discard changes?", "Your edits on this screen are not saved.", "Discard", "Cancel"]
     }
   ]
 }

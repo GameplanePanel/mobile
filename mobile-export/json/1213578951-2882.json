@@ -28,7 +28,7 @@
         "sizing": ["HUG", "FIXED"]
       },
       "variables": {"fills/0/color": "background"},
-      "texts": ["9:41", "Edit role: support"]
+      "texts": ["9:41", "support"]
     },
     {
       "name": "Content",
@@ -152,7 +152,7 @@
           },
           "layoutGrow": 1,
           "variables": {"fills/0/color": "accent"},
-          "texts": ["Save role"]
+          "texts": ["Save"]
         }
       ]
     },
