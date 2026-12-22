@@ -109,8 +109,6 @@ class GameServerAgent {
     this.cpuLimitMillicores,
     this.memoryBytes,
     this.memoryLimitBytes,
-    this.diskUsedBytes,
-    this.diskTotalBytes,
     this.stale = false,
   });
 
@@ -122,8 +120,6 @@ class GameServerAgent {
     cpuLimitMillicores: json.optInteger('cpuLimitMillicores'),
     memoryBytes: json.optInteger('memoryBytes'),
     memoryLimitBytes: json.optInteger('memoryLimitBytes'),
-    diskUsedBytes: json.optInteger('diskUsedBytes'),
-    diskTotalBytes: json.optInteger('diskTotalBytes'),
     stale: json.boolean('stale'),
   );
 
@@ -134,8 +130,6 @@ class GameServerAgent {
   final int? cpuLimitMillicores;
   final int? memoryBytes;
   final int? memoryLimitBytes;
-  final int? diskUsedBytes;
-  final int? diskTotalBytes;
 
   /// True when the heartbeat is too old for the numbers to be current.
   final bool stale;
