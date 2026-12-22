@@ -7,6 +7,7 @@ import 'i18n_scope.dart';
 
 export 'calls.dart';
 export 'form_sheet.dart';
+export 'format.dart' show initialsFor;
 export 'list_body.dart';
 export 'loadable.dart';
 
@@ -98,20 +99,4 @@ class GpPage extends StatelessWidget {
             ),
     );
   }
-}
-
-/// Initials of a name for an avatar or a tile ("mc-survival" gives "MC").
-String initialsFor(String name) {
-  final words = name
-      .trim()
-      .split(RegExp(r'[\s\-_.]+'))
-      .where((w) => w.isNotEmpty)
-      .toList();
-  if (words.isEmpty) return '?';
-  if (words.length == 1) {
-    return String.fromCharCodes(words.first.runes.take(2)).toUpperCase();
-  }
-  return (String.fromCharCode(words.first.runes.first) +
-          String.fromCharCode(words[1].runes.first))
-      .toUpperCase();
 }
