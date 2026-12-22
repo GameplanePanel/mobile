@@ -8,6 +8,7 @@ import '../../../ui/components/components.dart';
 import '../../../ui/i18n_scope.dart';
 import '../../../ui/page.dart';
 import '../../../ui/theme/theme.dart';
+import '../../servers/servers_controller.dart';
 import '../../session/session.dart';
 
 /// "Danger zone" of a server's Settings: three cards. Transfer ownership
@@ -210,6 +211,7 @@ class DangerZonePage extends StatelessWidget {
       () => session.client.onServer(target, 'DELETE', ''),
     );
     if (!done) return;
+    ServersController.reloadOpen();
     navigator.popUntil((route) => route.isFirst);
     toast?.show(
       GpToastData(

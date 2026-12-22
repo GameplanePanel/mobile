@@ -216,6 +216,22 @@ class NotificationsSettingsPage extends StatelessWidget {
     bool credsGiven() => kind == 'smtp'
         ? host.text.trim().isNotEmpty
         : url.text.trim().isNotEmpty;
+    // Something typed that would be dropped without the host or the URL.
+    bool credsPartial() =>
+        !credsGiven() &&
+        switch (kind) {
+          'smtp' =>
+            tls != 'starttls' ||
+                [
+                  port,
+                  user,
+                  password,
+                  from,
+                  to,
+                ].any((c) => c.text.trim().isNotEmpty),
+          'ntfy' || 'webhook' => authz.text.trim().isNotEmpty,
+          _ => false,
+        };
     bool credsValid() => kind == 'smtp'
         ? host.text.trim().isNotEmpty &&
               from.text.trim().isNotEmpty &&
@@ -231,6 +247,7 @@ class NotificationsSettingsPage extends StatelessWidget {
         listen: all,
         canSubmit: () =>
             validName() &&
+            !credsPartial() &&
             (adding ? credsValid() : (!credsGiven() || credsValid())),
         fields: (context, refresh) => [
           if (adding) ...[
@@ -273,6 +290,9 @@ class NotificationsSettingsPage extends StatelessWidget {
                   ? 'smtp.example.com'
                   : t.text('mobile.auth.secret_keep'),
               mono: true,
+              error: credsPartial()
+                  ? t.text('mobile.dns.credentials_missing')
+                  : null,
             ),
             GpTextField(
               label: t.text('mobile.notify.port'),
@@ -345,7 +365,7 @@ class NotificationsSettingsPage extends StatelessWidget {
               mono: true,
               keyboardType: TextInputType.url,
               helper: t.text('mobile.notify.secret_helper'),
-              error: url.text.isEmpty || credsValid()
+              error: !credsPartial() && (url.text.isEmpty || credsValid())
                   ? null
                   : t.text('mobile.notify.https_only'),
             ),

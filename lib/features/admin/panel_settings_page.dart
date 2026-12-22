@@ -193,7 +193,14 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
       if (e is ApiError && e.status == 409) {
         setState(() => _conflict = true);
       } else if (e is! SignedOut) {
-        showErrorToast(context, e, retry: () => unawaited(_save()));
+        showErrorToast(
+          context,
+          e,
+          retry: () {
+            if (!mounted) return;
+            unawaited(_save());
+          },
+        );
       }
     } finally {
       if (mounted) setState(() => _saving = false);

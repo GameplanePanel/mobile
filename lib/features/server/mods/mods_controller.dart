@@ -103,7 +103,7 @@ class ModsController extends ServerTabController {
         try {
           _providers = (await request('GET', '/mods/registry/providers')).list;
         } on PanelException {
-          _providers = const [];
+          // Stays unread, so the next activation asks again.
         }
       }
       if (!support.any) {

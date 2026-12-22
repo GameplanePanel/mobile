@@ -7,6 +7,7 @@ import '../../ui/components/components.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/page.dart';
 import '../create/config_fields.dart';
+import '../servers/servers_controller.dart';
 import '../session/session.dart';
 
 /// What the ⋮ button of a server holds.
@@ -228,6 +229,7 @@ Future<String?> cloneServer(BuildContext context, ServerTarget target) async {
         return newName;
       },
     );
+    if (created != null) ServersController.reloadOpen();
     if (created != null && context.mounted) {
       showToast(
         context,

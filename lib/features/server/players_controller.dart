@@ -337,6 +337,11 @@ class PlayersController extends ChangeNotifier {
     } on SignedOut {
       await _server.signOut();
       rethrow;
+    } on ApiError catch (e) {
+      if (e.isForbidden || e.isNotFoundOrHidden) {
+        unawaited(_server.stillCan(ServerActions.playersRoster));
+      }
+      rethrow;
     } finally {
       _busy = null;
       _notify();
@@ -360,6 +365,11 @@ class PlayersController extends ChangeNotifier {
       unawaited(refresh());
     } on SignedOut {
       await _server.signOut();
+      rethrow;
+    } on ApiError catch (e) {
+      if (e.isForbidden || e.isNotFoundOrHidden) {
+        unawaited(_server.stillCan(ServerActions.playersRoster));
+      }
       rethrow;
     } finally {
       _busy = null;

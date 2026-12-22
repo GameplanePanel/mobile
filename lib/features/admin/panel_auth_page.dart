@@ -417,6 +417,7 @@ class AuthSettingsPage extends StatelessWidget {
     final session = SessionScope.read(context);
     final text = TextEditingController(text: _rulesText(rules));
     final role = TextEditingController(text: fallback);
+    var removing = false;
     try {
       final done = await showFormSheet<bool>(
         context,
@@ -445,19 +446,28 @@ class AuthSettingsPage extends StatelessWidget {
               label: t.text('mobile.auth.use_install'),
               kind: GpButtonKind.secondary,
               onPressed: () => unawaited(() async {
-                final ok = await runCall(
-                  context,
-                  () => _saveRows(
-                    session.client,
-                    'auth',
-                    'providers',
-                    (rows) => rows,
-                    replaceOverride: true,
-                  ),
-                  success: t.text('mobile.settings.saved'),
-                );
-                if (ok && context.mounted) {
-                  Navigator.of(context).pop(true);
+                if (removing) return;
+                removing = true;
+                try {
+                  final ok = await runCall(
+                    context,
+                    () => _saveRows(
+                      session.client,
+                      'auth',
+                      'providers',
+                      (rows) => rows,
+                      replaceOverride: true,
+                    ),
+                    success: t.text('mobile.settings.saved'),
+                  );
+                  // Close only this sheet, and only while it is on top.
+                  if (ok &&
+                      context.mounted &&
+                      (ModalRoute.of(context)?.isCurrent ?? false)) {
+                    Navigator.of(context).pop(true);
+                  }
+                } finally {
+                  removing = false;
                 }
               }()),
             ),

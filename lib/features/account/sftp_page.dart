@@ -225,6 +225,7 @@ class _SftpBody extends StatelessWidget {
     final t = I18nScope.of(context);
     final session = SessionScope.read(context);
     String? password;
+    // No Retry: it would make a new password that is never shown.
     final ok = await runCall(context, () async {
       final answer = await session.client.call(
         'POST',
@@ -232,7 +233,7 @@ class _SftpBody extends StatelessWidget {
         body: const <String, Object>{},
       );
       password = answer['password'].os;
-    });
+    }, retry: false);
     if (!ok || !context.mounted) return;
     final shown = password;
     if (shown != null) {

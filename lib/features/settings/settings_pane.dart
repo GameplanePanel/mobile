@@ -87,22 +87,6 @@ class _SettingsPaneState extends State<SettingsPane> {
     }
   }
 
-  static String _initials(String name) {
-    final words = name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((w) => w.isNotEmpty)
-        .toList();
-    if (words.isEmpty) return '?';
-    if (words.length == 1) {
-      final runes = words.first.runes.take(2);
-      return String.fromCharCodes(runes).toUpperCase();
-    }
-    return (String.fromCharCode(words.first.runes.first) +
-            String.fromCharCode(words[1].runes.first))
-        .toUpperCase();
-  }
-
   Widget _list(BuildContext context, {required bool wide}) {
     final c = context.colors;
     final panels = PanelsScope.of(context);
@@ -145,7 +129,7 @@ class _SettingsPaneState extends State<SettingsPane> {
               child: Row(
                 children: [
                   GpAvatar(
-                    initials: _initials(
+                    initials: initialsFor(
                       connection.accountName.isEmpty
                           ? connection.username
                           : connection.accountName,

@@ -70,6 +70,10 @@ class _SharedLinkPageState extends State<SharedLinkPage> {
   Object? _error;
   bool _gone = false;
   bool _starting = false;
+  // Since Start was pressed: whether the server was seen starting, and how
+  // many polls went by.
+  bool _seenStarting = false;
+  int _polls = 0;
   Timer? _timer;
 
   String get _path => '/shares/${Uri.encodeComponent(widget.link.token)}';
@@ -108,7 +112,7 @@ class _SharedLinkPageState extends State<SharedLinkPage> {
       setState(() {
         _data = data;
         _error = null;
-        if (_state(data) == ServerState.running) _starting = false;
+        if (_starting) _starting = !_settled(data);
       });
     } on ApiError catch (e) {
       if (!mounted) return;
@@ -122,15 +126,39 @@ class _SharedLinkPageState extends State<SharedLinkPage> {
     } on PanelException catch (e) {
       if (mounted) setState(() => _error = e);
     }
-    if (mounted && _starting) {
-      _timer = Timer(const Duration(seconds: 5), () => unawaited(_load()));
+    if (mounted && _starting && !_gone) {
+      // An overlapping load may have set a timer meanwhile.
+      _timer?.cancel();
+      _timer = Timer(const Duration(seconds: 5), () {
+        _polls++;
+        unawaited(_load());
+      });
     }
+  }
+
+  /// Whether a start is over. A server can still read as stopped or asleep
+  /// right after Start, so those count only once it was seen starting, or
+  /// after half a minute of polls.
+  bool _settled(J data) {
+    final state = _state(data);
+    if (state == ServerState.starting) _seenStarting = true;
+    if (data['manuallyStopped'].b) return true;
+    return switch (state) {
+      ServerState.running || ServerState.failed => true,
+      ServerState.stopped ||
+      ServerState.sleeping => _seenStarting || _polls >= 6,
+      _ => false,
+    };
   }
 
   Future<void> _start() async {
     final client = _client;
     if (client == null) return;
-    setState(() => _starting = true);
+    setState(() {
+      _starting = true;
+      _seenStarting = false;
+      _polls = 0;
+    });
     try {
       await client.call('POST', '$_path/start');
     } on ApiError catch (e) {

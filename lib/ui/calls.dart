@@ -107,9 +107,13 @@ Future<bool> runCall(
         e,
         message: failure,
         retry: retry
-            ? () => unawaited(
-                runCall(context, call, success: success, failure: failure),
-              )
+            ? () {
+                // The toast outlives the screen that raised it.
+                if (!context.mounted) return;
+                unawaited(
+                  runCall(context, call, success: success, failure: failure),
+                );
+              }
             : null,
       );
     }

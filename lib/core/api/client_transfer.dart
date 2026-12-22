@@ -41,14 +41,20 @@ mixin _PanelTransfers on _PanelTransport {
     try {
       final sending = _http.send(request);
       var sent = 0;
-      await request.sink.addStream(
-        body.map((chunk) {
-          sent += chunk.length;
-          onProgress?.call(sent);
-          return chunk;
-        }),
+      final counted = body.map((chunk) {
+        sent += chunk.length;
+        onProgress?.call(sent);
+        return chunk;
+      });
+      // Not awaited: the body is only read once the connection is open, so
+      // waiting here would hang when the panel cannot be reached. A failure
+      // to read [body] reaches the request and fails `sending`.
+      unawaited(
+        request.sink
+            .addStream(counted)
+            .whenComplete(request.sink.close)
+            .then<void>((_) {}, onError: (Object _) {}),
       );
-      await request.sink.close();
       response = await http.Response.fromStream(await sending);
     } on PanelException {
       rethrow;

@@ -324,10 +324,11 @@ class ClusterSftpPage extends StatelessWidget {
     final t = I18nScope.of(context);
     final session = SessionScope.read(context);
     String? token;
+    // No Retry: it would issue a new token that is never shown.
     final ok = await runCall(context, () async {
       final answer = await session.client.call('POST', '$_path/sftp-token');
       token = answer['token'].os;
-    });
+    }, retry: false);
     if (!ok || !context.mounted) return;
     final shown = token;
     if (shown != null) {

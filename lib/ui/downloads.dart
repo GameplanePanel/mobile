@@ -111,7 +111,11 @@ Future<void> runDownload(
       showErrorToast(
         context,
         e,
-        retry: () => unawaited(runDownload(context, name, fetch)),
+        retry: () {
+          // The toast outlives the screen that raised it.
+          if (!context.mounted) return;
+          unawaited(runDownload(context, name, fetch));
+        },
       );
     }
   } on FileSystemException catch (e) {

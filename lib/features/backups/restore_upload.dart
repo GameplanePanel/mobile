@@ -51,6 +51,8 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
   Completer<void>? _cancel;
   String? _restore;
   J _restoreObject = J.none;
+  // The failed status read was already reported.
+  bool _readFailed = false;
   String? _refusal;
   bool _dropTopFolder = true;
   bool _confirming = false;
@@ -132,6 +134,7 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
       if (!mounted) return;
       _restore = answer['restore'].s;
       setState(() => _step = _Step.checking);
+      _readFailed = false;
       await _read();
     } on PanelException catch (e) {
       await _session.handle(e);
@@ -162,6 +165,7 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
       );
       if (!mounted) return;
       final phase = r.at('status.phase').s;
+      _readFailed = false;
       setState(() {
         _restoreObject = r;
         if (phase == 'Failed') {
@@ -181,7 +185,21 @@ class _RestoreUploadScreenState extends State<RestoreUploadScreen> {
       }
     } on PanelException catch (e) {
       await _session.handle(e);
-      if (mounted && e is! SignedOut) showErrorToast(context, e);
+      // Nothing to say once the flow has been left.
+      if (!mounted || e is SignedOut || _restore != name) return;
+      if (e is ApiError && e.isNotFoundOrHidden) {
+        final t = I18nScope.of(context);
+        setState(() {
+          _step = _Step.refused;
+          _refusal = panelErrorText(t, e).body ?? panelErrorText(t, e).title;
+        });
+        return;
+      }
+      if (!_readFailed) showErrorToast(context, e);
+      _readFailed = true;
+      // A failed read says nothing about the restore: ask again.
+      _poll?.cancel();
+      _poll = Timer(const Duration(seconds: 2), () => unawaited(_read()));
     }
   }
 

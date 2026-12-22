@@ -67,7 +67,6 @@ class PlayerList {
     required this.max,
     required this.players,
     required this.entries,
-    required this.asOf,
     required this.capabilities,
   });
 
@@ -76,7 +75,6 @@ class PlayerList {
     max: json.integer('max'),
     players: json.stringList('players'),
     entries: json.list('entries', PlayerEntry.fromJson),
-    asOf: json.dateTime('asOf'),
     capabilities: PlayerCapabilities.fromJson(json.object('capabilities')),
   );
 
@@ -91,7 +89,6 @@ class PlayerList {
 
   /// Structured roster, for the games that provide one; empty otherwise.
   final List<PlayerEntry> entries;
-  final DateTime asOf;
   final PlayerCapabilities capabilities;
 
   bool get onlineKnown => online >= 0;
