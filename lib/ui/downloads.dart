@@ -9,13 +9,12 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/api/client.dart';
 import '../core/api/errors.dart';
+import '../core/security/privacy_channel.dart';
 import '../features/session/session.dart';
 import 'i18n_scope.dart';
 import 'page.dart';
 
-const MethodChannel _saveChannel = MethodChannel(
-  'io.gameplane.gameplane/privacy',
-);
+const MethodChannel _saveChannel = MethodChannel(privacyChannelName);
 
 bool get _android => defaultTargetPlatform == TargetPlatform.android;
 
@@ -112,7 +111,11 @@ Future<void> runDownload(
       showErrorToast(
         context,
         e,
-        retry: () => unawaited(runDownload(context, name, fetch)),
+        retry: () {
+          // The toast outlives the screen that raised it.
+          if (!context.mounted) return;
+          unawaited(runDownload(context, name, fetch));
+        },
       );
     }
   } on FileSystemException catch (e) {

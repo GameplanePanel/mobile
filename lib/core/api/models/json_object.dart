@@ -160,6 +160,3 @@ class JsonObject {
     });
   }
 }
-
-/// Parses a response body that is a JSON object.
-JsonObject jsonRoot(Object? decoded) => JsonObject.of(decoded);

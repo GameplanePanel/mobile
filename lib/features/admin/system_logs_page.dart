@@ -51,6 +51,7 @@ class _SystemLogsPageState extends State<SystemLogsPage> {
   }
 
   Future<void> _load() async {
+    if (!mounted) return;
     _timer?.cancel();
     final session = SessionScope.read(context);
     final component = _components[_component];
@@ -63,19 +64,23 @@ class _SystemLogsPageState extends State<SystemLogsPage> {
       setState(() {
         _text = text;
         _error = null;
+        _standalone = false;
       });
     } on ApiError catch (e) {
       await session.handle(e);
-      if (!mounted) return;
+      if (!mounted || component != _components[_component]) return;
       setState(() {
         _error = e;
         _standalone = e.status == 404 || e.status == 501 || e.status == 503;
       });
     } on PanelException catch (e) {
       await session.handle(e);
-      if (mounted) setState(() => _error = e);
+      if (!mounted || component != _components[_component]) return;
+      setState(() => _error = e);
     }
     if (mounted && !_paused) {
+      // An overlapping load may have set a timer meanwhile.
+      _timer?.cancel();
       _timer = Timer(const Duration(seconds: 5), () => unawaited(_load()));
     }
   }
@@ -85,6 +90,7 @@ class _SystemLogsPageState extends State<SystemLogsPage> {
       _component = i;
       _text = null;
       _error = null;
+      _standalone = false;
     });
     unawaited(_load());
   }

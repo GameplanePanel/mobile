@@ -10,7 +10,7 @@ Status: early work, not usable yet.
 
 ## Building
 
-Requires Flutter stable (see `.github/workflows/ci.yaml` for the exact version).
+Requires Flutter stable (see `.github/actions/flutter/action.yml` for the exact version).
 
 ```sh
 flutter pub get

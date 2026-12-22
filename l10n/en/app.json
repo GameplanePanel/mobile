@@ -1,24 +1,4 @@
 {
-  "mobile.error.cannot_reach_panel": {
-    "defaultMessage": "Cannot reach the panel. Check the address and your connection.",
-    "description": "Mobile app: shown when the panel cannot be contacted (no network, DNS failure, refused connection or timeout)"
-  },
-  "mobile.error.certificate_not_trusted": {
-    "defaultMessage": "The panel's certificate is not trusted by this phone.",
-    "description": "Mobile app: shown when the TLS handshake fails; there is no way to trust it anyway"
-  },
-  "mobile.error.invalid_credentials": {
-    "defaultMessage": "Invalid credentials.",
-    "description": "Mobile app: sign-in failed; deliberately generic, it never says whether the account exists"
-  },
-  "mobile.error.not_a_gameplane_panel": {
-    "defaultMessage": "This address is not a Gameplane panel.",
-    "description": "Mobile app: the address answered, but /auth/providers did not have the Gameplane shape"
-  },
-  "mobile.error.panel_not_answering": {
-    "defaultMessage": "The panel is not answering. Try again in a moment.",
-    "description": "Mobile app: the panel replied with a server error that is not a Gameplane error, such as a proxy error page"
-  },
   "mobile.error.server_not_found": {
     "defaultMessage": "This server does not exist any more, or you can no longer see it.",
     "description": "Mobile app: a per-server route answered 404, which the panel uses for a missing server and a hidden one alike"
@@ -30,14 +10,6 @@
   "mobile.stream.access_changed": {
     "defaultMessage": "Your access to this server changed. The live view was closed.",
     "description": "Mobile app: the panel closed a live stream because the user's access to the server was revoked or changed"
-  },
-  "mobile.error.update_app": {
-    "defaultMessage": "This panel needs a newer version of the app. Update the app to continue.",
-    "description": "Mobile app: the panel's minimum app level is higher than this app supports"
-  },
-  "mobile.error.update_panel": {
-    "defaultMessage": "This panel is too old for this version of the app. Update the panel to continue.",
-    "description": "Mobile app: the panel's API level is lower than this app needs"
   },
   "mobile.signin.session_expired": {
     "defaultMessage": "Your session ended. Sign in again.",
@@ -503,10 +475,6 @@
     "defaultMessage": "Servers",
     "description": "Mobile app: bottom bar and navigation rail: the servers tab"
   },
-  "mobile.settings.title": {
-    "defaultMessage": "Settings",
-    "description": "Mobile app: title of the Settings screen"
-  },
   "mobile.settings.sign_out": {
     "defaultMessage": "Sign out",
     "description": "Mobile app: Settings: button that signs out of the current panel"
@@ -806,10 +774,6 @@
   "mobile.stream.reconnecting": {
     "defaultMessage": "Reconnecting…",
     "description": "Mobile app: live views: state after a drop while the app connects again"
-  },
-  "mobile.stream.reconnected": {
-    "defaultMessage": "Reconnected",
-    "description": "Mobile app: live views: state shown for a moment after the stream is back"
   },
   "mobile.stream.closed": {
     "defaultMessage": "Closed",
@@ -1722,18 +1686,6 @@
   "mobile.time.in_days": {
     "defaultMessage": "{n, plural, one {in # day} other {in # days}}",
     "description": "Mobile app: time ahead in days"
-  },
-  "mobile.time.seconds": {
-    "defaultMessage": "{n} s",
-    "description": "Mobile app: a duration in seconds"
-  },
-  "mobile.time.minutes": {
-    "defaultMessage": "{n} min",
-    "description": "Mobile app: a duration in minutes"
-  },
-  "mobile.time.hours_minutes": {
-    "defaultMessage": "{h} h {m} min",
-    "description": "Mobile app: a duration in hours and minutes"
   },
   "mobile.players.view_online": {
     "defaultMessage": "Online",
@@ -4671,10 +4623,6 @@
     "defaultMessage": "Role",
     "description": "Mobile app: field"
   },
-  "mobile.users.change_role": {
-    "defaultMessage": "Change role",
-    "description": "Mobile app: user action"
-  },
   "mobile.users.reset_password": {
     "defaultMessage": "Reset password",
     "description": "Mobile app: user action"
@@ -4871,10 +4819,6 @@
     "defaultMessage": "About",
     "description": "Mobile app: Panel settings: section"
   },
-  "mobile.panel.dashboard_note": {
-    "defaultMessage": "Themes are set in the dashboard; the app follows the phone's appearance.",
-    "description": "Mobile app: Panel settings: note"
-  },
   "mobile.panel.field.instanceName": {
     "defaultMessage": "Instance name",
     "description": "Mobile app: field"
@@ -4906,18 +4850,6 @@
   "mobile.panel.url_invalid": {
     "defaultMessage": "Start with https:// or http://",
     "description": "Mobile app: field error"
-  },
-  "mobile.panel.in_dashboard.title": {
-    "defaultMessage": "Changed in the dashboard",
-    "description": "Mobile app: Panel settings: notice on a read-only section"
-  },
-  "mobile.panel.in_dashboard.body": {
-    "defaultMessage": "The app shows these values; change them in your panel in a browser.",
-    "description": "Mobile app: notice text"
-  },
-  "mobile.panel.not_set": {
-    "defaultMessage": "Not set",
-    "description": "Mobile app: empty section"
   },
   "mobile.panel.gameplane_version": {
     "defaultMessage": "Gameplane version",
@@ -5046,10 +4978,6 @@
   "mobile.dns.empty.body": {
     "defaultMessage": "Server names are published under a zone.",
     "description": "Mobile app: empty text"
-  },
-  "mobile.dns.add_in_dashboard": {
-    "defaultMessage": "Add a zone in the dashboard: it needs the provider's credentials.",
-    "description": "Mobile app: note"
   },
   "mobile.dns.not_enabled.title": {
     "defaultMessage": "DNS is not installed",

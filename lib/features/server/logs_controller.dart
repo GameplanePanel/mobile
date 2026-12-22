@@ -85,8 +85,6 @@ class LogsController extends ChangeNotifier {
   int get newLines => _newLines;
   int _newLines = 0;
 
-  bool get hasLines => _lines.isNotEmpty;
-
   void setActive(bool active) {
     if (_active == active) return;
     _active = active;

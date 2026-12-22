@@ -16,6 +16,7 @@ import 'filter_sheet.dart';
 import 'server_item.dart';
 import 'servers_controller.dart';
 import 'servers_filters.dart';
+import '../server/panel_error_banner.dart';
 
 /// "Servers" (`Screen / Servers` in `mobile.fig`): every server the user may
 /// see on the current panel, with search, state, cluster and game filters
@@ -293,17 +294,7 @@ class _ServersPaneState extends State<ServersPane> {
           title: context.t('mobile.servers.offline.title'),
           body: context.t('mobile.servers.offline.body'),
         ),
-      if (error != null)
-        Builder(
-          builder: (context) {
-            final text = panelErrorText(t, error);
-            return GpBanner(
-              kind: GpBannerKind.error,
-              title: text.title,
-              body: text.body,
-            );
-          },
-        ),
+      if (error != null) PanelErrorBanner(error: error),
       if (skeleton)
         for (var i = 0; i < 5; i++) const _SkeletonRow()
       else if (empty) ...[

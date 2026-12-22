@@ -11,7 +11,7 @@ import 'add_panel_screen.dart';
 import 'panels_controller.dart';
 import 'panels_scope.dart';
 
-/// "Panels" tab (`Screen / Panels` in `mobile.fig`): the panels on this
+/// "Panels" screen (`Screen / Panels` in `mobile.fig`): the panels on this
 /// phone; switch, add and remove.
 class PanelsPane extends StatefulWidget {
   const PanelsPane({this.closable = false, this.pushed = false, super.key});

@@ -1,10 +1,10 @@
 /// Picks the language of the app (spec 047, research R11): the phone language
-/// when the panel lists it, else the panel default, else `en`.
+/// when the app carries it, else the panel default, else `en`.
 ///
 /// [phoneLanguages] is the phone's preferred languages in order (BCP 47 tags
-/// such as `fr-CA`), [panelLanguages] the languages the panel offers and
-/// [panelDefault] its default language. The result is one of the listed tags,
-/// or [referenceLanguage].
+/// such as `fr-CA`), [panelLanguages] the bundled languages and
+/// [panelDefault] the panel's default language. The result is one of the
+/// listed tags, or [referenceLanguage].
 String chooseLanguage({
   required List<String> phoneLanguages,
   required List<String> panelLanguages,
@@ -39,7 +39,7 @@ List<String> languageFallbacks(String tag) {
 }
 
 /// The entry of [listed] that serves [tag]: the same tag, else the same base
-/// language (the phone says `fr-CA`, the panel lists `fr`), else null.
+/// language (the phone says `fr-CA`, the list has `fr`), else null.
 String? _matchListed(String tag, List<String> listed) {
   final wanted = tag.replaceAll('_', '-').toLowerCase();
   for (final candidate in listed) {

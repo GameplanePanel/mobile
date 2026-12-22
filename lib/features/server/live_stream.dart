@@ -59,8 +59,6 @@ class LiveStream {
 
   LiveStatus _last = LiveStatus.idle;
 
-  bool get isOpen => _socket != null;
-
   void _emit(LiveStatus status) {
     _last = status;
     if (!_disposed) onStatus(status);

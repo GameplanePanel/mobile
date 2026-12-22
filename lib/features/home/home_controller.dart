@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/client.dart';
@@ -11,7 +9,6 @@ import '../session/session.dart';
 class HomePart {
   J? data;
   Object? error;
-  bool loading = false;
 
   bool get firstLoad => data == null && error == null;
 }
@@ -73,7 +70,6 @@ class HomeController extends ChangeNotifier {
   }
 
   Future<void> _read(HomePart part, Future<J> Function() fetch) async {
-    part.loading = true;
     _notify();
     try {
       part.data = await fetch();
@@ -82,7 +78,6 @@ class HomeController extends ChangeNotifier {
       part.error = e;
       await session.handle(e);
     } finally {
-      part.loading = false;
       _notify();
     }
   }

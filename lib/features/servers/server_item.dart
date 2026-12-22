@@ -1,6 +1,7 @@
 import '../../core/api/client.dart';
 import '../../core/storage/panel_connection.dart';
 import '../../ui/components/state_chip.dart';
+import '../../ui/format.dart';
 
 /// The state chip of a server: sleeping and failed win over the phase.
 ServerState serverStateOf(GameServer server) {
@@ -23,21 +24,10 @@ String gameLabel(String templateName) => templateName
     .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
     .join(' ');
 
-/// Two letters for the game tile: the first letters of the first two words
-/// of [game], else its first two letters, else of [name].
-String initialsOf(String game, String name) {
-  final source = game.trim().isEmpty ? name : game;
-  final words = source
-      .split(RegExp(r'[-_\s]+'))
-      .where((w) => w.isNotEmpty)
-      .toList();
-  if (words.isEmpty) return '';
-  if (words.length == 1) {
-    final w = words.first;
-    return (w.length >= 2 ? w.substring(0, 2) : w).toUpperCase();
-  }
-  return '${words[0][0]}${words[1][0]}'.toUpperCase();
-}
+/// Two letters for the game tile: [initialsFor] of [game], or of [name]
+/// when the game is unknown.
+String initialsOf(String game, String name) =>
+    initialsFor(game.trim().isEmpty ? name : game);
 
 /// One row of the server list, from the panel or from the last known list.
 class ServerItem {

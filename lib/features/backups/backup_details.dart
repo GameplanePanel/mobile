@@ -25,8 +25,6 @@ class BackupRights {
   final bool restoreNew;
   final bool download;
   final bool delete;
-
-  bool get any => restoreExisting || restoreNew || download || delete;
 }
 
 /// The query that selects [cluster] and [namespace] on a collection route.

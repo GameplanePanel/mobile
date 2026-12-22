@@ -5,13 +5,18 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
 import '../../core/api/errors.dart';
+import '../../core/validation/names.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/page.dart';
 import '../../ui/theme/theme.dart';
+import '../server/settings/tunnel_credentials.dart';
 import '../servers/server_item.dart';
 import '../session/session.dart';
+import 'config_fields.dart';
+
+export 'config_fields.dart';
 
 /// A cluster and namespace where the user may create servers, with the
 /// templates offered there (`GET /fleet/placements`).
@@ -54,8 +59,6 @@ class CreateServerFlow extends StatefulWidget {
   @override
   State<CreateServerFlow> createState() => _CreateServerFlowState();
 }
-
-final RegExp _nameRule = RegExp(r'^[a-z0-9]([-a-z0-9]*[a-z0-9])?$');
 
 class _CreateServerFlowState extends State<CreateServerFlow> {
   late final Loadable<List<Placement>> _placements;
@@ -245,7 +248,7 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
     final t = I18nScope.of(context);
     final name = _name.text.trim();
     if (name.isEmpty) return null;
-    if (name.length > 63 || !_nameRule.hasMatch(name)) {
+    if (name.length > 63 || !isDnsLabel(name)) {
       return t.text('mobile.create.name_rule_error');
     }
     final place = _place;
@@ -454,11 +457,7 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
       );
       final secret = _secret.text;
       if (_tunnel && secret.isNotEmpty) {
-        final key = switch (_provider) {
-          'frp' => 'token',
-          'tailscale' => 'authKey',
-          _ => 'secretKey',
-        };
+        final key = tunnelSecretKey(_provider);
         try {
           await session.client.onServer(
             target,
@@ -825,7 +824,12 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
           GpOption(value: p, title: p.label, selected: p == _place),
       ],
     );
-    if (chosen != null && mounted) setState(() => _place = chosen);
+    if (chosen == null || !mounted) return;
+    setState(() {
+      // A name is taken in one place only.
+      if (chosen != _place) _nameError = null;
+      _place = chosen;
+    });
   }
 
   Widget _networkStep(BuildContext context) {
@@ -978,84 +982,4 @@ class _CreateServerFlowState extends State<CreateServerFlow> {
       ],
     );
   }
-}
-
-/// The fields of a template's `configSchema`: a select for an enum, a
-/// switch for a bool, a text field (numbers for an int, hidden for a
-/// password) otherwise. [values] holds the enum and bool values, [text]
-/// the controllers of the others. Shared by New server and the server's
-/// Game configuration settings.
-List<Widget> configFieldWidgets(
-  BuildContext context, {
-  required List<J> fields,
-  required Map<String, String> values,
-  required Map<String, TextEditingController> text,
-  required void Function(String key, String value) onChanged,
-  bool enabled = true,
-}) {
-  final t = I18nScope.of(context);
-  final out = <Widget>[];
-  final switches = <Widget>[];
-  for (final f in fields) {
-    final key = f['name'].s;
-    final label = f['displayName'].os ?? key;
-    final help = f['description'].os;
-    switch (f['type'].s) {
-      case 'bool':
-        switches.add(
-          GpSwitchRow(
-            title: label,
-            subtitle: help,
-            value: values[key] == 'true',
-            onChanged: enabled ? (v) => onChanged(key, '$v') : null,
-          ),
-        );
-      case 'enum':
-        final options = f['enum'].strings;
-        out.add(
-          GpSelectField(
-            label: label,
-            value: values[key]?.isEmpty ?? true ? null : values[key],
-            placeholder: t.text('mobile.common.choose'),
-            helper: help,
-            onPressed: !enabled
-                ? null
-                : () => unawaited(
-                    pickOption<String>(
-                      context,
-                      title: label,
-                      options: [
-                        for (final o in options)
-                          GpOption(
-                            value: o,
-                            title: o,
-                            selected: o == values[key],
-                          ),
-                      ],
-                    ).then((v) {
-                      if (v != null) onChanged(key, v);
-                    }),
-                  ),
-          ),
-        );
-      default:
-        final controller = text[key];
-        if (controller == null) continue;
-        out.add(
-          GpTextField(
-            label: label,
-            controller: controller,
-            placeholder: f['default'].os ?? '',
-            helper: help,
-            enabled: enabled,
-            obscureText: f['type'].s == 'password',
-            keyboardType: f['type'].s == 'int'
-                ? TextInputType.number
-                : TextInputType.text,
-          ),
-        );
-    }
-  }
-  if (switches.isNotEmpty) out.add(GpGroup(children: switches));
-  return out;
 }

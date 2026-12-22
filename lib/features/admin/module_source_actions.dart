@@ -5,16 +5,16 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
 import '../../core/api/errors.dart';
+import '../../core/validation/names.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
+import 'admin_common.dart';
 
 /// The kinds of module source the app can add.
 const _kinds = ['oci', 'git', 'http'];
-
-final RegExp _dnsName = RegExp(r'^[a-z0-9]([-a-z0-9]*[a-z0-9])?$');
 
 /// "Add source" (`modules:manage`): a name, the kind (OCI registry, Git
 /// repository or HTTP archive), its address and the kind's own fields (the
@@ -28,7 +28,8 @@ class AddModuleSourcePage extends StatefulWidget {
   State<AddModuleSourcePage> createState() => _AddModuleSourcePageState();
 }
 
-class _AddModuleSourcePageState extends State<AddModuleSourcePage> {
+class _AddModuleSourcePageState extends State<AddModuleSourcePage>
+    with SubmitState<AddModuleSourcePage> {
   final _name = TextEditingController();
   final _url = TextEditingController();
   final _modules = TextEditingController();
@@ -37,8 +38,6 @@ class _AddModuleSourcePageState extends State<AddModuleSourcePage> {
   final _secret = TextEditingController();
   final _refresh = TextEditingController(text: '1h');
   String _kind = 'oci';
-  bool _busy = false;
-  Object? _error;
 
   List<TextEditingController> get _all => [
     _name,
@@ -77,7 +76,7 @@ class _AddModuleSourcePageState extends State<AddModuleSourcePage> {
 
   String? get _nameError {
     final n = _name.text.trim();
-    if (n.isEmpty || _dnsName.hasMatch(n)) return null;
+    if (n.isEmpty || isDnsLabel(n)) return null;
     return I18nScope.of(context).text('mobile.modules.add_source.name_invalid');
   }
 
@@ -110,11 +109,7 @@ class _AddModuleSourcePageState extends State<AddModuleSourcePage> {
     final secret = _secret.text.trim();
     final ref = secret.isEmpty ? null : {'name': secret};
     final url = _url.text.trim();
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
+    await submit(() async {
       await session.client.call(
         'POST',
         '/modules/sources',
@@ -151,26 +146,21 @@ class _AddModuleSourcePageState extends State<AddModuleSourcePage> {
         ),
       );
       Navigator.of(context).pop<void>();
-    } on PanelException catch (e) {
-      await session.handle(e);
-      if (mounted) setState(() => _error = e);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final t = I18nScope.of(context);
-    final error = _error;
+    final error = this.error;
     return GpPage(
       title: t.text('mobile.modules.add_source.title'),
       bottom: GpActionBar(
         children: [
           GpButton(
             label: t.text('mobile.modules.add_source.save'),
-            busy: _busy,
-            onPressed: _valid && !_busy ? () => unawaited(_save()) : null,
+            busy: busy,
+            onPressed: _valid && !busy ? () => unawaited(_save()) : null,
           ),
         ],
       ),

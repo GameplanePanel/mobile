@@ -61,12 +61,6 @@ class LanguagePack {
 
   final Map<String, List<IcuNode>> _messages;
 
-  /// Ids of the usable messages.
-  Iterable<String> get ids => _messages.keys;
-
-  /// Whether the pack has a usable message [id].
-  bool contains(String id) => _messages.containsKey(id);
-
   /// The message [id] rendered with [args], or null when the pack has none.
   String? format(String id, [Map<String, Object?> args = const {}]) {
     final message = _messages[id];

@@ -47,7 +47,7 @@ class _MorePaneState extends State<MorePane> {
         group: MoreGroup.app,
         icon: GpIcons.settings,
         titleId: 'mobile.more.app_settings',
-        build: (_) => const SettingsPane(pushed: true),
+        build: (_) => const SettingsPane(),
       ),
     ];
   }

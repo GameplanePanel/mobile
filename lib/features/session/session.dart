@@ -96,8 +96,6 @@ class PanelSession extends ChangeNotifier {
   PanelClient? _client;
   String _key = '';
   PanelUser? _user;
-  Object? _error;
-  bool _loading = false;
   bool _disposed = false;
 
   PanelConnection? get connectionOrNull => _connection;
@@ -110,8 +108,6 @@ class PanelSession extends ChangeNotifier {
 
   bool get bound => _client != null;
   PanelUser? get user => _user;
-  Object? get error => _error;
-  bool get loading => _loading;
   Perms get perms => Perms(_user);
 
   /// The host name of the panel ("homelab.example.net").
@@ -134,7 +130,6 @@ class PanelSession extends ChangeNotifier {
     _client?.close();
     _client = null;
     _user = null;
-    _error = null;
     if (connection == null) {
       _connection = null;
       _notify();
@@ -150,19 +145,15 @@ class PanelSession extends ChangeNotifier {
   Future<void> loadUser() async {
     final client = _client;
     if (client == null) return;
-    _loading = true;
     _notify();
     try {
       final user = await client.me();
       if (!identical(client, _client)) return;
       _user = user;
-      _error = null;
     } on Object catch (e) {
       if (!identical(client, _client)) return;
-      _error = e;
       await handle(e);
     } finally {
-      _loading = false;
       _notify();
     }
   }

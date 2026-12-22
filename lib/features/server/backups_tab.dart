@@ -6,7 +6,6 @@ import '../../core/api/client.dart';
 import '../../ui/components/components.dart';
 import '../../ui/format.dart';
 import '../../ui/i18n_scope.dart';
-import '../../ui/messages.dart';
 import '../../ui/navigation.dart';
 import '../../ui/theme/theme.dart';
 import '../backups/backup_details.dart';
@@ -14,6 +13,7 @@ import '../backups/restore_upload.dart';
 import 'backups_controller.dart';
 import 'settings/cron_text.dart';
 import 'settings/schedules_page.dart';
+import 'panel_error_banner.dart';
 
 /// The Backups tab: the schedule line (tap for Scheduled backups), this
 /// server's backups with status, size and time (tap for details: restore,
@@ -161,7 +161,6 @@ class BackupsTab extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
     builder: (context, _) {
-      final t = I18nScope.of(context);
       final ctl = controller;
       final error = ctl.error;
       final backups = ctl.backups;
@@ -173,17 +172,7 @@ class BackupsTab extends StatelessWidget {
             title: context.t('mobile.backups.restoring.title'),
             body: context.t('mobile.backups.restoring.body'),
           ),
-        if (error != null)
-          Builder(
-            builder: (context) {
-              final text = panelErrorText(t, error);
-              return GpBanner(
-                kind: GpBannerKind.error,
-                title: text.title,
-                body: text.body,
-              );
-            },
-          ),
+        if (error != null) PanelErrorBanner(error: error),
         if (!ctl.loading && ctl.can(ServerActions.schedulesView))
           _scheduleLine(context),
         if (ctl.loading)

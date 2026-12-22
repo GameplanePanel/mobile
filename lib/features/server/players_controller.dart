@@ -122,9 +122,6 @@ class PlayersController extends ChangeNotifier {
     return all.isEmpty ? PlayersView.online : all.first;
   }
 
-  /// The Banned list is shown.
-  bool get showBanned => view == PlayersView.banned;
-
   bool get canOperators =>
       _server.can(ServerActions.playersOperators) &&
       (_list?.capabilities.operators ?? true);
@@ -340,6 +337,11 @@ class PlayersController extends ChangeNotifier {
     } on SignedOut {
       await _server.signOut();
       rethrow;
+    } on ApiError catch (e) {
+      if (e.isForbidden || e.isNotFoundOrHidden) {
+        unawaited(_server.stillCan(ServerActions.playersRoster));
+      }
+      rethrow;
     } finally {
       _busy = null;
       _notify();
@@ -363,6 +365,11 @@ class PlayersController extends ChangeNotifier {
       unawaited(refresh());
     } on SignedOut {
       await _server.signOut();
+      rethrow;
+    } on ApiError catch (e) {
+      if (e.isForbidden || e.isNotFoundOrHidden) {
+        unawaited(_server.stillCan(ServerActions.playersRoster));
+      }
       rethrow;
     } finally {
       _busy = null;

@@ -373,7 +373,14 @@ class UserMcpTokensPage extends StatelessWidget {
                         ? null
                         : GpTag(label: t.text('mobile.share.state.revoked')),
                     onMore: editable && tok['revokedAt'].isNull
-                        ? () => unawaited(_revoke(context, tok, reload))
+                        ? () => unawaited(
+                            revokeMcpToken(
+                              context,
+                              tok,
+                              path: '$_path/${tok['id'].i ?? 0}',
+                              reload: reload,
+                            ),
+                          )
                         : null,
                     moreLabel: tok['name'].s,
                   ),
@@ -383,28 +390,6 @@ class UserMcpTokensPage extends StatelessWidget {
         );
       },
     );
-  }
-
-  Future<void> _revoke(
-    BuildContext context,
-    J tok,
-    Future<void> Function() reload,
-  ) async {
-    final t = I18nScope.of(context);
-    final session = SessionScope.read(context);
-    final ok = await showConfirmSheet(
-      context,
-      title: t.text('mobile.mcp.revoke_title', args: {'name': tok['name'].s}),
-      body: t.text('mobile.mcp.revoke_body'),
-      confirmLabel: t.text('mobile.share.revoke'),
-    );
-    if (!ok || !context.mounted) return;
-    final done = await runCall(
-      context,
-      () => session.client.call('DELETE', '$_path/${tok['id'].i ?? 0}'),
-      success: t.text('mobile.mcp.revoked', args: {'name': tok['name'].s}),
-    );
-    if (done) await reload();
   }
 }
 

@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'privacy_channel.dart';
+
 /// Copies secrets (a password, a token, a join command): on Android the
 /// clip is marked sensitive (`ClipDescription.EXTRA_IS_SENSITIVE`, through
 /// the privacy channel of `MainActivity`), so the system hides it in its
 /// copy preview; everywhere the clipboard is cleared after [clearAfter] if
 /// it still holds that secret.
 abstract final class SecretClipboard {
-  static const MethodChannel _channel = MethodChannel(
-    'io.gameplane.gameplane/privacy',
-  );
+  static const MethodChannel _channel = MethodChannel(privacyChannelName);
 
   /// How long a copied secret stays on the clipboard.
   static const Duration clearAfter = Duration(seconds: 60);
@@ -33,12 +33,14 @@ abstract final class SecretClipboard {
     }
     if (!done) await Clipboard.setData(ClipboardData(text: text));
     _timer?.cancel();
-    _timer = Timer(clearAfter, () => unawaited(_clear(text)));
+    _timer = Timer(clearAfter, () => unawaited(_clear(text, protected: done)));
   }
 
-  static Future<void> _clear(String text) async {
+  /// [protected]: the clip was made by `copySensitive`, so the channel can
+  /// clear it; its `clearSensitive` succeeds without clearing any other.
+  static Future<void> _clear(String text, {required bool protected}) async {
     _timer = null;
-    if (_android) {
+    if (protected) {
       try {
         await _channel.invokeMethod<void>('clearSensitive');
         return;

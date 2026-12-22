@@ -28,36 +28,13 @@ String whenText(Translator t, DateTime at, {DateTime? now}) {
   );
 }
 
-/// A byte count as "1.2 GB". [quantity] is the Kubernetes quantity text the
-/// panel sends for a size (plain bytes, or with a `Ki`, `Mi`, `Gi`, `Ti`
-/// suffix); text that is not a quantity is returned unchanged.
+/// A byte count as "1.2 GB", formatted by [formatBytes]. [quantity] is the
+/// Kubernetes quantity text the panel sends for a size (plain bytes, or
+/// with a suffix such as `Ki` or `M`); text that is not a quantity is
+/// returned unchanged.
 String sizeText(String quantity) {
-  final match = RegExp(r'^(\d+(?:\.\d+)?)(Ki|Mi|Gi|Ti|k|M|G|T)?$')
-      .firstMatch(quantity.trim());
-  if (match == null) return quantity;
-  final number = double.parse(match.group(1)!);
-  final factor = switch (match.group(2)) {
-    'Ki' => 1024.0,
-    'Mi' => 1024.0 * 1024,
-    'Gi' => 1024.0 * 1024 * 1024,
-    'Ti' => 1024.0 * 1024 * 1024 * 1024,
-    'k' => 1000.0,
-    'M' => 1e6,
-    'G' => 1e9,
-    'T' => 1e12,
-    _ => 1.0,
-  };
-  var value = number * factor;
-  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-  var unit = 0;
-  while (value >= 1000 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  final text = value >= 100 || unit == 0
-      ? value.toStringAsFixed(0)
-      : value.toStringAsFixed(1);
-  return '$text ${units[unit]}';
+  final bytes = parseQuantity(quantity);
+  return bytes == null ? quantity : formatBytes(bytes);
 }
 
 /// Short sizes for people: "512 B", "3.4 MB", "1.2 GB" (powers of 1024,
@@ -148,16 +125,19 @@ String formatAgo(Translator t, DateTime? when, {DateTime? now}) {
   );
 }
 
-/// "45 s", "12 min", "3 h 20 min".
-String formatDuration(Translator t, Duration d) {
-  if (d.inMinutes < 1) {
-    return t.text('mobile.time.seconds', args: {'n': d.inSeconds});
+/// Initials of a name for an avatar or a tile ("mc-survival" gives "MS",
+/// "valheim" gives "VA"); "?" for a name with no words.
+String initialsFor(String name) {
+  final words = name
+      .trim()
+      .split(RegExp(r'[\s\-_.]+'))
+      .where((w) => w.isNotEmpty)
+      .toList();
+  if (words.isEmpty) return '?';
+  if (words.length == 1) {
+    return String.fromCharCodes(words.first.runes.take(2)).toUpperCase();
   }
-  if (d.inHours < 1) {
-    return t.text('mobile.time.minutes', args: {'n': d.inMinutes});
-  }
-  return t.text(
-    'mobile.time.hours_minutes',
-    args: {'h': d.inHours, 'm': d.inMinutes % 60},
-  );
+  return (String.fromCharCode(words.first.runes.first) +
+          String.fromCharCode(words[1].runes.first))
+      .toUpperCase();
 }

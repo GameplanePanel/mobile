@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../core/api/client.dart';
+import '../../core/api/errors.dart';
 import '../../ui/components/components.dart';
+import '../../ui/i18n_scope.dart';
 import '../../ui/page.dart';
 import '../session/session.dart';
 
@@ -107,4 +109,52 @@ class ReadOnlyNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       GpNoticeCard(icon: GpIcons.eye, title: title, body: body);
+}
+
+/// Asks, then revokes the MCP token [tok] (`DELETE` [path]) and reads the
+/// list again.
+Future<void> revokeMcpToken(
+  BuildContext context,
+  J tok, {
+  required String path,
+  required Future<void> Function() reload,
+}) async {
+  final t = I18nScope.of(context);
+  final session = SessionScope.read(context);
+  final ok = await showConfirmSheet(
+    context,
+    title: t.text('mobile.mcp.revoke_title', args: {'name': tok['name'].s}),
+    body: t.text('mobile.mcp.revoke_body'),
+    confirmLabel: t.text('mobile.share.revoke'),
+  );
+  if (!ok || !context.mounted) return;
+  final done = await runCall(
+    context,
+    () => session.client.call('DELETE', path),
+    success: t.text('mobile.mcp.revoked', args: {'name': tok['name'].s}),
+  );
+  if (done) await reload();
+}
+
+/// The busy and error state of a form page that sends one request.
+mixin SubmitState<T extends StatefulWidget> on State<T> {
+  bool busy = false;
+  Object? error;
+
+  /// Runs [send] with [busy] set; a panel failure lands in [error].
+  Future<void> submit(Future<void> Function() send) async {
+    final session = SessionScope.read(context);
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await send();
+    } on PanelException catch (e) {
+      await session.handle(e);
+      if (mounted) setState(() => error = e);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
 }

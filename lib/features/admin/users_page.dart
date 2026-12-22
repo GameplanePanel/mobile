@@ -14,9 +14,10 @@ import 'user_admin_pages.dart';
 enum _UserAction { edit, password, sftp, tokens, delete }
 
 /// "Users and roles": Users (`users:read`; `GET /users` with search; with
-/// `users:manage` Create user `POST /users`, and per user Change role
-/// `PATCH /users/{id}`, Reset password `POST /users/{id}/reset-password`
-/// for local accounts, Delete `DELETE /users/{id}`) and Roles
+/// `users:manage` Create user `POST /users`, and per user Edit
+/// ([UserEditPage], `PATCH /users/{id}`), Reset password
+/// `POST /users/{id}/reset-password` for local accounts, Delete
+/// `DELETE /users/{id}`) and Roles
 /// (`roles:read`; `GET /roles`; with `roles:manage` New role, Edit with
 /// the permission catalog `GET /roles/permissions` as tick boxes, and
 /// Delete for custom roles).
@@ -396,10 +397,9 @@ class _UsersListState extends State<_UsersList> {
           ),
         ),
         if (widget.manage)
-          PositionedDirectional(
-            end: 24,
-            bottom: 24 + MediaQuery.paddingOf(context).bottom,
-            child: GpFab(
+          _cornerFab(
+            context,
+            GpFab(
               label: t.text('mobile.users.create'),
               icon: GpIcons.userPlus,
               onPressed: () => unawaited(_create()),
@@ -409,6 +409,13 @@ class _UsersListState extends State<_UsersList> {
     );
   }
 }
+
+/// [fab] in the corner of a list that sits under the tabs.
+Widget _cornerFab(BuildContext context, GpFab fab) => PositionedDirectional(
+  end: 24,
+  bottom: 24 + MediaQuery.paddingOf(context).bottom,
+  child: fab,
+);
 
 class _RolesList extends StatefulWidget {
   const _RolesList({required this.manage});
@@ -515,10 +522,9 @@ class _RolesListState extends State<_RolesList> {
           ),
         ),
         if (widget.manage)
-          PositionedDirectional(
-            end: 24,
-            bottom: 24 + MediaQuery.paddingOf(context).bottom,
-            child: GpFab(
+          _cornerFab(
+            context,
+            GpFab(
               label: t.text('mobile.roles.new'),
               onPressed: () => unawaited(_edit(null)),
             ),

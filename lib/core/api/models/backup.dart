@@ -13,10 +13,8 @@ class Backup {
     this.repoName,
     this.createdAt,
     this.startedAt,
-    this.completedAt,
     this.size,
     this.failureMessage,
-    this.snapshotReady,
     this.scheduleName,
   });
 
@@ -31,20 +29,14 @@ class Backup {
       repoName: json.object('spec').optObject('repoRef')?.optString('name'),
       phase: status?.optString('phase') ?? 'Pending',
       startedAt: status?.optDateTime('startTime'),
-      completedAt: status?.optDateTime('completionTime'),
       size: status?.optString('size'),
       failureMessage: status?.optString('message'),
-      snapshotReady: status?.optBool('snapshotReady'),
       scheduleName: json
           .object('spec')
           .optObject('origin')
           ?.optString('scheduleName'),
     );
   }
-
-  /// Reads the `items` of a `GET /backups` answer (a Kubernetes list).
-  static List<Backup> listFromJson(Object? decoded) =>
-      JsonObject.of(decoded).list('items', Backup.fromJson);
 
   final String name;
   final String namespace;
@@ -59,16 +51,12 @@ class Backup {
   /// `status.phase`: `Pending`, `Running`, `Succeeded` or `Failed`.
   final String phase;
   final DateTime? startedAt;
-  final DateTime? completedAt;
 
   /// `status.size`, the panel's own text (for example `1.2 GiB`).
   final String? size;
 
   /// `status.message`: the reason when [phase] is `Failed`.
   final String? failureMessage;
-
-  /// `status.snapshotReady`; null when the panel does not report it.
-  final bool? snapshotReady;
 
   /// `spec.origin.scheduleName`: set on a backup a schedule made.
   final String? scheduleName;

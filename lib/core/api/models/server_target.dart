@@ -1,8 +1,7 @@
 import 'json_object.dart';
 
-/// Identity of one game server on the panel: `target` of a fleet resource
-/// and of the capabilities answer. Mirrors `fleetTarget` in
-/// `api/internal/handlers/fleet.go`.
+/// Identity of one game server on the panel: `target` of a fleet resource.
+/// Mirrors `fleetTarget` in `api/internal/handlers/fleet.go`.
 class ServerTarget {
   const ServerTarget({
     required this.cluster,

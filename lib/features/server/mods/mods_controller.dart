@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:file_selector/file_selector.dart';
 
 import '../../../core/api/client.dart';
@@ -69,14 +67,6 @@ class ModsController extends ServerTabController {
       if (p['modsBrowse'].ob != false) p,
   ];
 
-  /// Registries that offer modpacks.
-  List<J> get packProviders => [
-    for (final p in _providers ?? const <J>[])
-      if (p['modpacks'].b &&
-          p['modpacksBlockedReason'].os != 'curseforge_key_not_shared')
-        p,
-  ];
-
   List<J> get allProviders => _providers ?? const [];
 
   @override
@@ -113,7 +103,7 @@ class ModsController extends ServerTabController {
         try {
           _providers = (await request('GET', '/mods/registry/providers')).list;
         } on PanelException {
-          _providers = const [];
+          // Stays unread, so the next activation asks again.
         }
       }
       if (!support.any) {
