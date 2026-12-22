@@ -269,7 +269,11 @@ class _AuditPageState extends State<AuditPage> {
     } else {
       body = NotificationListener<ScrollNotification>(
         onNotification: (n) {
-          if (n.metrics.extentAfter < 400 && !_end && !_loading) {
+          // After a failure, scrolling does not ask again: pull to refresh.
+          if (n.metrics.extentAfter < 400 &&
+              !_end &&
+              !_loading &&
+              _error == null) {
             unawaited(_load());
           }
           return false;
@@ -309,6 +313,7 @@ class _AuditPageState extends State<AuditPage> {
                 ],
               ),
             ),
+            if (error != null) GpErrorBanner(error: error),
             if (shown.isEmpty)
               GpEmptyState(
                 icon: GpIcons.history,

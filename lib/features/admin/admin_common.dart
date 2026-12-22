@@ -111,6 +111,19 @@ class ReadOnlyNotice extends StatelessWidget {
       GpNoticeCard(icon: GpIcons.eye, title: title, body: body);
 }
 
+/// What an MCP token is now.
+enum McpTokenState { active, expired, revoked }
+
+/// The state of the MCP token [token]: revoked, past its expiry, or active.
+McpTokenState mcpTokenState(J token) {
+  if (!token['revokedAt'].isNull) return McpTokenState.revoked;
+  final expires = token['expiresAt'].time;
+  if (expires != null && expires.isBefore(DateTime.now())) {
+    return McpTokenState.expired;
+  }
+  return McpTokenState.active;
+}
+
 /// Asks, then revokes the MCP token [tok] (`DELETE` [path]) and reads the
 /// list again.
 Future<void> revokeMcpToken(

@@ -351,44 +351,61 @@ class UserMcpTokensPage extends StatelessWidget {
             GpGroup(
               children: [
                 for (final tok in tokens)
-                  GpListRow(
-                    leading: const GpLeadingTile(icon: GpIcons.key),
-                    title: tok['name'].s,
-                    subtitle: [
-                      if (tok['prefix'].os != null) '${tok['prefix'].s}…',
-                      if (tok['lastUsedAt'].time != null)
-                        t.text(
-                          'mobile.mcp.used',
-                          args: {'when': whenText(t, tok['lastUsedAt'].time!)},
-                        )
-                      else
-                        t.text('mobile.mcp.never_used'),
-                      if (tok['expiresAt'].time != null)
-                        t.text(
-                          'mobile.mcp.expires',
-                          args: {'date': formatDate(tok['expiresAt'].time!)},
-                        ),
-                    ].join(' · '),
-                    tag: tok['revokedAt'].isNull
-                        ? null
-                        : GpTag(label: t.text('mobile.share.state.revoked')),
-                    onMore: editable && tok['revokedAt'].isNull
-                        ? () => unawaited(
-                            revokeMcpToken(
-                              context,
-                              tok,
-                              path: '$_path/${tok['id'].i ?? 0}',
-                              reload: reload,
-                            ),
-                          )
-                        : null,
-                    moreLabel: tok['name'].s,
-                  ),
+                  _tokenRow(context, tok, editable: editable, reload: reload),
               ],
             ),
           ],
         );
       },
+    );
+  }
+
+  Widget _tokenRow(
+    BuildContext context,
+    J tok, {
+    required bool editable,
+    required Future<void> Function() reload,
+  }) {
+    final t = I18nScope.of(context);
+    final state = mcpTokenState(tok);
+    return GpListRow(
+      leading: const GpLeadingTile(icon: GpIcons.key),
+      title: tok['name'].s,
+      subtitle: [
+        if (tok['prefix'].os != null) '${tok['prefix'].s}…',
+        if (tok['lastUsedAt'].time != null)
+          t.text(
+            'mobile.mcp.used',
+            args: {'when': whenText(t, tok['lastUsedAt'].time!)},
+          )
+        else
+          t.text('mobile.mcp.never_used'),
+        if (tok['expiresAt'].time != null && state == McpTokenState.active)
+          t.text(
+            'mobile.mcp.expires',
+            args: {'date': formatDate(tok['expiresAt'].time!)},
+          ),
+      ].join(' · '),
+      tag: switch (state) {
+        McpTokenState.active => null,
+        McpTokenState.expired => GpTag(
+          label: t.text('mobile.share.state.expired'),
+        ),
+        McpTokenState.revoked => GpTag(
+          label: t.text('mobile.share.state.revoked'),
+        ),
+      },
+      onMore: editable && state == McpTokenState.active
+          ? () => unawaited(
+              revokeMcpToken(
+                context,
+                tok,
+                path: '$_path/${tok['id'].i ?? 0}',
+                reload: reload,
+              ),
+            )
+          : null,
+      moreLabel: tok['name'].s,
     );
   }
 }
