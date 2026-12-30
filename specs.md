@@ -1,6 +1,6 @@
 # Gameplane app — how it works today
 
-Living description of what the app does. The design of the change that creates it is spec 047 in Gameplane (`specs/047-mobile-app/`: `spec.md`, `plan.md`, `contracts/app.md`, `contracts/rest-api.md`).
+Living description of what the app does. The design of the change that creates it is spec 047 in Gameplane (`specs/047-mobile-app/`: `spec.md`, `plan.md`, `contracts/app.md`, `contracts/rest-api.md`; the folder is on Gameplane's `feat/047-device-signin` branch, not on `master`).
 
 ## State
 

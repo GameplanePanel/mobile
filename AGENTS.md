@@ -1,6 +1,6 @@
 # mobile — AI assistant guide
 
-The Gameplane app for Android and iOS (spec 047 in [GameplanePanel/Gameplane](https://github.com/GameplanePanel/Gameplane): `specs/047-mobile-app/`). One Flutter (Dart) source for both platforms. Default branch: `master`. What the app does and its contracts: [`specs.md`](specs.md) and the spec folder in Gameplane.
+The Gameplane app for Android and iOS (spec 047 in [GameplanePanel/Gameplane](https://github.com/GameplanePanel/Gameplane): `specs/047-mobile-app/`, on its `feat/047-device-signin` branch, not on `master`). One Flutter (Dart) source for both platforms. Default branch: `master`. What the app does and its contracts: [`specs.md`](specs.md) and the spec folder in Gameplane.
 
 ## How it fits into Gameplane
 

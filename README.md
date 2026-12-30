@@ -1,10 +1,10 @@
 # Gameplane app
 
-The Gameplane app for Android and iOS: see your game servers, start, stop and restart them, read the console, and get alerts, from your phone. It talks directly to your own Gameplane panel's API.
+The Gameplane app for Android and iOS: see your game servers, start, stop and restart them and read the console, from your phone. It talks directly to your own Gameplane panel's API.
 
-Status: early work, not usable yet.
+Status: early work, no stable release yet. It needs a panel on Gameplane v0.7.0-beta.1 or later.
 
-- Design and requirements: spec 047 in [GameplanePanel/Gameplane](https://github.com/GameplanePanel/Gameplane) (`specs/047-mobile-app/`).
+- Design and requirements: spec 047 in [GameplanePanel/Gameplane](https://github.com/GameplanePanel/Gameplane) (`specs/047-mobile-app/`, on its `feat/047-device-signin` branch, not yet on `master`).
 - How the app works today: [`specs.md`](specs.md).
 - Contributing and AI assistants: [`AGENTS.md`](AGENTS.md).
 
